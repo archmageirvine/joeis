@@ -4,7 +4,7 @@ package irvine.oeis.a402;
 import irvine.oeis.a082.A082182;
 
 /**
- * A402720 Numbers k such that (25^k + 24^k)/49 is prime.
+ * A402720 allocated for Robert Price.
  * @author Georg Fischer
  */
 public class A402720 extends A082182 {

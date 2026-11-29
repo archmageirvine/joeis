@@ -5,7 +5,7 @@ import irvine.oeis.PolynomialFieldSequence;
 import irvine.oeis.a000.A000010;
 
 /**
- * A307487 G.f. A(x) satisfies: A(x) = 1 + Sum_{k&gt;=1} mu(k)*x^k*A(x)^k/(1 - x^k*A(x)^k)^2, where mu() is the M√∂bius function (A008683).
+ * A307487 G.f. A(x) satisfies: A(x) = 1 + Sum_{k&gt;=1} mu(k)*x^k*A(x)^k/(1 - x^k*A(x)^k)^2, where mu() is the M\u00f6bius function (A008683).
  * new A000010()
  * @author Georg Fischer
  */

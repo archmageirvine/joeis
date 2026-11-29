@@ -6,7 +6,7 @@ import irvine.oeis.a084.A084448;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A225746 Decimal expansion of the logarithm of Glaisher&apos;s constant.
+ * A225746 Decimal expansion of the logarithm of Glaisher's constant.
  * @author Georg Fischer
  */
 public class A225746 extends DecimalExpansionSequence {

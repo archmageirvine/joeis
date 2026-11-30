@@ -12,17 +12,12 @@ import irvine.oeis.a000.A000720;
  */
 public class A062298 extends Sequence1 {
 
-  final Sequence mA000720 = new A000720();
-  protected long mN;
-  /** Construct the sequence. */
-  public A062298() {
-    mN = 0;
-  }
-  
+  private final Sequence mA000720 = new A000720();
+  private long mN = 0;
+
   @Override
   public Z next() {
     ++mN;
     return Z.valueOf(mN).subtract(mA000720.next());
   }
-
 }

@@ -11,11 +11,21 @@ import irvine.oeis.Sequence1;
 public class A087586 extends Sequence1 {
 
   private Z mA = null;
+  private final Z mStart;
+
+  protected A087586(final Z start) {
+    mStart = start;
+  }
+
+  /** Construct the sequence. */
+  public A087586() {
+    this(Z.ONE);
+  }
 
   @Override
   public Z next() {
     if (mA == null) {
-      mA = Z.ONE;
+      mA = mStart;
       return mA;
     }
     final Z prefix = Functions.REVERSE.z(mA);
@@ -28,7 +38,8 @@ public class A087586 extends Sequence1 {
         lower = next;
       }
       Z root = lower.sqrt();
-      if (root.square().compareTo(lower) < 0) {
+      // According to existing definitions only A087590 has restriction on not ending in 0
+      if (root.square().compareTo(lower) < 0 || (Z.NINE.equals(mStart) && root.mod(10) == 0)) {
         root = root.add(1);
       }
       final Z square = root.square();

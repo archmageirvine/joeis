@@ -14,7 +14,7 @@ public class A400024 extends A000040 {
 
   // After Igor Zhuk
 
-  protected long f(final long c, final long p) {
+  private long f(final long c, final long p) {
     final long v2 = (c * c - 2) % p;
     final long v4 = (v2 * v2 - 2) % p;
     final long v8 = (v4 * v4 - 2) % p;

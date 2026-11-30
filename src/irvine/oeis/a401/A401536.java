@@ -6,10 +6,10 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A401356 Least number congruent to 17 modulo 24 that is a quadratic residue modulo the first n-1 primes greater than 3.
+ * A401536 Least integer k = x + y, where x and y are integers such that 0 &lt; x &lt; = y, for which there exist exactly n pairs (x, y) that satisfy the condition A000203(x) = A000203(y).
  * @author Sean A. Irvine
  */
-public class A401356 extends Sequence1 {
+public class A401536 extends Sequence1 {
 
   private final LongDynamicLongArray mFirsts = new LongDynamicLongArray();
   private long mN = 0;

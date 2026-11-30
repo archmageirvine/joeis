@@ -5,10 +5,10 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A399699 Decimal expansion of the probability that the cycle-following strategy succeeds in the 100 prisoners problem.
+ * A399669 Number of primes p &lt; 2*n that do not appear in any Goldbach partition of 2*n, but appear in at least one Goldbach partition of 2*n + 2.
  * @author Sean A. Irvine
  */
-public class A399699 extends Sequence3 {
+public class A399669 extends Sequence3 {
 
   private final Fast mPrime = new Fast();
   private long mN = 4;

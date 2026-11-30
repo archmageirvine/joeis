@@ -10,7 +10,7 @@ public class Composite extends AbstractPredicate {
 
   @Override
   public boolean is(final Z n) {
-    return n.compareTo(Z.FOUR) > 0 && !Predicates.PRIME.is(n);
+    return n.compareTo(Z.FOUR) >= 0 && !Predicates.PRIME.is(n);
   }
 
   @Override

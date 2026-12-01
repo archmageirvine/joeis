@@ -1,0 +1,16 @@
+package irvine.oeis.a302;
+
+import irvine.oeis.KingNeighborArray.Directions;
+import irvine.oeis.KingNeighborTable;
+
+/**
+ * A302265 T(n,k)=Number of nXk 0..1 arrays with every element equal to 0, 1, 2 or 3 horizontally, diagonally or antidiagonally adjacent elements, with upper left element zero.
+ * @author Gregory Morse
+ */
+public class A302265 extends KingNeighborTable {
+
+  /** Construct the sequence. */
+  public A302265() {
+    super(Directions.DIAGONAL_ANTIDIAGONAL, true, 0, 1, 2, 3);
+  }
+}

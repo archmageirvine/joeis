@@ -6,7 +6,7 @@ import irvine.factor.util.FactorSequence;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A144976 Nonsquarefree numbers k such that k is divisible by the maximal exponent in the prime factorization of k.
+ * A144976 Nonsquarefree numbers k such that k is divisible by the maximum exponent in the prime factorization of k.
  * @author Georg Fischer
  */
 public class A144976 extends FilterNumberSequence {

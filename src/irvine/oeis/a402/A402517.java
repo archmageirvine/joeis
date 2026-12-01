@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402517 allocated for Alper Ferudun.
+ * A402517 Sprague-Grundy value of the position consisting of one heap of k stones for each k such that the k-th binary digit of n from the right is 1, in the game where a move splits a heap into two unequal positive heaps whose sizes are not currently present.
  * @author Sean A. Irvine
  */
 public class A402517 extends Sequence0 {

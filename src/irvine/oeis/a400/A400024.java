@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000040;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A400024 allocated for Igor Zhuk.
+ * A400024 Primes p such that the iteration of T_8(x) = (((x^2 - 2)^2 - 2)^2 - 2)^2 collapses every element of GF(p) to 1.
  * @author Sean A. Irvine
  */
 public class A400024 extends A000040 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A402536 allocated for Eddie Lin Rui.
+ * A402536 Array A(n,k), n &gt;= 2, k &gt;= 2, read by antidiagonals: number of unit (n-1)-cubes in the k^n cubic grid.
  * @author Sean A. Irvine
  */
 public class A402536 extends Sequence2 {

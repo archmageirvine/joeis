@@ -6,7 +6,7 @@ import irvine.oeis.a060.A060843;
 import irvine.oeis.a398.A398770;
 
 /**
- * A400605 Square array read by antidiagonals: S(n,m) is the maximal number of steps that an n-state m-symbol Turing machine can make on an initially blank tape before eventually halting.
+ * A400605 Square array read by antidiagonals: S(n,m) is the maximum number of steps that an n-state m-symbol Turing machine can make on an initially blank tape before eventually halting.
  * @author Gregory Morse
  */
 public class A400605 extends Sequence1 {

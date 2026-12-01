@@ -13,7 +13,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402445 allocated for Alper Ferudun.
+ * A402445 Number of distinct n X n blocks of visible and hidden trees in Euclid's orchard, where a tree stands at every point (x,y) with integer coordinates x,y &gt;= 1 and the tree at (x,y) is visible from the origin if gcd(x,y) = 1 and hidden otherwise.
  * @author Sean A. Irvine
  */
 public class A402445 extends Sequence1 {

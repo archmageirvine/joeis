@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicIntArray;
 
 /**
- * A400010 allocated for Adam Onus.
+ * A400010 a(n) is the number of integers k such that k - reversal of k in base 4 = 3*n.
  * @author Sean A. Irvine
  */
 public class A400010 extends Sequence1 {

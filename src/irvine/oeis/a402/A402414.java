@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402414 allocated for Martin Michael Musatov.
+ * A402414 a(n) is the least integer k &gt; 1 such that (n+1)*(n-1)! + k is prime.
  * @author Sean A. Irvine
  */
 public class A402414 extends Sequence1 {

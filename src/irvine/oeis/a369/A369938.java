@@ -5,7 +5,7 @@ import irvine.factor.factor.Jaguar;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A369938 Numbers whose maximal exponent in their prime factorization is a power of 2.
+ * A369938 Numbers whose maximum exponent in their prime factorization is a power of 2.
  * @author Georg Fischer
  */
 public class A369938 extends FilterNumberSequence {

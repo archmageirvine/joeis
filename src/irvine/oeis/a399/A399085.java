@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A399085 allocated for Ha Phan Thanh Hai.
+ * A399085 Number of ordered pairs of topologies on subsets of {1..n} whose interior operators commute.
  * @author Sean A. Irvine
  */
 public class A399085 extends Sequence1 {

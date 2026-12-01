@@ -7,7 +7,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.Sequence;
 
 /**
- * A374328 The base-2 logarithm of the maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a power of 2.
+ * A374328 The base-2 logarithm of the maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a power of 2.
  * @author Georg Fischer
  */
 public class A374328 extends AbstractSequence {

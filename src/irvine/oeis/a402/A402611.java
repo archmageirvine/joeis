@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a032.A032531;
 
 /**
- * A402611 allocated for Yifeng Zou.
+ * A402611 Column of the leftmost maximum entry in the n-th row of A032531.
  * @author Sean A. Irvine
  */
 public class A402611 extends A032531 {

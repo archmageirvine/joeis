@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A402447 allocated for Alper Ferudun.
+ * A402447 Decimal expansion of the limit of the proportion of steps at which a card is read for the first time in the deck process of A402446.
  * @author Sean A. Irvine
  */
 public class A402447 extends DecimalExpansionSequence {

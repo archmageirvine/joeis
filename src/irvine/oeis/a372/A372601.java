@@ -7,7 +7,7 @@ import irvine.oeis.a350.A350390;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A372601 The maximal exponent in the prime factorization of the largest exponentially odd divisor of n.
+ * A372601 The maximum exponent in the prime factorization of the largest exponentially odd divisor of n.
  * @author Georg Fischer
  */
 public class A372601 extends MultiTransformSequence {

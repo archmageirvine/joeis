@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400009 allocated for Pietro Tiaraju Giavarina dos Santos.
+ * A400009 Sprague-Grundy value of the sieve game on {2, ..., n}: a move crosses out a number not yet crossed out together with all its multiples, and the player who makes the last move wins.
  * @author Sean A. Irvine
  */
 public class A400009 extends Sequence1 {

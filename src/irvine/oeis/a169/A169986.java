@@ -4,7 +4,7 @@ package irvine.oeis.a169;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A169986 Ceiling(phi^n) where phi = (1+sqrt(5))/2.
+ * A169986 a(n) = ceiling(phi^n) where phi = (1+sqrt(5))/2.
  * @author Georg Fischer
  */
 public class A169986 extends GeneratingFunctionSequence {

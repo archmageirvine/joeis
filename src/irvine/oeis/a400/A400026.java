@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000040;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A400026 allocated for Igor Zhuk.
+ * A400026 Primes p such that every trajectory of T(x) = x^2*(x^6 - 7*x^4 + 14*x^2 - 7)^2 in GF(p) eventually reaches one of the two fixed points 0 or 1.
  * @author Sean A. Irvine
  */
 public class A400026 extends A000040 {

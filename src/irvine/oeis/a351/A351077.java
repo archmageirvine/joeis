@@ -4,7 +4,7 @@ package irvine.oeis.a351;
 import irvine.oeis.CharacteristicFunction;
 
 /**
- * A351077 a(n) = 1 if the maximal exponent in the prime factorization of A327860(n) is greater than or equal to the maximal exponent in the prime factorization of n, otherwise 0.
+ * A351077 a(n) = 1 if the maximum exponent in the prime factorization of A327860(n) is greater than or equal to the maximum exponent in the prime factorization of n, otherwise 0.
  * @author Georg Fischer
  */
 public class A351077 extends CharacteristicFunction {

@@ -8,7 +8,7 @@ import irvine.oeis.a000.A000166;
 import irvine.oeis.a062.A062298;
 
 /**
- * A399889 allocated for Michael Shmoish.
+ * A399889 Number of permutations of {1..n} whose fixed points are exactly the prime numbers.
  * @author Sean A. Irvine
  */
 public class A399889 extends Sequence0 {

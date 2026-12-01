@@ -10,15 +10,18 @@ import irvine.oeis.a000.A000040;
  */
 public class A087593 extends FilterSequence {
 
+  static boolean is(final Z p) {
+    final String s = p.toString();
+    Z v = Z.ZERO;
+    for (int k = 1; k < s.length(); ++k) {
+      v = v.multiply(10).add(Math.abs(s.charAt(k - 1) - s.charAt(k)));
+    }
+    return v.isProbablePrime();
+
+  }
+
   /** Construct the sequence. */
   public A087593() {
-    super(1, new A000040(), p -> {
-      final String s = p.toString();
-      Z v = Z.ZERO;
-      for (int k = 1; k < s.length(); ++k) {
-        v = v.multiply(10).add(Math.abs(s.charAt(k - 1) - s.charAt(k)));
-      }
-      return v.isProbablePrime();
-    });
+    super(0, new A000040(), A087593::is);
   }
 }

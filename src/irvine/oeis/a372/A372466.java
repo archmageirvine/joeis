@@ -7,7 +7,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A372466 The maximal exponent in the prime factorization of the numbers whose number of divisors is a power of 2 (A036537).
+ * A372466 The maximum exponent in the prime factorization of the numbers whose number of divisors is a power of 2 (A036537).
  * @author Georg Fischer
  */
 public class A372466 extends MultiTransformSequence {

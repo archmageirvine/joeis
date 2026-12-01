@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A380480 The maximal exponent in the prime factorization of Product_{d|n} A276086(n/d)^A349394(d).
+ * A380480 The maximum exponent in the prime factorization of Product_{d|n} A276086(n/d)^A349394(d).
  * @author Georg Fischer
  */
 public class A380480 extends SingleTransformSequence {

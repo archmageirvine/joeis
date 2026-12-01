@@ -7,7 +7,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A372602 The maximal exponent in the prime factorization of the largest square dividing n.
+ * A372602 The maximum exponent in the prime factorization of the largest square dividing n.
  * @author Georg Fischer
  */
 public class A372602 extends MultiTransformSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A372604 The maximal exponent in the prime factorization of the largest divisor of n whose number of divisors is a power of 2.
+ * A372604 The maximum exponent in the prime factorization of the largest divisor of n whose number of divisors is a power of 2.
  * @author Georg Fischer
  */
 public class A372604 extends LambdaSequence {

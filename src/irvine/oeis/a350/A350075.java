@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.FilterSequence;
 
 /**
- * A350075 Numbers whose maximal digit in their primorial base expansion is less than the maximal exponent in their prime factorization.
+ * A350075 Numbers whose maximum digit in their primorial base expansion is less than the maximum exponent in their prime factorization.
  * @author Georg Fischer
  */
 public class A350075 extends FilterPositionSequence {

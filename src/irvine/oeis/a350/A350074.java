@@ -7,7 +7,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A350074 Difference between the maximal digit in the primorial base expansion of n and the maximal exponent in the prime factorization of n.
+ * A350074 Difference between the maximum digit in the primorial base expansion of n and the maximum exponent in the prime factorization of n.
  * @author Georg Fischer
  */
 public class A350074 extends LambdaSequence {

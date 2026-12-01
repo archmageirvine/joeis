@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A402460 allocated for Abhiram Binu.
+ * A402460 Numbers whose last decimal digit is strictly greater than the sum of all other digits.
  * @author Sean A. Irvine
  */
 public class A402460 extends FilterNumberSequence {

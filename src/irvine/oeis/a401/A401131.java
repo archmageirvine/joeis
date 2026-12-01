@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401131 allocated for Michael Shmoish.
+ * A401131 Least number of people such that the probability of all having distinct birthdays is at most 1/n (in a common year of 365 days, omitting those born on February 29).
  * @author Sean A. Irvine
  */
 public class A401131 extends Sequence1 {

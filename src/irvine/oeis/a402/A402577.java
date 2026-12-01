@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402577 allocated for Nguyen Trong Nhan.
+ * A402577 a(n) = (prime(n) + 1)!.
  * @author Sean A. Irvine
  */
 public class A402577 extends SimpleTransformSequence {

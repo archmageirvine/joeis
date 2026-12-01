@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400051 allocated for Buyun Shentu.
+ * A400051 y-coordinate of the endpoint of the walk on the square lattice encoded by the binary expansion of n.
  * @author Sean A. Irvine
  */
 public class A400051 extends Sequence0 {

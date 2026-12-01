@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A368712 The maximal exponent in the prime factorization of the cubefree numbers.
+ * A368712 The maximum exponent in the prime factorization of the cubefree numbers.
  * @author Georg Fischer
  */
 public class A368712 extends DirectTransformSequence {

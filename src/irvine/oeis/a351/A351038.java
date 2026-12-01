@@ -6,7 +6,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a350.A350074;
 
 /**
- * A351038 Numbers whose maximal digit in their primorial base expansion is not larger than the maximal exponent in their prime factorization.
+ * A351038 Numbers whose maximum digit in their primorial base expansion is not larger than the maximum exponent in their prime factorization.
  * @author Georg Fischer
  */
 public class A351038 extends FilterPositionSequence {

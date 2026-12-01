@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A402388 allocated for Vicenzo P DeMaar.
+ * A402388 Number of distinct values of x AND y AND z over all nonnegative integers x, y, z with x + y + z = n, where AND is the bitwise AND operator.
  * @author Sean A. Irvine
  */
 public class A402388 extends CachedSequence {

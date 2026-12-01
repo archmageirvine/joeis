@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401011 allocated for Francisco J. Mu\u00f1oz.
+ * A401011 Irregular triangle read by rows: row n lists, in increasing order, the numbers of the binary generating rules with memory n that produce a de Bruijn sequence of order n from every initial condition.
  * @author Sean A. Irvine
  */
 public class A401011 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a318.A318754;
 
 /**
- * A255705 Number of 2n+1-node rooted trees in which the maximal number of nodes in paths starting at a leaf and ending at the first branching node or at the root equals n+1.
+ * A255705 Number of 2n+1-node rooted trees in which the maximum number of nodes in paths starting at a leaf and ending at the first branching node or at the root equals n+1.
  * @author Georg Fischer
  */
 public class A255705 extends AbstractSequence {

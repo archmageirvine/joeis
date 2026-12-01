@@ -8,6 +8,10 @@ import java.util.regex.Pattern;
 
 import irvine.math.q.Q;
 import irvine.math.q.QUtils;
+import irvine.oeis.DirectSequence;
+import irvine.oeis.Sequence;
+import irvine.oeis.SequenceFactory;
+import irvine.oeis.UnimplementedException;
 
 /**
  * Parse expressions for generating functions.
@@ -352,6 +356,18 @@ public class SeriesParser {
     final Series<Q> arg = parseExpression();
     if (isParen) {
       consume(); // consume ')'
+    }
+
+    // Handle A-numbers as g.f.
+    if (fname.matches("A[0-9]{6}")) {
+      try {
+        final Sequence seq = SequenceFactory.sequence(fname);
+        // DirectSequences have a more efficient mechanism underneath, so check for that
+        final Series<Q> gfSeq = seq instanceof DirectSequence ? Series.create((DirectSequence) seq) : Series.create(seq);
+        return SQ.substitute(gfSeq, arg);
+      } catch (final UnimplementedException e) {
+        throw new RuntimeException(e);
+      }
     }
 
     // Some functions need special handling, but most can be handled by the

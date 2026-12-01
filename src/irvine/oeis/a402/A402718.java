@@ -4,7 +4,7 @@ package irvine.oeis.a402;
 import irvine.oeis.a082.A082182;
 
 /**
- * A402718 allocated for Robert Price.
+ * A402718 Numbers k such that (38^k + 37^k)/75 is prime.
  * @author Georg Fischer
  */
 public class A402718 extends A082182 {

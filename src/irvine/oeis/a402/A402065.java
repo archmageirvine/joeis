@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402065 allocated for Clark Kimberling.
+ * A402065 Order array, U, of the array W given by w(n, k) = k*(4/e)^n, for n &gt;= 1, k &gt;= 1, infinite square array read by descending antidiagonals; see Comments.
  * @author Sean A. Irvine
  */
 public class A402065 extends Sequence1 {

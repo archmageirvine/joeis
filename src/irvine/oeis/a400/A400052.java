@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400052 allocated for Dmytro Dmytryshyn.
+ * A400052 Array read by upwards antidiagonals: T(n,k) is the coefficient of x^n in (1 - (1 - 4*2^k*x)^(2^(-k - 1)))/(2*x) for n &gt;= 0, k &gt;= 0.
  * @author Sean A. Irvine
  */
 public class A400052 extends Sequence1 {

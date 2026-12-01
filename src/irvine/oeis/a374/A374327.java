@@ -7,7 +7,7 @@ import irvine.oeis.a369.A369938;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A374327 The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a power of 2.
+ * A374327 The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a power of 2.
  * @author Georg Fischer
  */
 public class A374327 extends SingleTransformSequence {

@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a395.A395245;
 
 /**
- * A402372 allocated for Marko Radulovic.
+ * A402372 Total sum of Hamming distances between the binary matrices of doubly shaded cells using construction from A395245, over all ordered pairs of permutations of [n].
  * @author Sean A. Irvine
  */
 public class A402372 extends Sequence1 {

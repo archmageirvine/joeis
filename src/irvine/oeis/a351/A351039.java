@@ -4,7 +4,7 @@ package irvine.oeis.a351;
 import irvine.oeis.CharacteristicFunction;
 
 /**
- * A351039 a(n) = 1 if the maximal digit in the primorial base expansion of n is less than or equal to the maximal exponent in the prime factorization of n.
+ * A351039 a(n) = 1 if the maximum digit in the primorial base expansion of n is less than or equal to the maximum exponent in the prime factorization of n.
  * @author Georg Fischer
  */
 public class A351039 extends CharacteristicFunction {

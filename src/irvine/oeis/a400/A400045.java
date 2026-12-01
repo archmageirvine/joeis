@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400045 allocated for John Akwei.
+ * A400045 Number of subsets of {0, 1, ..., n-1} in which every positive difference d occurs at most d-1 times.
  * @author Sean A. Irvine
  */
 public class A400045 extends Sequence0 {

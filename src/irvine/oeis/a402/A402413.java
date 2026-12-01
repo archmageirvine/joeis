@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402413 allocated for Abdullah Husain.
+ * A402413 Number of 3-element subsets {x,y,z} of the integers mod 4n such that the nine residues x, y, z, x+2n, y+2n, z+2n, s-2x+2n, s-2y+2n, s-2z+2n (taken mod 4n in the range 0..4n-1), where s = x+y+z, are all primes.
  * @author Sean A. Irvine
  */
 public class A402413 extends Sequence1 {

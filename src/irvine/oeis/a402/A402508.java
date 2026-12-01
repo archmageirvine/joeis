@@ -13,7 +13,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.Pair;
 
 /**
- * A402508 allocated for Alper Ferudun.
+ * A402508 Number of integer lattice points after n rounds, starting with (0,0) and (2,0), where each round adds all integer points on every circle whose diameter joins two distinct points present at the start of that round.
  * @author Sean A. Irvine
  */
 public class A402508 extends Sequence0 {

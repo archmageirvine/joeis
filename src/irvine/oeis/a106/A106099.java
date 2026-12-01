@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A106099 Primes with maximal digit = 3.
+ * A106099 Primes with maximum digit = 3.
  * @author Georg Fischer
  */
 public class A106099 extends FilterSequence {

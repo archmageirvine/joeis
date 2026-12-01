@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A106095 Primes with maximal digit = 7.
+ * A106095 Primes with maximum digit = 7.
  * @author Georg Fischer
  */
 public class A106095 extends FilterSequence {

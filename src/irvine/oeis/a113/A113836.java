@@ -5,7 +5,7 @@ import irvine.oeis.Conjectural;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A113836 a(n) = Sum[2^(A001651(i-1)-1), {i,1,n}].
+ * A113836 a(n) = Sum_{i=1..n} 2^(A001651(i)-1).
  * @author Georg Fischer
  */
 public class A113836 extends GeneratingFunctionSequence implements Conjectural {

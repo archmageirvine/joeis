@@ -6,7 +6,7 @@ import irvine.oeis.a028.A028959;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402207.
+ * A401519 Expansion of g.f. Phi^4*F^4, where Phi = g.f. for A028930 and F = g.f. for A028959.
  * @author Sean A. Irvine
  */
 public class A401519 extends GfSequence {

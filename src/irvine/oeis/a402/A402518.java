@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402518 allocated for Alper Ferudun.
+ * A402518 Sprague-Grundy value of a single heap of size n in the game where a move splits a heap into two unequal positive heaps whose sizes are not currently present.
  * @author Sean A. Irvine
  */
 public class A402518 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402444 allocated for Alper Ferudun.
+ * A402444 Least positive number of moves that restore both the piles and the mark on a circle of n bowls initially holding one stone each, when each move distributes the marked bowl's stones clockwise and marks the last recipient.
  * @author Sean A. Irvine
  */
 public class A402444 extends Sequence1 {

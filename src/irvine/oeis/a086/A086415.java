@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A086415 Maximal exponent in prime factorization of 3-smooth numbers.
+ * A086415 Maximum exponent in prime factorization of 3-smooth numbers.
  * @author Georg Fischer
  */
 public class A086415 extends DirectTransformSequence {

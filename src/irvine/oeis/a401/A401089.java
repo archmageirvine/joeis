@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401089 allocated for Pietro Tiaraju Giavarina dos Santos.
+ * A401089 Number of regular pentagons bounded by the sides and diagonals of a regular 5n-gon.
  * @author Sean A. Irvine
  */
 public class A401089 extends Sequence1 {

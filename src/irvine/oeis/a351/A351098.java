@@ -4,7 +4,7 @@ package irvine.oeis.a351;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A351098 Numbers k such that the maximal digit value in primorial base expansion of the arithmetic derivative of k is less than the maximal exponent in the prime factorization of k.
+ * A351098 Numbers k such that the maximum digit value in primorial base expansion of the arithmetic derivative of k is less than the maximum exponent in the prime factorization of k.
  * @author Georg Fischer
  */
 public class A351098 extends FilterPositionSequence {

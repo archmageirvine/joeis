@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A090822 Gijswijt's sequence: a(1) = 1; for n&gt;1, a(n) = largest integer k such that the word a(1)a(2)...a(n-1) is of the form xy^k for words x and y (where y has positive length), i.e., the maximal number of repeating blocks at the end of the sequence so far.
+ * A090822 Gijswijt's sequence: a(1) = 1; for n&gt;1, a(n) = largest integer k such that the word a(1)a(2)...a(n-1) is of the form xy^k for words x and y (where y has positive length), i.e., the maximum number of repeating blocks at the end of the sequence so far.
  * @author Sean A. Irvine
  */
 public class A090822 extends Sequence1 {

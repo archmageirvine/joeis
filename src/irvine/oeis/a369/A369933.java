@@ -6,7 +6,7 @@ import irvine.oeis.a138.A138302;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A369933 The maximal exponent in the prime factorization of the exponentially 2^n numbers (A138302).
+ * A369933 The maximum exponent in the prime factorization of the exponentially 2^n numbers (A138302).
  * @author Georg Fischer
  */
 public class A369933 extends DirectTransformSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002144;
 
 /**
- * A402461 allocated for Edward Schmidt.
+ * A402461 Pythagorean primes p for which the legs u and v of the primitive Pythagorean triangle with hypotenuse p give another Pythagorean prime q = (p^4 + (u-v)^4)/2.
  * @author Sean A. Irvine
  */
 public class A402461 extends A002144 {

@@ -7,7 +7,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a328.A328311;
 
 /**
- * A342004 a(n) = 1 if the maximal exponent in the prime factorization of the arithmetic derivative of n (A003415) is less than the maximal exponent in n, otherwise 0. a(1) = 1 by convention.
+ * A342004 a(n) = 1 if the maximum exponent in the prime factorization of the arithmetic derivative of n (A003415) is less than the maximum exponent in n, otherwise 0. a(1) = 1 by convention.
  * @author Georg Fischer
  */
 public class A342004 extends LambdaSequence {

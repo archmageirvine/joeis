@@ -7,7 +7,7 @@ import irvine.oeis.a025.A025487;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A402394 a(n) = minimal exponent in the prime factorization of A025487(n).
+ * A402394 a(n) = minimum exponent in the prime factorization of A025487(n).
  * @author Georg Fischer
  */
 public class A402394 extends SingleTransformSequence {

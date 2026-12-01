@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A350076 Numbers k for which the maximal digit in their primorial base expansion (A328114) is greater than or equal to the maximal exponent in the prime factorization of k (A051903).
+ * A350076 Numbers k for which the maximum digit in their primorial base expansion (A328114) is greater than or equal to the maximum exponent in the prime factorization of k (A051903).
  * @author Georg Fischer
  */
 public class A350076 extends FilterPositionSequence {

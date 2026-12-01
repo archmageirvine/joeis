@@ -5,7 +5,7 @@ import irvine.oeis.a028.A028959;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402207.
+ * A402758 Expansion of g.f. F^8, where F = g.f. for A028959.
  * @author Sean A. Irvine
  */
 public class A402758 extends GfSequence {

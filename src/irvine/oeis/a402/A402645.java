@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402645 allocated for Peter M. Chema.
+ * A402645 Number of bases in which the n-th hexagonal number is a two-digit repdigit.
  * @author Sean A. Irvine
  */
 public class A402645 extends Sequence1 {

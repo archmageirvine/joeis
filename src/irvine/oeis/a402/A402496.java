@@ -5,7 +5,7 @@ import irvine.math.z.Integers;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A402496 allocated for \u017diga Pirc.
+ * A402496 Numbers k, such that omega(k) divides Sum_{d|k} omega(d), where omega = A001221.
  * @author Sean A. Irvine
  */
 public class A402496 extends FilterNumberSequence {

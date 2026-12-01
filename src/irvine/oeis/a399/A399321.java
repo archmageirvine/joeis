@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A399321 allocated for Mats Granvik.
+ * A399321 Decimal expansion of Pi*(1 + gamma)/32, where gamma is Euler's constant A001620.
  * @author Sean A. Irvine
  */
 public class A399321 extends DecimalExpansionSequence {

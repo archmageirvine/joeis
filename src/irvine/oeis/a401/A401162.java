@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401162 allocated for Felix Huber.
+ * A401162 a(n) is the number of unordered pairs of distinct 2-element subsets of the set of divisors of n having the same gcd and the same lcm.
  * @author Sean A. Irvine
  */
 public class A401162 extends Sequence1 {

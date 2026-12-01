@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400015 allocated for Adam Onus.
+ * A400015 The smallest term from palindrome chains of length 3 in base 4.
  * @author Sean A. Irvine
  */
 public class A400015 extends Sequence1 {

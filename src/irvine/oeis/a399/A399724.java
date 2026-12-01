@@ -7,7 +7,7 @@ import irvine.oeis.a014.A014574;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A399724 allocated for Mourad Belafsahi.
+ * A399724 Multiples of 4 that are not the sum of four (not necessarily distinct) twin prime pairs.
  * @author Sean A. Irvine
  */
 public class A399724 extends Sequence1 {

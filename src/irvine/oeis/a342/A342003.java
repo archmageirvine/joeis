@@ -7,7 +7,7 @@ import irvine.oeis.a003.A003415;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A342003 Maximal exponent in the prime factorization of the arithmetic derivative of n: a(n) = A051903(A003415(n)).
+ * A342003 Maximum exponent in the prime factorization of the arithmetic derivative of n: a(n) = A051903(A003415(n)).
  * @author Georg Fischer
  */
 public class A342003 extends SimpleTransformSequence {

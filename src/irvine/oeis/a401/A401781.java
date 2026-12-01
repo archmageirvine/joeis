@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401781 allocated for Paul Sampson.
+ * A401781 Number of set partitions of the cyclic group Z_n having no transversal whose consecutive cyclic distances are a permutation of the block sizes.
  * @author Sean A. Irvine
  */
 public class A401781 extends Sequence1 {

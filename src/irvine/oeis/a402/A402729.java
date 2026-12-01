@@ -6,7 +6,7 @@ import irvine.oeis.a028.A028959;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402729 allocated for Karan Sharma.
+ * A402729 Expansion of g.f. Phi^6*F^2, where Phi = g.f. for A028930 and F = g.f. for A028959.
  * @author Sean A. Irvine
  */
 public class A402729 extends GfSequence {

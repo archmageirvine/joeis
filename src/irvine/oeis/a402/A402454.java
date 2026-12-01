@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402454 allocated for G. L. Honaker, Jr.
+ * A402454 a(n) is the smallest tetrahedral number divisible by the n-th prime.
  * @author Sean A. Irvine
  */
 public class A402454 extends SimpleTransformSequence {

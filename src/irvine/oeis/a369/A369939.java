@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A369939 Numbers whose maximal exponent in their prime factorization is a Fibonacci number.
+ * A369939 Numbers whose maximum exponent in their prime factorization is a Fibonacci number.
  * @author Georg Fischer
  */
 public class A369939 extends FilterNumberSequence {

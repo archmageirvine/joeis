@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402241 allocated for Yinon Werner.
+ * A402241 Number of subsets of {1..n} that contain the bitwise AND of any two of their elements whenever this AND is not 0.
  * @author Sean A. Irvine
  */
 public class A402241 extends Sequence0 {

@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051904;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A368925 The minimal exponent in the prime factorization of the powerful numbers.
+ * A368925 The minimum exponent in the prime factorization of the powerful numbers.
  * @author Georg Fischer
  */
 public class A368925 extends DirectTransformSequence {

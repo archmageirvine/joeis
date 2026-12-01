@@ -6,7 +6,7 @@ import irvine.oeis.a397.A397712;
 import irvine.oeis.gf.EgfSequence;
 
 /**
- * A402465 allocated for Tyler Satchel Orden.
+ * A402465 Number of weakly connected acyclic digraphs (or DAGs) on n labeled nodes in which every node has in-degree at most 3.
  * @author Sean A. Irvine
  */
 public class A402465 extends EgfSequence {

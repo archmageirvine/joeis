@@ -3,7 +3,7 @@ package irvine.oeis.a402;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402434 allocated for Jishnu Babu Ranitha.
+ * A402434 Number of orbits of nonzero vectors in (nonnegative integers)^4 under coordinate permutation (S_4) whose orbit sum is (n, n, n, n).
  * @author Sean A. Irvine
  */
 public class A402434 extends GfSequence {

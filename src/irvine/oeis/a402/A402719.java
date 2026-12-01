@@ -4,7 +4,7 @@ package irvine.oeis.a402;
 import irvine.oeis.a082.A082182;
 
 /**
- * A402719 allocated for Robert Price.
+ * A402719 Numbers k such that (44^k + 5^k)/49 is prime.
  * @author Georg Fischer
  */
 public class A402719 extends A082182 {

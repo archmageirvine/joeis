@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000040;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A400025 allocated for Igor Zhuk.
+ * A400025 Primes p such that the iteration of T_9(x) = V_9(x)^2 (where V_9(x) = V_3(V_3(x)) and V_3(x) = x*(x^2 - 3) is the monic Chebyshev polynomial of degree 3) collapses every element of GF(p) to 0.
  * @author Sean A. Irvine
  */
 public class A400025 extends A000040 {

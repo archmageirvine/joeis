@@ -7,7 +7,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A335603 a(n) = p*q where p is the sequential number (or PrimePi, A000720) of the largest prime divisor of n, and q is the maximal exponent in the canonical representation of n (A051903).
+ * A335603 a(n) = p*q where p is the prime index (PrimePi) of the greatest prime factor of n, and q is the maximum exponent in the prime factorization of n (A051903).
  * @author Georg Fischer
  */
 public class A335603 extends LambdaSequence {

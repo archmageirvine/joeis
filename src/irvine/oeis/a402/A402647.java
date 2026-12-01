@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.TwoParameterFormSequence;
 
 /**
- * A402647 allocated for Alejandro Espinoza Quispe.
+ * A402647 Numbers of the form (3*x - 1)*(3*y - 1) with x, y &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A402647 extends TwoParameterFormSequence {

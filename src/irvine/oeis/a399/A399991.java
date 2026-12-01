@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A399991 allocated for Sajid Hussain.
+ * A399991 Odd numbers k &gt; 1, not divisible by 3, such that gcd{p-1 : p prime, p | k} = 2.
  * @author Sean A. Irvine
  */
 public class A399991 extends FilterNumberSequence {

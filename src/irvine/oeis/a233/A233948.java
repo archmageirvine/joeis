@@ -1,0 +1,17 @@
+package irvine.oeis.a233;
+
+import irvine.oeis.BlockConstraintArray;
+import irvine.oeis.BlockConstraintArray.Rule;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A233948 Number of (n+1)X(7+1) 0..2 arrays with every 2X2 subblock having the sum of the absolute values of the edge differences equal to 4.
+ * @author Gregory Morse
+ */
+public class A233948 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A233948() {
+    super(1, new BlockConstraintArray(1, 1, 1, 3, Rule.EDGE_ABS, false, 4), 1, n -> new int[] {n + 1, 8});
+  }
+}

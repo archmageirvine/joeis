@@ -23,21 +23,23 @@ public class A400069 extends GfSequence {
     private long mK = 1;
     @Override
     public Q coeff(final long n) {
-      while (n >= mK) {
-        mS = SQ.add(mS, SQ.multiply(SQ.pow(T, 2 * mK), new Q(mA.next(), 4 * mK)));
+      while (2 * n >= mK) {
+        final Z t = mA.next();
+        mS = SQ.add(mS, SQ.multiply(SQ.pow(T, 2 * mK), new Q(t, 4 * mK)));
         ++mK;
       }
       return mS.coeff(n);
     }
   };
+  private static final Series<Q> V = new AbstractInfiniteSeries<>() {
+    @Override
+    public Q coeff(final long n) {
+      return SQ.subtract(U, S).coeff(n).multiply(n);
+    }
+  };
 
   /** Construct the sequence. */
   public A400069() {
-    super(1, SQ.subtract(U, S));
-  }
-
-  @Override
-  public Z next() {
-    return super.next().multiply(mN);
+    super(1, V);
   }
 }

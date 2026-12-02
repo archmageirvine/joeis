@@ -14,6 +14,7 @@ public class AllTests extends TestSuite {
     suite.addTestSuite(EuclidMullinSequenceTest.class);
     suite.addTestSuite(FiniteSequenceTest.class);
     suite.addTestSuite(HolonomicRecurrenceTest.class);
+    suite.addTestSuite(KingNeighborTableTest.class);
     suite.addTestSuite(WalkCubeSequenceTest.class);
     suite.addTest(SequenceTests.suite());
     suite.addTest(irvine.oeis.a001.AllTests.suite());

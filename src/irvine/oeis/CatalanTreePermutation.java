@@ -37,7 +37,27 @@ public class CatalanTreePermutation extends A014486 {
     /** ENIPS of reflected SPINE. */
     ENIPS_REFLECTED_SPINE,
     /** SPINE of reflected ENIPS. */
-    SPINE_REFLECTED_ENIPS
+    SPINE_REFLECTED_ENIPS,
+    /** Binary preorder. */
+    FORK,
+    /** Binary postorder. */
+    KROF,
+    /** Preorder along the right branch. */
+    SPINE,
+    /** Postorder along the right branch. */
+    ENIPS,
+    /** Preorder of the ordered tree. */
+    DEEPEN,
+    /** Postorder of the ordered tree. */
+    NEPEED,
+    /** Binary preorder applied twice. */
+    FORK_FORK,
+    /** Binary postorder applied twice. */
+    KROF_KROF,
+    /** Apply at the root, then recurse down cdr followed by car. */
+    RIGHT_LEFT_PREORDER,
+    /** Recurse down cdr followed by car before applying at the root. */
+    RIGHT_LEFT_POSTORDER
   }
 
   // Subtree orders for the two-node clauses of A089840, grouped by source
@@ -55,7 +75,15 @@ public class CatalanTreePermutation extends A014486 {
    * @param traversal recursion scheme
    */
   protected CatalanTreePermutation(final int row, final Traversal traversal) {
-    final UnaryOperator<SExpression> local = s -> local(row, s);
+    this(s -> local(row, s), traversal);
+  }
+
+  /**
+   * Construct the signature permutation from a local tree transformation.
+   * @param local non-recursive tree automorphism
+   * @param traversal recursion scheme
+   */
+  protected CatalanTreePermutation(final UnaryOperator<SExpression> local, final Traversal traversal) {
     final UnaryOperator<SExpression> spine = s -> traverse(local, s, false, false, false, true);
     final UnaryOperator<SExpression> enips = s -> traverse(local, s, false, true, false, false);
     switch (traversal) {
@@ -86,6 +114,36 @@ public class CatalanTreePermutation extends A014486 {
       case SPINE_REFLECTED_ENIPS:
         mTransform = s -> traverse(t -> reflect(enips.apply(reflect(t))), s, false, false, false, true);
         break;
+      case FORK:
+        mTransform = s -> traverse(local, s, false, false, true, true);
+        break;
+      case KROF:
+        mTransform = s -> traverse(local, s, true, true, false, false);
+        break;
+      case SPINE:
+        mTransform = spine;
+        break;
+      case ENIPS:
+        mTransform = enips;
+        break;
+      case DEEPEN:
+        mTransform = s -> orderedTree(local, s, true);
+        break;
+      case NEPEED:
+        mTransform = s -> orderedTree(local, s, false);
+        break;
+      case FORK_FORK:
+        mTransform = s -> traverse(t -> traverse(local, t, false, false, true, true), s, false, false, true, true);
+        break;
+      case KROF_KROF:
+        mTransform = s -> traverse(t -> traverse(local, t, true, true, false, false), s, true, true, false, false);
+        break;
+      case RIGHT_LEFT_PREORDER:
+        mTransform = s -> rightLeft(local, s, true);
+        break;
+      case RIGHT_LEFT_POSTORDER:
+        mTransform = s -> rightLeft(local, s, false);
+        break;
       default:
         throw new IllegalArgumentException();
     }
@@ -109,7 +167,51 @@ public class CatalanTreePermutation extends A014486 {
       afterRight ? traverse(f, t.cdr(), beforeLeft, beforeRight, afterLeft, afterRight) : t.cdr());
   }
 
-  private static SExpression local(final int row, final SExpression s) {
+  private static SExpression orderedChildren(final UnaryOperator<SExpression> f, final SExpression s, final boolean before) {
+    return s.isPair() ? SExpression.cons(orderedTree(f, s.car(), before), orderedChildren(f, s.cdr(), before)) : s;
+  }
+
+  private static SExpression orderedTree(final UnaryOperator<SExpression> f, final SExpression s, final boolean before) {
+    if (!s.isPair()) {
+      return s;
+    }
+    // A cdr follows the child list; only a car starts a new ordered subtree.
+    final SExpression t = orderedChildren(f, before ? f.apply(s) : s, before);
+    return before ? t : f.apply(t);
+  }
+
+  private static SExpression rightLeft(final UnaryOperator<SExpression> f, final SExpression s, final boolean before) {
+    if (!s.isPair()) {
+      return s;
+    }
+    final SExpression t = before ? f.apply(s) : s;
+    final SExpression r = t.cdr().isPair()
+      ? SExpression.cons(t.car(), SExpression.cons(rightLeft(f, t.cdr().car(), before), t.cdr().cdr()))
+      : t;
+    return before ? r : f.apply(r);
+  }
+
+  /**
+   * Return the number of root children of the ordered tree.
+   * @param s root children as an S-expression
+   * @return root degree
+   */
+  protected static int rootDegree(SExpression s) {
+    int degree = 0;
+    while (s.isPair()) {
+      ++degree;
+      s = s.cdr();
+    }
+    return degree;
+  }
+
+  /**
+   * Apply a non-recursive automorphism from the supported rows of A089840.
+   * @param row row of A089840
+   * @param s tree
+   * @return transformed tree
+   */
+  protected static SExpression local(final int row, final SExpression s) {
     if (row == 0 || !s.isPair()) {
       return s;
     }

@@ -1,7 +1,6 @@
 package irvine.oeis.a122;
-// manually knest/jaguarz at 2023-03-01 16:41
 
-import irvine.math.function.Functions;
+import irvine.factor.util.DivisorCountMinimum;
 import irvine.math.z.Z;
 import irvine.oeis.a038.A038547;
 
@@ -10,8 +9,13 @@ import irvine.oeis.a038.A038547;
  * @author Georg Fischer
  */
 public class A122811 extends A038547 {
+
   @Override
-  public Z next() {
-    return Functions.BIG_OMEGA.z(super.next());
+  public Z a(final Z n) {
+    Z total = Z.ZERO;
+    for (final Z e : DivisorCountMinimum.compute(n, start()).exponents()) {
+      total = total.add(e);
+    }
+    return total;
   }
 }

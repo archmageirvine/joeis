@@ -11,7 +11,12 @@ import irvine.oeis.a014.A014486;
  */
 public class A074686 extends A014486 {
 
-  private static SExpression s074686(final SExpression s) {
+  /**
+   * Apply the right-spine automorphism.
+   * @param s tree
+   * @return transformed tree
+   */
+  public static SExpression s074686(final SExpression s) {
     if (s.isPair()) {
       s.setCdr(s074686(s.cdr()));
       return A074680.rotateRightOrSwap(s);

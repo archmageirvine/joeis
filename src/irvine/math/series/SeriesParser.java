@@ -95,6 +95,20 @@ public class SeriesParser {
   private static List<Token> rewriteRationals(final List<Token> tokens) {
     // This is a pragmatic rewriting of some common forms for later efficiency
 
+    // Collapses (a + b), where a and b are numbers into single number tokens
+    for (int k = 0; k < tokens.size() - 4; ++k) {
+      if (tokens.get(k).mType == TokenType.LPAREN
+        && tokens.get(k + 4).mType == TokenType.RPAREN
+        && tokens.get(k + 1).mType == TokenType.NUMBER
+        && tokens.get(k + 3).mType == TokenType.NUMBER
+        && tokens.get(k + 2).mType == TokenType.OP && "+".equals(tokens.get(k + 2).mValue)
+      ) {
+        final String v = new Q(tokens.get(k + 1).mValue).add(new Q(tokens.get(k + 3).mValue)).toString();
+        tokens.set(k, new Token(TokenType.NUMBER, v));
+        tokens.subList(k + 1, k + 5).clear();
+      }
+    }
+
     // Collapses (a/b), where a and b are numbers into single number tokens
     for (int k = 0; k < tokens.size() - 4; ++k) {
       if (tokens.get(k).mType == TokenType.LPAREN
@@ -373,17 +387,19 @@ public class SeriesParser {
     // Some functions need special handling, but most can be handled by the
     // enumeration in RationalSeriesEnum
     switch (fname) {
-      case "serlaplace":
-        return SQ.laplace(arg);
-      case "sqrt":
-        return SQ.sqrt(arg);
-      case "log":
-        return log(arg);
       case "acosh":
         // This series if difficult and does not in general have a rational expression
         // We use acosh(x) = log(x+sqrt(x^2-1)), with the understanding the "x" is
         // itself some series that makes this a rational power series
         return log(SQ.add(arg, SQ.sqrt(SQ.subtract(SQ.square(arg), SQ.one()))));
+      case "log":
+        return log(arg);
+      case "reversion":
+        return SQ.reversion(arg);
+      case "serlaplace":
+        return SQ.laplace(arg);
+      case "sqrt":
+        return SQ.sqrt(arg);
       default:
         // Look up the function in the available functions
         return RationalSeriesEnum.valueOf(fname.toUpperCase(Locale.ROOT)).s(arg);

@@ -2,6 +2,7 @@ package irvine.math.series;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 import irvine.math.function.Functions;
 import irvine.math.q.Q;
@@ -218,4 +219,87 @@ public interface Series<E> {
    * @return upper bound on nonzero terms
    */
   long bound();
+
+  /**
+   * Substitute a value into a term expression.
+   * @param term term expression
+   * @param k value
+   * @return k in term replaced by the value k
+   */
+  private static String substitute(final String term, final long k) {
+    // the k+1 case below is ugly and should be handled in SeriesParser
+    return term.replace("k!", Functions.FACTORIAL.z(k).toString()).replace("k", String.valueOf(k));
+  }
+
+  /**
+   * Construct the series <code>Sum_{k>=mink} term</code>, where <code>term</code> is some
+   * series expression with parameter k (e.g. <code>"1+x^k"</code>).
+   * @param term term expression
+   * @param minK starting index of the sum
+   * @param termsConstraint constraint on number of terms required in the sum for coefficient n
+   * @return rational series
+   */
+  static Series<Q> createSum(final String term, final long minK, Function<Long, Long> termsConstraint) {
+    return new AbstractInfiniteSeries<>() {
+      private Series<Q> mSum = SeriesRing.SQ.zero();
+      private long mK = minK;
+
+      @Override
+      public Q coeff(final long n) {
+        while (termsConstraint.apply(n) >= mK) {
+          final Series<Q> t = SeriesParser.parse(substitute(term, mK));
+          mSum = SeriesRing.SQ.add(mSum, t);
+          ++mK;
+        }
+        return mSum.coeff(n);
+      }
+    };
+  }
+
+  /**
+   * Construct the series <code>Sum_{k>=mink} term</code>, where <code>term</code> is some
+   * series expression with parameter k (e.g. <code>"1+x^k"</code>).
+   * @param term term expression
+   * @param minK starting index of the sum
+   * @return rational series
+   */
+  static Series<Q> createSum(final String term, final long minK) {
+    return createSum(term, minK, k -> k);
+  }
+
+  /**
+   * Construct the series <code>Product_{k>=mink} term</code>, where <code>term</code> is some
+   * series expression with parameter k (e.g. <code>"1+x^k"</code>).
+   * @param term term expression
+   * @param minK starting index of the sum
+   * @param termsConstraint constraint on number of terms required in the sum for coefficient n
+   * @return rational series
+   */
+  static Series<Q> createProduct(final String term, final long minK, Function<Long, Long> termsConstraint) {
+    return new AbstractInfiniteSeries<>() {
+      private Series<Q> mProd = SeriesRing.SQ.one();
+      private long mK = minK;
+
+      @Override
+      public Q coeff(final long n) {
+        while (termsConstraint.apply(n) >= mK) {
+          final Series<Q> t = SeriesParser.parse(substitute(term, mK));
+          mProd = SeriesRing.SQ.multiply(mProd, t);
+          ++mK;
+        }
+        return mProd.coeff(n);
+      }
+    };
+  }
+
+  /**
+   * Construct the series <code>Product_{k>=mink} term</code>, where <code>term</code> is some
+   * series expression with parameter k (e.g. <code>"1+x^k"</code>).
+   * @param term term expression
+   * @param minK starting index of the sum
+   * @return rational series
+   */
+  static Series<Q> createProduct(final String term, final long minK) {
+    return createProduct(term, minK, k -> k);
+  }
 }

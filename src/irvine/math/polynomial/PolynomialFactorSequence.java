@@ -41,7 +41,6 @@ public final class PolynomialFactorSequence {
 
   /**
    * Construct the factorization of a rational polynomial.
-   *
    * @param p polynomial to factor
    */
   public PolynomialFactorSequence(final Polynomial<Q> p) {
@@ -100,7 +99,6 @@ public final class PolynomialFactorSequence {
 
   /**
    * Return the factors and their multiplicities.
-   *
    * @return factors
    */
   public Map<Polynomial<Q>, Integer> asMap() {
@@ -168,7 +166,6 @@ public final class PolynomialFactorSequence {
 
   /**
    * Find a linear factor, if one exists.
-   *
    * <p>The polynomial is assumed to have integer coefficients and to be
    * primitive. Rational roots are tested using the rational-root theorem.</p>
    */

@@ -13,8 +13,10 @@ public class AllTests extends TestSuite {
     final TestSuite suite = new TestSuite();
     suite.addTestSuite(EuclidMullinSequenceTest.class);
     suite.addTestSuite(FiniteSequenceTest.class);
+    suite.addTestSuite(GridCountingTest.class);
     suite.addTestSuite(HolonomicRecurrenceTest.class);
     suite.addTestSuite(KingNeighborTableTest.class);
+    suite.addTestSuite(LocalGridProfileTest.class);
     suite.addTestSuite(WalkCubeSequenceTest.class);
     suite.addTest(SequenceTests.suite());
     suite.addTest(irvine.oeis.a001.AllTests.suite());

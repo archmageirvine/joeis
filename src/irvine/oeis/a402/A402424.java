@@ -13,8 +13,17 @@ import irvine.oeis.a001.A001223;
  */
 public class A402424 extends Sequence1 {
 
-  private final Sequence mGaps = new A001223();
+  private final Sequence mGaps;
   private final ArrayList<Long> mA = new ArrayList<>();
+
+  protected A402424(final Sequence diffs) {
+    mGaps = diffs;
+  }
+
+  /** Construct the sequence. */
+  public A402424() {
+    this(new A001223());
+  }
 
   private boolean is(final ArrayList<Long> t) {
     for (final long v : t) {

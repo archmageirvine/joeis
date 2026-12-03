@@ -12,10 +12,10 @@ import irvine.oeis.a014.A014574;
  */
 public class A054735 extends Sequence1 {
 
-  final Sequence mA014574 = new A014574();
+  private final Sequence mA014574 = new A014574();
+
   @Override
   public Z next() {
     return Z.TWO.multiply(mA014574.next());
   }
-
 }

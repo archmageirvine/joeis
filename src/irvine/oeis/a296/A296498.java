@@ -1,0 +1,16 @@
+package irvine.oeis.a296;
+
+import irvine.oeis.cons.ComplementaryPowerRatioSequence;
+
+/**
+ * A296498 Decimal expansion of limiting power-ratio for A294541; see Comments.
+ * @author Gregory Morse
+ */
+public class A296498 extends ComplementaryPowerRatioSequence {
+
+  /** Construct the sequence. */
+  public A296498() {
+    super(1, 1, 1, 2, new int[] {3},
+      (n, b) -> b.apply(n - 1));
+  }
+}

@@ -1,0 +1,27 @@
+package irvine.oeis.a328;
+
+import irvine.math.function.PrimorialBase;
+import irvine.math.z.Z;
+import irvine.oeis.LambdaSequence;
+
+/**
+ * A328582 Least common multiple of nonzero digits in primorial base expansion of n.
+ * @author Gregory Morse
+ */
+public class A328582 extends LambdaSequence {
+
+  /** Construct the sequence. */
+  public A328582() {
+    super(0, A328582::compute);
+  }
+
+  private static Z compute(final long n) {
+    Z res = Z.ONE;
+    for (final Z d : PrimorialBase.primorialBaseList(Z.valueOf(n))) {
+      if (!d.isZero()) {
+        res = res.lcm(d);
+      }
+    }
+    return res;
+  }
+}

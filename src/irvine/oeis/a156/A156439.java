@@ -3,7 +3,7 @@ package irvine.oeis.a156;
 import irvine.oeis.SymmetricSquareMatrixMarginSequence;
 
 /**
- * A156439 Number of n X n arrays of squares of integers, symmetric under 90 degree rotation, with all rows summing
+ * A156439 Number of n X n arrays of squares of integers, symmetric under 90 degree rotation, with all rows summing to 5.
  * to 5.
  * @author Gregory Morse
  */

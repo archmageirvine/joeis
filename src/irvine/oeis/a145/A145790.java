@@ -3,7 +3,7 @@ package irvine.oeis.a145;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A145790 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only either
+ * A145790 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only either four adjacent vertically or four adjacent horizontally.
  * four adjacent vertically or four adjacent horizontally.
  * @author Gregory Morse
  */

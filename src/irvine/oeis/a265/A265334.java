@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A265334 Numbers that are at least k! and less than 2*k! for some k.
+ * A265334 Numbers that are &gt;= k! but &lt; 2*k! for some k; numbers whose factorial base representation (A007623) begins with digit "1".
  * @author Gregory Morse
  */
 public class A265334 extends Sequence1 {

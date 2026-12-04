@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.MultiplicativeSequence;
 
 /**
- * A328617 Multiplicative function replacing each nonzero remainder of a prime exponent modulo its prime by the corresponding inverse.
+ * A328617 Multiplicative with a(p^e) = p^e, if e = 0 mod p, otherwise a(p^e) = p^((p*floor(e/p)) + A124223(A000720(p),e mod p)).
  * @author Gregory Morse
  */
 public class A328617 extends MultiplicativeSequence {

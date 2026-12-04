@@ -4,7 +4,7 @@ import irvine.oeis.RestrictedGrowthWordSequence;
 import irvine.oeis.RestrictedGrowthWordSequence.Rule;
 
 /**
- * A211835 Number of nonnegative integer arrays of length n+8 with new values 0 upwards introduced in order, no
+ * A211835 Number of nonnegative integer arrays of length n+8 with new values 0 upwards introduced in order, no three adjacent elements equal, and containing the value 8.
  * three adjacent elements equal, and containing the value 8.
  * @author Gregory Morse
  */

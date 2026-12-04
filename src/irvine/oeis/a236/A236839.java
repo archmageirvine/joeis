@@ -5,7 +5,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterSequence;
 
 /**
- * A236839 Numbers that occur as results of downward remultiplication (N -&gt; GF(2)[X]) of some number and have at
+ * A236839 Numbers that occur as results of downward remultiplication (N -&gt; GF(2)[X]) of some number and have at least one irreducible polynomial factor encoded by a composite number.
  * least one irreducible polynomial factor encoded by a composite number.
  * @author Gregory Morse
  */

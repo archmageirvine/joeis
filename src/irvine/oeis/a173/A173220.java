@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedTriangleView;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A173220 Matrix logarithm of triangle A173210.
+ * A173220 Triangle L, read by rows, equal to the matrix log of triangle A173210.
  * @author Gregory Morse
  */
 public class A173220 extends CompletedTriangleView {

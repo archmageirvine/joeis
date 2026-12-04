@@ -5,7 +5,7 @@ import irvine.oeis.a054.A054735;
 import irvine.oeis.a401.A401416;
 
 /**
- * A402727 allocated for Robert Israel.
+ * A402727 Sum of a pair of twin primes and area + inradius of a primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A402727 extends IntersectionSequence {

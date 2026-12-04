@@ -4,7 +4,7 @@ import irvine.oeis.CarlitzCompositionTriangle;
 import irvine.oeis.CarlitzCompositionTriangle.Mode;
 
 /**
- * A131044 Triangle T(n,k) read by rows: T(n,k) is the number of compositions of n into k parts such that at least
+ * A131044 Triangle T(n,k) read by rows: T(n,k) is the number of compositions of n into k parts such that at least two adjacent parts are equal.
  * two adjacent parts are equal.
  * @author Gregory Morse
  */

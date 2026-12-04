@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A399378 Numbers that are multiples of A399376.
+ * A399378 Numbers k that are multiples of A399376(k), where A399376(k) = {Smallest prime not dividing k'}^{the least significant nonzero digit in primorial base representation of k'}, and k' stands for A003415(k), the arithmetic derivative of k.
  * @author Gregory Morse
  */
 public class A399378 extends FilterSequence {

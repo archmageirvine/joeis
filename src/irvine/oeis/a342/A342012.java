@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a004.A004490;
 
 /**
- * A342012 Primorial deflation of the n-th colossally abundant number.
+ * A342012 Primorial deflation of the n-th colossally abundant number: the unique integer k such that A108951(k) = A004490(n).
  * @author Gregory Morse
  */
 public class A342012 extends A004490 {

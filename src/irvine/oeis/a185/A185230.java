@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A185230 Numbers n such that (33^n + 1)/34 is prime.
+ * A185230 Numbers k such that (33^k + 1)/34 is prime.
  * @author Georg Fischer
  */
 public class A185230 extends PrimePositionSubsequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a213;
 import irvine.oeis.a082.A082182;
 
 /**
- * A213073 Numbers n such that (7^n - 4^n)/3 is prime.
+ * A213073 Numbers k such that (7^k - 4^k)/3 is prime.
  * @author Georg Fischer
  */
 public class A213073 extends A082182 {

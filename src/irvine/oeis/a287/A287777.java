@@ -4,7 +4,7 @@ package irvine.oeis.a287;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A287777 Positions of 1 in A287773; complement of A287774.
+ * A287777 Positions of 1s in A287773, the {0 -&gt; 010, 1 -&gt; 101}-transform of the Fibonacci word A003849; complement of A287774.
  * @author Georg Fischer
  */
 public class A287777 extends FilterPositionSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.a019.A019565;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A275732 One-based positions of 1-digits in the factorial base representation of n are converted to primes with
+ * A275732 One-based positions of 1-digits in the factorial base representation of n are converted to primes with those indices, then multiplied together.
  * those indices, then multiplied together.
  * @author Gregory Morse
  */

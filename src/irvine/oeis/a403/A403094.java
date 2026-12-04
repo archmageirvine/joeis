@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402070.
+ * A403094 Expansion of Product_{k&gt;=1} (1 - x^(2*k))*(1 - x^(3*k))/(1 - x^(6*k)).
  * @author Sean A. Irvine
  */
 public class A403094 extends GfSequence {

@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A176703 Coefficients of a recursive polynomial based on Chaitin's S expressions.
+ * A176703 Coefficients of a recursive polynomial based on Chaitin's S expressions: a(0)=1; a(1)=x; a(2)=1; a(n)=vector(a(n-1)).reverse(a(n-1)).
  * @author Gregory Morse
  */
 public class A176703 extends Sequence0 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A236834 Numbers that do not occur as results of "downward" remultiplication (N -&gt; GF(2)[X]) of any number;
+ * A236834 Numbers that do not occur as results of "downward" remultiplication (N -&gt; GF(2)[X]) of any number; numbers not present in A234741.
  * numbers not present in A234741.
  * @author Gregory Morse
  */

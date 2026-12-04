@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A177390 Triangle T whose row n in T^(2*n) has generating function (2*n^2 + y)^n.
+ * A177390 Triangle T where the g.f. of row n of T^(2n) = (2n^2 + y)^n for n&gt;=0, as read by rows, where T^n denotes the n-th matrix power of T.
  * @author Gregory Morse
  */
 public class A177390 extends CompletedRowTriangle {

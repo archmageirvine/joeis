@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A383933 Numbers k such that primorial base expansion of A276086(k) has the primorial base expansion of A003415(k)
+ * A383933 Numbers k such that primorial base expansion of A276086(k) has the primorial base expansion of A003415(k) as its suffix, where A003415 is the arithmetic derivative, and A276086 is the primorial base exp-function.
  * as its suffix, where A003415 is the arithmetic derivative, and A276086 is the primorial base exp-function.
  * @author Gregory Morse
  */

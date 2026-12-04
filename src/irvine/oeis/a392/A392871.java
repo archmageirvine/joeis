@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A392871 Numbers congruent to 1 modulo the prime after their greatest prime factor.
+ * A392871 Numbers k such that k == 1 mod A117366(k), where A117366(n) gives the smallest prime greater than the largest prime dividing n.
  * @author Gregory Morse
  */
 public class A392871 extends Sequence1 {

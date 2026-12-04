@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400034 allocated for Marco Mantovanelli.
+ * A400034 Number of different sets of amounts payable exactly from a purse of coins with positive integer values totaling n.
  * @author Sean A. Irvine
  */
 public class A400034 extends Sequence0 {

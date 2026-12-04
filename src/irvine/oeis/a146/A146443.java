@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146443 Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a
+ * A146443 Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 1100-0100-0111 pattern in any orientation.
  * 1100-0100-0111 pattern in any orientation.
  * @author Gregory Morse
  */

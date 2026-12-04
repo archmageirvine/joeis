@@ -6,7 +6,7 @@ import irvine.util.array.LongDynamicByteArray;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A402171 allocated for Alper Ferudun.
+ * A402171 Binary sequence of Kamae and Xue: a(n) is the bit b for which a(1), ..., a(n-1), b has fewer pairs of equal blocks of consecutive terms, with b = 0 in a tie.
  * @author Sean A. Irvine
  */
 public class A402171 extends Sequence1 {

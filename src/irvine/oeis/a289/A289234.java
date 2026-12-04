@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A289234 Replace each nonzero primorial base digit by its inverse modulo its radix.
+ * A289234 In primorial base: a(n) is obtained by replacing each nonzero digit of n with its inverse (see Comments for precise definition).
  * @author Gregory Morse
  */
 public class A289234 extends LambdaSequence {

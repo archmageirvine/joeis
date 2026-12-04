@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedTriangleView;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A117427 Matrix square of triangle A117418.
+ * A117427 Triangle T, read by rows, equal to the matrix square of triangle A117418; also equals a column bisection of triangle A117418: column 2k+1 of T^(1/2) equals column k of T.
  * @author Gregory Morse
  */
 public class A117427 extends CompletedTriangleView {

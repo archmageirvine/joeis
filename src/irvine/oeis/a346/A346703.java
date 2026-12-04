@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A346703 Product of primes at odd positions in the weakly increasing list (with multiplicity) of prime factors of
+ * A346703 Product of primes at odd positions in the weakly increasing list (with multiplicity) of prime factors of n.
  * n.
  * @author Gregory Morse
  */

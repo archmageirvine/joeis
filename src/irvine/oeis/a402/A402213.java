@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a061.A061641;
 
 /**
- * A402213 allocated for Karl-Heinz Hofmann.
+ * A402213 Number of integers k in 1..10^n that do not occur in the Collatz trajectory of any smaller positive integer.
  * @author Sean A. Irvine
  */
 public class A402213 extends Sequence1 {

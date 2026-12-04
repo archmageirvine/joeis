@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A132870 Integer rows 0 through 29 of the triangle whose nth power has row polynomial (n^2 + y)^n in row n.
+ * A132870 Triangle T, read by rows, where the g.f. of row n of T^n = (n^2 + y)^n for 0 &lt;= n &lt;= 29, where T^n denotes the n-th power of T considered as (lower-left) matrix.
  * @author Gregory Morse
  */
 public class A132870 extends CompletedRowTriangle {

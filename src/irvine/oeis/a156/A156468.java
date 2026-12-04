@@ -3,7 +3,7 @@ package irvine.oeis.a156;
 import irvine.oeis.SymmetricSquareMatrixMarginSequence;
 
 /**
- * A156468 Number of n X n arrays of squares of integers, symmetric about main diagonal, with all rows summing to
+ * A156468 Number of n X n arrays of squares of integers, symmetric about main diagonal, with all rows summing to 18.
  * 18.
  * @author Gregory Morse
  */

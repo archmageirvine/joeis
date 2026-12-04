@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400089 allocated for Mykola Filipchuk.
+ * A400089 Number of nonempty subsets S of {1..n} such that min(S) + max(S) is prime.
  * @author Sean A. Irvine
  */
 public class A400089 extends Sequence0 {

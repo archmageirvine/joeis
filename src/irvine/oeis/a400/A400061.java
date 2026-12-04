@@ -8,7 +8,7 @@ import irvine.oeis.a020.A020914;
 import irvine.oeis.a100.A100982;
 
 /**
- * A400061 allocated for Ruud H.G. van Tol.
+ * A400061 Number of binary words of length L = A020914(n) with n ones having no admissible cyclic rotation (A100982).
  * @author Sean A. Irvine
  */
 public class A400061 extends Sequence1 {

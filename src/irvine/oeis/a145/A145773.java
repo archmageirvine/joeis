@@ -4,7 +4,7 @@ import irvine.oeis.NeighborColorCountArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A145773 Number of n X n binary arrays with all ones connected only either two adjacent vertically or two adjacent
+ * A145773 Number of n X n binary arrays with all ones connected only either two adjacent vertically or two adjacent horizontally.
  * horizontally.
  * @author Gregory Morse
  */

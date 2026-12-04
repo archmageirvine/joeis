@@ -51,6 +51,7 @@ public class GenerateGraphs {
   private int mSplitLevel;
   private Graph mGCan = null;
   private int mGenerationFlags = 0;
+  private volatile boolean mStopped = false;
 
   // 1 << x
   static final int[] XBIT = {
@@ -523,6 +524,9 @@ public class GenerateGraphs {
 
   /* extend from n to n+1 -- version for restricted graphs */
   private void spaExtend(final Graph g, final int[] deg, final int ne, final boolean rigid, int xlb, final int xub, final MakeH makeh) {
+    if (mStopped) {
+      return;
+    }
     final int n = g.order();
     ++mNodesByLevel[n];
 
@@ -576,7 +580,7 @@ public class GenerateGraphs {
         }
       }
     } else {
-      for (int ixx = 0; ixx < xlim; ++ixx) {
+      for (int ixx = 0; ixx < xlim && !mStopped; ++ixx) {
         if (nx == mSplitLevel) {
           if (mOdometer-- != 0) {
             continue;
@@ -612,7 +616,9 @@ public class GenerateGraphs {
 
   // extend from n to n+1 -- version for general graphs
   private void genExtend(final Graph g, final int[] deg, final int ne, final boolean rigid, int xlb, final int xub) {
-
+    if (mStopped) {
+      return;
+    }
     final int n = g.order();
     mNodesByLevel[n]++;
 
@@ -651,7 +657,7 @@ public class GenerateGraphs {
     final int[] xorb = mLevelData[n].mXOrb;
 
     if (nx == mMaxN) {
-      for (int i = imin; i < imax; ++i) {
+      for (int i = imin; i < imax && !mStopped; ++i) {
         if (!rigid && xorb[i] != i) {
           continue;
         }
@@ -912,5 +918,12 @@ public class GenerateGraphs {
         }
       }
     }
+  }
+
+  /**
+   * Signal that graph generation should terminate.
+   */
+  public void stop() {
+    mStopped = true;
   }
 }

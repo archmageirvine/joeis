@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400044 allocated for John Akwei.
+ * A400044 a(n) is the least g such that a g-Golomb ruler with g+n marks can have diameter g+2n-2.
  * @author Sean A. Irvine
  */
 public class A400044 extends Sequence1 {

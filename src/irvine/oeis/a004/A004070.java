@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunction2Sequence;
 
 /**
- * A004070 Table of Whitney numbers W(n,k) read by antidiagonals, where W(n,k) is maximal number of pieces into which n-space is sliced by k hyperplanes, n &gt;= 0, k &gt;= 0.
+ * A004070 Table of Whitney numbers W(n,k) read by antidiagonals, where W(n,k) is maximum number of pieces into which n-space is sliced by k hyperplanes, n &gt;= 0, k &gt;= 0.
  * @author Sean A. Irvine
  */
 public class A004070 extends MemoryFunction2Sequence<Integer, Z> {

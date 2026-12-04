@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402713 allocated for Donghwi Park.
+ * A402713 Number of live cells in Conway's Game of Life starting with the Gosper glider gun at generation n.
  * @author Sean A. Irvine
  */
 public class A402713 extends Sequence0 {

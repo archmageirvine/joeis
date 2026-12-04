@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A167015 Row n reverses the first n entries in column 0 of its nth power, then appends 1.
+ * A167015 Triangle T, read by rows, where T(n,k) = [T^n](n-k-1,0); i.e., where row n of T equals the initial n terms of column 0 in matrix power T^n, reversed and with an appended '1', for n&gt;0, with T(0,0)=1.
  * @author Gregory Morse
  */
 public class A167015 extends CompletedRowTriangle {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A178430 Numbers n such that 10^n - 53 is prime.
+ * A178430 Numbers k such that 10^k - 53 is prime.
  * @author Georg Fischer
  */
 public class A178430 extends PrimePositionSubsequence {

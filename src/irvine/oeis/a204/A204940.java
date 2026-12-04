@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A204940 Numbers n such that (23^n - 1)/22 is prime.
+ * A204940 Numbers k such that (23^k - 1)/22 is prime.
  * @author Georg Fischer
  */
 public class A204940 extends PrimePositionSubsequence {

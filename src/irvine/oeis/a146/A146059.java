@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146059 Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones
+ * A146059 Number of n X n binary arrays symmetric about the diagonal and under 90 degree rotation with all ones connected only in a 2X3 U in any orientation.
  * connected only in a 2X3 U in any orientation.
  * @author Gregory Morse
  */

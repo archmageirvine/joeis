@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146127 Number of n X n binary arrays with all ones connected only in a 3X2 zee 1,1 1,2 1,3 2,3 2,4 in any
+ * A146127 Number of n X n binary arrays with all ones connected only in a 3X2 zee 1,1 1,2 1,3 2,3 2,4 in any orientation.
  * orientation.
  * @author Gregory Morse
  */

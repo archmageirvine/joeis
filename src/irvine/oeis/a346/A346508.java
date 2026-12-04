@@ -3,7 +3,7 @@ package irvine.oeis.a346;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A346508 Positive integers k such that 10*k+1 is equal to the product of two integers greater than 1 and ending
+ * A346508 Positive integers k such that 10*k+1 is equal to the product of two integers greater than 1 and ending with 1 (A346507).
  * with 1 (A346507).
  * @author Gregory Morse
  */

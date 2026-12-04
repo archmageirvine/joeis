@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000123;
 
 /**
- * A330690 Number of ways to factor A108951(n) into Fermi-Dirac primes.
+ * A330690 Number of ways to factor A108951(n) into "Fermi-Dirac primes" (A050376), where A108951 is fully multiplicative with a(prime(k)) = k-th primorial.
  * @author Gregory Morse
  */
 public class A330690 extends Sequence1 {

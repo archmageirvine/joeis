@@ -7,7 +7,7 @@ import irvine.util.array.DynamicArray;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A402498 allocated for Jishnu Babu Ranitha.
+ * A402498 Number of S_4-symmetric unrestricted 4-dimensional vector partitions of (n, n, n, n).
  * @author Sean A. Irvine
  */
 public class A402498 extends Sequence0 {

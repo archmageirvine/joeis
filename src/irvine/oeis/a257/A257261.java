@@ -6,7 +6,7 @@ import irvine.oeis.transform.FactorialBaseDigits;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A257261 One-based position of the rightmost one in the factorial base representation (A007623) of n, 0 if no one
+ * A257261 One-based position of the rightmost one in the factorial base representation (A007623) of n, 0 if no one is present.
  * is present.
  * @author Gregory Morse
  */

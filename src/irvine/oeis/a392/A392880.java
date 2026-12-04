@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A392880 Number of iterations of A392879 needed to reach its fixed point.
+ * A392880 a(n) is the number of iterations of map k -&gt; A392879(k) needed to reach the fixed point A392878(n), when starting iterating from k=n.
  * @author Gregory Morse
  */
 public class A392880 extends LambdaSequence {

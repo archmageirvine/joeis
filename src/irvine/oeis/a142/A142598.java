@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A142598 Antidiagonal triangle sequence of coefficient expansion of the general prime product polynomial: f(x,n) = (1 + t^2)/Product_{i=1..n} (1 - t^prime(i + 1)).
+ * A142598 Array read by antidiagonals: A(n,k) = [x^k] (1+x^2) / Product_{i=1..n} (1 - x^prime(i + 1)).
  * @author Sean A. Irvine
  */
 public class A142598 extends Sequence1 {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402283 allocated for \u017diga Pirc.
+ * A402283 a(n) is the number of positive integers m, such that n == sigma(n) (mod m).
  * @author Sean A. Irvine
  */
 public class A402283 extends Sequence1 {

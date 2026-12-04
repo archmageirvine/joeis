@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A402752 allocated for Daniel Hoyt.
+ * A402752 Decimal expansion of Sum_{k&gt;=0} 1/Fibonacci(2*k+1)!.
  * @author Sean A. Irvine
  */
 public class A402752 extends DecimalExpansionSequence {

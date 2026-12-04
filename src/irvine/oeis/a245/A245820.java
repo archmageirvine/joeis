@@ -8,7 +8,7 @@ import irvine.oeis.transform.DirectTransformSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A245820 Permutation of natural numbers induced when A245704 is restricted to {1} and binary codes for polynomials
+ * A245820 Permutation of natural numbers induced when A245704 is restricted to {1} and binary codes for polynomials reducible over GF(2): a(1) = 1, a(n) = A062298(A245704(A091242(n-1))).
  * reducible over GF(2): a(1) = 1, a(n) = A062298(A245704(A091242(n-1))).
  * @author Gregory Morse
  */

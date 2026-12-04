@@ -5,7 +5,7 @@ import irvine.oeis.CarlitzCompositionSequence.Mode;
 import irvine.oeis.CarlitzCompositionSequence.PartSet;
 
 /**
- * A298732 Number of compositions (ordered partitions) of n into parts &gt; 1 such that no two adjacent parts are
+ * A298732 Number of compositions (ordered partitions) of n into parts &gt; 1 such that no two adjacent parts are equal (Carlitz compositions).
  * equal (Carlitz compositions).
  * @author Gregory Morse
  */

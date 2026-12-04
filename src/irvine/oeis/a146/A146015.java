@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146015 Number of n X n binary arrays with all ones connected only in a 2X4 el 1,1 1,2 1,3 1,4 2,4 with any
+ * A146015 Number of n X n binary arrays with all ones connected only in a 2X4 el 1,1 1,2 1,3 1,4 2,4 with any orientation.
  * orientation.
  * @author Gregory Morse
  */

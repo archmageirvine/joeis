@@ -4,7 +4,7 @@ import irvine.oeis.UniformMultisetWordSequence;
 import irvine.oeis.UniformMultisetWordSequence.Layout;
 
 /**
- * A369924 Number of uniform words of length n with adjacent elements unequal using an infinite alphabet up to
+ * A369924 Number of uniform words of length n with adjacent elements unequal using an infinite alphabet up to permutations of the alphabet.
  * permutations of the alphabet.
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.math.q.Q;
 import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
- * A388284 Square array A(n, k) = A388283(A246278(n, k)), read by falling antidiagonals. Numerator of
+ * A388284 Square array A(n, k) = A388283(A246278(n, k)), read by falling antidiagonals. Numerator of (3*n-sigma(n))/n, as applied to the prime shift array.
  * (3*n-sigma(n))/n, as applied to the prime shift array.
  * @author Gregory Morse
  */

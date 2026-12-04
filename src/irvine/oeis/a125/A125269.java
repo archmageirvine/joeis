@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A125269 Minimal number of states required for a 2-symbol, 5-tuple Turing machine that takes n steps on an initially blank tape before halting.
+ * A125269 Minimum number of states required for a 2-symbol, 5-tuple Turing machine that takes n steps on an initially blank tape before halting.
  * @author Gregory Morse
  */
 public class A125269 extends Sequence1 {

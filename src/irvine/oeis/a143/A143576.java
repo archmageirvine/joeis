@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A143576 A triangle of coefficients formed by adding Chebyshev T(x,n) to x*U(x,n): p(x,n)=ChebyshevT[n, x] + x*ChebyshevU[n, x].
+ * A143576 Triangle V(n,k) read by rows: V(0,0)=1, V(n,k) = [x^k] (T(n-1) + x*U(n-1)) where T(n) and U(n) are the n-th Chebyshev polynomials of the first and second forms, respectively.
  * @author Sean A. Irvine
  */
 public class A143576 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A393061 a(n) = LCM_{d|n} A276086(d), where LCM is the least common multiple, and A276086 is the primorial base
+ * A393061 a(n) = LCM_{d|n} A276086(d), where LCM is the least common multiple, and A276086 is the primorial base exp-function.
  * exp-function.
  * @author Gregory Morse
  */

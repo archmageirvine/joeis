@@ -5,7 +5,7 @@ import irvine.oeis.a001.A001477;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A236852 Remultiply n first "downward", from N to GF(2)[X], and then remultiply that result back "upward", from
+ * A236852 Remultiply n first "downward", from N to GF(2)[X], and then remultiply that result back "upward", from GF(2)[X] to N: a(n) = A234742(A234741(n)).
  * GF(2)[X] to N: a(n) = A234742(A234741(n)).
  * @author Gregory Morse
  */

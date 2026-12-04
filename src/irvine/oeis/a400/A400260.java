@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A400260 Square array of primorial digits of the arithmetic derivative, read by falling antidiagonals.
+ * A400260 Square array read by falling antidiagonals: A(n,k) = the (k+1)-th least significant digit of arithmetic derivative of n when it is read in primorial base, A049345.
  * @author Gregory Morse
  */
 public class A400260 extends AntidiagonalSequence {

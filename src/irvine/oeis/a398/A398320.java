@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A398320 allocated for Benjamin N. Noworolski.
+ * A398320 Number of digits in prime(n)^prime(n).
  * @author Sean A. Irvine
  */
 public class A398320 extends A000040 {

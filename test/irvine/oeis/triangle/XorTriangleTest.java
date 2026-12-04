@@ -1,6 +1,7 @@
-package irvine.oeis;
+package irvine.oeis.triangle;
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence;
 import irvine.oeis.a334.A334556;
 import irvine.oeis.a334.A334591;
 import irvine.oeis.a334.A334592;

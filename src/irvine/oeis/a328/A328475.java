@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A328475 Convert the primorial base expansion of n into its prime product form, then divide by the largest
+ * A328475 Convert the primorial base expansion of n into its prime product form, then divide by the largest primorial which divides that product: a(n) = A111701(A276086(n)).
  * primorial which divides that product: a(n) = A111701(A276086(n)).
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A091250 List of primitive irreducible polynomials over GF(2), interpreted as binary vectors, then written in base
+ * A091250 List of primitive irreducible polynomials over GF(2), interpreted as binary vectors, then written in base 10.
  * 10.
  * @author Gregory Morse
  */

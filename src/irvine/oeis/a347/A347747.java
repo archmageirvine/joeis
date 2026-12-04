@@ -3,7 +3,7 @@ package irvine.oeis.a347;
 import irvine.oeis.base.LastDigitProductSequence;
 
 /**
- * A347747 Positive integers with final digit 6 that are equal to the product of two integers ending with the same
+ * A347747 Positive integers with final digit 6 that are equal to the product of two integers ending with the same digit.
  * digit.
  * @author Gregory Morse
  */

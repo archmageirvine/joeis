@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A245856 Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 3.
+ * A245856 Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 3.
  * E.g.f.:
  * @author Georg Fischer
  */

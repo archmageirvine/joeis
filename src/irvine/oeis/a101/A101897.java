@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.PowerColumnRecurrenceTriangle;
 
 /**
- * A101897 Triangle whose column k is column 0 of its (k+1)-st power and whose positive-index row sums vanish.
+ * A101897 Triangle T, read by rows, such that column k equals column 0 of T^(k+1), where column 0 of T allows the n-th row sums to be zero for n&gt;0 and where T^k is the k-th power of T as a lower triangular matrix.
  * @author Gregory Morse
  */
 public class A101897 extends PowerColumnRecurrenceTriangle {

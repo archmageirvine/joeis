@@ -4,7 +4,7 @@ import irvine.oeis.transform.AffineSubsequence;
 import irvine.oeis.a347.A347233;
 
 /**
- * A349339 Odd bisection of the Möbius transform of A126760.
+ * A349339 Odd bisection of the M\u00f6bius transform of A126760.
  * @author Gregory Morse
  */
 public class A349339 extends AffineSubsequence {

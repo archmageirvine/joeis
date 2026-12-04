@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A235036 Nonprime numbers which are factored to the same set of primes in Z as to the irreducible polynomials in
+ * A235036 Nonprime numbers which are factored to the same set of primes in Z as to the irreducible polynomials in GF(2)[X].
  * GF(2)[X].
  * @author Gregory Morse
  */

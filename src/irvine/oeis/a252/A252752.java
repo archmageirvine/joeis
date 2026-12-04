@@ -4,7 +4,7 @@ import irvine.oeis.transform.PrimeShiftPermutation;
 import irvine.oeis.transform.PrimeShiftPermutations;
 
 /**
- * A252752 Inverse permutation to sequence A246278 when it is considered as a permutation of natural numbers (with
+ * A252752 Inverse permutation to sequence A246278 when it is considered as a permutation of natural numbers (with assumption that a(1) = 1).
  * assumption that a(1) = 1).
  * @author Gregory Morse
  */

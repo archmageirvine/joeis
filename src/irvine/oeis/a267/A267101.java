@@ -10,7 +10,7 @@ import irvine.oeis.a002.A002144;
 import irvine.oeis.a002.A002145;
 
 /**
- * A267101 Replace the k-th prime congruent to 1 modulo 4 by the k-th congruent to 3, and vice versa.
+ * A267101 2 followed by permutation of odd primes, where each n-th prime of the form 4k+1 (A002144) has been replaced with the n-th prime of the form 4k+3 (A002145) and vice versa.
  * @author Gregory Morse
  */
 public class A267101 extends Sequence1 {

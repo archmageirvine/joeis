@@ -4,7 +4,7 @@ import irvine.oeis.DirichletConvolutionSequence;
 import irvine.oeis.a008.A008683;
 
 /**
- * A378649 Möbius transform of A378647.
+ * A378649 M\u00f6bius transform of A378647.
  * @author Gregory Morse
  */
 public class A378649 extends DirichletConvolutionSequence {

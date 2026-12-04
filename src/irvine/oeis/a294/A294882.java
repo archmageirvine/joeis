@@ -9,7 +9,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A294882 Number of proper divisors of n that are not irreducible when their binary expansion is interpreted as
+ * A294882 Number of proper divisors of n that are not irreducible when their binary expansion is interpreted as polynomial over GF(2).
  * polynomial over GF(2).
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a085.A085002;
 
 /**
- * A401429 allocated for James Baker.
+ * A401429 Layer positions A, B, C = 0, 1, 2 of the close-packed stacking whose cubic and hexagonal layers follow the Fibonacci word, starting A, B.
  * @author Sean A. Irvine
  */
 public class A401429 extends Sequence0 {

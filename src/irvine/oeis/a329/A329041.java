@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A329041 Product of radices at which a primorial digit sum overflows, read by antidiagonals.
+ * A329041 Square array read by antidiagonals: A(n, k) = A327936(A276086(n) * A276086(k)).
  * @author Gregory Morse
  */
 public class A329041 extends AntidiagonalSequence {

@@ -7,7 +7,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A234748 Self-inverse and multiplicative permutation of natural numbers, A235041-conjugate of Blue code: a(n) =
+ * A234748 Self-inverse and multiplicative permutation of natural numbers, A235041-conjugate of Blue code: a(n) = A235042(A193231(A235041(n))).
  * A235042(A193231(A235041(n))).
  * @author Gregory Morse
  */

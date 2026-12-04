@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A356867 Sycamore's Doudna variant D(3).
+ * A356867 For n &gt;= 1, write n = 3^m + k, where m &gt;= 0 is the greatest power of 3 &lt;= n, and k is in the range 0 &lt;= k &lt; 3^(m+1) - 3^m, then for n such that k=0, a(n)=n, and for n such that k &gt; 0, a(n) is the smallest prime multiple p*a(k), p != 3, that is not already a term.
  * @author Gregory Morse
  */
 public class A356867 extends MemorySequence {

@@ -4,7 +4,7 @@ import irvine.lisp.SExpression;
 import irvine.oeis.CatalanTreePermutation;
 
 /**
- * A123499 Signature permutation of a nonrecursive Catalan automorphism: rotate a binary tree left if possible,
+ * A123499 Signature permutation of a nonrecursive Catalan automorphism: rotate a binary tree left if possible, otherwise apply *A089863.
  * otherwise apply *A089863.
  * @author Gregory Morse
  */

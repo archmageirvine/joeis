@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.a049.A049417;
 
 /**
- * A240111 Numbers where Dedekind psi is less than infinitary Dedekind psi.
+ * A240111 Numbers for which the value of the Dedekind psi function (A001615) are less than the value of the infinitary Dedekind psi function (A049417).
  * @author Gregory Morse
  */
 public class A240111 extends FilterSequence {

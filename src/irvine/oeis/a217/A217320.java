@@ -4,7 +4,7 @@ package irvine.oeis.a217;
 import irvine.oeis.a082.A082182;
 
 /**
- * A217320 Numbers n such that (13^n - 2^n)/11 is prime.
+ * A217320 Numbers k such that (13^k - 2^k)/11 is prime.
  * @author Georg Fischer
  */
 public class A217320 extends A082182 {

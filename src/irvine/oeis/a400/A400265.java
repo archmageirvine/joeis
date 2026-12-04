@@ -5,7 +5,7 @@ import irvine.oeis.a003.A003415;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A400265 The third least significant digit of n' [the arithmetic derivative of n, A003415] in the primorial base,
+ * A400265 The third least significant digit of n' [the arithmetic derivative of n, A003415] in the primorial base, A049345.
  * A049345.
  * @author Gregory Morse
  */

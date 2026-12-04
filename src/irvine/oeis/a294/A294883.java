@@ -9,7 +9,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A294883 Number of divisors of n that are irreducible when their binary expansion is interpreted as polynomial
+ * A294883 Number of divisors of n that are irreducible when their binary expansion is interpreted as polynomial over GF(2).
  * over GF(2).
  * @author Gregory Morse
  */

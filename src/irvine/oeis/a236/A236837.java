@@ -3,7 +3,7 @@ package irvine.oeis.a236;
 import irvine.oeis.BinaryRemultiplicationSequence;
 
 /**
- * A236837 The greatest inverse of A234741: a(n) = the largest k such that A234741(k) = n, and 0 if no such k
+ * A236837 The greatest inverse of A234741: a(n) = the largest k such that A234741(k) = n, and 0 if no such k exists.
  * exists.
  * @author Gregory Morse
  */

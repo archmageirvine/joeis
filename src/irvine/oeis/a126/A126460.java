@@ -6,7 +6,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.SubpartitionSequence;
 
 /**
- * A126460 Triangle of subpartition counts for the part bounds defined by its column generating functions.
+ * A126460 Triangle T, read by rows, where column k of matrix power T^( k(k+1)/2 ) equals left-shifted column (k-1) of T for k&gt;=1.
  * @author Gregory Morse
  */
 public class A126460 extends CompletedRowTriangle {

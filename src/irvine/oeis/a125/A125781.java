@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.RectangularArray;
 
 /**
- * A125781 Rectangular table of partial sums after deleting columns k = m*(m+1)/2 - 2 for m &gt;= 2.
+ * A125781 Rectangular table, read by antidiagonals, defined by the following rule: start with all 1's in row zero; from then on, row n+1 equals the partial sums of row n excluding terms in columns k = m*(m+1)/2 - 2 (m&gt;=2).
  * @author Gregory Morse
  */
 public class A125781 extends RectangularArray {

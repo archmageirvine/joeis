@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.CompletedTriangleView;
 
 /**
- * A117425 Column bisection comprising the even columns of A117418.
+ * A117425 Triangle T, read by rows, formed by a column bisection of triangle A117418: column k of T equals column 2*k of A117418.
  * @author Gregory Morse
  */
 public class A117425 extends CompletedTriangleView {

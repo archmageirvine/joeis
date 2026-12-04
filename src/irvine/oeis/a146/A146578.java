@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146578 Number of n X n binary arrays with all ones connected only in a 0100-1100-0111 pattern in any
+ * A146578 Number of n X n binary arrays with all ones connected only in a 0100-1100-0111 pattern in any orientation.
  * orientation.
  * @author Gregory Morse
  */

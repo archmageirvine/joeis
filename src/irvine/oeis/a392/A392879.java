@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A392879 Carry powers from the least prime whose exponent is at least that prime to its successor.
+ * A392879 Let p = A129252(n), if p = 1, then a(n) = n, otherwise a(n) = n * p^((e mod p)-e) * q^floor(e/p), where e is p-adic valuation of n and q is the least prime number greater than p.
  * @author Gregory Morse
  */
 public class A392879 extends LambdaSequence {

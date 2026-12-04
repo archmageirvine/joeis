@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A324350 Square array A(x,y) = gcd(A276086(x), A276086(y)), read by antidiagonals.
+ * A324350 Square array read by antidiagonals: A(x,y) = gcd(A276086(x),A276086(y)), for x, y &gt;= 0.
  * @author Gregory Morse
  */
 public class A324350 extends AntidiagonalSequence {

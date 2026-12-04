@@ -69,18 +69,27 @@ public abstract class ParallelGenerateGraphsSequence extends AbstractSequence im
       mCounter = counter;
     }
 
+    private GenerateGraphs mGenerator;
+
     @Override
     public void process(final Graph graph) {
+      if (isCancelled()) {
+        mGenerator.stop();
+        return;
+      }
       mCount += mCounter.getCount(graph);
+      if (isCancelled()) {
+        mGenerator.stop();
+      }
     }
 
     @Override
     public void run() {
-      final GenerateGraphs gg = new GenerateGraphs(THREADS);
-      gg.setProcessor(this);
-      ParallelGenerateGraphsSequence.this.graphGenInit(gg);
-      gg.sanitizeParams();
-      gg.run(mFlags, 0, mResidue);
+      mGenerator = new GenerateGraphs(THREADS);
+      mGenerator.setProcessor(this);
+      ParallelGenerateGraphsSequence.this.graphGenInit(mGenerator);
+      mGenerator.sanitizeParams();
+      mGenerator.run(mFlags, 0, mResidue);
     }
   }
 
@@ -119,6 +128,10 @@ public abstract class ParallelGenerateGraphsSequence extends AbstractSequence im
   @Override
   public Z next() {
     return a(++mN);
+  }
+
+  protected boolean isCancelled() {
+    return false;
   }
 
   /**

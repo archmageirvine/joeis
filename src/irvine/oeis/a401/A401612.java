@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A401612 allocated for Karan Sharma.
+ * A401612 a(n) = p(125*n + 99), where p(k) is the number of partitions of k.
  * @author Gregory Morse
  */
 public class A401612 extends LambdaSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A329617 Product of distinct exponents of prime factors of A108951(n).
+ * A329617 Product of distinct exponents of prime factors of A108951(n), where A108951 is fully multiplicative with a(prime(i)) = prime(i)# = Product_{i=1..i} A000040(i).
  * @author Gregory Morse
  */
 public class A329617 extends LambdaSequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.CompletedRowTriangle;
 
 /**
- * A134049 Triangle with prescribed rows in successive power-of-two roots.
+ * A134049 Triangle T, read by rows, where T(n,k) = [T^(2^k)](n-k,0) * (2^k)^(n-k) for n&gt;=k&gt;=0 such that row n of the 2^(n-1)-th root of T consists solely of integers given by: [T^( 1/2^(n-1) )](n,k) = (2^k)^(n-k) for n&gt;=0.
  * @author Gregory Morse
  */
 public class A134049 extends CompletedRowTriangle {

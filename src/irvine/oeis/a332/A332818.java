@@ -3,7 +3,7 @@ package irvine.oeis.a332;
 import irvine.oeis.transform.PrimeShiftStatisticSequence;
 
 /**
- * A332818 Shift prime factors by one place in the alternating prime order beginning 2, 3, 5, 7, 13, 11.
+ * A332818 a(n) = A108548(A003961(A332808(n))).
  * @author Gregory Morse
  */
 public class A332818 extends PrimeShiftStatisticSequence {

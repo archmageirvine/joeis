@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a023.A023197;
 
 /**
- * A400090 allocated for Guido Avagliano.
+ * A400090 Numbers k that are not practical and such that sigma(k) &gt;= 3*k.
  * @author Sean A. Irvine
  */
 public class A400090 extends FilterSequence {

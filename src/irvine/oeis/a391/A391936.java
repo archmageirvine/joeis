@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A391936 Pack the residues of A276086(n) into its primorial digit width.
+ * A391936 a(n) = Sum_{i=1..A328404(n)} (A276086(n) mod prime(i))*A002110(i-1), where A276086 is the primorial base exp-function, and A328404(n) gives the length of A276086(n) in primorial base representation.
  * @author Gregory Morse
  */
 public class A391936 extends LambdaSequence {

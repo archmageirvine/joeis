@@ -5,7 +5,7 @@ import irvine.oeis.a320.A320655;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A359786 Dirichlet inverse of A322353, where A322353(n) is the number of factorizations of n into distinct
+ * A359786 Dirichlet inverse of A322353, where A322353(n) is the number of factorizations of n into distinct semiprimes.
  * semiprimes.
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A117418 Triangle whose odd and even columns respectively come from its square and a shifted product.
+ * A117418 Triangle T, read by rows, such that column 2k+1 of T equals column k of T^2 and column 2k of T equals column k of T*R: [T^2](n+k,k) = T(n+2k+1,2k+1) and [T*R](n+k,k) = T(n+2k,2k) for n&gt;=0, k&gt;=0, where R = SHIFT_RIGHT(T).
  * @author Gregory Morse
  */
 public class A117418 extends Triangle {

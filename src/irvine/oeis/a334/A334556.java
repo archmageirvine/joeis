@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A334556 Numbers whose binary XOR triangle has identical sides.
+ * A334556 Numbers whose binary expansion generates rotationally symmetric XOR-triangles.
  * @author Gregory Morse
  */
 public class A334556 extends Sequence1 {

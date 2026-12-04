@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.a353.A353557;
 
 /**
- * A378548 Sum of divisors d of n such that n/d is odd with an even number of prime factors (counted with
+ * A378548 Sum of divisors d of n such that n/d is odd with an even number of prime factors (counted with multiplicity).
  * multiplicity).
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A173210 Triangle T for which row n of T^n is row n of (I+D)^(n^2).
+ * A173210 Triangle T such that row n of T^n = row n of (I+D)^(n^2) where D is the lower diagonal matrix: D(n+1,n)=n+1, and I is the identity matrix.
  * @author Gregory Morse
  */
 public class A173210 extends CompletedRowTriangle {

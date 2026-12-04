@@ -5,7 +5,7 @@ import irvine.oeis.CatalanTreePermutation;
 import irvine.oeis.a072.A072796;
 
 /**
- * A130340 Signature permutation of a Catalan automorphism: swap the two leftmost subtrees of general trees, if the
+ * A130340 Signature permutation of a Catalan automorphism: swap the two leftmost subtrees of general trees, if the root degree (A057515(n)) is even.
  * root degree (A057515(n)) is even.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A235040 After 1, composite odd numbers, whose prime divisors, when multiplied together without carry-bits (as
+ * A235040 After 1, composite odd numbers, whose prime divisors, when multiplied together without carry-bits (as codes for GF(2)[X]-polynomials, with A048720), yield the same number back.
  * codes for GF(2)[X]-polynomials, with A048720), yield the same number back.
  * @author Gregory Morse
  */

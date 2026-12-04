@@ -10,7 +10,7 @@ import irvine.oeis.a002.A002895;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A400069 allocated for James Baker.
+ * A400069 Number of closed non-backtracking walks of length n (cyclically non-backtracking, i.e., tailless) starting and ending at a fixed site of the pyrochlore network.
  * @author Sean A. Irvine
  */
 public class A400069 extends GfSequence {

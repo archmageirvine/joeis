@@ -3,7 +3,7 @@ package irvine.oeis.a124;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A124565 Row 5 of table A124560; also, the self-convolution 5th power equals A124555, which is row 5 of table
+ * A124565 Row 5 of table A124560; also, the self-convolution 5th power equals A124555, which is row 5 of table A124550.
  * A124550.
  * @author Gregory Morse
  */

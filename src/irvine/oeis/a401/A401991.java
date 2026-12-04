@@ -19,7 +19,7 @@ public class A401991 extends Sequence1 {
   public Z next() {
     if (++mM >= mC.length()) {
       ++mN;
-      mM = 0;
+      mM = 1;
       for (long k = 1; k <= mN; ++k) {
         mA.add(k * mN, k == mN ? 1 : 2);
       }

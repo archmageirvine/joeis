@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.CompletedRowTriangle;
 
 /**
- * A115080 Triangle constructed from dot products of the current row and a preceding column.
+ * A115080 Triangle, read by rows, where T(n,k) equals the dot product of the vector of terms in row n that are to the right of T(n,k) with the vector of terms in column k that are above T(n,k): T(n,k) = Sum_{j=0..n-k-1} T(n,j+k+1)*T(j+k,k) for n &gt; k+1 &gt; 0, with T(n,n) = 1 and T(n,n-1) = n (n&gt;=1).
  * @author Gregory Morse
  */
 public class A115080 extends CompletedRowTriangle {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401956 allocated for Oleg Vasilyev.
+ * A401956 Starting values x&gt;=2 which set records for the dropping time by repeatedly applying the map x -&gt; (3x+1)/2 if x is odd, 3x/2 if x == 2 (mod 4), and largest odd factor of x if x == 0 (mod 4).
  * @author Sean A. Irvine
  */
 public class A401956 extends Sequence1 {

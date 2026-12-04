@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A376212 a(n) is the least k such that A001615(k) = 2*n, or -1 if there is no such k, where A001615 is the
+ * A376212 a(n) is the least k such that A001615(k) = 2*n, or -1 if there is no such k, where A001615 is the Dedekind psi function.
  * Dedekind psi function.
  * @author Gregory Morse
  */

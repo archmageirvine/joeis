@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A034463 Maximal number of residue classes mod n such that no subset adds to 0.
+ * A034463 Maximum number of residue classes mod n such that no subset adds to 0.
  * @author Sean A. Irvine
  */
 public class A034463 extends Sequence1 {

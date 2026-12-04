@@ -3,7 +3,7 @@ package irvine.oeis.a155;
 import irvine.oeis.NonTouchingPolyhexSequence;
 
 /**
- * A155340 Number of ways to place zero or more nonadjacent 1,0 2,0 3,1 3,2 3,3 4,1 5,2 polyhexes in any orientation
+ * A155340 Number of ways to place zero or more nonadjacent 1,0 2,0 3,1 3,2 3,3 4,1 5,2 polyhexes in any orientation on a planar nXnXn triangular grid.
  * on a planar nXnXn triangular grid.
  * @author Gregory Morse
  */

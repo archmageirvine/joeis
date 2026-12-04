@@ -4,7 +4,7 @@ import irvine.lisp.SExpression;
 import irvine.oeis.CatalanTreePermutation;
 
 /**
- * A130373 Signature permutation of a Catalan automorphism: flip the positions of even- and odd-indexed elements at
+ * A130373 Signature permutation of a Catalan automorphism: flip the positions of even- and odd-indexed elements at the top level of the list, leaving the first element in place if the length (A057515(n)) is odd.
  * the top level of the list, leaving the first element in place if the length (A057515(n)) is odd.
  * @author Gregory Morse
  */

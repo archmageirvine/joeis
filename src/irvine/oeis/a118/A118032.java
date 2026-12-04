@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.CompletedRowTriangle;
 
 /**
- * A118032 Triangle whose even and odd diagonals are given by its square and its product with an upward shift.
+ * A118032 Triangle T, read by rows, such that diagonal 2*n of T equals diagonal n of T^2 and diagonal 2*n+1 of T equals diagonal n of T*U: [T^2](n,k) = T(2*n-k,k) and [T*U](n,k) = T(2*n+1-k,k) for n&gt;=k, k&gt;=0, where U = SHIFT_UP(T).
  * @author Gregory Morse
  */
 public class A118032 extends CompletedRowTriangle {

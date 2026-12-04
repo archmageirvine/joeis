@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A392877 Prime product with the normalized factorial-base exponent vector of n.
+ * A392877 a(n) = A276076(A276075(n)), where A276075 and A276076 are factorial base log and exp-functions.
  * @author Gregory Morse
  */
 public class A392877 extends LambdaSequence {

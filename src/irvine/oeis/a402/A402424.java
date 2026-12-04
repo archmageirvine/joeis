@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a001.A001223;
 
 /**
- * A402424 allocated for Sebastian Welk.
+ * A402424 Smallest k such that the k-th and all later rows of the triangle of iterated absolute differences of the first n prime gaps contain no entries exceeding 2 (the row of the n gaps itself is row 0).
  * @author Sean A. Irvine
  */
 public class A402424 extends Sequence1 {

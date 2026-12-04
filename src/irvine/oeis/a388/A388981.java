@@ -6,7 +6,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
- * A388981 Prime-shift array whose initial row is A388984, read by descending antidiagonals.
+ * A388981 Square array A(n,k), read by descending antidiagonals, where A(1, k) = A388984(k), and for n &gt; 1, A(n, k) = A003961(A(n-1), k).
  * @author Gregory Morse
  */
 public class A388981 extends PrimeShiftArray {

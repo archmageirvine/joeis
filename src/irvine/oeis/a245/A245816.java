@@ -7,7 +7,7 @@ import irvine.oeis.transform.DirectTransformSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A245816 Permutation of natural numbers induced when A245822 is restricted to nonprime numbers: a(n) =
+ * A245816 Permutation of natural numbers induced when A245822 is restricted to nonprime numbers: a(n) = A062298(A245822(A018252(n))).
  * A062298(A245822(A018252(n))).
  * @author Gregory Morse
  */

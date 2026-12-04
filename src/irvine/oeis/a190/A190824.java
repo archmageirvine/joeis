@@ -3,7 +3,7 @@ package irvine.oeis.a190;
 import irvine.oeis.ShortChordExclusionSequence;
 
 /**
- * A190824 Number of permutations of 2 copies of 1..n introduced in order 1..n with no element equal to another
+ * A190824 Number of permutations of 2 copies of 1..n introduced in order 1..n with no element equal to another within a distance of 3.
  * within a distance of 3.
  * @author Gregory Morse
  */

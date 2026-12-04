@@ -7,14 +7,13 @@ import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
  * A198366 Decimal expansion of greatest x having 4*x^2+3x=3*cos(x).
- * Equation; 4*x^2+3*x-3*cos(x)
  * @author Georg Fischer
  */
 public class A198366 extends DecimalExpansionSequence {
 
   /** Construct the sequence. */
   public A198366() {
-    super(1, new UnaryCrFunction() {
+    super(0, new UnaryCrFunction() {
       @Override 
       public CR execute(final CR x) {
         return CR.FOUR.multiply(x.square()).add(CR.THREE.multiply(x)).subtract(CR.THREE.multiply(x.cos()));

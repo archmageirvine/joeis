@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A401927 Primorial inflation of the squarefree kernel of A276086(n).
+ * A401927 a(n) = A108951(A328571(n)), where A108951 is fully multiplicative with a(p) = p# (A034386), and A328571(n) = A007947(A276086(n)), i.e., the squarefree kernel of the primorial base exp-function.
  * @author Gregory Morse
  */
 public class A401927 extends LambdaSequence {

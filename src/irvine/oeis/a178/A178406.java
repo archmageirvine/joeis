@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A178406 Numbers n such that 10^n - 41 is prime.
+ * A178406 Numbers k such that 10^k - 41 is prime.
  * @author Georg Fischer
  */
 public class A178406 extends PrimePositionSubsequence {

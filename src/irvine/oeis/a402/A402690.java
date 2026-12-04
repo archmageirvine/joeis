@@ -4,7 +4,7 @@ import irvine.oeis.IntersectionSequence;
 import irvine.oeis.a401.A401416;
 
 /**
- * A402690 allocated for Robert Israel.
+ * A402690 Numbers that are the area + inradius of a primitive Pythagorean triple and the area - inradius of another primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A402690 extends IntersectionSequence {

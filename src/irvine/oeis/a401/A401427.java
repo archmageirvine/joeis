@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a007.A007602;
 
 /**
- * A401427 allocated for Vaibhav Kodag.
+ * A401427 allocated for G. L. Honaker, Jr.
  * @author Sean A. Irvine
  */
 public class A401427 extends FilterSequence {

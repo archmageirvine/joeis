@@ -6,7 +6,7 @@ import irvine.oeis.triangle.PrimeShiftArray;
 import irvine.oeis.triangle.PrimeShiftStatistics;
 
 /**
- * A388995 Square array A(n,k) = A017665(A389088(n,k)), read by falling antidiagonals; numerator of the abundancy
+ * A388995 Square array A(n,k) = A017665(A389088(n,k)), read by falling antidiagonals; numerator of the abundancy index as applied onto special prime shift array A389088.
  * index as applied onto special prime shift array A389088.
  * @author Gregory Morse
  */

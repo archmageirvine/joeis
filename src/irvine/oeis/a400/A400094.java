@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400094 allocated for Robert Israel.
+ * A400094 Area - perimeter of primitive Pythagorean triples.
  * @author Sean A. Irvine
  */
 public class A400094 extends Sequence1 {

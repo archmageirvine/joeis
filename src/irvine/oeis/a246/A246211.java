@@ -5,7 +5,7 @@ import irvine.oeis.BalancedTernaryCode;
 import irvine.oeis.CachedSequence;
 
 /**
- * A246211 Self-inverse permutation of natural numbers: a(0) = 0, a(1) = 1, and for n &gt; 1, if A117966(n) &lt; 0,
+ * A246211 Self-inverse permutation of natural numbers: a(0) = 0, a(1) = 1, and for n &gt; 1, if A117966(n) &lt; 0, a(n) = A117967(1+a(-(A117966(n)))), otherwise a(n) = A117968(a(A117966(n)-1)).
  * a(n) = A117967(1+a(-(A117966(n)))), otherwise a(n) = A117968(a(A117966(n)-1)).
  * @author Gregory Morse
  */

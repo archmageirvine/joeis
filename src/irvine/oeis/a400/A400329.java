@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a007.A007602;
 
 /**
- * A400329 allocated for Vaibhav Kodag.
+ * A400329 Numbers that are both Zuckerman numbers (A007602) and happy numbers (A007770).
  * @author Sean A. Irvine
  */
 public class A400329 extends FilterSequence {

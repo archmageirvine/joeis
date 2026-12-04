@@ -4,7 +4,7 @@ import irvine.oeis.RecordSequence;
 import irvine.oeis.a398.A398764;
 
 /**
- * A402512 allocated for Rok Cestnik.
+ * A402512 Record values in A398764.
  * @author Sean A. Irvine
  */
 public class A402512 extends RecordSequence {

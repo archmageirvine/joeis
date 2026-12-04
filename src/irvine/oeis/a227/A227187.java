@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A227187 Numbers n whose factorial base representation A007623(n) contains at least one nonleading zero. (Zero is
+ * A227187 Numbers n whose factorial base representation A007623(n) contains at least one nonleading zero. (Zero is also included as a(0)).
  * also included as a(0)).
  * @author Gregory Morse
  */

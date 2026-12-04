@@ -3,7 +3,7 @@ package irvine.oeis.a124;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A124562 Row 2 of table A124560; also, the self-convolution square equals A124552, which is row 2 of table
+ * A124562 Row 2 of table A124560; also, the self-convolution square equals A124552, which is row 2 of table A124550.
  * A124550.
  * @author Gregory Morse
  */

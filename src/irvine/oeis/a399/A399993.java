@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A399993 allocated for Sajid Hussain.
+ * A399993 Least middle term of an arithmetic progression of three squares that each have exactly 6*n-3 divisors.
  * @author Sean A. Irvine
  */
 public class A399993 extends Sequence1 {

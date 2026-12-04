@@ -9,7 +9,7 @@ import irvine.oeis.a003.A003714;
 import irvine.oeis.a022.A022290;
 
 /**
- * A402375 allocated for Patryk Majda.
+ * A402375 Zeckendorf emirps: primes p such that the reversal of the Zeckendorf representation of p, A349238(p), is a prime different from p.
  * @author Sean A. Irvine
  */
 public class A402375 extends FilterSequence {

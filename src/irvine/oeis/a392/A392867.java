@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A392867 Numbers k such that A276086(A003415(k)) &lt;= k, where A003415 is the arithmetic derivative and A276086
+ * A392867 Numbers k such that A276086(A003415(k)) &lt;= k, where A003415 is the arithmetic derivative and A276086 is the primorial base exp-function.
  * is the primorial base exp-function.
  * @author Gregory Morse
  */

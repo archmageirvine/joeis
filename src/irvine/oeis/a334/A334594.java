@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A334594 Irregular table of binary interpretations of the rows of XOR triangles.
+ * A334594 Irregular table read by rows: T(n,k) is the binary interpretation of the k-th row of the XOR-triangle with first row generated from the binary expansion of n. 1 &lt;= k &lt;= A070939(n).
  * @author Gregory Morse
  */
 public class A334594 extends Sequence1 {

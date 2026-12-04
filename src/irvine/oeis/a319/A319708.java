@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A319708 Product of A276086(d) over proper divisors d of n.
+ * A319708 a(n) = Product_{d|n, d&lt;n} A276086(d).
  * @author Gregory Morse
  */
 public class A319708 extends LambdaSequence {

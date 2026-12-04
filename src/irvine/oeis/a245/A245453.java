@@ -6,7 +6,7 @@ import irvine.oeis.a235.A235042;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A245453 Self-inverse and multiplicative permutation of natural numbers, A235041-conjugate of balanced bit-
+ * A245453 Self-inverse and multiplicative permutation of natural numbers, A235041-conjugate of balanced bit-reverse: a(n) = A235042(A057889(A235041(n))).
  * reverse: a(n) = A235042(A057889(A235041(n))).
  * @author Gregory Morse
  */

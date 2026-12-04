@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A125653 Triangle whose column k is the eigensequence of its kth matrix power.
+ * A125653 Triangle T, read by rows, where column k equals the eigensequence of matrix power T^k.
  * @author Gregory Morse
  */
 public class A125653 extends CompletedRowTriangle {

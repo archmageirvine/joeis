@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402542 allocated for Felix Huber.
+ * A402542 Squarefree prime-sum-complete numbers: squarefree integers k &gt; 1 such that every prime &lt;= A001414(k) is a sum of distinct prime factors of k.
  * @author Sean A. Irvine
  */
 public class A402542 extends Sequence1 {

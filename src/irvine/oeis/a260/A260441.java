@@ -5,7 +5,7 @@ import irvine.oeis.BinaryPolynomialTransforms;
 import irvine.oeis.Sequence0;
 
 /**
- * A260441 Iterates of A234742, starting from value a(0) = 1361, with a(1) = A234742(a(0)), a(2) = A234742(a(1)),
+ * A260441 Iterates of A234742, starting from value a(0) = 1361, with a(1) = A234742(a(0)), a(2) = A234742(a(1)), etc.
  * etc.
  * @author Gregory Morse
  */

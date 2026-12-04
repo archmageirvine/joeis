@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402680 allocated for Bernard Schott.
+ * A402680 Number of two-digit Brazilian representations of n as aa_b, with 1 &lt; a &lt; b &lt; n-1.
  * @author Sean A. Irvine
  */
 public class A402680 extends Sequence1 {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A276076 Factorial base exp-function: use the digits as exponents of successive primes.
+ * A276076 Factorial base exp-function: digits in factorial base representation of n become the exponents of successive prime factors whose product a(n) is.
  * @author Gregory Morse
  */
 public class A276076 extends LambdaSequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a216;
 import irvine.oeis.a082.A082182;
 
 /**
- * A216181 Numbers n such that (11^n - 4^n)/7 is prime.
+ * A216181 Numbers k such that (11^k - 4^k)/7 is prime.
  * @author Georg Fischer
  */
 public class A216181 extends A082182 {

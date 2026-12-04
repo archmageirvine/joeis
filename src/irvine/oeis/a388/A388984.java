@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A388984 Even numbers of the form p*m^2 with p prime, excluding prime powers.
+ * A388984 Even numbers, not powers of primes, that are of the form p * m^2, where p is prime and m by necessity &gt; 1.
  * @author Gregory Morse
  */
 public class A388984 extends Sequence1 {

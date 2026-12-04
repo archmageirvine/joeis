@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a006.A006577;
 
 /**
- * A402694 allocated for Carlos Alberto Terencio de Bastos.
+ * A402694 Numbers k such that 3^j*k reaches 1 in exactly j fewer Collatz steps than k for some j &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A402694 extends Sequence1 {

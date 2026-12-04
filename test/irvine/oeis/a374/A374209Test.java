@@ -1,11 +1,10 @@
-package irvine.oeis;
+package irvine.oeis.a374;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.z.Z;
 import irvine.oeis.a113.A113177;
-import irvine.oeis.a374.A374209;
 import junit.framework.TestCase;
 
 /**

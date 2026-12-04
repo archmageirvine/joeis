@@ -3,7 +3,7 @@ package irvine.oeis.a127;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A127083 Column 0 of triangle A127082, or 1 followed by its row sums.
+ * A127083 Column 0 and row sums of triangle A127082.
  * @author Gregory Morse
  */
 public class A127083 extends TriangleSelector {

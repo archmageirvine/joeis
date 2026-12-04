@@ -3,7 +3,7 @@ package irvine.oeis.a121;
 import irvine.oeis.triangle.MatrixPowerColumnTable;
 
 /**
- * A121428 Rectangular table, read by antidiagonals, where row n is equal to column 2 of matrix power A121412^(n+1)
+ * A121428 Rectangular table, read by antidiagonals, where row n is equal to column 2 of matrix power A121412^(n+1) for n&gt;=0.
  * for n&gt;=0.
  * @author Gregory Morse
  */

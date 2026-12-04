@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A278233 Filter-sequence for GF(2)[X]-factorization: sequence that gives the least natural number with the same
+ * A278233 Filter-sequence for GF(2)[X]-factorization: sequence that gives the least natural number with the same prime signature that (0, 1)-polynomial encoded in the binary expansion of n has when it is factored over GF(2).
  * prime signature that (0, 1)-polynomial encoded in the binary expansion of n has when it is factored over GF(2).
  * @author Gregory Morse
  */

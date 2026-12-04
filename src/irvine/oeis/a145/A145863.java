@@ -3,7 +3,7 @@ package irvine.oeis.a145;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A145863 Number of n X n binary arrays symmetric under 90-degree rotation with all ones connected only in two by
+ * A145863 Number of n X n binary arrays symmetric under 90-degree rotation with all ones connected only in two by two blocks.
  * two blocks.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.BinaryPolynomialTransforms;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A280500 Square array for division in ring GF(2)[X]: A(r,c) = r/c, or 0 if c is not a divisor of r, where the
+ * A280500 Square array for division in ring GF(2)[X]: A(r,c) = r/c, or 0 if c is not a divisor of r, where the binary expansion of each number defines the corresponding (0,1)-polynomial.
  * binary expansion of each number defines the corresponding (0,1)-polynomial.
  * @author Gregory Morse
  */

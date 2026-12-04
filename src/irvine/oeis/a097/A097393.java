@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A097393 Emirpimes: numbers n such that n and its reversal are distinct semiprimes.
+ * A097393 Emirpimes: numbers k such that k and its reversal are distinct semiprimes.
  * @author Georg Fischer
  */
 public class A097393 extends FilterNumberSequence {

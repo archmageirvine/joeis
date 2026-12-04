@@ -5,7 +5,7 @@ import irvine.oeis.a005.A005408;
 import irvine.oeis.base.InducedBinaryWordSequence;
 
 /**
- * A341256 Concatenation of all 01-words in the order induced by A005408; see Comments.
+ * A341256 Concatenation of all 01-words in the order induced by A004526; see Comments.
  * @author Gregory Morse
  */
 public class A341256 extends InducedBinaryWordSequence {

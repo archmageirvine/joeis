@@ -4,7 +4,7 @@ import irvine.lisp.SExpression;
 import irvine.oeis.CatalanTreePermutation;
 
 /**
- * A123492 An involution of nonnegative integers: signature permutation of a nonrecursive Catalan automorphism which
+ * A123492 An involution of nonnegative integers: signature permutation of a nonrecursive Catalan automorphism which swaps the sides of a binary tree if the left subtree of either the left or right hand side toplevel subtree is not empty and otherwise keeps the binary tree intact.
  * swaps the sides of a binary tree if the left subtree of either the left or right hand side toplevel subtree is
  * not empty and otherwise keeps the binary tree intact.
  * @author Gregory Morse

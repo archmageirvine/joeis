@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146154 Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected
+ * A146154 Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only either as two by three or three by two blocks.
  * only either as two by three or three by two blocks.
  * @author Gregory Morse
  */

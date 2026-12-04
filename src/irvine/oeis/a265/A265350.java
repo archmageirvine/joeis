@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A265350 Numbers whose factorial base representation (A007623) contains at least one of the nonzero digits occurs
+ * A265350 Numbers whose factorial base representation (A007623) contains at least one of the nonzero digits occurs more than once (although not necessarily in adjacent positions).
  * more than once (although not necessarily in adjacent positions).
  * @author Gregory Morse
  */

@@ -8,7 +8,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A333910 Numbers whose Dedekind psi value is the sum of two squares.
+ * A333910 Numbers k such that psi(k) is the sum of 2 squares, where psi is the Dedekind psi function (A001615).
  * @author Gregory Morse
  */
 public class A333910 extends FilterSequence {

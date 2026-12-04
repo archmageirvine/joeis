@@ -4,7 +4,7 @@ import irvine.oeis.RestrictedGrowthWordSequence;
 import irvine.oeis.RestrictedGrowthWordSequence.Rule;
 
 /**
- * A211560 Number of nonnegative integer arrays of length n+6 with new values 0 upwards introduced in order, and
+ * A211560 Number of nonnegative integer arrays of length n+6 with new values 0 upwards introduced in order, and containing the value 6.
  * containing the value 6.
  * @author Gregory Morse
  */

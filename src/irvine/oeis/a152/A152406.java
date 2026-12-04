@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.PowerColumnRecurrenceTriangle;
 
 /**
- * A152406 Triangle whose column k is column 0 of its (k+1)-st power and whose first column is column 1 of its square.
+ * A152406 Triangle T, read by rows, where column k of T = column 0 of matrix power T^(k+1) for k&gt;0, with column 0 of T = column 1 of T^2 (shifted).
  * @author Gregory Morse
  */
 public class A152406 extends PowerColumnRecurrenceTriangle {

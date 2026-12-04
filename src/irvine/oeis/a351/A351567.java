@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A351567 Second least significant nonzero digit in primorial base, or 0 if no such digit exists.
+ * A351567 The second least significant nonzero digit in the primorial base expansion of n, or 0 if there is no such digit.
  * @author Gregory Morse
  */
 public class A351567 extends LambdaSequence {

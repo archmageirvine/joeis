@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402667 allocated for Alper Ferudun.
+ * A402667 Total number of boxes, at all depths, after n steps on an initially empty table, where each step puts an empty box at the right end of the table row and then, as long as any row (on the table or inside a box) has two neighboring boxes that are both empty or both nonempty with identical last inner boxes, discards the right box and appends an empty box to the row inside the left box.
  * @author Sean A. Irvine
  */
 public class A402667 extends Sequence1 {

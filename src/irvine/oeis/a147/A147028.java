@@ -3,7 +3,7 @@ package irvine.oeis.a147;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A147028 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a
+ * A147028 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a 0100-0100-1111-0010 pattern in any orientation.
  * 0100-0100-1111-0010 pattern in any orientation.
  * @author Gregory Morse
  */

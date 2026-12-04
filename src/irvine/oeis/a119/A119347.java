@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A119347 Number of distinct sums of distinct divisors of n. Here 0 (as the sum of an empty subset) is excluded
+ * A119347 Number of distinct sums of distinct divisors of n. Here 0 (as the sum of an empty subset) is excluded from the count.
  * from the count.
  * @author Gregory Morse
  */

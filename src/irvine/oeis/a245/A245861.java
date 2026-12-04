@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A245861 Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 8.
+ * A245861 Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 8.
  * @author Georg Fischer
  */
 public class A245861 extends AbstractSequence {

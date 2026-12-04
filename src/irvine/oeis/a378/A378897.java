@@ -4,7 +4,7 @@ import irvine.oeis.a001.A001694;
 import irvine.oeis.transform.SquarefreeGapSequence;
 
 /**
- * A378897 Number of integers that are neither squarefree nor prime powers between consecutive powerful numbers,
+ * A378897 Number of integers that are neither squarefree nor prime powers between consecutive powerful numbers, exclusive of powerful numbers themselves.
  * exclusive of powerful numbers themselves.
  * @author Gregory Morse
  */

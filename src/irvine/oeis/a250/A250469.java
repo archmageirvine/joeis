@@ -13,7 +13,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a078.A078898;
 
 /**
- * A250469 Preserve rank within the class of integers with a given least prime factor, and advance that prime.
+ * A250469 a(1) = 1; and for n &gt; 1, a(n) = A078898(n)-th number k for which A055396(k) = A055396(n)+1, where A055396(n) is the index of smallest prime dividing n.
  * @author Gregory Morse
  */
 public class A250469 extends Sequence1 {

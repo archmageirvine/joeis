@@ -3,7 +3,7 @@ package irvine.oeis.a231;
 import irvine.oeis.AdjacentPalindromePermutation;
 
 /**
- * A231923 Greedy permutation pairing the base-4 digits of consecutive terms into a proper palindrome.
+ * A231923 Terms of A231922 written in base 10: the binary expansions of a(n) and a(n+1) taken together can be rearranged to form a palindrome.
  * @author Gregory Morse
  */
 public class A231923 extends AdjacentPalindromePermutation {

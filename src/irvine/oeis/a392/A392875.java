@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A392875 A019565(n) reduced modulo the prime after its greatest prime factor.
+ * A392875 a(n) = A019565(n) mod A117366(A276086(n)), where A117366 gives the smallest prime greater than the largest prime dividing n, and A019565 is the base-2 exp-function.
  * @author Gregory Morse
  */
 public class A392875 extends LambdaSequence {

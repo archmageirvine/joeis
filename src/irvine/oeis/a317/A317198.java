@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.base.ProlongableMorphismSequence;
 
 /**
- * A317198 Yet another version of the ternary tribonacci word: fixed point of the morphism 1 -&gt; 1,0; 0 -&gt;
+ * A317198 Yet another version of the ternary tribonacci word: fixed point of the morphism 1 -&gt; 1,0; 0 -&gt; 1,-1; -1 -&gt; 1; starting from a(0) = 1.
  * 1,-1; -1 -&gt; 1; starting from a(0) = 1.
  * @author Gregory Morse
  */

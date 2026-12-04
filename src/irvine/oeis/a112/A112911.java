@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.CompletedRowTriangle;
 
 /**
- * A112911 Triangle whose inverse has entries -(k+1)*T(n-k-1,0) below the diagonal.
+ * A112911 Triangle T, read by rows, such that the matrix inverse satisfies: [T^-1](n,k) = -(k+1)*T(n-1,0) for n&gt;k&gt;=0, with T(n,n)=1 for n&gt;=0.
  * @author Gregory Morse
  */
 public class A112911 extends CompletedRowTriangle {

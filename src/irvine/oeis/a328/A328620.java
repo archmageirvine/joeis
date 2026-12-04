@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A328620 Number of nonleading zeros in the primorial base expansion of n.
+ * A328620 Number of nonleading zeros in primorial base expansion of n, a(0) = 0 by convention.
  * @author Gregory Morse
  */
 public class A328620 extends LambdaSequence {

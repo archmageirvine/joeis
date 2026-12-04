@@ -5,7 +5,7 @@ import irvine.oeis.a112.A112634;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A145040 Primes p such that 2^p-1 is prime and congruent to 31 mod 5!.
+ * A145040 Primes p such that 2^p - 1 is prime and congruent to 31 mod 5!.
  * @author Georg Fischer
  */
 public class A145040 extends MultiTransformSequence {

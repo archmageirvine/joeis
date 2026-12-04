@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A392870 Multiplicative inverse of n modulo the prime after its greatest prime factor.
+ * A392870 Multiplicative inverse of {n mod A117366(n)} in finite field F(A117366(n)), where A117366 gives the smallest prime greater than the largest prime dividing n.
  * @author Gregory Morse
  */
 public class A392870 extends LambdaSequence {

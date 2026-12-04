@@ -5,7 +5,7 @@ import irvine.oeis.SetPartitionBlockSizeSequence;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A270702 Total sum T(n,k) of the sizes of all blocks with minimal element k in all set partitions of {1,2,...,n};
+ * A270702 Total sum T(n,k) of the sizes of all blocks with minimal element k in all set partitions of {1,2,...,n}; triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
  * triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
  * @author Gregory Morse
  */

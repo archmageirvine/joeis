@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.RectangularArray;
 
 /**
- * A128570 Rectangular table whose row series satisfy R(x,n) = 1 + (n+1)*x*R(x,n+1)^2.
+ * A128570 Rectangular table, read by antidiagonals, where the g.f. of row n, R(x,n), satisfies: R(x,n) = 1 + (n+1)*x*R(x,n+1)^2 for n&gt;=0.
  * @author Gregory Morse
  */
 public class A128570 extends RectangularArray {

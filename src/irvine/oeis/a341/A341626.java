@@ -4,7 +4,7 @@ import irvine.oeis.triangle.PrimeShiftArray;
 import irvine.oeis.triangle.PrimeShiftStatistics;
 
 /**
- * A341626 Square array A(n,k) = A341526(A246278(n,k)), read by falling antidiagonals; Numerators of the columnwise
+ * A341626 Square array A(n,k) = A341526(A246278(n,k)), read by falling antidiagonals; Numerators of the columnwise first quotients of A341605/A341606.
  * first quotients of A341605/A341606.
  * @author Gregory Morse
  */

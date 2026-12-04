@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A358228 Numbers k such that A276086(k) mod A003415(k) is an odd number, where A003415 is the arithmetic
+ * A358228 Numbers k such that A276086(k) mod A003415(k) is an odd number, where A003415 is the arithmetic derivative and A276086 is the primorial base exp-function.
  * derivative and A276086 is the primorial base exp-function.
  * @author Gregory Morse
  */

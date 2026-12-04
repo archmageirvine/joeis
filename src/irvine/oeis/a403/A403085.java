@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402070.
+ * A403085 Expansion of Product_{k&gt;=1} (1 - q^(11*k))/((1 - q^(11*k-9))*(1 - q^(11*k-2))).
  * @author Sean A. Irvine
  */
 public class A403085 extends GfSequence {

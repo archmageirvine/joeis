@@ -3,7 +3,7 @@ package irvine.oeis.a236;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A236842 Numbers that occur as results of remultiplication (GF(2)[X] -&gt; N) of some number; A234742 sorted and
+ * A236842 Numbers that occur as results of remultiplication (GF(2)[X] -&gt; N) of some number; A234742 sorted and duplicates removed.
  * duplicates removed.
  * @author Gregory Morse
  */

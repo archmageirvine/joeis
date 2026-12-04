@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400020 allocated for Alper Ferudun.
+ * A400020 Number of lattice points after n rounds, starting with (0,0), (1,0), (2,0), (0,1), (1,1), where each round adds the orthocenter of every triangle formed by points present at the start of that round whenever both coordinates of the orthocenter are integers.
  * @author Sean A. Irvine
  */
 public class A400020 extends Sequence0 {

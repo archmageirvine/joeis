@@ -8,7 +8,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A392869 Numbers k for which A003415(k) is at least A276085(k).
+ * A392869 Numbers k for which A003415(k) &gt;= A276085(k),  where A003415 is the arithmetic derivative and A276085 is the primorial base log-function.
  * @author Gregory Morse
  */
 public class A392869 extends FilterSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a105.A105521;
 
 /**
- * A397239 allocated for Robert Israel.
+ * A397239 The sum of a pair of twin primes and also the area + perimeter of a primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A397239 extends FilterSequence {

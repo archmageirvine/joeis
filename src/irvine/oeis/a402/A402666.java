@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402666 allocated for Alper Ferudun.
+ * A402666 a(n) is the only m such that (n, m) is a losing position for the player to move in the two-pile game in which a move takes any positive number of tokens from one pile or the same positive square number of tokens from both piles.
  * @author Sean A. Irvine
  */
 public class A402666 extends Sequence0 {

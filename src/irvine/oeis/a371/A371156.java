@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a001.A001615;
 
 /**
- * A371156 Length of a longest nondecreasing subsequence of Dedekind psi values through index n.
+ * A371156 Length of the longest subsequence of 1, ..., n on which the Dedekind psi function (A001615) is nondecreasing.
  * @author Gregory Morse
  */
 public class A371156 extends Sequence1 {

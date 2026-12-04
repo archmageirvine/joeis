@@ -3,7 +3,7 @@ package irvine.oeis.a125;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A125659 Central terms of triangle A125653, in which column k equals the eigensequence of the matrix power
+ * A125659 Central terms of triangle A125653, in which column k equals the eigensequence of the matrix power A125653^k: a(n) = A125653(2n,n) for n&gt;=0.
  * A125653^k: a(n) = A125653(2n,n) for n&gt;=0.
  * @author Gregory Morse
  */

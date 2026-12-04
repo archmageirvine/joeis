@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A358235 Number of factor pairs of n giving carry-free primorial addition in the product rule for the arithmetic derivative.
+ * A358235 Number of ways n' (the arithmetic derivative of n) can be formed as a sum (x * y') + (x' * y) from two factors x and y of n, with x &lt;= y, so that the said sum does not involve any carries when the addition is done in the primorial base.
  * @author Gregory Morse
  */
 public class A358235 extends LambdaSequence {

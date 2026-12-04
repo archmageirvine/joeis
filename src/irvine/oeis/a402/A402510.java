@@ -4,7 +4,7 @@ import irvine.oeis.InverseSequence;
 import irvine.oeis.a398.A398764;
 
 /**
- * A402510 allocated for Rok Cestnik.
+ * A402510 First occurrence of n in A398764.
  * @author Sean A. Irvine
  */
 public class A402510 extends InverseSequence {

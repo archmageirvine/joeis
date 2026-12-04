@@ -4,7 +4,7 @@ package irvine.oeis.a213;
 import irvine.oeis.a082.A082182;
 
 /**
- * A213216 Numbers n such that (12^n + 11^n)/23 is prime.
+ * A213216 Numbers k such that (12^k + 11^k)/23 is prime.
  * @author Georg Fischer
  */
 public class A213216 extends A082182 {

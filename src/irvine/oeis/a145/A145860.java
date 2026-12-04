@@ -3,7 +3,7 @@ package irvine.oeis.a145;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A145860 Number of n X n binary arrays symmetric about main diagonal with all ones connected only in two by two
+ * A145860 Number of n X n binary arrays symmetric about main diagonal with all ones connected only in two by two blocks.
  * blocks.
  * @author Gregory Morse
  */

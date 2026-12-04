@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A113983 Triangle whose interior entries sum a shifted entry and an entry of the matrix square two rows above.
+ * A113983 Triangle, read by rows, such that T(n,k) = T(n-1,k-1) + [T^2](n-2,k-1) with T(n,0) = T(n,n) = 1 for n&gt;=0, k&gt;=0.
  * @author Gregory Morse
  */
 public class A113983 extends CompletedRowTriangle {

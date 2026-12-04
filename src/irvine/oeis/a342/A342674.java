@@ -5,7 +5,7 @@ import irvine.oeis.triangle.PrimeShiftArray;
 import irvine.oeis.triangle.PrimeShiftStatistics;
 
 /**
- * A342674 Square array A(n,k) = A341530(A246278(n,k)), read by falling antidiagonals; A341530 as applied onto prime
+ * A342674 Square array A(n,k) = A341530(A246278(n,k)), read by falling antidiagonals; A341530 as applied onto prime shift array A246278.
  * shift array A246278.
  * @author Gregory Morse
  */

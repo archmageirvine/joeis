@@ -4,7 +4,7 @@ import irvine.oeis.UniformMultisetWordSequence;
 import irvine.oeis.UniformMultisetWordSequence.Layout;
 
 /**
- * A190918 Number of permutations of n copies of 1..4 introduced in order 1..4 with no element equal to another
+ * A190918 Number of permutations of n copies of 1..4 introduced in order 1..4 with no element equal to another within a distance of 1.
  * within a distance of 1.
  * @author Gregory Morse
  */

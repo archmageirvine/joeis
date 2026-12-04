@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402541 allocated for Felix Huber.
+ * A402541 Prime-sum-complete numbers: integers k &gt; 1 such that every prime &lt;= A001414(k) is the sum of a submultiset of the prime factors of k.
  * @author Sean A. Irvine
  */
 public class A402541 extends Sequence1 {

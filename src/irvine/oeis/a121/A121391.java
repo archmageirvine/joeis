@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A121391 Triangle whose column k agrees with the downward shift of column k of its (k+1)-st power.
+ * A121391 Triangle T, read by rows, where column k equals column k of T^(k+1) shift down 1 row, with T(n,n)=T(n+1,n)=1 for n&gt;=0.
  * @author Gregory Morse
  */
 public class A121391 extends CompletedRowTriangle {

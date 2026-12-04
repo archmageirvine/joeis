@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A365114 G.f. satisfies A(x) = 1 + x / (1 - x*A(x))^4.
+ * A365114 G.f. A(x) satisfies A(x) = 1 + x / (1 - x*A(x))^4.
  * @author Georg Fischer
  */
 public class A365114 extends LambdaSequence {

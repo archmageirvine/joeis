@@ -4,7 +4,7 @@ import irvine.oeis.a072.A072867;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402927 allocated for Karan Sharma.
+ * A402927 a(n) = p(121*n + 116), where p(k) is the number of partitions of k.
  * @author Gregory Morse
  */
 public class A402927 extends SimpleTransformSequence {

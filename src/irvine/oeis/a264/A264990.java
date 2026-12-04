@@ -5,7 +5,7 @@ import irvine.oeis.transform.FactorialBaseDigits;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A264990 a(n) = number of occurrences of a most frequent nonzero digit in factorial base representation (A007623)
+ * A264990 a(n) = number of occurrences of a most frequent nonzero digit in factorial base representation (A007623) of n.
  * of n.
  * @author Gregory Morse
  */

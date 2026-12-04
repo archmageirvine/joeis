@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A087618 a(n) is the number of pair of consecutive numbers (k,k+1) with k&lt;=10^n such that k and k+1 are both squarefree.
+ * A087618 a(n) is the number of pairs of consecutive numbers (k,k+1) with k&lt;=10^n such that k and k+1 are both squarefree.
  * @author Sean A. Irvine
  */
 public class A087618 extends Sequence1 {

@@ -3,7 +3,7 @@ package irvine.oeis.a379;
 import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
- * A379008 Square array A(n, k) = A294898(A246278(n, k)), read by falling antidiagonals; Difference
+ * A379008 Square array A(n, k) = A294898(A246278(n, k)), read by falling antidiagonals; Difference A005187(n)-A000203(n) applied to the prime shift array.
  * A005187(n)-A000203(n) applied to the prime shift array.
  * @author Gregory Morse
  */

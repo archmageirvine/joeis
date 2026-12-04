@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402464 allocated for Tyler Satchel Orden.
+ * A402464 Triangle read by rows: T(n,k) is the number of acyclic digraphs (or DAGs) on n labeled nodes in which every node has in-degree at most 3 and the longest directed path has k arcs, n &gt;= 1, 0 &lt;= k &lt;= n-1.
  * @author Sean A. Irvine
  */
 public class A402464 extends Sequence0 {

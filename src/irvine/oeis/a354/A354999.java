@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A354999 a(n) = n divided by the smallest divisor d of n for which A344005(d) = A344005(n), where A344005(n) is
+ * A354999 a(n) = n divided by the smallest divisor d of n for which A344005(d) = A344005(n), where A344005(n) is the smallest positive integer m such that n divides m*(m+1).
  * the smallest positive integer m such that n divides m*(m+1).
  * @author Gregory Morse
  */

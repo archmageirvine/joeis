@@ -4,7 +4,7 @@ import irvine.oeis.a342.A342910;
 import irvine.oeis.base.BinaryWordPositionSequence;
 
 /**
- * A344157 Numbers k such that the k-th word in A342910 has first digit != last digit.
+ * A344157 Numbers k such that the k-th word in A342910 has first digit != digit.
  * @author Gregory Morse
  */
 public class A344157 extends BinaryWordPositionSequence {

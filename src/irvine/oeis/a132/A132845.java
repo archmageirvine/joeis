@@ -5,7 +5,7 @@ import irvine.oeis.triangle.CompletedRowTriangle;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A132845 Row n is row n of the nth power of the row-compressed triangle A132844.
+ * A132845 Triangle, read by rows, where row n equals row n of matrix power A132844^n for n&gt;=0, where triangle A132844 is defined by: A132844(n,k) = T( [(n+k)/2], k) for n&gt;=k&gt;=0.
  * @author Gregory Morse
  */
 public class A132845 extends CompletedRowTriangle {

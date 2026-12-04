@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A347388 First 3-smooth number reached by iterating Dedekind psi.
+ * A347388 The first 3-smooth number eventually reached when iterating Dedekind psi function from n, with a(n) = n if n is already a 3-smooth number.
  * @author Gregory Morse
  */
 public class A347388 extends LambdaSequence {

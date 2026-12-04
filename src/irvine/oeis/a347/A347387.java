@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A347387 The exponent of the first power of 2 reached when starting iterating A347385 from n, where A347385 is
+ * A347387 The exponent of the first power of 2 reached when starting iterating A347385 from n, where A347385 is Dedekind psi function applied to the odd part of n.
  * Dedekind psi function applied to the odd part of n.
  * @author Gregory Morse
  */

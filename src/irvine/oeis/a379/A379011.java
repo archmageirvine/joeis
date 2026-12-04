@@ -3,7 +3,7 @@ package irvine.oeis.a379;
 import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
- * A379011 Square array A(n, k) = 2*phi(A246278(n, k)) - A246278(n, k), read by falling antidiagonals; A083254,
+ * A379011 Square array A(n, k) = 2*phi(A246278(n, k)) - A246278(n, k), read by falling antidiagonals; A083254, (2*phi(n)-n), applied to the prime shift array.
  * (2*phi(n)-n), applied to the prime shift array.
  * @author Gregory Morse
  */

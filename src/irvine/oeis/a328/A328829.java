@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A328829 Index of the least significant digit greater than 1 in the primorial base expansion of A276086(n), or 0.
+ * A328829 Index of the least significant digit &gt; 1 in the primorial base expansion of A276086(n), 0 if no such digit exists.
  * @author Gregory Morse
  */
 public class A328829 extends LambdaSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a113;
 import irvine.oeis.triangle.MatrixPowerColumnDiagonal;
 
 /**
- * A113083 Offset diagonal of square table A113081, a(n) = T(n-1,n).
+ * A113083 Diagonal of square table A113081; also, a(n) equals the n-th term in column 0 of the matrix (n+1)-th power of triangle A113084.
  * @author Gregory Morse
  */
 public class A113083 extends MatrixPowerColumnDiagonal {

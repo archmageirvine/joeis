@@ -3,7 +3,7 @@ package irvine.oeis.a156;
 import irvine.oeis.SymmetricSquareMatrixMarginSequence;
 
 /**
- * A156526 Number of n X n arrays of squares of integers, symmetric about both diagonal and antidiagonal, with all
+ * A156526 Number of n X n arrays of squares of integers, symmetric about both diagonal and antidiagonal, with all rows summing to 81.
  * rows summing to 81.
  * @author Gregory Morse
  */

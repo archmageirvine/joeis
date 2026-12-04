@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402732 allocated for Iurii Kirpichev.
+ * A402732 Least common multiple of the positive exponents occurring in the n-th cyclotomic polynomial.
  * @author Sean A. Irvine
  */
 public class A402732 extends Sequence1 {

@@ -10,7 +10,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A351099 Composite numbers whose arithmetic derivative's largest primorial digit is at most their largest prime exponent.
+ * A351099 Composite numbers k such that the maximum digit value in primorial base expansion of the arithmetic derivative of k is not larger than the maximum exponent in the prime factorization of k.
  * @author Gregory Morse
  */
 public class A351099 extends FilterSequence {

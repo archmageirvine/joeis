@@ -3,7 +3,7 @@ package irvine.oeis.a145;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A145965 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a one
+ * A145965 Number of n X n binary arrays symmetric under horizontal reflection with all ones connected only in a one by five or five by one block.
  * by five or five by one block.
  * @author Gregory Morse
  */

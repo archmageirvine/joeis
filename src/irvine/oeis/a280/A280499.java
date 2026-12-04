@@ -5,7 +5,7 @@ import irvine.oeis.BinaryPolynomialTransforms;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A280499 Triangular table for division in ring GF(2)[X]: T(n,k) = n/k, or 0 if k is not a divisor of n, where the
+ * A280499 Triangular table for division in ring GF(2)[X]: T(n,k) = n/k, or 0 if k is not a divisor of n, where the binary expansion of each number defines the corresponding (0,1)-polynomial.
  * binary expansion of each number defines the corresponding (0,1)-polynomial.
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A402420 allocated for Zhining Yang.
+ * A402420 Integers w such that the Diophantine equation x^2 + y^3 + z^4 = w^5 with x,y,z,w pairwise distinct has no positive integer solutions.
  * @author Sean A. Irvine
  */
 public class A402420 extends FilterNumberSequence {

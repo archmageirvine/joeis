@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402689 allocated for Robert Israel.
+ * A402689 Numbers that are the area - inradius of a primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A402689 extends Sequence1 {

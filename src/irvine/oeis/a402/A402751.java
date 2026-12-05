@@ -10,7 +10,7 @@ public class A402751 extends ContinuedFractionSequence {
 
   /** Construct the sequence. */
   public A402751() {
-    super(0, new A402752());
+    super(0, new A402752(), 1000);
   }
 }
 

@@ -2,6 +2,8 @@ package irvine.oeis.a163;
 
 import irvine.math.z.Z;
 import irvine.oeis.DirectSequence;
+import irvine.oeis.Sequence;
+import irvine.oeis.a002.A002262;
 import irvine.oeis.a025.A025581;
 import irvine.oeis.a037.A037314;
 
@@ -12,9 +14,10 @@ import irvine.oeis.a037.A037314;
 public class A163328 extends A025581 {
 
   private final DirectSequence mA = new A037314();
+  private final Sequence mB = new A002262();
 
   @Override
   public Z next() {
-    return mA.a(super.next());
+    return mA.a(super.next()).add(mA.a(mB.next()).multiply(3));
   }
 }

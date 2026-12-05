@@ -5,15 +5,15 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A402409 First occurrence of difference n between two consecutive terms of A001481. a(n) gives the upper term. The lower term is A402408.
+ * A402459 a(n) is the least square without digit n-1 in base n that stays square when every digit increases by 1 in base n.
  * @author Sean A. Irvine
  */
-public class A402409 extends AbstractSequence {
+public class A402459 extends AbstractSequence {
 
   private long mN = 3;
 
   /** Construct the sequence. */
-  public A402409() {
+  public A402459() {
     super(4);
   }
 

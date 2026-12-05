@@ -11,7 +11,7 @@ public class A400794 extends FilterPositionSequence {
 
   /** Construct the sequence. */
   public A400794() {
-    super(1, 0, new A400792(), Predicates.PRIMORIAL::is);
+    super(1, 1, new A400792(), Predicates.PRIMORIAL::is);
   }
 }
 

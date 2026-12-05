@@ -4,7 +4,7 @@ package irvine.oeis.a109;
 import irvine.oeis.a103.A103205;
 
 /**
- * A109681 &quot;Sloping ternary numbers&quot;: write numbers in ternary under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A109681 "Sloping ternary numbers": write numbers in ternary under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A109681 extends A103205 {

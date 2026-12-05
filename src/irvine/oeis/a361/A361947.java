@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.util.string.StringUtils;
 
 /**
- * A361947 If the rightmost nonzero digit in the base-4 expansion of n is the digit 1, then replace 2&apos;s by 3&apos;s and vice versa; if it is the digit 2, then replace 1&apos;s by 3&apos;s and vice versa; if it is the digit 3, then replace 1&apos;s by 2&apos;s and vice versa; a(0) = 0.
+ * A361947 If the rightmost nonzero digit in the base-4 expansion of n is the digit 1, then replace 2's by 3's and vice versa; if it is the digit 2, then replace 1's by 3's and vice versa; if it is the digit 3, then replace 1's by 2's and vice versa; a(0) = 0.
  * @author Georg Fischer
  */
 public class A361947 extends LambdaSequence {

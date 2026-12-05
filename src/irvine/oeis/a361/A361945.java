@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.util.string.StringUtils;
 
 /**
- * A361945 If the ternary expansion of n starts with the digit 1, then replace 2&apos;s by 0&apos;s and vice versa; if the ternary expansion of n starts with the digit 2, then replace 1&apos;s by 0&apos;s and vice versa; a(0) = 0.
+ * A361945 If the ternary expansion of n starts with the digit 1, then replace 2's by 0's and vice versa; if the ternary expansion of n starts with the digit 2, then replace 1's by 0's and vice versa; a(0) = 0.
  * @author Georg Fischer
  */
 public class A361945 extends LambdaSequence {

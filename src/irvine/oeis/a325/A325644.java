@@ -4,7 +4,7 @@ package irvine.oeis.a325;
 import irvine.oeis.a103.A103205;
 
 /**
- * A325644 &quot;Sloping quaternary numbers&quot;: write numbers in quaternary under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A325644 "Sloping quaternary numbers": write numbers in quaternary under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A325644 extends A103205 {

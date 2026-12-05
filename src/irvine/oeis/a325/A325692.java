@@ -4,7 +4,7 @@ package irvine.oeis.a325;
 import irvine.oeis.a103.A103205;
 
 /**
- * A325692 &quot;Sloping senary numbers&quot;: write numbers in senary (that is, base 6) under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A325692 "Sloping senary numbers": write numbers in senary (that is, base 6) under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A325692 extends A103205 {

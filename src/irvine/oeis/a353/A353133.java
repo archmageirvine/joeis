@@ -5,7 +5,7 @@ import irvine.oeis.PolynomialFieldSequence;
 import irvine.oeis.a001.A001006;
 
 /**
- * A353133 Coefficients of expansion of f(x) = (1+x*m(x))^5*(x^2*(x*m(x))&apos;+1) where m(x) is the generating function for A001006.
+ * A353133 Coefficients of expansion of f(x) = (1+x*m(x))^5*(x^2*(x*m(x))'+1) where m(x) is the generating function for A001006.
  * new A001006()
  * @author Georg Fischer
  */

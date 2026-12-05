@@ -4,7 +4,7 @@ package irvine.oeis.a325;
 import irvine.oeis.a103.A103205;
 
 /**
- * A325805 &quot;Sloping octal numbers&quot;: write numbers in octal under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A325805 "Sloping octal numbers": write numbers in octal under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A325805 extends A103205 {

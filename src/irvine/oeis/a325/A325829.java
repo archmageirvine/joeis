@@ -4,7 +4,7 @@ package irvine.oeis.a325;
 import irvine.oeis.a103.A103205;
 
 /**
- * A325829 &quot;Sloping nonary numbers&quot;: write numbers in nonary under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A325829 "Sloping nonary numbers": write numbers in nonary under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A325829 extends A103205 {

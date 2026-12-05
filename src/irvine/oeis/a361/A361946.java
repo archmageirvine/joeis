@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.util.string.StringUtils;
 
 /**
- * A361946 If the base-4 expansion of n starts with the digit 1, then replace 2&apos;s by 3&apos;s and vice versa; if it starts with the digit 2, then replace 1&apos;s by 3&apos;s and vice versa; if it starts with the digit 3, then replace 1&apos;s by 2&apos;s and vice versa; a(0) = 0.
+ * A361946 If the base-4 expansion of n starts with the digit 1, then replace 2's by 3's and vice versa; if it starts with the digit 2, then replace 1's by 3's and vice versa; if it starts with the digit 3, then replace 1's by 2's and vice versa; a(0) = 0.
  * @author Georg Fischer
  */
 public class A361946 extends LambdaSequence {

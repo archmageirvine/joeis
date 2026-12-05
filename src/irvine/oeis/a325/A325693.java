@@ -4,7 +4,7 @@ package irvine.oeis.a325;
 import irvine.oeis.a103.A103205;
 
 /**
- * A325693 &quot;Sloping septenary numbers&quot;: write numbers in septenary under each other (right-justified), read diagonals in upward direction, convert to decimal.
+ * A325693 "Sloping septenary numbers": write numbers in septenary under each other (right-justified), read diagonals in upward direction, convert to decimal.
  * @author Georg Fischer
  */
 public class A325693 extends A103205 {

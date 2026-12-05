@@ -12,7 +12,7 @@ public class A098132 extends GfSequence {
 
   /** Construct the sequence. */
   public A098132() {
-    super(1, Series.createSum("x^(k*(k+1)) / (1-x)^k.", 0, Functions.SQRT::l));
+    super(1, Series.createSum("x^(k*(k+1)) / (1-x)^k", 0, Functions.SQRT::l));
   }
 }
 

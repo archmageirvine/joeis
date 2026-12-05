@@ -109,6 +109,20 @@ public class SeriesParser {
       }
     }
 
+    // Collapses (a - b), where a and b are numbers into single number tokens
+    for (int k = 0; k < tokens.size() - 4; ++k) {
+      if (tokens.get(k).mType == TokenType.LPAREN
+        && tokens.get(k + 4).mType == TokenType.RPAREN
+        && tokens.get(k + 1).mType == TokenType.NUMBER
+        && tokens.get(k + 3).mType == TokenType.NUMBER
+        && tokens.get(k + 2).mType == TokenType.OP && "-".equals(tokens.get(k + 2).mValue)
+      ) {
+        final String v = new Q(tokens.get(k + 1).mValue).subtract(new Q(tokens.get(k + 3).mValue)).toString();
+        tokens.set(k, new Token(TokenType.NUMBER, v));
+        tokens.subList(k + 1, k + 5).clear();
+      }
+    }
+
     // Collapses (a/b), where a and b are numbers into single number tokens
     for (int k = 0; k < tokens.size() - 4; ++k) {
       if (tokens.get(k).mType == TokenType.LPAREN

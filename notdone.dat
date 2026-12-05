@@ -2676,3 +2676,4 @@ A087499 Decimal expansion of the Khinchin harmonic mean K_{-9}.
 A087500 Decimal expansion of the Khinchin harmonic mean K_{-10}.
 A087614 Number of unlabeled acyclic preferences/voting outcomes, indifference and undecidedness/incompleteness permitted (Social Choice Theory)
 A087616 Number of unlabeled cyclic preferences/voting outcomes, indifference and undecidedness/incompleteness permitted (Social Choice Theory).
+A087643 Nonsquare positive integers n such that the fundamental unit of quadratic field Q(sqrt(n)) has norm 1.

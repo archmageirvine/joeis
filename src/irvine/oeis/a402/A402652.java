@@ -1,6 +1,8 @@
 package irvine.oeis.a402;
 
-import irvine.factor.prime.Fast;
+import java.util.HashSet;
+import java.util.Set;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -10,20 +12,42 @@ import irvine.oeis.Sequence1;
  */
 public class A402652 extends Sequence1 {
 
-  private final Fast mPrime = new Fast();
-  private long mP = 1;
+  private int mN = 0;
+
+  /**
+   * Recursively enumerate nondecreasing multiplicative partitions.
+   * @param n remaining product
+   * @param min minimum allowed next factor
+   * @param sum sum of (factor - 1) so far
+   * @param sums sums already encountered
+   * @return true if a duplicate sum is found
+   */
+  private boolean search(final int n, final int min, final int sum, final Set<Integer> sums) {
+    if (n == 1) {
+      return !sums.add(sum);
+    }
+    // Choose a non-final factor.
+    for (int d = min; (long) d * d <= n; ++d) {
+      if (n % d == 0) {
+        if (search(n / d, d, sum + d - 1, sums)) {
+          return true;
+        }
+      }
+    }
+    // The remaining factor must be the final factor.
+    return n >= min && !sums.add(sum + n - 1);
+  }
+
+  private boolean is(final int n) {
+    return search(n, 2, 0, new HashSet<>());
+  }
 
   @Override
   public Z next() {
     while (true) {
-      mP = mPrime.nextPrime(mP);
-      long prod = 1;
-      for (long q = 2; q < mP; q = mPrime.nextPrime(q)) {
-        prod *= q - 1;
-        prod %= mP;
-      }
-      if (prod == 1) {
-        return Z.valueOf(mP);
+      ++mN;
+      if (is(mN)) {
+        return Z.valueOf(mN);
       }
     }
   }

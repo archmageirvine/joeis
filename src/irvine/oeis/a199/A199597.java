@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A199597 Decimal expansion of x &gt; 0 satisfying x^2 + x*cos(x) = sin(x).
+ * A199597 Decimal expansion of x &gt; 0 satisfying x^2 + x*cos(x) = 2*sin(x).
  * Equation; x^2+x*cos(x)-2*sin(x)
  * @author Georg Fischer
  */

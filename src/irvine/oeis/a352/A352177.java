@@ -4,7 +4,7 @@ package irvine.oeis.a352;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A352177 a(n) is the number of symmetric Toeplitz anti-Hadamard matrices of order n whose sum of the inverse squares of their singular values is maximal.
+ * A352177 a(n) is the number of symmetric Toeplitz anti-Hadamard matrices of order n whose sum of the inverse squares of their singular values is maximum.
  * @author Georg Fischer
  */
 public class A352177 extends GeneratingFunctionSequence {

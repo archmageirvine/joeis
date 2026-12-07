@@ -4,7 +4,7 @@ package irvine.oeis.a225;
 import irvine.oeis.a082.A082182;
 
 /**
- * A225397 Numbers n such that (16^n + 5^n)/21 is prime.
+ * A225397 Numbers k such that (16^k + 5^k)/21 is prime.
  * @author Georg Fischer
  */
 public class A225397 extends A082182 {

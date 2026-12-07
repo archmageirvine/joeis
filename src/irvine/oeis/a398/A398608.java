@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A398608 allocated for Robert Robbins.
+ * A398608 The number of symmetric pairs of primes, p and q, about n&gt;=4 with floor(n/2) &lt;= p &lt; n &lt; q &lt;= ceiling(3n/2) and p+q=2n.
  * @author Sean A. Irvine
  */
 public class A398608 extends AbstractSequence {

@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A197413 Decimal expansion of least x &gt; 0 having sin(Pi*x/6) = sin(x)^2.
+ * A197413 Decimal expansion of second-smallest x &gt; 0 having sin(Pi*x/6) = sin(x)^2.
  * Equation; sin(Pi/6*x)-(sin(x))^2
  * @author Georg Fischer
  */

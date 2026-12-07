@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A199783 Decimal expansion of x&gt;0 satisfying 3*x^2-4*x*cos(x)=-4*sin(x).
+ * A199783 Decimal expansion of x&gt;0 satisfying 3*x^2-4*x*cos(x) = 4*sin(x).
  * Equation; 3*x^2-4*x*cos(x)-4*sin(x)
  * @author Georg Fischer
  */

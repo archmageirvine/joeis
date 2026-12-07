@@ -4,7 +4,7 @@ import irvine.oeis.InverseSequence;
 import irvine.oeis.a384.A384128;
 
 /**
- * A402777 allocated for Pietro Tiaraju Giavarina dos Santos.
+ * A402777 a(n) is the smallest k such that A384128(k) = n.
  * @author Sean A. Irvine
  */
 public class A402777 extends InverseSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a007.A007521;
 
 /**
- * A400917 allocated for Joseph Farland.
+ * A400917 a(n) = f(p) = Sum_{r} (-1)^floor(r^2/p), where p = A007521(n) and r runs over the quartic residues mod p in the range 1..p-1.
  * @author Sean A. Irvine
  */
 public class A400917 extends A007521 {

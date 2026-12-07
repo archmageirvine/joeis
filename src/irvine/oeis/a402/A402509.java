@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402509 allocated for Jaspal Gupta.
+ * A402509 Number of partitions of 2*n + 1 into three odd primes p, q, r with q &lt;= r such that q + r + 1 is also prime.
  * @author Sean A. Irvine
  */
 public class A402509 extends Sequence1 {

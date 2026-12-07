@@ -4,7 +4,7 @@ package irvine.oeis.a272;
 import irvine.oeis.a269.A269227;
 
 /**
- * A272781 Numbers n such that 6^n-5^(n+1) is prime.
+ * A272781 Numbers k such that 6^k - 5^(k+1) is prime.
  * @author Georg Fischer
  */
 public class A272781 extends A269227 {

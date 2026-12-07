@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A071380 Numbers n such that (26^n+1)/27 is a prime.
+ * A071380 Numbers k such that (26^k+1)/27 is a prime.
  * @author Georg Fischer
  */
 public class A071380 extends PrimePositionSubsequence {

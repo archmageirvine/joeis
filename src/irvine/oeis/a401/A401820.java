@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a007.A007521;
 
 /**
- * A401820 allocated for Joseph Farland.
+ * A401820 a(n) = e(p) = Sum_{r} (-1)^floor(r^2/p), where p = A007521(n) and r runs over the numbers in the range 1..p-1 that are congruent mod p to twice a quartic residue.
  * @author Sean A. Irvine
  */
 public class A401820 extends A007521 {

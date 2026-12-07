@@ -4,7 +4,7 @@ package irvine.oeis.a225;
 import irvine.oeis.a082.A082182;
 
 /**
- * A225955 Numbers n such that (15^n - 2^n)/13 is prime.
+ * A225955 Numbers k such that (15^k - 2^k)/13 is prime.
  * @author Georg Fischer
  */
 public class A225955 extends A082182 {

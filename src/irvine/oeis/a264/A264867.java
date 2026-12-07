@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A264867 Numbers n such that n!3 + 3^8 is prime, where n!3 = n!!! is a triple factorial number (A007661).
+ * A264867 Numbers k such that k!3 + 3^8 is prime, where k!3 = k!!! is a triple factorial number (A007661).
  * @author Georg Fischer
  */
 public class A264867 extends PrimePositionSubsequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400078 allocated for Tu\u011fba Co\u015fkun.
+ * A400078 a(n) = b(n,n) where b(n,1) = 1 and b(n,k+1) = b(n,k) + (b(n,k) mod n).
  * @author Sean A. Irvine
  */
 public class A400078 extends Sequence1 {

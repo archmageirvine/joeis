@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402653 allocated for Gnouma Jerome Kadouno.
+ * A402653 Numbers that have two different factorizations into the same number of factors &gt; 1 with the same sum.
  * @author Sean A. Irvine
  */
 public class A402653 extends Sequence1 {

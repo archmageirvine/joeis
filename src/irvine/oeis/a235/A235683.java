@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A235683 Numbers n such that (46^n + 1)/47 is prime.
+ * A235683 Numbers k such that (46^k + 1)/47 is prime.
  * @author Georg Fischer
  */
 public class A235683 extends PrimePositionSubsequence {

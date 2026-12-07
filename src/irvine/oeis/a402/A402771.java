@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a032.A032531;
 
 /**
- * A402771 allocated for Yifeng Zou.
+ * A402771 Rightmost entry in the n-th row of A032531, read as a triangle.
  * @author Sean A. Irvine
  */
 public class A402771 extends A032531 {

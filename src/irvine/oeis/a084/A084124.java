@@ -5,7 +5,7 @@ package irvine.oeis.a084;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A084124 Numbers n such that 11*3^n + 2 is prime.
+ * A084124 Numbers k such that 11*3^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A084124 extends PowerFactorPrimeSequence {

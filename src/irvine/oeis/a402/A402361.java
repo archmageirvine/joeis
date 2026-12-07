@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402361 allocated for Felix Huber.
+ * A402361 a(n) is the least number of prime factors, counted with multiplicity, of a positive integer having exactly n unordered factorizations into squarefree integers greater than 1.
   * @author Sean A. Irvine
  */
 public class A402361 extends Sequence1 {

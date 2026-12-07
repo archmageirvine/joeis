@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicIntArray;
 
 /**
- * A402740 allocated for Alexy Decroocq.
+ * A402740 Minimum value of (number of 1's) - (number of multiplication signs) over all expressions for n built from 1's using + and *.
  * @author Sean A. Irvine
  */
 public class A402740 extends Sequence1 {

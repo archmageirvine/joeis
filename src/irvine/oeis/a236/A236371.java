@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A236371 Numbers n such that 7^n - 12 is prime.
+ * A236371 Numbers k such that 7^k - 12 is prime.
  * @author Georg Fischer
  */
 public class A236371 extends PrimePositionSubsequence {

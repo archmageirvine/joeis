@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402702 allocated for Miles Englezou.
+ * A402702 Numbers k such that there is a unit group (Z[w]/I)* of order k in every quadratic integer ring Z[w], where I is a nonzero ideal which is not necessarily principal.
  * @author Sean A. Irvine
  */
 public class A402702 extends Sequence1 {

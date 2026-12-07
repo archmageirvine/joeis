@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A239637 Numbers n such that (41^n - 1)/40 is prime.
+ * A239637 Numbers k such that (41^k - 1)/40 is prime.
  * @author Georg Fischer
  */
 public class A239637 extends PrimePositionSubsequence {

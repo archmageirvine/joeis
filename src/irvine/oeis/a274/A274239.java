@@ -4,7 +4,7 @@ package irvine.oeis.a274;
 import irvine.oeis.a269.A269227;
 
 /**
- * A274239 Numbers n such that 9^n + 8^(n+1) is prime.
+ * A274239 Numbers k such that 9^k + 8^(k+1) is prime.
  * @author Georg Fischer
  */
 public class A274239 extends A269227 {

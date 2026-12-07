@@ -4,7 +4,7 @@ package irvine.oeis.a225;
 import irvine.oeis.a082.A082182;
 
 /**
- * A225191 Numbers n such that (15^n + 2^n)/17 is prime.
+ * A225191 Numbers k such that (15^k + 2^k)/17 is prime.
  * @author Georg Fischer
  */
 public class A225191 extends A082182 {

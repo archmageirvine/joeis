@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A272076 Numbers n such that abs(7*n^2 - 371*n + 4871) is prime.
+ * A272076 Numbers k such that abs(7*k^2 - 371*k + 4871) is prime.
  * @author Georg Fischer
  */
 public class A272076 extends FilterNumberSequence {

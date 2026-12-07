@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002144;
 
 /**
- * A402765 allocated for Edward Schmidt.
+ * A402765 Square roots of the central entries in a six-square 3 X 3 magic-square construction from Pythagorean primes using the sum of the fourth powers of the legs minus the square of their product.
  * @author Sean A. Irvine
  */
 public class A402765 extends A002144 {

@@ -5,7 +5,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A100318 Numbers n such that at least one of n-1 and n+1 is composite.
+ * A100318 Numbers k such that at least one of k-1 and k+1 is composite.
  * @author Georg Fischer
  */
 public class A100318 extends FilterNumberSequence {

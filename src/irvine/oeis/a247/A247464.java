@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A247464 Numbers n such that n!!! - 3^4 is prime.
+ * A247464 Numbers k such that k!!! - 3^4 is prime.
  * @author Georg Fischer
  */
 public class A247464 extends PrimePositionSubsequence {

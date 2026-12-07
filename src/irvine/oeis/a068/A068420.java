@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A068420 Numbers n such that sigma(n) = 4*(n-phi(n)).
+ * A068420 Numbers k such that sigma(k) = 4*(k-phi(k)).
  * @author Sean A. Irvine
  */
 public class A068420 extends Sequence1 {

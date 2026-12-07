@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A071382 Numbers n such that (30^n+1)/31 is a prime.
+ * A071382 Numbers k such that (30^k+1)/31 is a prime.
  * @author Georg Fischer
  */
 public class A071382 extends PrimePositionSubsequence {

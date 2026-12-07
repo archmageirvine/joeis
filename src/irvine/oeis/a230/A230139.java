@@ -4,7 +4,7 @@ package irvine.oeis.a230;
 import irvine.oeis.a082.A082182;
 
 /**
- * A230139 Numbers n such that (17^n - 4^n)/13 is prime.
+ * A230139 Numbers k such that (17^k - 4^k)/13 is prime.
  * @author Georg Fischer
  */
 public class A230139 extends A082182 {

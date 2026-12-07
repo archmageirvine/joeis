@@ -5,7 +5,7 @@ package irvine.oeis.a268;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A268356 Numbers n such that 8*9^n - 1 is prime.
+ * A268356 Numbers k such that 8*9^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A268356 extends PowerFactorPrimeSequence {

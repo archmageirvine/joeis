@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A245442 Numbers n such that (50^n - 1)/49 is prime.
+ * A245442 Numbers k such that (50^k - 1)/49 is prime.
  * @author Georg Fischer
  */
 public class A245442 extends PrimePositionSubsequence {

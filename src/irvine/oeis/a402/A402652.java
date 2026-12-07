@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402652 allocated for Gnouma Jerome Kadouno.
+ * A402652 Numbers m having two different unordered factorizations m = a_1*...*a_k = b_1*...*b_k into positive integers with a_1+...+a_k = b_1+...+b_k, for some k.
  * @author Sean A. Irvine
  */
 public class A402652 extends Sequence1 {

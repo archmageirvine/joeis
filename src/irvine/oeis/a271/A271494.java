@@ -3,7 +3,7 @@ package irvine.oeis.a271;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A271494 Expansion of (1+16*x)/((1+4*x)*(1-8*x)).
+ * A271494 Expansion of g.f. (1+16*x)/((1+4*x)*(1-8*x)).
  * @author Sean A. Irvine
  */
 public class A271494 extends LinearRecurrence {

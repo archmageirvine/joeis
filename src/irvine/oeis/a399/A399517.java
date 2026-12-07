@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000720;
 
 /**
- * A399517 allocated for S. I. Dimitrov.
+ * A399517 Numbers k such that sigma(k) = phi(k) + pi(k) + tau(k)^7.
  * @author Sean A. Irvine
  */
 public class A399517 extends Sequence1 {

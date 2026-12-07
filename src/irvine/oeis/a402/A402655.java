@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402655 allocated for Gnouma Jerome Kadouno.
+ * A402655 Numbers that have two distinct unordered factorizations into factors &gt; 1 with the same number of factors, the same sum and the same sum of squares.
  * @author Sean A. Irvine
  */
 public class A402655 extends Sequence1 {

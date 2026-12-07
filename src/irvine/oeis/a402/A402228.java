@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402228 allocated for Charles L. Hohn.
+ * A402228 Smallest k &gt;= 1 for which the mean gap between prime(n) and its k prime successors is minimal.
  * @author Sean A. Irvine
  */
 public class A402228 extends Sequence1 {

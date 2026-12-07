@@ -4,7 +4,7 @@ package irvine.oeis.a231;
 import irvine.oeis.a082.A082182;
 
 /**
- * A231329 Numbers n such that (19^n + 4^n)/23 is prime.
+ * A231329 Numbers k such that (19^k + 4^k)/23 is prime.
  * @author Georg Fischer
  */
 public class A231329 extends A082182 {

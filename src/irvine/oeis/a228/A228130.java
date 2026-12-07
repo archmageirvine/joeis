@@ -4,7 +4,7 @@ package irvine.oeis.a228;
 import irvine.oeis.a082.A082182;
 
 /**
- * A228130 Numbers n such that (18^n + 5^n)/23 is prime.
+ * A228130 Numbers k such that (18^k + 5^k)/23 is prime.
  * @author Georg Fischer
  */
 public class A228130 extends A082182 {

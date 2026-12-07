@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402360 allocated for Felix Huber.
+ * A402360 a(n) is the least positive integer having exactly n unordered factorizations into squarefree integers greater than 1.
  * @author Sean A. Irvine
  */
 public class A402360 extends Sequence1 {

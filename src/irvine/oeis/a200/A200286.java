@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A200286 Decimal expansion of least x satisfying 4*x^2 - cos(x) = sin(x).
+ * A200286 Decimal expansion of greatest x satisfying 4*x^2 - cos(x) = sin(x).
  * Equation; 4*x^2-cos(x)-sin(x)
  * @author Georg Fischer
  */

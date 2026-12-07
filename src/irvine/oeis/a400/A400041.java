@@ -10,7 +10,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.string.StringUtils;
 
 /**
- * A400041 allocated for Alp Albayrak.
+ * A400041 Maximum number of edges in a simple graph on n vertices in which every cycle has more vertices than chords.
  * @author Sean A. Irvine
  */
 public class A400041 extends Sequence0 {

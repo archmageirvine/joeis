@@ -5,7 +5,7 @@ import irvine.oeis.a261.A261128;
 import irvine.oeis.prime.PrimePositionSubsequence;
 
 /**
- * A258357 Numbers n such that cyclotomic polynomial value Phi(7,n!) is prime.
+ * A258357 Numbers k such that cyclotomic polynomial value Phi(7,k!) is prime.
  * @author Georg Fischer
  */
 public class A258357 extends PrimePositionSubsequence {

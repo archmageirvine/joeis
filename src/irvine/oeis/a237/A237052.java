@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A237052 Numbers n such that (49^n + 1)/50 is prime.
+ * A237052 Numbers k such that (49^k + 1)/50 is prime.
  * @author Georg Fischer
  */
 public class A237052 extends PrimePositionSubsequence {

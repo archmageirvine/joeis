@@ -7,7 +7,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A200644 Decimal expansion of least x&gt;0 satisfying 8*x^2=tan(x).
+ * A200644 Decimal expansion of the greater of two values of x satisfying 8*x^2 = tan(x) and 0 &lt; x &lt; Pi/2.
  * Equation; 8*x^2-(tan(x))
  * @author Georg Fischer
  */

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A272813 Nonnegative numbers n such that n^2 - 79n + 1601 is prime.
+ * A272813 Nonnegative numbers k such that k^2 - 79*k + 1601 is prime.
  * @author Georg Fischer
  */
 public class A272813 extends FilterNumberSequence {

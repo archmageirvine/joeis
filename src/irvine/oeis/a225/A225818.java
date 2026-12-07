@@ -4,7 +4,7 @@ package irvine.oeis.a225;
 import irvine.oeis.a082.A082182;
 
 /**
- * A225818 Numbers n such that (19^n + 18^n)/37 is prime.
+ * A225818 Numbers k such that (19^k + 18^k)/37 is prime.
  * @author Georg Fischer
  */
 public class A225818 extends A082182 {

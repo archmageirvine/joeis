@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A242797 Numbers n such that (45^n - 1)/44 is prime.
+ * A242797 Numbers k such that (45^k - 1)/44 is prime.
  * @author Georg Fischer
  */
 public class A242797 extends PrimePositionSubsequence {

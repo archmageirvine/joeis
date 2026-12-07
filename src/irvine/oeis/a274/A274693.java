@@ -4,7 +4,7 @@ package irvine.oeis.a274;
 import irvine.oeis.a269.A269227;
 
 /**
- * A274693 Numbers n such that 4^n + 3^(n+1) is prime.
+ * A274693 Numbers k such that 4^k + 3^(k+1) is prime.
  * @author Georg Fischer
  */
 public class A274693 extends A269227 {

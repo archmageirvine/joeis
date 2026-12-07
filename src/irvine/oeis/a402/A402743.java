@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402743 allocated for Chang'ao Liu.
+ * A402743 Positive integers k for which x^k == x + k (mod 9) is solvable, yet no positive integer m satisfies A007953(m^k) = m + k.
  * @author Sean A. Irvine
  */
 public class A402743 extends Sequence1 {

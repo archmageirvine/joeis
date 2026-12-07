@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A247465 Numbers n such that n!3 - 3^5 is prime.
+ * A247465 Numbers k such that k!3 - 3^5 is prime.
  * @author Georg Fischer
  */
 public class A247465 extends PrimePositionSubsequence {

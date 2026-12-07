@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400021 allocated for Janaka Rodrigo.
+ * A400021 a(n) is the number of grid points in an n X n X n cube that cannot be connected by two straight lines to given pair of opposite corners without passing through another grid point.
  * @author Sean A. Irvine
  */
 public class A400021 extends Sequence1 {

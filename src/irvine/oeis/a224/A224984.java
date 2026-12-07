@@ -4,7 +4,7 @@ package irvine.oeis.a224;
 import irvine.oeis.a082.A082182;
 
 /**
- * A224984 Numbers n such that (14^n + 13^n)/27 is prime.
+ * A224984 Numbers k such that (14^k + 13^k)/27 is prime.
  * @author Georg Fischer
  */
 public class A224984 extends A082182 {

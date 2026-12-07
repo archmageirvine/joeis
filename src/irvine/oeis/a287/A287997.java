@@ -3,7 +3,7 @@ package irvine.oeis.a287;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A287997 Expansion of 1/((1-x)(1-x^3)(1-x^5) ... (1-x^13)).
+ * A287997 Expansion of 1/((1-x)*(1-x^3)*(1-x^5)*...*(1-x^13)).
  * @author Sean A. Irvine
  */
 public class A287997 extends LinearRecurrence {

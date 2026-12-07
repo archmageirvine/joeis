@@ -9,12 +9,59 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A007760 Number of bounded solid partitions of height &lt;= n in an n X n X n cube.
+ * A007760 Number of solid partitions of height n in a cube of side n.
  * @author Sean A. Irvine
  */
 public class A007760 extends Sequence0 {
 
   private int mN = -1;
+
+  // Compact immutable bit-packed plane partition (4 bits per cell)
+  private static final class PackedState {
+    private final long[] mWords;
+    private final int mHash;
+
+    PackedState(final long[] words) {
+      mWords = words;
+      mHash = Arrays.hashCode(words);
+    }
+
+    int get(final int idx) {
+      return (int) ((mWords[idx >>> 4] >>> ((idx & 15) << 2)) & 0xFL);
+    }
+
+    PackedState increment(final int idx) {
+      final long[] next = mWords.clone();
+      next[idx >>> 4] += 1L << ((idx & 15) << 2);
+      return new PackedState(next);
+    }
+
+    PackedState complement(final int n, final int numVars) {
+      final long[] comp = new long[mWords.length];
+      for (int i = 0; i < numVars; ++i) {
+        final long compVal = n - get(i);
+        final int target = numVars - 1 - i;
+        comp[target >>> 4] |= compVal << ((target & 15) << 2);
+      }
+      return new PackedState(comp);
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+      if (this == o) {
+        return true;
+      }
+      if (!(o instanceof PackedState)) {
+        return false;
+      }
+      return Arrays.equals(mWords, ((PackedState) o).mWords);
+    }
+
+    @Override
+    public int hashCode() {
+      return mHash;
+    }
+  }
 
   // Compact sparse representation of (lastMoveIdx, descents) -> count
   private static final class SparseDp {
@@ -45,18 +92,6 @@ public class A007760 extends Sequence0 {
     }
   }
 
-  // Reverse the bits of each 4-bit nibble and reverse cell order:
-  // complement(grid)[idx] = n - grid[numVars - 1 - idx]
-  private long complement(final long packed, final int numVars) {
-    long res = 0L;
-    for (int i = 0; i < numVars; ++i) {
-      final long val = (packed >>> (i << 2)) & 0xFL;
-      final long compVal = mN - val;
-      res |= compVal << ((numVars - 1 - i) << 2);
-    }
-    return res;
-  }
-
   @Override
   public Z next() {
     if (++mN == 0) {
@@ -65,45 +100,42 @@ public class A007760 extends Sequence0 {
     if (mN == 1) {
       return Z.TWO;
     }
-    if (mN > 8) {
-      throw new UnsupportedOperationException("Packed state supports n <= 8");
+    if (mN > 15) {
+      throw new UnsupportedOperationException("4-bit packing supports n <= 15");
     }
 
     final int kDim = mN * mN * mN;
     final int maxDescents = kDim - 3 * mN + 2; // Eq. (5.11)
     final int halfM = maxDescents / 2;
     final int numVars = mN * mN;
+    final int numWords = (numVars + 15) >>> 4;
     final int midWeight = kDim / 2;
 
-    // Map<PackedLongState, SparseDp>
-    Map<Long, SparseDp> currentLayer = new HashMap<>();
+    Map<PackedState, SparseDp> currentLayer = new HashMap<>();
     final SparseDp initDp = new SparseDp(1);
-    initDp.add(0, Z.ONE); // lastMove = 0, descents = 0
-    currentLayer.put(0L, initDp);
+    initDp.add(0, Z.ONE);
+    currentLayer.put(new PackedState(new long[numWords]), initDp);
 
-    // Traverse only up to midWeight = floor(n^3 / 2)
+    // Traverse up to midWeight = floor(n^3 / 2)
     for (int w = 0; w < midWeight; ++w) {
-      final Map<Long, SparseDp> nextLayer = new HashMap<>(currentLayer.size() * 2);
-      for (final Map.Entry<Long, SparseDp> entry : currentLayer.entrySet()) {
-        final long packed = entry.getKey();
+      final Map<PackedState, SparseDp> nextLayer = new HashMap<>(currentLayer.size() * 2);
+      for (final Map.Entry<PackedState, SparseDp> entry : currentLayer.entrySet()) {
+        final PackedState state = entry.getKey();
         final SparseDp dp = entry.getValue();
-
         for (int r = 0; r < mN; ++r) {
           for (int c = 0; c < mN; ++c) {
             final int idx = r * mN + c;
-            final int shift = idx << 2;
-            final int val = (int) ((packed >>> shift) & 0xFL);
+            final int val = state.get(idx);
             if (val < mN) {
-              final int upVal = r == 0 ? mN : (int) ((packed >>> ((idx - mN) << 2)) & 0xFL);
-              final int leftVal = c == 0 ? mN : (int) ((packed >>> ((idx - 1) << 2)) & 0xFL);
+              final int upVal = r == 0 ? mN : state.get(idx - mN);
+              final int leftVal = c == 0 ? mN : state.get(idx - 1);
               if (upVal > val && leftVal > val) {
-                final long nextPacked = packed + (1L << shift);
-                SparseDp nextDp = nextLayer.get(nextPacked);
+                final PackedState nextState = state.increment(idx);
+                SparseDp nextDp = nextLayer.get(nextState);
                 if (nextDp == null) {
                   nextDp = new SparseDp(4);
-                  nextLayer.put(nextPacked, nextDp);
+                  nextLayer.put(nextState, nextDp);
                 }
-
                 for (int i = 0; i < dp.mSize; ++i) {
                   final int key = dp.mKeys[i];
                   final int prevIdx = key >>> 16;
@@ -120,16 +152,13 @@ public class A007760 extends Sequence0 {
       }
       currentLayer = nextLayer;
     }
-
     // Meet-in-the-middle combination at midWeight
     final Z[] a = new Z[maxDescents + 1];
     Arrays.fill(a, Z.ZERO);
-
     if ((kDim & 1) == 0) {
-      // Even n^3: combine midWeight with itself via complement
-      for (final Map.Entry<Long, SparseDp> entry : currentLayer.entrySet()) {
-        final long packed = entry.getKey();
-        final long comp = complement(packed, numVars);
+      for (final Map.Entry<PackedState, SparseDp> entry : currentLayer.entrySet()) {
+        final PackedState state = entry.getKey();
+        final PackedState comp = state.complement(mN, numVars);
         final SparseDp dp1 = entry.getValue();
         final SparseDp dp2 = currentLayer.get(comp);
         if (dp2 == null) {
@@ -140,11 +169,8 @@ public class A007760 extends Sequence0 {
           final int last1 = k1 >>> 16;
           final int d1 = k1 & 0xFFFF;
           final Z v1 = dp1.mVals[i];
-
           for (int j = 0; j < dp2.mSize; ++j) {
             final int k2 = dp2.mKeys[j];
-            // In the reversed walk from comp -> S_0, the first move after midWeight
-            // corresponds to the complementary cell of last2: (numVars - 1 - last2)
             final int nextMove = numVars - 1 - (k2 >>> 16);
             final int d2 = k2 & 0xFFFF;
             final int totalD = d1 + d2 + (last1 > nextMove ? 1 : 0);
@@ -155,27 +181,23 @@ public class A007760 extends Sequence0 {
         }
       }
     } else {
-      // Odd n^3: step across the middle edge (from weight midWeight to midWeight + 1)
-      for (final Map.Entry<Long, SparseDp> entry : currentLayer.entrySet()) {
-        final long packed = entry.getKey();
+      for (final Map.Entry<PackedState, SparseDp> entry : currentLayer.entrySet()) {
+        final PackedState state = entry.getKey();
         final SparseDp dp1 = entry.getValue();
-
         for (int r = 0; r < mN; ++r) {
           for (int c = 0; c < mN; ++c) {
             final int idx = r * mN + c;
-            final int shift = idx << 2;
-            final int val = (int) ((packed >>> shift) & 0xFL);
+            final int val = state.get(idx);
             if (val < mN) {
-              final int upVal = r == 0 ? mN : (int) ((packed >>> ((idx - mN) << 2)) & 0xFL);
-              final int leftVal = c == 0 ? mN : (int) ((packed >>> ((idx - 1) << 2)) & 0xFL);
+              final int upVal = r == 0 ? mN : state.get(idx - mN);
+              final int leftVal = c == 0 ? mN : state.get(idx - 1);
               if (upVal > val && leftVal > val) {
-                final long nextPacked = packed + (1L << shift);
-                final long comp = complement(nextPacked, numVars);
+                final PackedState nextState = state.increment(idx);
+                final PackedState comp = nextState.complement(mN, numVars);
                 final SparseDp dp2 = currentLayer.get(comp);
                 if (dp2 == null) {
                   continue;
                 }
-
                 for (int i = 0; i < dp1.mSize; ++i) {
                   final int k1 = dp1.mKeys[i];
                   final int last1 = k1 >>> 16;
@@ -184,7 +206,6 @@ public class A007760 extends Sequence0 {
                     continue;
                   }
                   final Z v1 = dp1.mVals[i];
-
                   for (int j = 0; j < dp2.mSize; ++j) {
                     final int k2 = dp2.mKeys[j];
                     final int nextMove = numVars - 1 - (k2 >>> 16);
@@ -201,12 +222,10 @@ public class A007760 extends Sequence0 {
         }
       }
     }
-
     // Fill symmetric upper half a_{M - j} = a_j
     for (int d = 0; d <= halfM; ++d) {
       a[maxDescents - d] = a[d];
     }
-
     // Apply Eq. (5.9) (Descent Theorem)
     Z total = Z.ZERO;
     for (int j = 0; j <= maxDescents; ++j) {

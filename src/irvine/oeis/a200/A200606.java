@@ -7,7 +7,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A200606 Decimal expansion of least x&gt;0 satisfying 4*x^2-3*x+1=tan(x).
+ * A200606 Decimal expansion of the greatest of three values of x satisfying 4*x^2-3*x+1 = tan(x) and 0 &lt; x &lt; Pi/2.
  * Equation; 4*x^2-3*x+1-(tan(x))
  * @author Georg Fischer
  */

@@ -26,7 +26,7 @@ public class A400026 extends A000040 {
     state.set(0, (byte) 2);
     state.set(1, (byte) 2);
     state.set(p - 1, (byte) 2);
-    for (long x = 1; x < p / 2; ++x) {
+    for (long x = 1; x < p >>> 1; ++x) {
       if (state.get(x) == 2) {
         continue;
       }

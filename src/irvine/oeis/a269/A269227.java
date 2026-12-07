@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A269227 Numbers n such that 7^n + 6^(n + 1) is prime.
+ * A269227 Numbers k such that 7^k + 6^(k + 1) is prime.
  * @author Georg Fischer
  */
 public class A269227 extends Sequence1 {

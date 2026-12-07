@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402744 allocated for Chang'ao Liu.
+ * A402744 Sum of all positive integers m for which the sum of the decimal digits of m^n equals m + n.
  * @author Sean A. Irvine
  */
 public class A402744 extends Sequence1 {

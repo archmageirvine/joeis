@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A099381 Numbers n such that |Fibonacci(n) - prime(n)| is prime.
+ * A099381 Numbers k such that |Fibonacci(k) - prime(k)| is prime.
  * @author Georg Fischer
  */
 public class A099381 extends FilterNumberSequence {

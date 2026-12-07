@@ -4,7 +4,7 @@ package irvine.oeis.a228;
 import irvine.oeis.a082.A082182;
 
 /**
- * A228225 Numbers n such that (17^n + 3^n)/20 is prime.
+ * A228225 Numbers k such that (17^k + 3^k)/20 is prime.
  * @author Georg Fischer
  */
 public class A228225 extends A082182 {

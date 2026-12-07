@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A245854 Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 1.
+ * A245854 Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 1.
  * E.g.f.: 1/(2-exp(x))-1/(2-exp(x)+x)
  * @author Georg Fischer
  */

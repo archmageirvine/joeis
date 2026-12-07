@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A257864 Numbers n such that n!! - 2^7 is prime.
+ * A257864 Numbers k such that k!! - 2^7 is prime.
  * @author Georg Fischer
  */
 public class A257864 extends PrimePositionSubsequence {

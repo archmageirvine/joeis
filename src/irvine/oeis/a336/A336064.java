@@ -7,7 +7,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A336064 Numbers divisible by the maximal exponent in their prime factorization (A051903).
+ * A336064 Numbers divisible by the maximum exponent in their prime factorization (A051903).
  * @author Georg Fischer
  */
 public class A336064 extends FilterNumberSequence {

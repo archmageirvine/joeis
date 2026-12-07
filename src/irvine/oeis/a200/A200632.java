@@ -7,7 +7,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A200632 Decimal expansion of least x&gt;0 satisfying 6*x^2=tan(x).
+ * A200632 Decimal expansion of the greater of two values of x satisfying 6*x^2 = tan(x) and 0 &lt; x &lt; Pi/2.
  * Equation; 6*x^2-(tan(x))
  * @author Georg Fischer
  */

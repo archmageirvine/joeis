@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A070687 n^6 mod 47.
+ * A070687 a(n) = n^6 mod 47.
  * @author Georg Fischer
  */
 public class A070687 extends Sequence0 {

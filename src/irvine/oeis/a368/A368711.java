@@ -6,7 +6,7 @@ import irvine.oeis.a268.A268335;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A368711 The maximal exponent in the prime factorization of the exponentially odd numbers (A268335).
+ * A368711 The maximum exponent in the prime factorization of the exponentially odd numbers (A268335).
  * @author Georg Fischer
  */
 public class A368711 extends DirectTransformSequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a117;
 import irvine.oeis.recur.PaddingSequence;
 
 /**
- * A117339 a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor.
+ * A117339 a(n) = a(n-1) + a(n-2); if a(n) is not prime divide a(n) by its largest prime factor; with a(1)=a(2)=1.
  * @author Georg Fischer
  */
 public class A117339 extends PaddingSequence {

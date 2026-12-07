@@ -4,7 +4,7 @@ package irvine.oeis.a224;
 import irvine.oeis.a082.A082182;
 
 /**
- * A224691 Numbers n such that (13^n - 4^n)/9 is prime.
+ * A224691 Numbers k such that (13^k - 4^k)/9 is prime.
  * @author Georg Fischer
  */
 public class A224691 extends A082182 {

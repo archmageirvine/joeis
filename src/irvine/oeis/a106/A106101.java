@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A106101 Primes with minimal digit = 1.
+ * A106101 Primes with minimum digit = 1.
  * @author Georg Fischer
  */
 public class A106101 extends FilterSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A071381 Numbers n such that (28^n+1)/29 is a prime.
+ * A071381 Numbers k such that (28^k+1)/29 is a prime.
  * @author Georg Fischer
  */
 public class A071381 extends PrimePositionSubsequence {

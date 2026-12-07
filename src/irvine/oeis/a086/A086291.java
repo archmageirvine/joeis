@@ -7,7 +7,7 @@ import irvine.oeis.a002.A002473;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A086291 Maximal exponent in prime factorization of 7-smooth numbers.
+ * A086291 Maximum exponent in prime factorization of 7-smooth numbers.
  * @author Georg Fischer
  */
 public class A086291 extends SimpleTransformSequence {

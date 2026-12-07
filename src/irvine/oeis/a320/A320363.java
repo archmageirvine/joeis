@@ -1,0 +1,15 @@
+package irvine.oeis.a320;
+
+import irvine.oeis.KingNeighborArray;
+
+/**
+ * A320363 Number of n X 7 0..1 arrays with every element unequal to 2, 3, 4 or 6 horizontally, vertically or antidiagonally adjacent elements, with upper left element zero.
+ * @author Gregory Morse
+ */
+public class A320363 extends KingNeighborArray {
+
+  /** Construct the sequence. */
+  public A320363() {
+    super(7, Directions.VERTICAL_ANTIDIAGONAL, false, 2, 3, 4, 6);
+  }
+}

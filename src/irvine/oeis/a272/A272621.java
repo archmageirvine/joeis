@@ -4,7 +4,7 @@ package irvine.oeis.a272;
 import irvine.oeis.a269.A269227;
 
 /**
- * A272621 Numbers n such that 10^n-9^(n-1) is prime.
+ * A272621 Numbers k such that 10^k - 9^(k-1) is prime.
  * @author Georg Fischer
  */
 public class A272621 extends A269227 {

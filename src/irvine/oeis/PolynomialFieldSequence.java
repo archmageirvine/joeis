@@ -98,7 +98,7 @@ public class PolynomialFieldSequence extends AbstractSequence implements Rationa
   protected String getSequenceString() {
     final StringBuilder sb = new StringBuilder();
     int iseq = 0;
-    for (Sequence seq : mSeqs) {
+    for (final Sequence seq : mSeqs) {
       if (iseq > 0) {
         sb.append(',');
       }

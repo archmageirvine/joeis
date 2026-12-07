@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A247886 Numbers n such that n!3 + 3^3 is prime.
+ * A247886 Numbers k such that k!3 + 3^3 is prime.
  * @author Georg Fischer
  */
 public class A247886 extends PrimePositionSubsequence {

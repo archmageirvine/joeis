@@ -3,7 +3,7 @@ package irvine.oeis.a074;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A074229 Numbers n such that Kronecker(6,n)==mu(gcd(6,n)).
+ * A074229 Numbers n such that Kronecker(6,n) = mu(gcd(6,n)).
  * @author Sean A. Irvine
  */
 public class A074229 extends LinearRecurrence {

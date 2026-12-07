@@ -3,7 +3,7 @@ package irvine.oeis.a118;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A118673 Positive solutions x to the equation x^2 + (x+71)^2 = y^2.
+ * A118673 Nonnegative solutions x to the equation x^2 + (x+71)^2 = y^2.
  * @author Sean A. Irvine
  */
 public class A118673 extends LinearRecurrence {

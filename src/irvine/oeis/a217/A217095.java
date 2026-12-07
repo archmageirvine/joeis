@@ -4,7 +4,7 @@ package irvine.oeis.a217;
 import irvine.oeis.a082.A082182;
 
 /**
- * A217095 Numbers n such that (10^n + 9^n)/19 is prime.
+ * A217095 Numbers k such that (10^k + 9^k)/19 is prime.
  * @author Georg Fischer
  */
 public class A217095 extends A082182 {

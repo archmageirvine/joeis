@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A196616 Decimal expansion of the least x&gt;0 satisfying 6*sec(x)=x.
+ * A196616 Decimal expansion of the second least x&gt;0 satisfying 6*sec(x)=x.
  * Equation; 6*sec(x)-(x)
  * @author Georg Fischer
  */

@@ -7,7 +7,7 @@ import irvine.oeis.a057.A057521;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A372603 The maximal exponent in the prime factorization of the powerful part of n.
+ * A372603 The maximum exponent in the prime factorization of the powerful part of n.
  * @author Georg Fischer
  */
 public class A372603 extends MultiTransformSequence {

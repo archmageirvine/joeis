@@ -8,7 +8,7 @@ import irvine.oeis.a007.A007814;
 import irvine.oeis.a051.A051903;
 
 /**
- * A373252 a(n) = 1 if the exponent of 2 in their canonical prime factorization is equal to the maximal exponent, otherwise 0.
+ * A373252 a(n) = 1 if the exponent of 2 in their canonical prime factorization is equal to the maximum exponent, otherwise 0.
  * @author Georg Fischer
  */
 public class A373252 extends LambdaSequence {

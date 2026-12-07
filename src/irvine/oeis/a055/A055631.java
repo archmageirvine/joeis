@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A055631 Sum of Euler's totient function phi of distinct primes dividing n.
+ * A055631 Sum of Euler's totient function phi of distinct primes dividing n: a(n) = Sum_{p|n, p prime} phi(p).
  * @author Sean A. Irvine
  */
 public class A055631 extends Sequence1 {

@@ -3,15 +3,15 @@ package irvine.oeis.a053;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.DirectSequence;
-import irvine.oeis.Sequence0;
+import irvine.oeis.Sequence1;
 
 /**
  * A053616 Pyramidal sequence: distance to nearest triangular number.
  * @author Sean A. Irvine
  */
-public class A053616 extends Sequence0 implements DirectSequence {
+public class A053616 extends Sequence1 implements DirectSequence {
 
-  private long mN = -1;
+  private long mN = 0;
 
   @Override
   public Z next() {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A050690 Sum of digits of zero-absent composite a(n) equals number of prime factors.
+ * A050690 Composite numbers without 0 whose sum of digits and number of prime factors counted with multiplicity are equal.
  * @author Sean A. Irvine
  */
 public class A050690 extends Sequence1 {

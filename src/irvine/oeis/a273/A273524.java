@@ -4,7 +4,7 @@ package irvine.oeis.a273;
 import irvine.oeis.a269.A269227;
 
 /**
- * A273524 Numbers n such that 7^n-6^(n-1) is prime.
+ * A273524 Numbers k such that 7^k - 6^(k-1) is prime.
  * @author Georg Fischer
  */
 public class A273524 extends A269227 {

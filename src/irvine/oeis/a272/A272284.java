@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A272284 Numbers n such that 43*n^2 - 537*n + 2971 is prime.
+ * A272284 Numbers k such that 43*k^2 - 537*k + 2971 is prime.
  * @author Georg Fischer
  */
 public class A272284 extends PrimePositionSubsequence {

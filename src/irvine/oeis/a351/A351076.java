@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A351076 Numbers k such that the maximal exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximal exponent in the prime factorization of k.
+ * A351076 Numbers k such that the maximum exponent in the prime factorization of A327860(k) is greater than or equal to A051903(k), the maximum exponent in the prime factorization of k.
  * @author Georg Fischer
  */
 public class A351076 extends FilterPositionSequence {

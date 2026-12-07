@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A181987 Numbers n such that (39^n - 1)/38 is prime.
+ * A181987 Numbers k such that (39^k - 1)/38 is prime.
  * @author Georg Fischer
  */
 public class A181987 extends PrimePositionSubsequence {

@@ -6,7 +6,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence1;
 
 /**
- * A051904 Minimal exponent in prime factorization of n.
+ * A051904 Minimum exponent in the prime factorization of n.
  * @author Sean A. Irvine
  */
 public class A051904 extends Sequence1 implements DirectSequence {

@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A258616 Numbers n such that n!!-16 is prime.
+ * A258616 Numbers k such that k!! - 16 is prime.
  * @author Georg Fischer
  */
 public class A258616 extends PrimePositionSubsequence {

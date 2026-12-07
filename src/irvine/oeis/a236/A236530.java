@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A236530 Numbers n such that (48^n + 1)/49 is prime.
+ * A236530 Numbers k such that (48^k + 1)/49 is prime.
  * @author Georg Fischer
  */
 public class A236530 extends PrimePositionSubsequence {

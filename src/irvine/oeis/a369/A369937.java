@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A369937 Numbers whose maximal exponent in their prime factorization is square.
+ * A369937 Numbers whose maximum exponent in their prime factorization is square.
  * @author Georg Fischer
  */
 public class A369937 extends FilterNumberSequence {

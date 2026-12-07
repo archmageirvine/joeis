@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A199464 Decimal expansion of greatest x satisfying x^2-3*x*sin(x)=-3*cos(x).
+ * A199464 Decimal expansion of least positive x satisfying x^2-3*x*sin(x)=-3*cos(x).
  * Equation; x^2-3*x*sin(x)-(-3*cos(x))
  * @author Georg Fischer
  */

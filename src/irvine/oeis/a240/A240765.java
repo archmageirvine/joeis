@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A240765 Numbers n such that (43^n - 1)/42 is prime.
+ * A240765 Numbers k such that (43^k - 1)/42 is prime.
  * @author Georg Fischer
  */
 public class A240765 extends PrimePositionSubsequence {

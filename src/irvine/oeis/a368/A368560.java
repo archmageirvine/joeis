@@ -4,7 +4,7 @@ package irvine.oeis.a368;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A368560 a(1) = 78557 (the first Sierpinski number); thereafter a(n+1) = Od(3*5*7*13*19*37*73 - a(n)), where Od(m) is the odd part of m.
+ * A368560 a(1) = 78557 (the first Sierpinski number); thereafter a(n+1) = Odd(3*5*7*13*19*37*73 - a(n)), where Odd(m) is the odd part of m.
  * @author Georg Fischer
  */
 public class A368560 extends HolonomicRecurrence {

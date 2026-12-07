@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.BriefSequence;
 
 /**
- * A214655 Numbers n such that 25^n - 24^n is prime or a strong pseudoprime.
+ * A214655 Numbers k such that 25^k - 24^k is prime.
  *
  * @author Georg Fischer
  */

@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A053572 Maximal number of spanning trees in a planar graph with n nodes.
+ * A053572 Maximum number of spanning trees in a planar graph with n nodes.
  * @author Sean A. Irvine
  */
 public class A053572 extends Sequence0 implements GraphProcessor {

@@ -4,7 +4,7 @@ package irvine.oeis.a229;
 import irvine.oeis.a082.A082182;
 
 /**
- * A229612 Numbers n such that (19^n + 5^n)/24 is prime.
+ * A229612 Numbers k such that (19^k + 5^k)/24 is prime.
  * @author Georg Fischer
  */
 public class A229612 extends A082182 {

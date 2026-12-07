@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A178437 Numbers n such that 10^n - 81 is prime.
+ * A178437 Numbers k such that 10^k - 81 is prime.
  * @author Georg Fischer
  */
 public class A178437 extends PrimePositionSubsequence {

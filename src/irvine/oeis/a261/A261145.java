@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A261145 Numbers n such that n!3 + 3^10 is prime, where n!3 = n!!! is a triple factorial number (A007661).
+ * A261145 Numbers k such that k!3 + 3^10 is prime, where k!3 = k!!! is a triple factorial number (A007661).
  * @author Georg Fischer
  */
 public class A261145 extends PrimePositionSubsequence {

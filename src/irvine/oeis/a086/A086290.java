@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051904;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A086290 Minimal exponent in prime factorization of 7-smooth numbers.
+ * A086290 Minimum exponent in prime factorization of 7-smooth numbers.
  * @author Georg Fischer
  */
 public class A086290 extends DirectTransformSequence {

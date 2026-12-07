@@ -7,7 +7,7 @@ import irvine.oeis.a197.A197680;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A369935 The maximal exponent in the prime factorization of the numbers whose all exponents are squares (A197680).
+ * A369935 The maximum exponent in the prime factorization of the numbers whose all exponents are squares (A197680).
  * @author Georg Fischer
  */
 public class A369935 extends SingleTransformSequence {

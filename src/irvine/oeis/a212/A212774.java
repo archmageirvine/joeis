@@ -4,7 +4,7 @@ package irvine.oeis.a212;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A212774 Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimal number of coins, have equal numbers of all denominations used.
+ * A212774 Amounts (in cents) of coins in denominations 1, 5, 10, 25, and 50 (cents) which, when using the minimum number of coins, have equal numbers of all denominations used.
  * @author Georg Fischer
  */
 public class A212774 extends HolonomicRecurrence {

@@ -4,7 +4,7 @@ package irvine.oeis.a374;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A374325 The maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a square.
+ * A374325 The maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a square.
  * @author Georg Fischer
  */
 public class A374325 extends SingleTransformSequence {

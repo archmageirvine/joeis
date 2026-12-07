@@ -4,7 +4,7 @@ package irvine.oeis.a272;
 import irvine.oeis.a269.A269227;
 
 /**
- * A272296 Numbers n such that 5^n-4^(n-1) is prime.
+ * A272296 Numbers k such that 5^k - 4^(k-1) is prime.
  * @author Georg Fischer
  */
 public class A272296 extends A269227 {

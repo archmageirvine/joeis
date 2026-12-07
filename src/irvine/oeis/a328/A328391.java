@@ -7,7 +7,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A328391 Maximal exponent in the prime factorization of A327860(n): a(n) = A051903(A327860(n)).
+ * A328391 Maximum exponent in the prime factorization of A327860(n): a(n) = A051903(A327860(n)).
  * @author Georg Fischer
  */
 public class A328391 extends LambdaSequence {

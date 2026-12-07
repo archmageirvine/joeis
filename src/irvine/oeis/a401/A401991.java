@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A401991 allocated for Ridouane Oudra.
+ * A401991 Triangle read by rows: T(n,k) = Number of integers occurring exactly k times in the 1-to-n multiplication table, for 1 &lt;= k &lt;= A057142(n).
  * @author Sean A. Irvine
  */
 public class A401991 extends Sequence1 {
@@ -19,7 +19,7 @@ public class A401991 extends Sequence1 {
   public Z next() {
     if (++mM >= mC.length()) {
       ++mN;
-      mM = 0;
+      mM = 1;
       for (long k = 1; k <= mN; ++k) {
         mA.add(k * mN, k == mN ? 1 : 2);
       }

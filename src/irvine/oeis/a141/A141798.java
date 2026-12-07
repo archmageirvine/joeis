@@ -5,7 +5,7 @@ package irvine.oeis.a141;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A141798 Numbers n such that 2*23^n + 1 is prime.
+ * A141798 Numbers k such that 2*23^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A141798 extends PowerFactorPrimeSequence {

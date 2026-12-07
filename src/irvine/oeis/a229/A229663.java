@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A229663 Numbers n such that (40^n + 1)/41 is prime.
+ * A229663 Numbers k such that (40^k + 1)/41 is prime.
  * @author Georg Fischer
  */
 public class A229663 extends PrimePositionSubsequence {

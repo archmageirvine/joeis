@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A398770 Busy beaver number of BB(2,n): the maximal number of steps that an 2-state, n-symbol Turing machine can make on an initially blank tape before eventually halting.
+ * A398770 Busy beaver number of BB(2,n): the maximum number of steps that an 2-state, n-symbol Turing machine can make on an initially blank tape before eventually halting.
  * @author Gregory Morse
  */
 public class A398770 extends LambdaSequence {

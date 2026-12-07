@@ -7,7 +7,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.a328.A328391;
 
 /**
- * A351074 Difference between the maximal exponent in the prime factorization of A327860(n) and the maximal exponent in the prime factorization of n.
+ * A351074 Difference between the maximum exponent in the prime factorization of A327860(n) and the maximum exponent in the prime factorization of n.
  * @author Georg Fischer
  */
 public class A351074 extends LambdaSequence {

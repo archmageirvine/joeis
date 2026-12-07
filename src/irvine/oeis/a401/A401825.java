@@ -3,17 +3,17 @@ package irvine.oeis.a401;
 import irvine.math.MemoryFunctionInt3;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.Sequence2;
 
 /**
  * A401825 Maximum number of digits of a zerofree non-repdigit permutation-invariant Niven number in base n, or 0 if no such number exists.
  * @author Sean A. Irvine
  */
-public class A401825 extends Sequence0 {
+public class A401825 extends Sequence2 {
 
   // After Guido Avagliano
 
-  private int mN = -1;
+  private int mN = 1;
 
   /*
    * pB(n, r, m) counts partitions of n into at most r parts,

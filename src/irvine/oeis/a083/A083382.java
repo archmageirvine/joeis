@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A083382 Write the numbers from 1 to n^2 consecutively in n rows of length n; a(n) = minimal number of primes in a row.
+ * A083382 Write the numbers from 1 to n^2 consecutively in n rows of length n; a(n) = minimum number of primes in a row.
  * @author Sean A. Irvine
  */
 public class A083382 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A368713 The maximal exponent in the prime factorization of the nonsquarefree numbers.
+ * A368713 The maximum exponent in the prime factorization of the nonsquarefree numbers.
  * @author Georg Fischer
  */
 public class A368713 extends DirectTransformSequence {

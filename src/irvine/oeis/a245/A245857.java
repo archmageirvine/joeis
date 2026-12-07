@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a232.A232475;
 
 /**
- * A245857 Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 4.
+ * A245857 Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 4.
  * @author Georg Fischer
  */
 public class A245857 extends AbstractSequence {

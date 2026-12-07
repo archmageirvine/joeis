@@ -8,7 +8,7 @@ import irvine.oeis.a369.A369937;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A374326 The square root of the maximal exponent in the prime factorization of the numbers whose maximal exponent in their prime factorization is a square.
+ * A374326 The square root of the maximum exponent in the prime factorization of the numbers whose maximum exponent in their prime factorization is a square.
  * @author Georg Fischer
  */
 public class A374326 extends SingleTransformSequence {

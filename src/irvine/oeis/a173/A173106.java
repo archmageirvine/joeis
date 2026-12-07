@@ -6,7 +6,7 @@ import irvine.oeis.PartialSumSequence;
 import irvine.oeis.a005.A005100;
 
 /**
- * A173106 Partial sums of A005100.
+ * A173106 Partial sums of deficient numbers (A005100).
  *
  * @author Georg Fischer
  */

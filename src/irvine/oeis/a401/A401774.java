@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A399911.
+ * A401774 Number of compositions of 4*n in which the parts of even multiplicity and the parts of odd multiplicity have equal sums.
  * @author Sean A. Irvine
  */
 public class A401774 extends FilterPositionSequence {

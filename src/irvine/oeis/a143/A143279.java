@@ -5,7 +5,7 @@ package irvine.oeis.a143;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A143279 Numbers n such that 6*5^n + 1 is prime.
+ * A143279 Numbers k such that 6*5^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A143279 extends PowerFactorPrimeSequence {

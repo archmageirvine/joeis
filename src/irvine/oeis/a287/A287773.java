@@ -5,7 +5,7 @@ import irvine.oeis.a003.A003849;
 import irvine.oeis.base.MorphismTransform;
 
 /**
- * A287773 {0-&gt;010, 1-&gt;101}-transform of the infinite Fibonacci word A003849.
+ * A287773 {0 -&gt; 010, 1 -&gt; 101}-transform of the infinite Fibonacci word A003849.
  * @author Georg Fischer
  */
 public class A287773 extends MorphismTransform {

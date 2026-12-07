@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A178439 Numbers n such that 10^n - 99 is prime.
+ * A178439 Numbers k such that 10^k - 99 is prime.
  * @author Georg Fischer
  */
 public class A178439 extends PrimePositionSubsequence {

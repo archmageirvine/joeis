@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A070214 Maximal number of occupied cells in monotonic matrix of order n.
+ * A070214 Maximum number of occupied cells in a monotonic matrix of order n.
  * @author Sean A. Irvine
  */
 public class A070214 extends Sequence1 {

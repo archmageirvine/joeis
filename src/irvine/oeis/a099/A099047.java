@@ -5,7 +5,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A099047 Numbers n such that n-1 and n+1 are both composite.
+ * A099047 Numbers k such that k-1 and k+1 are both composite.
  * @author Georg Fischer
  */
 public class A099047 extends FilterNumberSequence {

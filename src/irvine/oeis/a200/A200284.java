@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A200284 Decimal expansion of greatest x satisfying 3*x^2 - 4*cos(x) = 4*sin(x), negated.
+ * A200284 Decimal expansion of greatest x satisfying 3*x^2 - 4*cos(x) = 4*sin(x).
  * Equation; 3*x^2-4*cos(x)-4*sin(x)
  * @author Georg Fischer
  */

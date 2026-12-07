@@ -7,7 +7,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A212168 Numbers n such that the maximal exponent in its prime factorization is less than the number of positive exponents (A051903(n) &lt; A001221(n)).
+ * A212168 Numbers k such that the maximum exponent in its prime factorization is less than the number of positive exponents (A051903(k) &lt; A001221(k)).
  * @author Georg Fischer
  */
 public class A212168 extends FilterNumberSequence {

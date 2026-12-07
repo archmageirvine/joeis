@@ -5,7 +5,7 @@ import irvine.oeis.a260.A260076;
 import irvine.oeis.prime.PrimePositionSubsequence;
 
 /**
- * A258355 Numbers n such that cyclotomic polynomial value Phi(9,n!) is prime.
+ * A258355 Numbers k such that cyclotomic polynomial value Phi(9,k!) is prime.
  * @author Georg Fischer
  */
 public class A258355 extends PrimePositionSubsequence {

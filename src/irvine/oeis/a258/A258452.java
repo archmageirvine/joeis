@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A258452 Numbers n such that n!! - 512 is prime.
+ * A258452 Numbers k such that k!! - 512 is prime.
  * @author Georg Fischer
  */
 public class A258452 extends PrimePositionSubsequence {

@@ -7,7 +7,7 @@ import irvine.math.cr.Zeta;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A157289 Decimal expansion of Zeta(3)/Zeta(6).
+ * A157289 Decimal expansion of zeta(3)/zeta(6).
  * @author Georg Fischer
  */
 public class A157289 extends DecimalExpansionSequence {

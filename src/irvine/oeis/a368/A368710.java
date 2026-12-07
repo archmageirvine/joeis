@@ -6,7 +6,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A368710 The maximal exponent in the prime factorization of the powerful numbers.
+ * A368710 The maximum exponent in the prime factorization of the powerful numbers.
  * @author Georg Fischer
  */
 public class A368710 extends DirectTransformSequence {

@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A359072 Denominators of the partial sums of the reciprocals of the maximal exponent in prime factorization of the positive integers (A051903).
+ * A359072 Denominators of the partial sums of the reciprocals of the maximum exponent in prime factorization of the positive integers (A051903).
  * @author Georg Fischer
  */
 public class A359072 extends LambdaSequence {

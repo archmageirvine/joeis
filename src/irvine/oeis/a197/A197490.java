@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A197490 Decimal expansion of least x &gt; 0 having cos(x) = cos(2*Pi*x)^2.
+ * A197490 Decimal expansion of second-smallest x &gt; 0 having cos(x) = cos(2*Pi*x)^2.
  * Equation; cos(x)-(cos(2*Pi*x))^2
  * @author Georg Fischer
  */

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A253604 a(n) = (n^(n-1)+1)^n.
+ * A253604 a(n) = (n^(n - 1) +1)^n.
  * @author Georg Fischer
  */
 public class A253604 extends LambdaSequence {

@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000203;
 import irvine.oeis.a007.A007429;
 
 /**
- * A211779 a(n) = Sum_{d_&lt;n | n} sigma(d_&lt;n), where d_&lt;n = divisors of n that are less than n, sigma(x) = A000203(x).
+ * A211779 a(n) = Sum_{d|n, d&lt;n} sigma(d), where sigma(x) = A000203(x).
  * @author Georg Fischer
  */
 public class A211779 extends AbstractSequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a221;
 import irvine.oeis.a082.A082182;
 
 /**
- * A221637 Numbers n such that (15^n + 14^n)/29 is prime.
+ * A221637 Numbers k such that (15^k + 14^k)/29 is prime.
  * @author Georg Fischer
  */
 public class A221637 extends A082182 {

@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A245863 Number of preferential arrangements of n labeled elements such that the minimal number of elements per rank equals 10.
+ * A245863 Number of preferential arrangements of n labeled elements such that the minimum number of elements per rank equals 10.
  * @author Georg Fischer
  */
 public class A245863 extends LambdaSequence {

@@ -7,7 +7,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.a051.A051904;
 
 /**
- * A336063 Numbers divisible by the minimal exponent in their prime factorization (A051904).
+ * A336063 Numbers divisible by the minimum exponent in their prime factorization (A051904).
  * @author Georg Fischer
  */
 public class A336063 extends FilterNumberSequence {

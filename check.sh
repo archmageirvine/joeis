@@ -5,7 +5,7 @@
 NOT_DONE=notdone.dat
 
 # This line checks for implementations in the wrong package
-find src/irvine/oeis/a* -type f | grep .java | grep -v '\([0-9][0-9][0-9]\)/A\1'
+find src/irvine/oeis/a* -type f | grep .java | grep 'A[0-9]' | grep -v '\([0-9][0-9][0-9]\)/A\1'
 
 echo "First unimplemented sequences"
 {

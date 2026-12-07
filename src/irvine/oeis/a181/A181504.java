@@ -3,6 +3,7 @@ package irvine.oeis.a181;
 
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
+import irvine.oeis.Sequence;
 import irvine.oeis.a000.A000272;
 import irvine.oeis.a000.A000951;
 
@@ -12,24 +13,12 @@ import irvine.oeis.a000.A000951;
  */
 public class A181504 extends AbstractSequence {
 
-  private final A000272 mSeq1 = new A000272();
-  private final A000951 mSeq2 = new A000951();
+  private final Sequence mSeq1 = new A000272().skip(7);
+  private final Sequence mSeq2 = new A000951().skip(6);
 
   /** Construct the sequence. */
   public A181504() {
     super(6);
-    mSeq1.next();
-    mSeq1.next();
-    mSeq1.next();
-    mSeq1.next();
-    mSeq1.next();
-    mSeq1.next();
-    mSeq1.next();
-    mSeq2.next();
-    mSeq2.next();
-    mSeq2.next();
-    mSeq2.next();
-    mSeq2.next();
   }
 
   @Override

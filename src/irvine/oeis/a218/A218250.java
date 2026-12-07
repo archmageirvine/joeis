@@ -6,7 +6,7 @@ package irvine.oeis.a218;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A218250 G.f. satisfies: A(x) = (1 + x*A(x)) * (1 + x^2*A(x))^2.
+ * A218250 G.f. A(x) satisfies A(x) = (1 + x*A(x)) * (1 + x^2*A(x))^2.
  * @author Georg Fischer
  */
 public class A218250 extends HolonomicRecurrence {

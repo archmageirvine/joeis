@@ -4,7 +4,7 @@ package irvine.oeis.a228;
 import irvine.oeis.a082.A082182;
 
 /**
- * A228573 Numbers n such that (17^n + 16^n)/33 is prime.
+ * A228573 Numbers k such that (17^k + 16^k)/33 is prime.
  * @author Georg Fischer
  */
 public class A228573 extends A082182 {

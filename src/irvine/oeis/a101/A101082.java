@@ -6,7 +6,7 @@ import irvine.oeis.ComplementSequence;
 import irvine.oeis.a023.A023758;
 
 /**
- * A101082 Numbers n such that binary representation contains bit strings "10" and "01" (possibly overlapping).
+ * A101082 Numbers k such that binary representation contains bit strings "10" and "01" (possibly overlapping).
  * @author Georg Fischer
  */
 public class A101082 extends ComplementSequence {

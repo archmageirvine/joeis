@@ -6,7 +6,7 @@ import irvine.oeis.a061.A061395;
 import irvine.oeis.transform.TupleTransformSequence;
 
 /**
- * A263323 The greater of maximal exponent and maximal prime index in the prime factorization of n.
+ * A263323 The greater of the maximum exponent and the maximum prime index in the prime factorization of n.
  * @author Georg Fischer
  */
 public class A263323 extends TupleTransformSequence {

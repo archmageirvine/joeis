@@ -5,7 +5,7 @@ import irvine.oeis.triangle.LambdaTriangle;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A255704 Number T(n,k) of n-node rooted trees in which the maximal number of nodes in paths starting at a leaf and ending at the first branching node or at the root equals k; triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
+ * A255704 Number T(n,k) of n-node rooted trees in which the maximum number of nodes in paths starting at a leaf and ending at the first branching node or at the root equals k; triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
  * @author Georg Fischer
  */
 public class A255704 extends LambdaTriangle {

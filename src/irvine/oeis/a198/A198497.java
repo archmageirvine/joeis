@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A198497 Decimal expansion of x&gt;0 having 2x^2+2x=sin(x).
+ * A198497 Decimal expansion of x&gt;0 having 2x^2+2x=3*sin(x).
  * Equation; 2*x^2+2*x-3*sin(x)
  * @author Georg Fischer
  */

@@ -7,14 +7,13 @@ import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
  * A198129 Decimal expansion of least x having 2*x^2+3x=cos(x), negated.
- * Equation; 2*x^2+3*x-cos(x)
  * @author Georg Fischer
  */
 public class A198129 extends DecimalExpansionSequence {
 
   /** Construct the sequence. */
   public A198129() {
-    super(0, new UnaryCrFunction() {
+    super(1, new UnaryCrFunction() {
       @Override 
       public CR execute(final CR x) {
         return CR.TWO.multiply(x.square()).add(CR.THREE.multiply(x)).subtract(x.cos());

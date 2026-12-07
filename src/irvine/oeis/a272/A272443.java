@@ -6,7 +6,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A272443 Nonnegative numbers n such that abs(n^5 - 99n^4 + 3588n^3 - 56822n^2 + 348272n - 286397) is prime.
+ * A272443 Nonnegative numbers k such that abs(k^5 - 99*k^4 + 3588*k^3 - 56822*k^2 + 348272*k - 286397) is prime.
  * @author Georg Fischer
  */
 public class A272443 extends FilterPositionSequence {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A261617 Numbers n such that n!!! + 3^n is prime.
+ * A261617 Numbers k such that k!!! + 3^k is prime.
  * @author Georg Fischer
  */
 public class A261617 extends FilterNumberSequence {

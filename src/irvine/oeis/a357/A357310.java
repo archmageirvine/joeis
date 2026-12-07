@@ -8,7 +8,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051903;
 
 /**
- * A357310 a(n) is the number of j in the range 1 &lt;= j &lt;= n with the same maximal exponent in prime factorization as n.
+ * A357310 a(n) is the number of j in the range 1 &lt;= j &lt;= n with the same maximum exponent in their prime factorization as n.
  * @author Georg Fischer
  */
 public class A357310 extends LambdaSequence {

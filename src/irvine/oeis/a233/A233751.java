@@ -1,0 +1,17 @@
+package irvine.oeis.a233;
+
+import irvine.oeis.BlockConstraintArray;
+import irvine.oeis.BlockConstraintArray.Rule;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A233751 Number of (n+1)X(3+1) 0..5 arrays with every 2X2 subblock having the sum of the absolute values of the edge differences equal to 10.
+ * @author Gregory Morse
+ */
+public class A233751 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A233751() {
+    super(1, new BlockConstraintArray(1, 1, 1, 6, Rule.EDGE_ABS, false, 10), 1, n -> new int[] {n + 1, 4});
+  }
+}

@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A197587 Decimal expansion of least x &gt; 0 having cos(4*Pi*x) = cos(x)^2.
+ * A197587 Decimal expansion of least x &gt; 0 having sin(4*Pi*x) = sin(x)^2.
  * Equation; sin(4*Pi*x)-(sin(x))^2
  * @author Georg Fischer
  */

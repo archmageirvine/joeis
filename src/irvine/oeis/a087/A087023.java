@@ -7,7 +7,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A087023 Maximal exponent in prime factorization of n-th cyclic number.
+ * A087023 Maximum exponent in the prime factorization of n-th cyclic number.
  * @author Georg Fischer
  */
 public class A087023 extends MultiTransformSequence {

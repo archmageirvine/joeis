@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A003141 Minimal number of arcs whose reversal yields a transitive tournament.
+ * A003141 Minimum number of arcs whose reversal yields a transitive tournament.
  * @author Sean A. Irvine
  */
 public class A003141 extends AbstractSequence {

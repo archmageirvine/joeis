@@ -36,6 +36,79 @@ public class UniformMarginMatrix extends AbstractSequence {
     }
   }
 
+  // With binary entries, a row only moves columns from degree j to j - 1.
+  // Encode the positive-degree histogram in radix width + 1 when it fits.
+  private static final class BinaryCounter {
+    private final long mRadix;
+    private final long[] mUnit;
+    private final int mRowSum;
+    private final Map<Long, Z> mCache = new HashMap<>();
+    private final Z[][] mBinomial;
+
+    private BinaryCounter(final int width, final long[] unit, final int rowSum) {
+      mRadix = width + 1L;
+      mUnit = unit;
+      mRowSum = rowSum;
+      mBinomial = new Z[width + 1][];
+      for (int n = 0; n <= width; ++n) {
+        mBinomial[n] = new Z[Math.min(rowSum, n) + 1];
+        mBinomial[n][0] = Z.ONE;
+        for (int k = 1; k < mBinomial[n].length; ++k) {
+          mBinomial[n][k] = n == k ? Z.ONE : mBinomial[n - 1][k - 1].add(mBinomial[n - 1][k]);
+        }
+      }
+    }
+
+    private int digit(final long key, final int degree) {
+      return (int) (key / mUnit[degree] % mRadix);
+    }
+
+    private long move(final int degree, final int take) {
+      return (mUnit[degree] - mUnit[degree - 1]) * take;
+    }
+
+    private Z count(final int rows, final long key) {
+      if (rows <= 1) {
+        return Z.ONE;
+      }
+      final Z already = mCache.get(key);
+      if (already != null) {
+        return already;
+      }
+      final int degree = Math.min(rows, mUnit.length - 1);
+      final int forced = degree == rows ? digit(key, degree) : 0;
+      final int start = degree == rows ? degree - 1 : degree;
+      int eligible = 0;
+      for (int j = 1; j <= start; ++j) {
+        eligible += digit(key, j);
+      }
+      final Z value = choose(rows, start, eligible, mRowSum - forced, key,
+        key - (forced == 0 ? 0 : move(degree, forced)));
+      mCache.put(key, value);
+      return value;
+    }
+
+    private Z choose(final int rows, final int degree, final int eligible, final int needed,
+                     final long oldKey, final long newKey) {
+      if (needed < 0 || needed > eligible) {
+        return Z.ZERO;
+      }
+      if (needed == 0) {
+        return count(rows - 1, newKey);
+      }
+      final int columns = digit(oldKey, degree);
+      final int remaining = eligible - columns;
+      Z result = Z.ZERO;
+      for (int take = Math.max(0, needed - remaining); take <= Math.min(needed, columns); ++take) {
+        final Z suffix = choose(rows, degree - 1, remaining, needed - take, oldKey, newKey - move(degree, take));
+        if (!suffix.isZero()) {
+          result = result.add(take == 0 || take == columns ? suffix : suffix.multiply(mBinomial[columns][take]));
+        }
+      }
+      return result;
+    }
+  }
+
   private static final class Counter {
     private final int mBound;
     private final int mRowSum;
@@ -168,6 +241,18 @@ public class UniformMarginMatrix extends AbstractSequence {
     }
     if (colSum == 1) {
       return Functions.FACTORIAL.z(width).divide(Functions.FACTORIAL.z(rowSum).pow(height));
+    }
+    if (bound == 1 && width <= 256 && colSum <= 62) {
+      final long[] unit = new long[colSum + 1];
+      long next = 1;
+      int j = 1;
+      while (j <= colSum && next <= Long.MAX_VALUE / (width + 1L)) {
+        unit[j++] = next;
+        next *= width + 1L;
+      }
+      if (j > colSum) {
+        return new BinaryCounter(width, unit, rowSum).count(height, width * unit[colSum]);
+      }
     }
     final int[] hist = new int[colSum + 1];
     hist[colSum] = width;

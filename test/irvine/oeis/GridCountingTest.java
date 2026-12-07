@@ -100,4 +100,20 @@ public class GridCountingTest extends TestCase {
       }
     }
   }
+
+  public void testBinaryMargins() {
+    for (int h = 1; h <= 4; ++h) {
+      for (int w = 1; w <= 4; ++w) {
+        final int width = w;
+        for (int r = 0; r <= w; ++r) {
+          for (int s = 0; s <= h; ++s) {
+            final int rowSum = r;
+            final int colSum = s;
+            final Z expected = h * r == w * s ? brute(h, w, 2, a -> margins(a, width, rowSum, colSum)) : Z.ZERO;
+            assertEquals(expected, UniformMarginMatrix.count(h, w, r, s, 1));
+          }
+        }
+      }
+    }
+  }
 }

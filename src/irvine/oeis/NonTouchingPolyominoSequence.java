@@ -3,6 +3,7 @@ package irvine.oeis;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.BitSet;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -70,8 +71,58 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
     }
   }
 
+  private static final class Orbit {
+    private final BitSet mOccupied;
+    private final BitSet mHalo;
+
+    private Orbit(final BitSet occupied, final BitSet halo) {
+      mOccupied = occupied;
+      mHalo = halo;
+    }
+
+    private int anchor(final int[] ids) {
+      int start = Integer.MAX_VALUE;
+      for (int c = mOccupied.nextSetBit(0); c >= 0; c = mOccupied.nextSetBit(c + 1)) {
+        start = Math.min(start, ids[c]);
+      }
+      return start;
+    }
+  }
+
+  private enum Sweep {
+    ROW,
+    DIAGONAL,
+    SNAKE_ROW,
+    SNAKE_DIAGONAL,
+    SQUARE_SHELL,
+    TOWARD_DIAGONAL,
+    REVERSE_DIAGONAL;
+
+    private long rank(final int cell, final int n) {
+      final int r = cell / n;
+      final int c = cell % n;
+      switch (this) {
+        case DIAGONAL:
+          return (r + c) * (long) n + r;
+        case SNAKE_ROW:
+          return r * (long) n + ((r & 1) == 0 ? c : n - 1 - c);
+        case SNAKE_DIAGONAL:
+          return (r + c) * (long) n + (((r + c) & 1) == 0 ? r : n - 1 - r);
+        case SQUARE_SHELL:
+          return Math.max(r, c) * (long) n * n + cell;
+        case TOWARD_DIAGONAL:
+          return -Math.abs(r - c) * (long) n * n + cell;
+        case REVERSE_DIAGONAL:
+          return -((r + c) * (long) n + r);
+        default:
+          return cell;
+      }
+    }
+  }
+
   private final List<Shape> mShapes = new ArrayList<>();
   private final Symmetry mSymmetry;
+  private final boolean mPlacementFrontier;
   private int mN;
 
   /**
@@ -81,9 +132,21 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
    * @param symmetry symmetry imposed on the array
    */
   public NonTouchingPolyominoSequence(final int offset, final String shape, final Symmetry symmetry) {
+    this(offset, shape, symmetry, false);
+  }
+
+  /**
+   * Choose whether the transfer records blocked cells or excluded placements.
+   * @param offset first side length
+   * @param shape rows of a connected polyomino
+   * @param symmetry symmetry imposed on the array
+   * @param placementFrontier true to distinguish only excluded future placements
+   */
+  public NonTouchingPolyominoSequence(final int offset, final String shape, final Symmetry symmetry, final boolean placementFrontier) {
     super(offset);
     mN = offset - 1;
     mSymmetry = symmetry;
+    mPlacementFrontier = placementFrontier;
     final List<int[]> cells = new ArrayList<>();
     final String[] rows = shape.split("-");
     for (int r = 0; r < rows.length; ++r) {
@@ -144,22 +207,26 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
     return mask;
   }
 
-  private int[] quotient(final int[][] transforms, final int n, final int size) {
-    final int[] order = new int[size];
+  private Sweep defaultSweep() {
     if (mSymmetry == Symmetry.DIAGONAL || mSymmetry == Symmetry.DIAGONALS || mSymmetry == Symmetry.QUARTER_TURN) {
-      // The diagonal cuts are narrower on these folded boards.
-      int index = 0;
-      for (int d = 0; d < 2 * n - 1; ++d) {
-        for (int r = Math.max(0, d - n + 1); r <= Math.min(d, n - 1); ++r) {
-          order[index++] = r * n + d - r;
-        }
-      }
-    } else {
-      for (int index = 0; index < size; ++index) {
-        order[index] = index;
-      }
+      return Sweep.DIAGONAL;
     }
+    return Sweep.ROW;
+  }
+
+  private static int[] quotient(final int[][] transforms, final int n, final int size, final Sweep sweep) {
+    return quotient(transforms, n, size, sweep, false);
+  }
+
+  private static int[] quotient(final int[][] transforms, final int n, final int size, final Sweep sweep, final boolean mirror) {
+    final Integer[] order = new Integer[size];
     final int[] rank = new int[size];
+    for (int index = 0; index < size; ++index) {
+      order[index] = index;
+    }
+    if (sweep != Sweep.ROW) {
+      Arrays.sort(order, Comparator.comparingLong(c -> sweep.rank(mirror ? c / n * n + n - 1 - c % n : c, n)));
+    }
     for (int index = 0; index < size; ++index) {
       rank[order[index]] = index;
     }
@@ -176,17 +243,40 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
     return ids;
   }
 
-  private NonTouchingPlacementCounter orbits(final int n) {
-    final int size = Math.multiplyExact(n, n);
-    final int[][] transforms = new int[mSymmetry.mTransforms.length][size];
-    for (int t = 0; t < transforms.length; ++t) {
-      for (int c = 0; c < size; ++c) {
-        final int[] p = transform(c / n, c % n, n, mSymmetry.mTransforms[t]);
-        transforms[t][c] = p[0] * n + p[1];
+  private static double sweepCost(final List<Orbit> orbits, final int[] ids) {
+    final int[] first = new int[ids.length];
+    final int[] last = new int[ids.length];
+    Arrays.fill(first, Integer.MAX_VALUE);
+    Arrays.fill(last, -1);
+    for (final Orbit orbit : orbits) {
+      final int anchor = orbit.anchor(ids);
+      for (int c = orbit.mHalo.nextSetBit(0); c >= 0; c = orbit.mHalo.nextSetBit(c + 1)) {
+        first[ids[c]] = Math.min(first[ids[c]], anchor);
+      }
+      for (int c = orbit.mOccupied.nextSetBit(0); c >= 0; c = orbit.mOccupied.nextSetBit(c + 1)) {
+        last[ids[c]] = Math.max(last[ids[c]], anchor);
       }
     }
-    final int[] ids = quotient(transforms, n, size);
-    final NonTouchingPlacementCounter anchors = new NonTouchingPlacementCounter();
+    // At a cut, only cells in a past halo and a future footprint can matter.
+    // Sum an upper bound on the number of frontier states at each cut.
+    final int[] delta = new int[ids.length + 1];
+    for (int c = 0; c < ids.length; ++c) {
+      if (first[c] < last[c]) {
+        ++delta[first[c] + 1];
+        --delta[last[c] + 1];
+      }
+    }
+    double cost = 0;
+    int active = 0;
+    for (final int change : delta) {
+      active += change;
+      cost += Math.scalb(1.0, active);
+    }
+    return cost;
+  }
+
+  private List<Orbit> orbits(final int n, final int size, final int[][] transforms) {
+    final List<Orbit> result = new ArrayList<>();
     final Set<BitSet> seen = new HashSet<>();
     for (final Shape shape : mShapes) {
       for (int r = 0; r + shape.mHeight <= n; ++r) {
@@ -212,7 +302,6 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
           final BitSet occupied = new BitSet(size);
           final BitSet halo = new BitSet(size);
           boolean valid = true;
-          int start = Integer.MAX_VALUE;
           for (final BitSet member : orbit) {
             if (member.intersects(halo)) {
               valid = false;
@@ -221,22 +310,149 @@ public class NonTouchingPolyominoSequence extends AbstractSequence {
             occupied.or(member);
             for (int k = member.nextSetBit(0); k >= 0; k = member.nextSetBit(k + 1)) {
               blockNeighbors(halo, k, n, size);
-              start = Math.min(start, ids[k]);
             }
           }
           if (valid) {
-            anchors.add(start, mask(occupied, ids, start), mask(halo, ids, start));
+            result.add(new Orbit(occupied, halo));
           }
         }
       }
     }
-    return anchors;
+    return result;
+  }
+
+  private static Z countPlacementFrontier(final List<Orbit> orbits, final int[] ids) {
+    orbits.sort(Comparator.comparingInt(o -> o.anchor(ids)));
+    final BitSet[] atCell = new BitSet[ids.length];
+    final int size = orbits.size();
+    final int[] group = new int[size];
+    int last = -1;
+    int groups = 0;
+    for (int i = 0; i < size; ++i) {
+      final Orbit orbit = orbits.get(i);
+      final int anchor = orbit.anchor(ids);
+      if (anchor != last) {
+        ++groups;
+        last = anchor;
+      }
+      group[i] = groups - 1;
+      for (int c = orbit.mOccupied.nextSetBit(0); c >= 0; c = orbit.mOccupied.nextSetBit(c + 1)) {
+        if (atCell[c] == null) {
+          atCell[c] = new BitSet();
+        }
+        atCell[c].set(i);
+      }
+    }
+    final BitSet[] conflicts = new BitSet[size];
+    final int[] first = group.clone();
+    for (int i = 0; i < size; ++i) {
+      final BitSet halo = orbits.get(i).mHalo;
+      final BitSet overlap = new BitSet();
+      for (int c = halo.nextSetBit(0); c >= 0; c = halo.nextSetBit(c + 1)) {
+        if (atCell[c] != null) {
+          overlap.or(atCell[c]);
+        }
+      }
+      overlap.clear(0, i + 1);
+      for (int j = overlap.nextSetBit(i + 1); j >= 0; j = overlap.nextSetBit(j + 1)) {
+        if (group[j] == group[i]) {
+          overlap.clear(j);
+        } else {
+          first[j] = Math.min(first[j], group[i]);
+        }
+      }
+      conflicts[i] = overlap;
+    }
+    return countSlotted(group, groups, first, conflicts);
+  }
+
+  private static Z countSlotted(final int[] group, final int groups, final int[] first, final BitSet[] conflicts) {
+    final int[] slot = new int[group.length];
+    final int[] end = new int[group.length + 1];
+    Arrays.fill(end, -1);
+    final Integer[] order = new Integer[group.length];
+    for (int i = 0; i < order.length; ++i) {
+      order[i] = i;
+    }
+    Arrays.sort(order, Comparator.comparingInt(i -> first[i]));
+    final Z[] enter = new Z[groups];
+    final Z[] leave = new Z[groups];
+    Arrays.fill(enter, Z.ZERO);
+    Arrays.fill(leave, Z.ZERO);
+    for (final int i : order) {
+      if (first[i] != group[i]) {
+        int s = 1;
+        // The retiring placement and a placement admitted in the same
+        // step must not share a slot. Their intervals include both ends.
+        while (end[s] >= first[i]) {
+          ++s;
+        }
+        end[s] = group[i];
+        slot[i] = s;
+        enter[first[i]] = enter[first[i]].setBit(s);
+        leave[group[i]] = leave[group[i]].setBit(s);
+      }
+    }
+    final Z[] live = new Z[groups];
+    Z active = Z.ZERO;
+    for (int g = 0; g < groups; ++g) {
+      active = active.or(enter[g]).andNot(leave[g]);
+      live[g] = active;
+    }
+    final NonTouchingPlacementCounter transfer = new NonTouchingPlacementCounter();
+    for (int i = 0; i < slot.length; ++i) {
+      Z excluded = Z.ZERO;
+      for (int j = conflicts[i].nextSetBit(0); j >= 0; j = conflicts[i].nextSetBit(j + 1)) {
+        excluded = excluded.setBit(slot[j]);
+      }
+      // Placements with the same anchor overlap. The shared dummy bit
+      // is never blocked; only the assigned slot tests this placement.
+      transfer.add(group[i], Z.ONE.setBit(slot[i]), excluded);
+    }
+    return transfer.countFixedSlots(live);
   }
 
   @Override
   public Z next() {
+    final int n = ++mN;
+    final int size = Math.multiplyExact(n, n);
+    final int[][] transforms = new int[mSymmetry.mTransforms.length][size];
+    for (int t = 0; t < transforms.length; ++t) {
+      for (int c = 0; c < size; ++c) {
+        final int[] p = transform(c / n, c % n, n, mSymmetry.mTransforms[t]);
+        transforms[t][c] = p[0] * n + p[1];
+      }
+    }
+    final List<Orbit> orbits = orbits(n, size, transforms);
+    if (orbits.isEmpty()) {
+      return Z.ONE;
+    }
+    if (mPlacementFrontier) {
+      final boolean diagonal = mSymmetry == Symmetry.DIAGONAL;
+      return countPlacementFrontier(orbits, quotient(transforms, n, size, diagonal ? Sweep.DIAGONAL : Sweep.SQUARE_SHELL, diagonal));
+    }
+    final Sweep baseline = defaultSweep();
+    int[] ids = quotient(transforms, n, size, baseline);
+    if (mSymmetry == Symmetry.DIAGONAL || mSymmetry == Symmetry.DIAGONALS || mSymmetry == Symmetry.HALF_TURN) {
+      double best = sweepCost(orbits, ids);
+      for (final Sweep sweep : Sweep.values()) {
+        if (sweep != baseline) {
+          final int[] alternative = quotient(transforms, n, size, sweep);
+          final double cost = sweepCost(orbits, alternative);
+          if (cost < best) {
+            best = cost;
+            ids = alternative;
+          }
+        }
+      }
+    }
     // Every nonempty component orbit occupies its first quotient cell.
     // Choose at most one orbit there, forbidding its halo to later ones.
-    return orbits(++mN).count();
+    final NonTouchingPlacementCounter anchors = new NonTouchingPlacementCounter();
+    for (final Orbit orbit : orbits) {
+      final int start = orbit.anchor(ids);
+      anchors.add(start, mask(orbit.mOccupied, ids, start), mask(orbit.mHalo, ids, start));
+    }
+    return anchors.count();
   }
 }

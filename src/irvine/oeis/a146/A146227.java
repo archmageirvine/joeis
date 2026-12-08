@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
- * A146227 Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-1111
+ * A146227 Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 1100-1111 pattern in any orientation.
  * pattern in any orientation.
  * @author Gregory Morse
  */

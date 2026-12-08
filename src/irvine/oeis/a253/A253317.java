@@ -5,7 +5,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A244618 1/(1-x) * Sum_{k>=0}
+ * A253317 Indices in A261283 where records occur.
  * @author Sean A. Irvine
  */
 public class A253317 extends GfSequence {

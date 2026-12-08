@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A151967 Iterate the Kaprekar map of A151949 starting at the n-digit number 100...01; sequence gives the lowest
+ * A151967 Iterate the Kaprekar map of A151949 starting at the n-digit number 100...01; sequence gives the lowest number in the resulting cycle.
  * number in the resulting cycle.
  * @author Gregory Morse
  */

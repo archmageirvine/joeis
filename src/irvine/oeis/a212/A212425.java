@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A212425 G.f. satisfies A(x) = (x + A(A(x)))^3, where A(x) = Sum_{n&gt;=1} a(n)*x^(8*n-5).
+ * A212425 G.f. satisfies: A(x) = ( x + A(A(x)) )^3 where g.f. A(x) = Sum_{n&gt;=1} a(n)*x^(8*n-5).
  * @author Gregory Morse
  */
 public class A212425 extends Sequence1 {

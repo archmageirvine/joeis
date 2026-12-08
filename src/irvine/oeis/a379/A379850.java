@@ -9,7 +9,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a377.A377091;
 
 /**
- * A379850 a(n) is the number of integers (positive or negative) v that appears in the set {A377091(k), k = 0..n}
+ * A379850 a(n) is the number of integers (positive or negative) v that appears in the set {A377091(k), k = 0..n} without -v appearing in it.
  * without -v appearing in it.
  * @author Gregory Morse
  */

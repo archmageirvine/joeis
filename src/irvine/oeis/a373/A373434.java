@@ -3,7 +3,7 @@ package irvine.oeis.a373;
 import irvine.oeis.a173.A173018;
 
 /**
- * A373434 Triangle read by rows: Coefficients of the Eulerian polynomials EC(n, x)*EZ(n, x), where EC denote the
+ * A373434 Triangle read by rows: Coefficients of the Eulerian polynomials EC(n, x)*EZ(n, x), where EC denote the classical Eulerian and EZ the zig-zag Eulerian polynomials.
  * classical Eulerian and EZ the zig-zag Eulerian polynomials.
  * @author Gregory Morse
  */

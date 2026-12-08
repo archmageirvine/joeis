@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A357237 Compositions into distinct parts of the form 2^j - 1.
+ * A357237 Number of compositions (ordered partitions) of n into distinct parts of the form 2^j - 1.
  * @author Gregory Morse
  */
 public class A357237 extends Sequence0 {

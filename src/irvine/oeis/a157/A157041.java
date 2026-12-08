@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a090.A090822;
 
 /**
- * A157041 Indices of 2&apos;s in A090822.
+ * A157041 Indices of 2's in A090822.
  * @author Georg Fischer
  */
 public class A157041 extends FilterPositionSequence {

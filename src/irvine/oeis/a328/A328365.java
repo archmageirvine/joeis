@@ -3,7 +3,7 @@ package irvine.oeis.a328;
 import irvine.oeis.ProgressionPartitionRows;
 
 /**
- * A328365 Irregular triangle read by rows, T(n,k), n &gt;= 1, k &gt;= 1, in which row n lists in reverse order the
+ * A328365 Irregular triangle read by rows, T(n,k), n &gt;= 1, k &gt;= 1, in which row n lists in reverse order the partitions of n into consecutive parts.
  * partitions of n into consecutive parts.
  * @author Gregory Morse
  */

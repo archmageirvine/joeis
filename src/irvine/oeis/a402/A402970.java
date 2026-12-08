@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401667.
+ * A402970 allocated for Scott M. Foltz.
  * @author Sean A. Irvine
  */
 public class A402970 extends Sequence1 {

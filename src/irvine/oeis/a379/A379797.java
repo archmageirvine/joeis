@@ -6,7 +6,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a377.A377091;
 
 /**
- * A379797 In A377091, each block of consecutive terms of the same sign is followed by a jump of magnitude +-s^2 for
+ * A379797 In A377091, each block of consecutive terms of the same sign is followed by a jump of magnitude +-s^2 for some integer s&gt;0 to a term of the opposite sign; sequence lists the successive values of s.
  * some integer s&gt;0 to a term of the opposite sign; sequence lists the successive values of s.
  * @author Gregory Morse
  */

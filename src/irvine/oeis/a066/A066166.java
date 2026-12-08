@@ -4,7 +4,7 @@ package irvine.oeis.a066;
 import irvine.oeis.PolynomialFieldSequence;
 
 /**
- * A066166 Stanley&apos;s children&apos;s game. Class of n (named) children forms into rings with exactly one child inside each ring. We allow the case when outer ring has only one child. a(n) gives number of possibilities, including clockwise order (or which hand is held),
+ * A066166 Stanley's children's game. Class of n (named) children forms into rings with exactly one child inside each ring. We allow the case when outer ring has only one child. a(n) gives number of possibilities, including clockwise order (or which hand is held), in each ring.
  * @author Georg Fischer
  */
 public class A066166 extends PolynomialFieldSequence {

@@ -9,7 +9,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a071.A071904;
 
 /**
- * A401667.
+ * A402737 allocated for Sourav Dutta.
  * @author Sean A. Irvine
  */
 public class A402737 extends FilterSequence {

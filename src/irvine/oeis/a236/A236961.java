@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.IterationTransformTriangle;
 
 /**
- * A236961 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive
+ * A236961 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive iterations of g.f. of A236960 such that column 0 equals T(n,0) = n^n.
  * iterations of g.f. of A236960 such that column 0 equals T(n,0) = n^n.
  * @author Gregory Morse
  */

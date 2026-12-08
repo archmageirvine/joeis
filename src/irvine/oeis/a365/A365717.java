@@ -8,7 +8,7 @@ import irvine.oeis.a356.A356867;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A365717 a(n) is the least k such that A003961^i(k) = A356867(1+n) for some i &gt;= 0, where A003961^i denotes the i-th iterate of prime shift, and A356867 is Sycamore&apos;s Doudna variant D(3).
+ * A365717 a(n) is the least k such that A003961^i(k) = A356867(1+n) for some i &gt;= 0, where A003961^i denotes the i-th iterate of prime shift, and A356867 is Sycamore's Doudna variant D(3).
  * @author Georg Fischer
  */
 public class A365717 extends LambdaSequence {

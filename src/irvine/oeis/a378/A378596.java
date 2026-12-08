@@ -9,7 +9,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a119.A119347;
 
 /**
- * A378596 M√∂bius transform of A119347, where A119347(n) is the number of distinct sums of nonempty subsets of divisors of n.
+ * A378596 M\u00f6bius transform of A119347, where A119347(n) is the number of distinct sums of nonempty subsets of divisors of n.
  * @author Georg Fischer
  */
 public class A378596 extends LambdaSequence {

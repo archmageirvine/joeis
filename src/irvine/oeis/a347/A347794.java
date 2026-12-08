@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.DynamicLongArray;
 
 /**
- * A347794 Look-and-say version of the inventory sequence.
+ * A347794 The "Look and Say" version of the Inventory sequence A342585.
  * @author Gregory Morse
  */
 public class A347794 extends Sequence0 {

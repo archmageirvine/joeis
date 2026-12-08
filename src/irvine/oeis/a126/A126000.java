@@ -7,7 +7,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A126000 Table giving codes for each equivalence class of combinatorial games.
+ * A126000 Table giving A106486-codes for each equivalence class of combinatorial games.
  * @author Gregory Morse
  */
 public class A126000 extends AntidiagonalSequence {

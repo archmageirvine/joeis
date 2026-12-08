@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A109626 Coefficients in 1 through n whose generating series has an integral n-th root.
+ * A109626 Consider the array T(n,m) where the n-th row is the sequence of integer coefficients of A(x), where 1&lt;=a(n)&lt;=n, such that A(x)^(1/n) consists entirely of integer coefficients and where m is the (m+1)-th coefficient. This is the antidiagonal read from lower left to upper right.
  * @author Gregory Morse
  */
 public class A109626 extends UpperLeftTriangle {

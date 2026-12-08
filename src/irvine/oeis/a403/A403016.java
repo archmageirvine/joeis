@@ -4,7 +4,7 @@ import irvine.oeis.DistinctCompositionCounts;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A403016 Number of compositions (ordered partitions) of n into distinct parts such that (greatest part) - (least
+ * A403016 Number of compositions (ordered partitions) of n into distinct parts such that (greatest part) - (least part) = number of parts.
  * part) = number of parts.
  * @author Gregory Morse
  */

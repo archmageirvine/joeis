@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A355068 Square array read by upwards antidiagonals: T(n,k) = k-th digit after the decimal point in decimal
+ * A355068 Square array read by upwards antidiagonals: T(n,k) = k-th digit after the decimal point in decimal expansion of 1/n, for n &gt;= 1 and k &gt;= 1.
  * expansion of 1/n, for n &gt;= 1 and k &gt;= 1.
  * @author Gregory Morse
  */

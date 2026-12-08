@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A245377 Down/up permutations with no adjacent values differing by one.
+ * A245377 Number of 2-alternating permutations of 1,2,...,n, that is, a(n) is the number of down/up permutations (A000111) of 1,2,...,n such that any two consecutive terms differ by at least two.
  * @author Gregory Morse
  */
 public class A245377 extends Sequence0 {

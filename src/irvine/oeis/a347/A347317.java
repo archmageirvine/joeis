@@ -3,7 +3,7 @@ package irvine.oeis.a347;
 import irvine.oeis.InventorySequence;
 
 /**
- * A347317 An alternative version of the inventory sequence A342585: now a row only ends when a 0 is reached that
+ * A347317 An alternative version of the inventory sequence A342585: now a row only ends when a 0 is reached that would not be followed by any further terms.
  * would not be followed by any further terms.
  * @author Gregory Morse
  */

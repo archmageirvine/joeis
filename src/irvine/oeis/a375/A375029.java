@@ -3,7 +3,7 @@ package irvine.oeis.a375;
 import irvine.oeis.GreedyPrimeRuns;
 
 /**
- * A375029 Lexicographically least increasing sequence such that for any prime number p, any run of consecutive
+ * A375029 Lexicographically least increasing sequence such that for any prime number p, any run of consecutive multiples of p has length exactly 2.
  * multiples of p has length exactly 2.
  * @author Gregory Morse
  */

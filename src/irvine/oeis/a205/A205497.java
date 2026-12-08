@@ -8,7 +8,7 @@ import irvine.oeis.a050.A050446;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A205497 Zig-zag Eulerian number triangle.
+ * A205497 Triangle read by rows: Zig-zag Eulerian number triangle T(n, k).
  * @author Gregory Morse
  */
 public class A205497 extends Sequence0 implements DirectArray {

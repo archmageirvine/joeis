@@ -3,7 +3,7 @@ package irvine.oeis.a401;
 import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
- * A401795 Triangle read by rows: T(n,k) is the number of nonempty convex vertex sets with diameter k in the
+ * A401795 Triangle read by rows: T(n,k) is the number of nonempty convex vertex sets with diameter k in the n-Fibonacci cube graph.
  * n-Fibonacci cube graph.
  * @author Gregory Morse
  */

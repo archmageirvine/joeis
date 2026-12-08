@@ -5,7 +5,7 @@ import irvine.oeis.a323.A323345;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A334466 Square array read by antidiagonals upwards: T(n,k) is the total number of parts in all partitions of n
+ * A334466 Square array read by antidiagonals upwards: T(n,k) is the total number of parts in all partitions of n into consecutive parts that differ by k, with n &gt;= 1, k &gt;= 0.
  * into consecutive parts that differ by k, with n &gt;= 1, k &gt;= 0.
  * @author Gregory Morse
  */

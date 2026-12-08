@@ -4,7 +4,7 @@ import irvine.oeis.a109.A109626;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A111610 Coefficient of x^9 in the series for row n of A109626.
+ * A111610 Ninth column of A109626.
  * @author Gregory Morse
  */
 public class A111610 extends ArraySelector {

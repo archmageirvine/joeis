@@ -6,7 +6,7 @@ import irvine.oeis.triangle.UpperLeftTriangle;
 import irvine.util.array.DynamicIntArray;
 
 /**
- * A269526 Square array read by upwards antidiagonals, with the greedy positive
+ * A269526 Square array T(n,k) (n&gt;=1, k&gt;=1) read by antidiagonals upwards in which each term is the least positive integer satisfying the condition that no row, column, diagonal, or antidiagonal contains a repeated term.
  * value excluded from its row, column, diagonal, and antidiagonal.
  * @author Gregory Morse
  */

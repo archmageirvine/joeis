@@ -3,7 +3,7 @@ package irvine.oeis.a165;
 import irvine.oeis.KaprekarCycleSequence;
 
 /**
- * A165097 Consider the base-8 Kaprekar map n-&gt;K(n) defined in A165090. Sequence gives numbers belonging to
+ * A165097 Consider the base-8 Kaprekar map n-&gt;K(n) defined in A165090. Sequence gives numbers belonging to cycles of length greater than 1.
  * cycles of length greater than 1.
  * @author Gregory Morse
  */

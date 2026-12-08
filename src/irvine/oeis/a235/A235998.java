@@ -6,7 +6,7 @@ import irvine.oeis.DistinctCompositionCounts;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A235998 Compositions by their number of distinct parts.
+ * A235998 Triangle read by rows: T(n,k) is the number of compositions of n having k distinct parts (n&gt;=1, 1&lt;=k&lt;=floor((sqrt(1+8*n)-1)/2)).
  * @author Gregory Morse
  */
 public class A235998 extends BaseTriangle {

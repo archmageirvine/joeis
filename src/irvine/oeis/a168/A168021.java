@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A168021 Triangle T(n,k) read by rows in which row n lists the number of partitions of n into parts divisible by
+ * A168021 Triangle T(n,k) read by rows in which row n lists the number of partitions of n into parts divisible by k.
  * k.
  * @author Gregory Morse
  */

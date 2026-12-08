@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000108;
 import irvine.oeis.gf.IntegerGfSequence;
 
 /**
- * A401693 Number of ways to cut a nonempty Dyck word into a prefix and a suffix with both lengths
+ * A401693 Number of ways to cut a nonempty Dyck word into a prefix and a suffix with both lengths at most n and of the same parity as n.
  * at most n and of the same parity as n.
  * @author Gregory Morse
  */

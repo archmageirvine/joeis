@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A160870 Numbers of sublattices of each index and dimension.
+ * A160870 Array read by antidiagonals: T(n,k) is the number of sublattices of index n in generic k-dimensional lattice (n &gt;= 1, k &gt;= 1).
  * @author Gregory Morse
  */
 public class A160870 extends UpperLeftTriangle {

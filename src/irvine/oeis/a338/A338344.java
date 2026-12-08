@@ -3,7 +3,7 @@ package irvine.oeis.a338;
 import irvine.oeis.GreedyPrimeRuns.PrimeTerms;
 
 /**
- * A338344 Numbers k such that A338338(k) is a prime p that ends a run of three terms in A338338 that are divisible
+ * A338344 Numbers k such that A338338(k) is a prime p that ends a run of three terms in A338338 that are divisible by p.
  * by p.
  * @author Gregory Morse
  */

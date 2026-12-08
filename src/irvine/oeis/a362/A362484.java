@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A362484 Irregular table read by rows in which the n-th row consists of all the numbers m such that iphi(m) = n.
+ * A362484 Irregular table read by rows in which the n-th row consists of all the numbers m such that iphi(m) = n, where iphi is the infinitary totient function A091732.
  * @author Gregory Morse
  */
 public class A362484 extends Sequence1 {

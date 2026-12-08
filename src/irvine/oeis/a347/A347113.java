@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A347113 Least unused positive integer sharing a factor with the successor of the last term,
+ * A347113 a(1)=1; for n &gt; 1, a(n) is the smallest unused positive number k such that k != j and gcd(k,j) != 1, where j = a(n-1) + 1.
  * but unequal to that successor.
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.oeis.DistinctAutocorrelation;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A171340 Number of 1..n integer arrays v[1..3] of length 3 with all autocorrelation values sum(i){v[i]*v[i-k]}
+ * A171340 Number of 1..n integer arrays v[1..3] of length 3 with all autocorrelation values sum(i){v[i]*v[i-k]} distinct for k in 0..2.
  * distinct for k in 0..2.
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.oeis.ProgressionPartitionRows;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A321016 Triangle read by rows: number of partitions of n into distinct and consecutive parts with largest part k
+ * A321016 Triangle read by rows: number of partitions of n into distinct and consecutive parts with largest part k (n &gt;= 1, 1 &lt;= k &lt;= n).
  * (n &gt;= 1, 1 &lt;= k &lt;= n).
  * @author Gregory Morse
  */

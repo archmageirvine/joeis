@@ -1,7 +1,7 @@
 package irvine.oeis.a136;
 
 /**
- * A136397 Triangle read by rows of coefficients of Chebyshev-like polynomials P_{n,5}(x) with 0 omitted (exponents
+ * A136397 Triangle read by rows of coefficients of Chebyshev-like polynomials P_{n,5}(x) with 0 omitted (exponents in increasing order).
  * in increasing order).
  * @author Gregory Morse
  */

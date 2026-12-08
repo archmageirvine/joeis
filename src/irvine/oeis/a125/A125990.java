@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a126.A126011;
 
 /**
- * A125990 Number of partizan games for which the encoding of the minimal representation is less than 2^n.
+ * A125990 Number of partisan games for which A106486-encoding of the minimal representation is less than 2^n.
  * @author Gregory Morse
  */
 public class A125990 extends Sequence0 {

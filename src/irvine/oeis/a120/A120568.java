@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A120568 Triangle of shifted self-compositions of the g.f. of A120567.
+ * A120568 Triangle, read by rows, where the k-th column equals the k-th self-composition of column 1 (A120567) for k&gt;=0, such that row sums equal column 1.
  * @author Gregory Morse
  */
 public class A120568 extends Triangle {

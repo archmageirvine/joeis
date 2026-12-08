@@ -3,7 +3,7 @@ package irvine.oeis.a354;
 import irvine.oeis.a090.A090252;
 
 /**
- * A354790 a(n) is the least positive squarefree number not already used that is coprime to the previous floor(n/2)
+ * A354790 a(n) is the least positive squarefree number not already used that is coprime to the previous floor(n/2) terms.
  * terms.
  * @author Gregory Morse
  */

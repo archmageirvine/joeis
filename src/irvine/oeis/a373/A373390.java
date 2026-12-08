@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A373390 Greedy permutation sharing a prime with an earlier term but not with the preceding term.
+ * A373390 a(n) = n for n &lt;= 3; for n &gt; 3, a(n) is the smallest unused positive number that is coprime to a(n-1) but has a common factor with at least one of a(1)...a(n-2).
  * @author Gregory Morse
  */
 public class A373390 extends Sequence1 {

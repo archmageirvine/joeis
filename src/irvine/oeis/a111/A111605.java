@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a109.A109626;
 
 /**
- * A111605 Leading principal determinants of the array in A109626.
+ * A111605 Determinant of the upper left n X n elements of the array T(n, m) in A109626.
  * @author Gregory Morse
  */
 public class A111605 extends Sequence1 {

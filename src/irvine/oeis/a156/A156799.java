@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a090.A090822;
 
 /**
- * A156799 Indices of 1&apos;s in Gijswijt&apos;s sequence A090822.
+ * A156799 Indices of 1's in Gijswijt's sequence A090822.
  * @author Georg Fischer
  */
 public class A156799 extends FilterPositionSequence {

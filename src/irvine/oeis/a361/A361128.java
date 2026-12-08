@@ -5,7 +5,7 @@ import irvine.oeis.Sequence2;
 import irvine.oeis.a360.A360519;
 
 /**
- * A361128 Part of A360519(n) supported on the prime divisors of A360519(n-1).
+ * A361128 Let b = A360519; let Lg = gcd(b(n-1),b(n)), Rg = gcd(b(n),b(n+1)); let L(n) = prod_{primes p|Lg} p-part of b(n), R(n) = prod_{primes p|Rg} p-part of b(n), M(n) = b(n)/(L(n)*R(n)); sequence gives L(n).
  * @author Gregory Morse
  */
 public class A361128 extends Sequence2 {

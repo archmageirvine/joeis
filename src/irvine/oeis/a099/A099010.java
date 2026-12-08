@@ -3,7 +3,7 @@ package irvine.oeis.a099;
 import irvine.oeis.KaprekarCycleSequence;
 
 /**
- * A099010 Consider the Kaprekar map n-&gt;K(n) defined in A151949. Sequence gives numbers belonging to cycles of
+ * A099010 Consider the Kaprekar map n-&gt;K(n) defined in A151949. Sequence gives numbers belonging to cycles of length greater than 1.
  * length greater than 1.
  * @author Gregory Morse
  */

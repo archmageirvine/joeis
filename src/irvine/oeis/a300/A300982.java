@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.EqualStatisticPartitions;
 
 /**
- * A300982 Number of partitions of n into parts having the same number of prime divisors (counted with multiplicity)
+ * A300982 Number of partitions of n into parts having the same number of prime divisors (counted with multiplicity) as n.
  * as n.
  * @author Gregory Morse
  */

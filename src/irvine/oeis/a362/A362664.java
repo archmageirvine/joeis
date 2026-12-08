@@ -3,7 +3,7 @@ package irvine.oeis.a362;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A362664 Numbers k with exactly two solutions x to the equation iphi(x) = k, where iphi is the infinitary totient
+ * A362664 Numbers k with exactly two solutions x to the equation iphi(x) = k, where iphi is the infinitary totient function A091732.
  * function A091732.
  * @author Gregory Morse
  */

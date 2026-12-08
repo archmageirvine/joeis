@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A229292 Exponent of the product of GL(2,GF(p^e)) over the prime powers p^e in n.
+ * A229292 Exponent of the direct product of the groups GL(2, GF(p^e)) over the prime-power factors p^e of n, one factor for each prime divisor.
  * @author Gregory Morse
  */
 public class A229292 extends LambdaSequence {

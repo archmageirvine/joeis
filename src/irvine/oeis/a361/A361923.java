@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a091.A091732;
 
 /**
- * A361923 Number of distinct values obtained when the infinitary totient function is applied to the infinitary divisors of n.
+ * A361923 Number of distinct values obtained when the infinitary totient function (A091732) is applied to the infinitary divisors of n.
  * @author Gregory Morse
  */
 public class A361923 extends Sequence1 {

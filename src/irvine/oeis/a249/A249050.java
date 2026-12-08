@@ -3,7 +3,7 @@ package irvine.oeis.a249;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A249050 Number of integers at least 2 below the maximum of the first n terms of A247665 that are absent from
+ * A249050 a(n) = number of integers 2 &lt;= i &lt; A247665(n) that are not yet terms of A247665.
  * those terms.
  * @author Gregory Morse
  */

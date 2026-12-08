@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A122891 Column sums of A122890.
+ * A122891 Column sums of triangle A122890.
  * @author Gregory Morse
  */
 public class A122891 extends Sequence0 {

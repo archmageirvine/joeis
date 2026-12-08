@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a321.A321878;
 
 /**
- * A325916 Number of partitions of n into colored blocks of equal parts with colors from a set of size n such that
+ * A325916 Number of partitions of n into colored blocks of equal parts with colors from a set of size n such that the block with largest parts has the first color.
  * the block with largest parts has the first color.
  * @author Gregory Morse
  */

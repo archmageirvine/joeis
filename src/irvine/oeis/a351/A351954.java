@@ -5,7 +5,7 @@ import irvine.oeis.a353.A353577;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A351954 Arithmetic derivative without its inherited divisor applied to the prime shadow of the factorial base
+ * A351954 Arithmetic derivative without its inherited divisor applied to the prime shadow of the factorial base exp-function: a(n) = A342001(A181819(A276076(n))).
  * exp-function: a(n) = A342001(A181819(A276076(n))).
  * @author Gregory Morse
  */

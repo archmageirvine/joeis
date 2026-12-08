@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A381854 Number of nonsingular binary matrices by dimension and row-addition distance from the identity.
+ * A381854 Triangle read by rows: T(n, k) is the number of invertible n X n matrices over GF(2) that can be optimally row-reduced in k steps, n &gt;= 0, k &gt;= 0.
  * @author Gregory Morse
  */
 public class A381854 extends Sequence0 {

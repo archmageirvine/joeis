@@ -3,7 +3,7 @@ package irvine.oeis.a242;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A242838 Number of compositions of n with difference -3 between the number of odd parts and the number of even
+ * A242838 Number of compositions of n with difference -3 between the number of odd parts and the number of even parts, both counted without multiplicity.
  * parts, both counted without multiplicity.
  * @author Gregory Morse
  */

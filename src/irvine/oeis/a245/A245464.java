@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A244618
+ * A245464 G.f.: Sum_{n&gt;=0} x^n * Sum_{k=0..n} C(n,k) * ((1+x)^k - 1)^k.
  * @author Sean A. Irvine
  */
 public class A245464 extends GfSequence {

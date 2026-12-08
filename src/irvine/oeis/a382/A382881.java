@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A382881 Inverse of the extended valuation triangle.
+ * A382881 Triangle read by rows: T(n, k) = -Sum_{d|n, d&lt;n} V(n, d)*T(d, k) for k &gt;= 1, T(n, 0) = 0^n, T(n, n) = 1, where V(n, d) = 1 if d = 1 otherwise valuation(n, d).
  * @author Gregory Morse
  */
 public class A382881 extends Triangle {

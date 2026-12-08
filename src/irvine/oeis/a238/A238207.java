@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A238207 Square array T(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where T(0,k) is A032766(k) and T(n,k) =
+ * A238207 Square array T(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where T(0,k) is A032766(k) and T(n,k) = 3*T(n-1,k) + 2 for n&gt;0.
  * 3*T(n-1,k) + 2 for n&gt;0.
  * @author Gregory Morse
  */

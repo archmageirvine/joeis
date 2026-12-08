@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A352388 Number of solutions to Snake Number Problem for snakes with n-periodic instructions in an infinite square grid.
+ * A352388 Number of solutions to Snake Number Problem for snakes with n-periodic instructions in an infinite square grid (see Comments).
  * @author Gregory Morse
  */
 public class A352388 extends LambdaSequence {

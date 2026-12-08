@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A090252 The Two-Up sequence.
+ * A090252 The Two-Up sequence: a(n) is the least positive number not already used that is coprime to the previous floor(n/2) terms.
  * @author Gregory Morse
  */
 public class A090252 extends Sequence1 {

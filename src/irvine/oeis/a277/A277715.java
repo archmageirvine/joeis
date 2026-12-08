@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a264.A264977;
 
 /**
- * A277715 Row 5 of A277710: Positions of 5&apos;s in A264977; positions of 10&apos;s in A277330.
+ * A277715 Row 5 of A277710: Positions of 5's in A264977; positions of 10's in A277330.
  * @author Georg Fischer
  */
 public class A277715 extends FilterPositionSequence {

@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A098550 The Yellowstone permutation: a(n) = n if n &lt;= 3, otherwise the smallest number not
+ * A098550 The Yellowstone permutation: a(n) = n if n &lt;= 3, otherwise the smallest number not occurring earlier having at least one common factor with a(n-2), but none with a(n-1).
  * occurring earlier having at least one common factor with a(n-2), but none with a(n-1).
  * @author Gregory Morse
  */

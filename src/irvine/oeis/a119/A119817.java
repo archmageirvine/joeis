@@ -3,7 +3,7 @@ package irvine.oeis.a119;
 import irvine.oeis.triangle.IterationRootSequence;
 
 /**
- * A119817 Integer a(n) produces the least nonnegative integer coefficient of x^n in the n-th iteration of g.f.
+ * A119817 Integer a(n) produces the least nonnegative integer coefficient of x^n in the n-th iteration of g.f. A(x).
  * A(x).
  * @author Gregory Morse
  */

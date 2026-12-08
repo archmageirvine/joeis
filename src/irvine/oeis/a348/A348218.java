@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A348218 Variation on the Inventory Sequence A342585: record the number of previous terms which are divisible by
+ * A348218 Variation on the Inventory Sequence A342585: record the number of previous terms which are divisible by the iterating number, starting at 1, until 0 is recorded, then restart the iterating number from 1. See the Comments.
  * the iterating number, starting at 1, until 0 is recorded, then restart the iterating number from 1. See the
  * Comments.
  * @author Gregory Morse

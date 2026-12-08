@@ -6,7 +6,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A088504 Sum of even entries in row n of Pascal&apos;s triangle.
+ * A088504 Sum of even entries in row n of Pascal's triangle.
  * @author Georg Fischer
  */
 public class A088504 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.PartDivisorPartitions;
 
 /**
- * A092976 Consider all partitions of n into parts all of which are divisors of n; a(n) = number of distinct values
+ * A092976 Consider all partitions of n into parts all of which are divisors of n; a(n) = number of distinct values taken by the product of the parts.
  * taken by the product of the parts.
  * @author Gregory Morse
  */

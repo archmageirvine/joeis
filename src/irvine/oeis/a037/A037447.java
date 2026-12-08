@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A037447 Number of conjugacy classes of subgroups of GL(n,2).
+ * A037447 Number of conjugacy classes of subgroups of the Chevalley group A_n(2) (the group of nonsingular n X n matrices over GF(2)).
  * @author Gregory Morse
  */
 public class A037447 extends Sequence1 {

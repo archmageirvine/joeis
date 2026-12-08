@@ -1160,7 +1160,6 @@ A037296 Number of (s,4) gates, insufficient detail
 A037297 Number of (s,5) gates, insufficient detail
 A037298 Number of (s,6) gates, insufficient detail
 A037302 Normalized volume of Birkhoff polytope of n X n doubly-stochastic square matrices. If the volume is v(n), then a(n) = ((n-1)^2)! * v(n) / n^(n-1)
-A037447 Number of conjugacy classes of subgroups of the Chevalley group A_n(2) (the group of nonsingular n X n matrices over GF(2))
 A037843 Number of matrices with n columns whose rows do not cover each other; ordered antichains of subsets of an n-set
 A037984 Maximum number of trapezoids that can be formed by n lines in plane
 A038016 Number of pointed (distinguished element) commutative groupoids
@@ -1833,7 +1832,6 @@ A062165 Number of ways of placing n nonattacking (normal) queens on n X n board,
 A062166 Number of ways of placing n nonattacking torus queens on 2n+1 X 2n+1 board, similar solutions count only once.
 A062167 Number of permutations with at most 2 queens on any torus diagonal, solutions congruent on the torus count only once.
 A062168 Number of permutations with at most 2 queens on any torus diagonal, solutions similar on the torus count only once.
-A062240 Number of subgroups of Chevalley group A_n(2) (the group of nonsingular n X n matrices over GF(2) ).
 A062297 Number of distinct Abelian subgroups of the symmetric group S_n
 A062361 Number of triangular regions in regular n-gon with all diagonals drawn
 A062386 Number of alternating link diagrams with n crossings, 1 connected component and two external legs
@@ -1844,8 +1842,6 @@ A062575 a(n) = maximum over m of the size of the largest subset of pairwise rela
 A062693 Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 3.
 A062694	Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 3 and nontrivial SHA[2].
 A062695 Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 2.
-A062710 Number of cyclic subgroups of general affine group over GF(2), AGL(n,2) [could not reproduce n>=4]
-A062733 Maximal degree of an irreducible representation the group SL(n,2) (the group of nonsingular n X n matrices over GF(2) )
 A063415 Triangle of coefficients of di-Boustrophedon transform (see A063179) read by rows: Let the original sequence be (U0,U1,...) and the transformed sequence (V0,V2,...), then Vn is a linear combination of U0,...,Un. T(n,m) is the coefficient that goes with Um to get Vn
 A063437 Cardinality of largest critical set in any Latin square of order n
 A063467 Number of idempotent reversible binary (i.e., radius one half) cellular automata of order n. Equivalently, number of loop-noded symmetric 2-colored unique 2-path graphs on n nodes. Equivalently, number of idempotent semicentral bigroupoids of order n.
@@ -2092,7 +2088,6 @@ A069449 Half the number of 4 X n binary arrays with no path of adjacent 1's or a
 A069450 Half the number of 5 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
 A069451 Half the number of 6 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
 A069452 Half the number of 7 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
-A069481 Number of conjugacy classes of irreducible maximal finite subgroups of GL_n(Q) (the group of invertible rational n X n matrices).
 A069544 Continued fraction for Feigenbaum's constant - 4 = 0.6692...
 A069738 Number of isomorphism classes of minimal n-extensions of a kind of homeomorphism of the circle.
 A069818 Let x = 1.757739951145463... be smallest real number that satisfies gcd(floor(x^m),m)=1 for all integers m>0; sequence gives floor(x^n).
@@ -2414,7 +2409,6 @@ A079312 a(n) = 4 * A079137(n).
 A079330 Numerators of coefficients of odd powers of 1/q in the solution series for tan(x)/x=1.
 A079331 Values of k at which successive minima of tan(k)/k occur.
 A079332 Values of n at which successive maxima of tan(n)/n occur.
-A079365 Binary expansion of a Chaitin Omega number Omega_U
 A079507 Triangle T(n,k) read by rows; related to number of preorders.
 A079511 a(n) = constant arising in game of n-times nim.
 A079557 Numerator for global rational approximations.
@@ -2584,7 +2578,6 @@ A084945 Decimal expansion of Golomb-Dickman constant.
 A084965 Number of labeled totally ordered semigroups with n elements.
 A084973 The maximum departure from the x axis, rounded to the nearest integer, in each cycle of the zeta function for increasingly larger negative values.
 A085092 Numerators of constant term in a formal analog of Bernoulli numbers.
-A085430 a(n) is the minimal m such that the group GL(m,2) has an element of order n.
 A085506 Number of {-1,0,1} n X n matrices that have (real and) positive eigenvalues.
 A085514 Integers n representable as the product of the sum of three nonzero integers with the sum of their reciprocals: n=(x+y+z)*(1/x+1/y+1/z).
 A085596 Cycle lengths in a certain class of one-dimensional cellular automata.

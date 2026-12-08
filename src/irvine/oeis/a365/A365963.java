@@ -5,7 +5,7 @@ import irvine.oeis.a246.A246521;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A365963 Let I(n) be the moment of inertia of the polyomino with binary code A246521(n+1) about an axis through
+ * A365963 Let I(n) be the moment of inertia of the polyomino with binary code A246521(n+1) about an axis through its center of mass perpendicular to the plane of the polyomino, the polyomino having a unit point mass in the center of each of its cells. a(n) is I(n) times the number of cells of the polyomino.
  * its center of mass perpendicular to the plane of the polyomino, the polyomino having a unit point mass in the
  * center of each of its cells. a(n) is I(n) times the number of cells of the polyomino.
  * @author Gregory Morse

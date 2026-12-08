@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A126013 Inverse of the injection A126011, with zero elsewhere.
+ * A126013 Inverse function of N-&gt;N injection A126011.
  * @author Gregory Morse
  */
 public class A126013 extends Sequence0 {

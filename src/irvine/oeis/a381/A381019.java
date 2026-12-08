@@ -15,7 +15,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence1;
 
 /**
- * A381019 Greedy permutation avoiding a common divisor with any of the preceding k terms when choosing k.
+ * A381019 a(n) is the smallest positive integer not yet in the sequence such that a(n) is relatively prime to a(n-i) for all 1 &lt;= i &lt;= min(a(n), n-1).
  * @author Gregory Morse
  */
 public class A381019 extends Sequence1 {

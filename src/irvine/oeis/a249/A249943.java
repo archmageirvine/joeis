@@ -6,7 +6,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a098.A098551;
 
 /**
- * A249943 a(n) = smallest k such that the numbers 1..n appear among A098550(1), ..., A098550(k), or a(n) = 0 if
+ * A249943 a(n) = smallest k such that the numbers 1..n appear among A098550(1), ..., A098550(k), or a(n) = 0 if there is no such k.
  * there is no such k.
  * @author Gregory Morse
  */

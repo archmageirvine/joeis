@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A136388 Triangle read by rows of coefficients of Chebyshev-like polynomials
+ * A136388 Triangle read by rows of coefficients of Chebyshev-like polynomials P_{n,2}(x) with 0 omitted (exponents in increasing order).
  * P_{n,2}(x) with 0 omitted (exponents in increasing order).
  * @author Gregory Morse
  */

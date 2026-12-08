@@ -4,7 +4,7 @@ import irvine.lisp.SExpression;
 import irvine.oeis.CatalanTreePermutation;
 
 /**
- * A129605 Signature permutation of row 3613 of the Catalan automorphism table.
+ * A129605 Signature-permutation of a Catalan automorphism, row 3613 of A089840.
  * @author Gregory Morse
  */
 public class A129605 extends CatalanTreePermutation {

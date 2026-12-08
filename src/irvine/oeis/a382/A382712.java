@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a381.A381019;
 
 /**
- * A382712 Regarding A381019 as a permutation of the natural numbers, this is the cycle with smallest term 8, read
+ * A382712 Regarding A381019 as a permutation of the natural numbers, this is the cycle with smallest term 8, read in the reverse direction.
  * in the reverse direction.
  * @author Gregory Morse
  */

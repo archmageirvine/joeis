@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A126009 Permutation of canonical game indices induced by game negation.
+ * A126009 Self-inverse permutation of integers induced when A106485 is restricted to A126011.
  * @author Gregory Morse
  */
 public class A126009 extends Sequence0 {

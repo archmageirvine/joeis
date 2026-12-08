@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A126011 Encodings of minimal representatives of finite combinatorial games.
+ * A126011 A106486-encodings for the minimal representatives of each equivalence class of the finite combinatorial games.
  * @author Gregory Morse
  */
 public class A126011 extends Sequence0 {

@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a133.A133500;
 
 /**
- * A309385 Numbers which converge to 24547284284866560000000000 under the powertrain map.
+ * A309385 Numbers which converge to 24547284284866560000000000 under repeated application of the powertrain map of A133500.
  * @author Gregory Morse
  */
 public class A309385 extends Sequence1 {

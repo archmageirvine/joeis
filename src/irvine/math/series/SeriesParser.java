@@ -209,17 +209,6 @@ public class SeriesParser {
         tokens.subList(k + 1, k + 2).clear();
       }
     }
-    // Collapses x ^ k to a monomial
-    for (int k = 0; k < tokens.size() - 2; ++k) {
-      if (tokens.get(k).mType == TokenType.VARIABLE
-        && tokens.get(k + 2).mType == TokenType.NUMBER
-        && tokens.get(k + 1).mType == TokenType.OP && "^".equals(tokens.get(k + 2).mValue)
-      ) {
-        final String v = "x^" + tokens.get(k + 2).mValue;
-        tokens.set(k, new Token(TokenType.POLYNOMIAL, v));
-        tokens.subList(k + 1, k + 2).clear();
-      }
-    }
     return tokens;
   }
 
@@ -445,7 +434,7 @@ public class SeriesParser {
     }
     if (t.mType == TokenType.OP && "-".equals(t.mValue)) {
       consume(); // consume -
-      return SQ.negate(parseExpression()); // Unary minus
+      return SQ.negate(parseFactor()); // Unary minus
     }
     throw new RuntimeException("Unexpected token: " + t.mValue);
   }

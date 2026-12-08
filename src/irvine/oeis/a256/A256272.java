@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A244618
+ * A256272 G.f.: Sum_{n&gt;=1} Pell(n+1) * x^n / (1 - x^n), where Pell(n) = A000129(n).
  * @author Sean A. Irvine
  */
 public class A256272 extends GfSequence {

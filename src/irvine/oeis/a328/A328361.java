@@ -5,7 +5,7 @@ import irvine.oeis.ProgressionPartitionRows;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A328361 Triangle read by rows: T(n,k) is the total number of k's in all partitions of n into consecutive parts,
+ * A328361 Triangle read by rows: T(n,k) is the total number of k's in all partitions of n into consecutive parts, (1 &lt;= k &lt;= n).
  * (1 &lt;= k &lt;= n).
  * @author Gregory Morse
  */

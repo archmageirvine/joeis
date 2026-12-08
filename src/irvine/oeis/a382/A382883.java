@@ -8,7 +8,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence1;
 
 /**
- * A382883 First nontrivial column of the inverse valuation triangle.
+ * A382883 a(n) = A382881(n, 1) = -Sum_{d|n, 1&lt;d} A382881(n, d) for n &gt;= 2, otherwise n.
  * @author Gregory Morse
  */
 public class A382883 extends Sequence1 implements DirectSequence {

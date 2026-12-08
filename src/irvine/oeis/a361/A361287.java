@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.DynamicLongArray;
 
 /**
- * A361287 Inventory sequence with each row ending at the largest previous term.
+ * A361287 A variant of the inventory sequence A342585: now a row ends when the number of occurrences of the largest term in the sequence thus far has been recorded.
  * @author Gregory Morse
  */
 public class A361287 extends Sequence0 {

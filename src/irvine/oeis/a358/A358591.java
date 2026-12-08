@@ -3,7 +3,7 @@ package irvine.oeis.a358;
 import irvine.oeis.gf.IntegerGfSequence;
 
 /**
- * A358591 Number of 2n-node rooted trees whose height, number of leaves, and number of internal (non-leaf) nodes
+ * A358591 Number of 2n-node rooted trees whose height, number of leaves, and number of internal (non-leaf) nodes are all equal.
  * are all equal.
  * @author Gregory Morse
  */

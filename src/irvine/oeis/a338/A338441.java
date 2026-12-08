@@ -3,7 +3,7 @@ package irvine.oeis.a338;
 import irvine.oeis.GreedyPrimeRuns;
 
 /**
- * A338441 Lexicographically earliest sequence of distinct squarefree numbers such that for any prime p, any run of
+ * A338441 Lexicographically earliest sequence of distinct squarefree numbers such that for any prime p, any run of consecutive multiples of p has length exactly 3.
  * consecutive multiples of p has length exactly 3.
  * @author Gregory Morse
  */

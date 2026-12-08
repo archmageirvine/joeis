@@ -7,7 +7,7 @@ import irvine.oeis.a354.A354169;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A355701 a(n) = Product of prime(k+1) where k runs through the exponents of the positions 2^k of the 1-bits in
+ * A355701 a(n) = Product of prime(k+1) where k runs through the exponents of the positions 2^k of the 1-bits in A354169(n).
  * A354169(n).
  * @author Gregory Morse
  */

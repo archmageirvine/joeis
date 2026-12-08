@@ -7,7 +7,7 @@ import irvine.oeis.a181.A181819;
 import irvine.oeis.a276.A276076;
 
 /**
- * A275735 Prime-factorization representations of &quot;factorial base level polynomials&quot;: a(0) = 1; for n &gt;= 1, a(n) = 2^A257511(n) * A003961(a(A257684(n))).
+ * A275735 Prime-factorization representations of "factorial base level polynomials": a(0) = 1; for n &gt;= 1, a(n) = 2^A257511(n) * A003961(a(A257684(n))).
  * @author Georg Fischer
  */
 public class A275735 extends LambdaSequence {

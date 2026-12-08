@@ -4,7 +4,7 @@ package irvine.oeis.a378;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A378230 Positions of 0&apos;s in A378226, where A278226 is XOR-Moebius transform of A318457, and A318457(n) = n XOR (sigma(n)-n).
+ * A378230 Positions of 0's in A378226, where A278226 is XOR-Moebius transform of A318457, and A318457(n) = n XOR (sigma(n)-n).
  * @author Georg Fischer
  */
 public class A378230 extends FilterPositionSequence {

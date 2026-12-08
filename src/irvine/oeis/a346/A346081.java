@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A346081 Number of nonsingular binary matrices by dimension and number of primary rational canonical blocks.
+ * A346081 Triangle read by rows. T(n,k) is the number of invertible n X n matrices over GF(2) whose primary rational canonical form has exactly k blocks, where 0 &lt;= k &lt;= n and n &gt;= 0.
  * @author Gregory Morse
  */
 public class A346081 extends Sequence0 {

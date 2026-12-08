@@ -15,7 +15,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A246521 List of free polyominoes in binary coding, ordered by size and then code.
+ * A246521 List of free polyominoes in binary coding, ordered by number of bits, then value of the binary code. Can be read as irregular table with row lengths A000105 (in which case the offset is 0).
  * @author Gregory Morse
  */
 public class A246521 extends Sequence1 {

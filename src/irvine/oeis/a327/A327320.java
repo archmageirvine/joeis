@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A327320 Triangular array read by rows: coefficients of a strong divisibility sequence of polynomials based on sqrt(2).
+ * A327320 Triangular array read by rows: row n shows the coefficients of the polynomial p(x,n) constructed as in Comments; these polynomials form a strong divisibility sequence.
  * @author Gregory Morse
  */
 public class A327320 extends Triangle {

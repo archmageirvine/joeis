@@ -6,7 +6,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence1;
 
 /**
- * A240751 Smallest k for which some prime in k! has exponent n.
+ * A240751 a(n) is the smallest k such that in the prime power factorization of k! there exists at least one exponent n.
  * @author Gregory Morse
  */
 public class A240751 extends Sequence1 implements DirectSequence {

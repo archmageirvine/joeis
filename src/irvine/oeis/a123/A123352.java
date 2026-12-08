@@ -5,7 +5,7 @@ import irvine.oeis.a078.A078920;
 import irvine.oeis.triangle.Transpose;
 
 /**
- * A123352 Triangle read by rows, giving Kekul√© numbers for certain benzenoids (see the Cyvin-Gutman book for details).
+ * A123352 Triangle read by rows, giving Kekul\u00e9 numbers for certain benzenoids (see the Cyvin-Gutman book for details).
  * @author Georg Fischer
  */
 public class A123352 extends Transpose {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A085430 Least dimension of a binary general linear group containing an element of order n.
+ * A085430 a(n) is the minimal m such that the group GL(m,2) has an element of order n.
  * @author Gregory Morse
  */
 public class A085430 extends LambdaSequence {

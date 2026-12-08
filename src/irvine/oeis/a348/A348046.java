@@ -4,7 +4,7 @@ package irvine.oeis.a348;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A348046 Positions of 2&apos;s in A348045.
+ * A348046 Positions of 2's in A348045.
  * @author Georg Fischer
  */
 public class A348046 extends FilterPositionSequence {

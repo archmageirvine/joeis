@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.IterationTransformTriangle;
 
 /**
- * A233530 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive
+ * A233530 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive iterations of the g.f. (A233531) such that column 0 consists of all zeros after row 1.
  * iterations of the g.f. (A233531) such that column 0 consists of all zeros after row 1.
  * @author Gregory Morse
  */

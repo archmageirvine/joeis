@@ -8,7 +8,7 @@ import irvine.oeis.a356.A356867;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A365719 The least number with the same prime signature as A356867(1+n), where A356867 is Sycamore&apos;s Doudna variant D(3).
+ * A365719 The least number with the same prime signature as A356867(1+n), where A356867 is Sycamore's Doudna variant D(3).
  * @author Georg Fischer
  */
 public class A365719 extends LambdaSequence {

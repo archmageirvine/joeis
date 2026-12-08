@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A118874 A halting sequence for Cutland's numbering of register machines.
+ * A118874 A halting sequence: let f_n be the n-th recursive function, relative to the Godel numbering given in Cutland, then a(n) is f_n(n)+1 if the corresponding program halts on input n, 0 otherwise.
  * @author Gregory Morse
  */
 public class A118874 extends LambdaSequence {

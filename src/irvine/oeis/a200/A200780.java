@@ -9,7 +9,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a181.A181391;
 
 /**
- * A200780 a(n) = number of i in the range 1 &lt;= i &lt;= n such that b(i)=b(n), where b is the sequence A181391
+ * A200780 a(n) = number of i in the range 1 &lt;= i &lt;= n such that b(i)=b(n), where b is the sequence A181391 taken with offset 1.
  * taken with offset 1.
  * @author Gregory Morse
  */

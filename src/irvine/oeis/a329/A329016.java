@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a327.A327320;
 
 /**
- * A329016 a(n) = p(2,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(6) as in
+ * A329016 a(n) = p(2,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(6) as in A327323.
  * A327323.
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.oeis.a240.A240751;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A284051 a(n) = A240751(n) mod n, where A240751(n) = the smallest k such that in the prime power factorization of
+ * A284051 a(n) = A240751(n) mod n, where A240751(n) = the smallest k such that in the prime power factorization of k! there exists at least one exponent n.
  * k! there exists at least one exponent n.
  * @author Gregory Morse
  */

@@ -8,7 +8,7 @@ import irvine.oeis.a173.A173018;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A241719 Compositions into distinct parts by number of descents.
+ * A241719 Number T(n,k) of compositions of n into distinct parts with exactly k descents; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=max(floor((sqrt(1+8*n)-3)/2),0), read by rows.
  * @author Gregory Morse
  */
 public class A241719 extends BaseTriangle {

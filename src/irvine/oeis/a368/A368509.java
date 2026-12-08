@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A368509 Inventory of the distinct rows and columns containing each value.
+ * A368509 Irregular triangle read by rows. A variation on the inventory sequence A342585. See Comments and Example sections for details.
  * @author Gregory Morse
  */
 public class A368509 extends Sequence1 {

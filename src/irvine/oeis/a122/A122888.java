@@ -3,7 +3,7 @@ package irvine.oeis.a122;
 import irvine.oeis.PolynomialIterationSequence;
 
 /**
- * A122888 Triangle, read by rows, where row n lists the coefficients of x^k, k=1..2^n, in the n-th iteration of (x
+ * A122888 Triangle, read by rows, where row n lists the coefficients of x^k, k=1..2^n, in the n-th iteration of (x + x^2) for n&gt;=0.
  * + x^2) for n&gt;=0.
  * @author Gregory Morse
  */

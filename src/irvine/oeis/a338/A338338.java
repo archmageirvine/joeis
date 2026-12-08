@@ -3,7 +3,7 @@ package irvine.oeis.a338;
 import irvine.oeis.GreedyPrimeRuns;
 
 /**
- * A338338 Lexicographically earliest infinite sequence of distinct positive numbers such that for any prime p, any
+ * A338338 Lexicographically earliest infinite sequence of distinct positive numbers such that for any prime p, any run of consecutive multiples of p has length exactly 3.
  * run of consecutive multiples of p has length exactly 3.
  * @author Gregory Morse
  */

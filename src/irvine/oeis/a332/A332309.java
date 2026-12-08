@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunction2Sequence;
 
 /**
- * A332309 Compositions into distinct parts, with no part divisible by 3.
+ * A332309 Number of compositions (ordered partitions) of n into distinct parts where no part is a multiple of 3.
  * @author Gregory Morse
  */
 public class A332309 extends MemoryFunction2Sequence<Long, Z> {

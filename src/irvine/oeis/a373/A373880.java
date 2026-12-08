@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A373880 Number of earlier terms sharing a prime factor with A373390(n).
+ * A373880 Number of k in the range s(1), ..., s(n-2) such that gcd(k, s(n)) &gt; 1, where s = A373390.
  * @author Gregory Morse
  */
 public class A373880 extends Sequence1 {

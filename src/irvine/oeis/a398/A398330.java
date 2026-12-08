@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.SuccessionRunCounts;
 
 /**
- * A398330 One-half of the number of permutations p of [n] having exactly four runs of adjacent entries differing by
+ * A398330 One-half of the number of permutations p of [n] having exactly four runs of adjacent entries differing by 1.
  * 1.
  * @author Gregory Morse
  */

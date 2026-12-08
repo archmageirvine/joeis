@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A165093 (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-8
+ * A165093 (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-8 Kaprekar map in A165090.
  * Kaprekar map in A165090.
  * @author Gregory Morse
  */

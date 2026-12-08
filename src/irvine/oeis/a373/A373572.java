@@ -3,7 +3,7 @@ package irvine.oeis.a373;
 import irvine.math.z.Binomial;
 
 /**
- * A373572 Triangle read by rows: Coefficients of the polynomials P(n, x) * EZ(n, x), where P denote the signed
+ * A373572 Triangle read by rows: Coefficients of the polynomials P(n, x) * EZ(n, x), where P denote the signed Pascal polynomials and EZ the Eulerian zig-zag polynomials A205497.
  * Pascal polynomials and EZ the Eulerian zig-zag polynomials A205497.
  * @author Gregory Morse
  */

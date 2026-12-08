@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A321878 Number T(n,k) of partitions of n into colored blocks of equal parts, such that all colors
+ * A321878 Number T(n,k) of partitions of n into colored blocks of equal parts, such that all colors from a set of size k are used and the colors are introduced in increasing order; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=A003056(n), read by rows.
  * from a set of size k are used and the colors are introduced in increasing order.
  * @author Gregory Morse
  */

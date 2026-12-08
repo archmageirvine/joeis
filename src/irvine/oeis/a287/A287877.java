@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a133.A133500;
 
 /**
- * A287877 Start with n and repeatedly apply the powertrain map x -&gt; A133500(x); a(n) is the fixed point that is
+ * A287877 Start with n and repeatedly apply the powertrain map x -&gt; A133500(x); a(n) is the fixed point that is eventually reached, or -1 if the trajectory never reaches a fixed point.
  * eventually reached, or -1 if the trajectory never reaches a fixed point.
  * @author Gregory Morse
  */

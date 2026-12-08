@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.IterationTransformTriangle;
 
 /**
- * A135080 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive
+ * A135080 Triangle, read by rows, that transforms diagonals in the table of coefficients in the successive iterations of x+x^2 (cf. A122888).
  * iterations of x+x^2 (cf. A122888).
  * @author Gregory Morse
  */

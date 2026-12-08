@@ -4,7 +4,7 @@ import irvine.oeis.SquareSpiralSpoke;
 import irvine.oeis.a275.A275609;
 
 /**
- * A307193 Fill the plane with the square spiral with cells numbered as in A275609; sequence gives the cells along
+ * A307193 Fill the plane with the square spiral with cells numbered as in A275609; sequence gives the cells along the East spoke starting at the origin.
  * the East spoke starting at the origin.
  * @author Gregory Morse
  */

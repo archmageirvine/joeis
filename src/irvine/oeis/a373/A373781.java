@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A373781 Indices k where A373390(k) and A373390(k+2) are coprime.
+ * A373781 List of indices of numbers k such that A373390(k) and A373390(k+2) are coprime.
  * @author Gregory Morse
  */
 public class A373781 extends Sequence1 {

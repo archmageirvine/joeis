@@ -4,7 +4,7 @@ import irvine.oeis.a275.A275609;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A274917 Square spiral in which each new term is the least positive integer distinct from its (already assigned)
+ * A274917 Square spiral in which each new term is the least positive integer distinct from its (already assigned) eight neighbors.
  * eight neighbors.
  * @author Gregory Morse
  */

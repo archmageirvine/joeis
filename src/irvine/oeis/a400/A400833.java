@@ -9,7 +9,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a008.A008966;
 
 /**
- * A400833 a(n) = Product_{d|n, d squarefree} A276086(A400173(n/d)), where A400173 is Dirichlet convolution of arithmetic derivative with Liouville&apos;s lambda and A276086 is the primorial base exp-function.
+ * A400833 a(n) = Product_{d|n, d squarefree} A276086(A400173(n/d)), where A400173 is Dirichlet convolution of arithmetic derivative with Liouville's lambda and A276086 is the primorial base exp-function.
  * @author Georg Fischer
  */
 public class A400833 extends LambdaSequence {

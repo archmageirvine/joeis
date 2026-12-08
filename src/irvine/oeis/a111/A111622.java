@@ -3,7 +3,7 @@ package irvine.oeis.a111;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A111622 Numbers k such that A111621(k+1) = 2.
+ * A111622 Where A111621(n)=2.
  * @author Gregory Morse
  */
 public class A111622 extends FilterPositionSequence {

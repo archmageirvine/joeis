@@ -6,7 +6,7 @@ import irvine.oeis.Conjectural;
 import irvine.oeis.Sequence1;
 
 /**
- * A347021 Let f(n, x) = x+3x^2+6x^3+...+(n(n+1)/2)x^n; then a(n) = least x such that f(n, x) is a triangular number, or 0 if no such x exists.
+ * A087702 Triangular numbers arising in A088126.
  * @author Sean A. Irvine
  */
 public class A087702 extends Sequence1 implements Conjectural {

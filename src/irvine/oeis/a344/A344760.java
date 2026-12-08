@@ -7,7 +7,7 @@ import irvine.oeis.a289.A289234;
 import irvine.oeis.a342.A342002;
 
 /**
- * A344760 &quot;Inverted variant&quot; of A342002: a(n) = A342002(A289234(n)).
+ * A344760 "Inverted variant" of A342002: a(n) = A342002(A289234(n)).
  * @author Georg Fischer
  */
 public class A344760 extends LambdaSequence {

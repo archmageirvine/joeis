@@ -5,7 +5,7 @@ import irvine.oeis.ProgressionPartitionRows;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A328362 Triangle read by rows: T(n,k) is the sum of all parts k in all partitions of n into consecutive parts, (1
+ * A328362 Triangle read by rows: T(n,k) is the sum of all parts k in all partitions of n into consecutive parts, (1 &lt;= k &lt;= n).
  * &lt;= k &lt;= n).
  * @author Gregory Morse
  */

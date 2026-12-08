@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a103.A103318;
 
 /**
- * A105553 a(n) is the number of 1&apos;s in A103528(n) written in base 2.
+ * A105553 a(n) is the number of 1's in A103528(n) written in base 2.
  * @author Georg Fischer
  */
 public class A105553 extends LambdaSequence {

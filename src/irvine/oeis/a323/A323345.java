@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A323345 Square array read by ascending antidiagonals: T(n, k) is the number of partitions of n where
+ * A323345 Square array read by ascending antidiagonals: T(n, k) is the number of partitions of n where parts, if sorted in ascending order, form an arithmetic progression (AP) with common difference of k; n &gt;= 1, k &gt;= 0.
  * parts, if sorted in ascending order, form an arithmetic progression (AP) with common difference of k; n &gt;= 1, k &gt;= 0.
  * @author Gregory Morse
  */

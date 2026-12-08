@@ -4,7 +4,7 @@ package irvine.oeis.a353;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A353357 Numbers k for which A353328(k) &lt; A353329(k). Positions of -1&apos;s in A353354.
+ * A353357 Numbers k for which A353328(k) &lt; A353329(k). Positions of -1's in A353354.
  * @author Georg Fischer
  */
 public class A353357 extends FilterPositionSequence {

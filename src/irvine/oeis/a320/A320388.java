@@ -3,7 +3,7 @@ package irvine.oeis.a320;
 import irvine.oeis.PartitionGapSequence;
 
 /**
- * A320388 Number of partitions of n into distinct parts such that the successive differences of consecutive parts
+ * A320388 Number of partitions of n into distinct parts such that the successive differences of consecutive parts are decreasing.
  * are decreasing.
  * @author Gregory Morse
  */

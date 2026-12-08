@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000040;
 
 /**
- * A103728 Numerator coefficients for prime-length occupancy necklaces.
+ * A103728 Coefficients of numerator polynomials of g.f.s for a certain necklace problem involving prime numbers.
  * @author Gregory Morse
  */
 public class A103728 extends Sequence1 {

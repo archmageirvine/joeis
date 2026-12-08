@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000012;
 import irvine.oeis.a382.A382883;
 
 /**
- * A383104 Inverse Möbius transform of A382883.
+ * A383104 Inverse M\u00f6bius transform of A382883.
  * @author Gregory Morse
  */
 public class A383104 extends DirichletConvolutionSequence {

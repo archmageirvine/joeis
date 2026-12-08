@@ -1,0 +1,17 @@
+package irvine.oeis.a260;
+
+import irvine.math.series.Series;
+import irvine.oeis.gf.GfSequence;
+
+/**
+ * A244618
+ * @author Sean A. Irvine
+ */
+public class A260180 extends GfSequence {
+
+  /** Construct the sequence. */
+  public A260180() {
+    super(0, Series.createSum("x^k * (1 - x^k)^k", 0));
+  }
+}
+

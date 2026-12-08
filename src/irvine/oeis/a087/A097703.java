@@ -1,0 +1,39 @@
+package irvine.oeis.a087;
+
+import irvine.math.z.Z;
+import irvine.oeis.a000.A000040;
+import irvine.util.string.StringUtils;
+
+/**
+ * A401667.
+ * @author Sean A. Irvine
+ */
+public class A097703 extends A000040 {
+
+  private boolean is(final String s, final int parts, final boolean twoDigits) {
+    if (s.isEmpty()) {
+      return twoDigits && parts > 1;
+    }
+    for (int k = s.length(); k >= 1; --k) {
+      final String prefix = s.substring(0, k);
+      if (StringUtils.isPalindrome(prefix) && is(s.substring(k), parts + 1, twoDigits | (k > 1))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private boolean is(final String s) {
+    return is(s, 0, false);
+  }
+
+  @Override
+  public Z next() {
+    while (true) {
+      final Z p = super.next();
+      if (is(p.toString())) {
+        return p;
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 package irvine.oeis.a401;
 
 import irvine.math.LongUtils;
-import irvine.math.predicate.Predicates;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
@@ -14,7 +14,7 @@ public class A401667 extends Sequence1 {
 
   // After Igor Zhuk
 
-  private long mN = 4;
+  private long mP = 4;
 
   private static long f(final long c, final long p, final long inv6) {
     final long t = c * c - 7;
@@ -22,9 +22,6 @@ public class A401667 extends Sequence1 {
   }
 
   private static boolean is(final long p) {
-    if (p < 5 || !Predicates.PRIME.is(p)) {
-      return false;
-    }
     final long h = p >> 1;
     if (p > 5) {
       if (LongUtils.modPow(13, h, p) == 1) {
@@ -66,8 +63,9 @@ public class A401667 extends Sequence1 {
   @Override
   public Z next() {
     while (true) {
-      if (is(++mN)) {
-        return Z.valueOf(mN);
+      mP = Functions.NEXT_PRIME.l(mP);
+      if (is(mP)) {
+        return Z.valueOf(mP);
       }
     }
   }

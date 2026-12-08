@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -171,21 +172,66 @@ public class TriangularSubtriangleLimit extends Sequence0 {
     return best;
   }
 
+  // An orbit having more than the allowed number of cells in even one window
+  // must be unoccupied. Drop it before laying out the frontier.
+  private void removeForcedOrbits(final List<int[]> points, final List<int[]> windows) {
+    final int[] remap = new int[points.size()];
+    for (final int[] window : windows) {
+      for (int first = 0; first < window.length;) {
+        int last = first + 1;
+        while (last < window.length && window[last] == window[first]) {
+          ++last;
+        }
+        if (last - first > mLimit) {
+          remap[window[first]] = -1;
+        }
+        first = last;
+      }
+    }
+    int retained = 0;
+    for (int v = 0; v < remap.length; ++v) {
+      if (remap[v] >= 0) {
+        remap[v] = retained;
+        points.set(retained++, points.get(v));
+      }
+    }
+    if (retained == remap.length) {
+      return;
+    }
+    points.subList(retained, points.size()).clear();
+    int kept = 0;
+    for (final int[] window : windows) {
+      int length = 0;
+      for (final int v : window) {
+        if (remap[v] >= 0) {
+          window[length++] = remap[v];
+        }
+      }
+      if (length > mLimit) {
+        windows.set(kept++, Arrays.copyOf(window, length));
+      }
+    }
+    windows.subList(kept, windows.size()).clear();
+  }
+
   private static final class Counter {
     private static final int CACHE_LIMIT = 400000;
     private final int[][] mWindows;
     private final int[][] mWeights;
-    private final int[][] mActive;
+    private final int[][] mTotals;
+    private final int[][][] mActive;
     private final int[][] mAvailable;
     private final int[] mCapacity;
-    private final List<Map<String, Z>> mCache = new ArrayList<>();
-    private int mCached = 0;
+    private final char[][] mProfiles;
+    private final Map<String, Z> mCache = new LinkedHashMap<>(16, 0.75f, true);
 
     private Counter(final int size, final List<int[]> windows, final int[] order, final int limit) {
       mWindows = new int[size][];
       mWeights = new int[size][];
-      mActive = new int[size][];
+      mTotals = new int[size][];
+      mActive = new int[size][][];
       mAvailable = new int[size][];
+      mProfiles = new char[size][];
       mCapacity = new int[windows.size()];
       Arrays.fill(mCapacity, limit);
       for (final int[] window : windows) {
@@ -197,19 +243,29 @@ public class TriangularSubtriangleLimit extends Sequence0 {
       for (int v = 0; v < size; ++v) {
         final int[] changed = new int[windows.size()];
         final int[] weights = new int[windows.size()];
-        final int[] active = new int[windows.size()];
+        final int[] totals = new int[windows.size()];
+        final Map<String, Integer> groups = new HashMap<>();
+        final List<List<Integer>> active = new ArrayList<>();
         final int[] available = new int[windows.size()];
         int changes = 0;
         int open = 0;
         for (int w = 0; w < windows.size(); ++w) {
           final int[] window = windows.get(w);
           if (window[0] < v && window[window.length - 1] >= v) {
-            active[open] = w;
             int cut = window.length - 1;
             while (window[cut] >= v) {
               --cut;
             }
-            available[open++] = window.length - 1 - cut;
+            // Same future coefficient vector: only its smallest capacity matters.
+            final String future = Arrays.toString(Arrays.copyOfRange(window, cut + 1, window.length));
+            final Integer group = groups.putIfAbsent(future, open);
+            if (group == null) {
+              active.add(new ArrayList<>());
+              active.get(open).add(w);
+              available[open++] = window.length - 1 - cut;
+            } else {
+              active.get(group).add(w);
+            }
           }
           int weight = 0;
           for (final int cell : window) {
@@ -219,14 +275,25 @@ public class TriangularSubtriangleLimit extends Sequence0 {
           }
           if (weight != 0) {
             changed[changes] = w;
-            weights[changes++] = weight;
+            weights[changes] = weight;
+            int cut = window.length - 1;
+            while (cut >= 0 && window[cut] >= v) {
+              --cut;
+            }
+            totals[changes++] = window.length - 1 - cut;
           }
         }
         mWindows[v] = Arrays.copyOf(changed, changes);
         mWeights[v] = Arrays.copyOf(weights, changes);
-        mActive[v] = Arrays.copyOf(active, open);
+        mTotals[v] = Arrays.copyOf(totals, changes);
+        mActive[v] = new int[open][];
+        for (int i = 0; i < open; ++i) {
+          mActive[v][i] = active.get(i).stream().mapToInt(Integer::intValue).toArray();
+        }
         mAvailable[v] = Arrays.copyOf(available, open);
-        mCache.add(new HashMap<>());
+        mProfiles[v] = new char[open + 2];
+        mProfiles[v][0] = (char) (v >>> 16);
+        mProfiles[v][1] = (char) v;
       }
     }
 
@@ -234,13 +301,16 @@ public class TriangularSubtriangleLimit extends Sequence0 {
       if (depth == mWindows.length) {
         return Z.ONE;
       }
-      final Map<String, Z> cache = mCache.get(depth);
-      final char[] profile = new char[mActive[depth].length];
-      for (int i = 0; i < profile.length; ++i) {
-        profile[i] = (char) Math.min(mCapacity[mActive[depth][i]], mAvailable[depth][i]);
+      final char[] profile = mProfiles[depth];
+      for (int i = 0; i < mActive[depth].length; ++i) {
+        int remaining = mAvailable[depth][i];
+        for (final int w : mActive[depth][i]) {
+          remaining = Math.min(remaining, mCapacity[w]);
+        }
+        profile[i + 2] = (char) remaining;
       }
       final String key = new String(profile);
-      final Z known = cache.get(key);
+      final Z known = mCache.get(key);
       if (known != null) {
         return known;
       }
@@ -248,13 +318,18 @@ public class TriangularSubtriangleLimit extends Sequence0 {
       final int[] weights = mWeights[depth];
       Z total = count(depth + 1);
       boolean possible = true;
+      boolean changes = false;
       for (int i = 0; i < windows.length; ++i) {
-        if (mCapacity[windows[i]] < weights[i]) {
+        final int capacity = mCapacity[windows[i]];
+        if (capacity < weights[i]) {
           possible = false;
           break;
         }
+        changes |= capacity < mTotals[depth][i];
       }
-      if (possible) {
+      if (possible && !changes) {
+        total = total.shiftLeft(1);
+      } else if (possible) {
         for (int i = 0; i < windows.length; ++i) {
           mCapacity[windows[i]] -= weights[i];
         }
@@ -263,10 +338,10 @@ public class TriangularSubtriangleLimit extends Sequence0 {
           mCapacity[windows[i]] += weights[i];
         }
       }
-      if (mCached < CACHE_LIMIT) {
-        cache.put(key, total);
-        ++mCached;
+      if (mCache.size() >= CACHE_LIMIT) {
+        mCache.remove(mCache.keySet().iterator().next());
       }
+      mCache.put(key, total);
       return total;
     }
   }
@@ -296,6 +371,7 @@ public class TriangularSubtriangleLimit extends Sequence0 {
       return Z.ONE.shiftLeft(points.size());
     }
     final List<int[]> windows = windows(n, side, orbits);
+    removeForcedOrbits(points, windows);
     return new Counter(points.size(), windows, order(points, windows), mLimit).count(0);
   }
 }

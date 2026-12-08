@@ -94,4 +94,18 @@ public class BinaryTripleGridTest extends TestCase {
     checkSquare(192, 20);
     checkSquare(5, 40);
   }
+
+  public void testPackedCarries() {
+    final Sequence seq = new BinaryTripleGridSequence(8, Layout.SQUARE, 0, 0);
+    assertEquals(Z.ONE.shiftLeft(64), seq.next());
+    assertEquals(Z.ONE.shiftLeft(81), seq.next());
+  }
+
+  public void testAsymmetricTransferCosts() {
+    checkSquare(1, 2);
+    checkSquare(2, 1);
+    checkSquare(9, 6);
+    checkSquare(6, 9);
+    checkSquare(18, 36);
+  }
 }

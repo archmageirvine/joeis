@@ -3,13 +3,15 @@ package irvine.oeis;
 import irvine.math.z.Z;
 
 /**
- * Counts inversion sequences excluding a pair of successive comparison relations.
+ * Counts inversion sequences subject to restrictions on successive comparisons.
  * @author Gregory Morse
  */
 public class InversionSequencePatterns extends Sequence0 {
 
   /** Relations used on successive entries of an inversion sequence. */
   protected enum Relation {
+    /** No possible comparison. */
+    NONE(0),
     /** Less than. */
     LESS(1),
     /** Equal to. */
@@ -19,7 +21,11 @@ public class InversionSequencePatterns extends Sequence0 {
     /** Less than or equal to. */
     LESS_EQUAL(3),
     /** Different from. */
-    NOT_EQUAL(5);
+    NOT_EQUAL(5),
+    /** Greater than or equal to. */
+    GREATER_EQUAL(6),
+    /** Any comparison. */
+    ANY(7);
 
     private final int mMask;
 
@@ -28,10 +34,9 @@ public class InversionSequencePatterns extends Sequence0 {
     }
   }
 
-  private final int mFirst;
-  private final int mSecond;
-  private Z[] mAll = {Z.ONE};
-  private Z[] mMarked = {Z.ZERO};
+  private static final int COMPARISONS = 3;
+  private final int[] mAllowed = new int[COMPARISONS];
+  private Z[][] mLast;
   private int mN = -1;
 
   /**
@@ -40,31 +45,26 @@ public class InversionSequencePatterns extends Sequence0 {
    * @param second forbidden triple's comparison of its last two entries
    */
   protected InversionSequencePatterns(final Relation first, final Relation second) {
-    mFirst = first.mMask;
-    mSecond = second.mMask;
+    for (int c = 0; c < COMPARISONS; ++c) {
+      mAllowed[c] = (second.mMask & (1 << c)) == 0 ? Relation.ANY.mMask : Relation.ANY.mMask ^ first.mMask;
+    }
   }
 
-  private static Z[] prefix(final Z[] values) {
-    final Z[] sum = new Z[values.length + 1];
-    sum[0] = Z.ZERO;
-    for (int j = 0; j < values.length; ++j) {
-      sum[j + 1] = sum[j].add(values[j]);
+  /**
+   * Specify the permissible successors of the three possible preceding comparisons.
+   * @param less what may follow a strict increase
+   * @param equal what may follow equality
+   * @param greater what may follow a strict decrease
+   */
+  protected InversionSequencePatterns(final Relation less, final Relation equal, final Relation greater) {
+    final Relation[] cases = {less, equal, greater};
+    for (int c = 0; c < COMPARISONS; ++c) {
+      for (int p = 0; p < COMPARISONS; ++p) {
+        if ((cases[p].mMask & (1 << c)) != 0) {
+          mAllowed[c] |= 1 << p;
+        }
+      }
     }
-    return sum;
-  }
-
-  private static Z sum(final Z[] prefix, final int value, final int mask) {
-    final int last = prefix.length - 1;
-    final int lo = Math.min(value, last);
-    final int hi = Math.min(value + 1, last);
-    Z result = (mask & 1) == 0 ? Z.ZERO : prefix[lo];
-    if ((mask & 2) != 0) {
-      result = result.add(prefix[hi].subtract(prefix[lo]));
-    }
-    if ((mask & 4) != 0) {
-      result = result.add(prefix[last].subtract(prefix[hi]));
-    }
-    return result;
   }
 
   @Override
@@ -72,18 +72,40 @@ public class InversionSequencePatterns extends Sequence0 {
     if (++mN <= 1) {
       return Z.ONE;
     }
-    final Z[] counts = prefix(mAll);
-    final Z[] marked = prefix(mMarked);
-    mAll = new Z[mN];
-    mMarked = new Z[mN];
-    Z result = Z.ZERO;
-    for (int v = 0; v < mN; ++v) {
-      // Discard extensions with both forbidden comparisons; remember
-      // which remaining extensions have the first comparison at the end.
-      mAll[v] = counts[counts.length - 1].subtract(sum(marked, v, mSecond));
-      mMarked[v] = sum(counts, v, mFirst).subtract(sum(marked, v, mFirst & mSecond));
-      result = result.add(mAll[v]);
+    if (mN == 2) {
+      mLast = new Z[][] {{Z.ZERO, Z.ONE}, {Z.ONE, Z.ZERO}, {Z.ZERO, Z.ZERO}};
+      return Z.TWO;
     }
+    final Z[][] next = new Z[COMPARISONS][mN];
+    Z result = Z.ZERO;
+    for (int c = 0; c < COMPARISONS; ++c) {
+      final Z[] sums = new Z[mN];
+      sums[0] = Z.ZERO;
+      for (int v = 0; v < mN - 1; ++v) {
+        Z total = sums[v];
+        for (int p = 0; p < COMPARISONS; ++p) {
+          if ((mAllowed[c] & (1 << p)) != 0) {
+            total = total.add(mLast[p][v]);
+          }
+        }
+        sums[v + 1] = total;
+      }
+      for (int v = 0; v < mN; ++v) {
+        final Z value;
+        if (c == 0) {
+          value = sums[v];
+        } else if (v == mN - 1) {
+          value = Z.ZERO;
+        } else if (c == 1) {
+          value = sums[v + 1].subtract(sums[v]);
+        } else {
+          value = sums[mN - 1].subtract(sums[v + 1]);
+        }
+        next[c][v] = value;
+        result = result.add(value);
+      }
+    }
+    mLast = next;
     return result;
   }
 }

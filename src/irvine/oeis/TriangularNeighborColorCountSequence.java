@@ -201,65 +201,12 @@ public class TriangularNeighborColorCountSequence extends Sequence1 {
     return table;
   }
 
-  private static final class PackedCounts {
-    private long[] mKeys = new long[16];
-    private long[] mCounts = new long[mKeys.length];
-    private final Map<Long, Z> mLarge = new HashMap<>();
-    private int mSize;
-
-    private static int slot(final long key, final long[] keys, final long[] counts) {
-      long h = key ^ (key >>> 33);
-      h *= 0xff51afd7ed558ccdL;
-      h ^= h >>> 33;
-      h *= 0xc4ceb9fe1a85ec53L;
-      final int mask = keys.length - 1;
-      int p = (int) (h ^ (h >>> 33)) & mask;
-      while (counts[p] != 0 && keys[p] != key) {
-        p = (p + 1) & mask;
-      }
-      return p;
-    }
-
-    private void grow() {
-      final long[] keys = new long[Math.multiplyExact(2, mKeys.length)];
-      final long[] counts = new long[keys.length];
-      for (int k = 0; k < mKeys.length; ++k) {
-        if (mCounts[k] != 0) {
-          final int p = slot(mKeys[k], keys, counts);
-          keys[p] = mKeys[k];
-          counts[p] = mCounts[k];
-        }
-      }
-      mKeys = keys;
-      mCounts = counts;
-    }
-
-    private void add(final long key, final long count, final Z large) {
-      final int p = slot(key, mKeys, mCounts);
-      final long old = mCounts[p];
-      if (old == 0) {
-        mKeys[p] = key;
-        ++mSize;
-      }
-      if (count > 0 && old >= 0 && old <= Long.MAX_VALUE - count) {
-        mCounts[p] = old + count;
-      } else {
-        final Z lhs = old < 0 ? mLarge.get(key) : Z.valueOf(old);
-        mLarge.put(key, lhs.add(count < 0 ? large : Z.valueOf(count)));
-        mCounts[p] = -1;
-      }
-      if (mSize >= mKeys.length - mKeys.length / 3) {
-        grow();
-      }
-    }
-  }
-
   private static final class Profiles {
-    private final PackedCounts mWords;
+    private final PackedProfileCounts mWords;
     private final Map<String, Z> mWide;
 
     private Profiles(final int width) {
-      mWords = width <= PACKED_WIDTH ? new PackedCounts() : null;
+      mWords = width <= PACKED_WIDTH ? new PackedProfileCounts() : null;
       mWide = mWords == null ? new HashMap<>() : null;
     }
   }
@@ -379,14 +326,14 @@ public class TriangularNeighborColorCountSequence extends Sequence1 {
 
     private Z run(final Profiles profiles) {
       if (profiles.mWords != null) {
-        final PackedCounts words = profiles.mWords;
-        for (int i = 0; i < words.mKeys.length; ++i) {
-          final long count = words.mCounts[i];
+        final PackedProfileCounts words = profiles.mWords;
+        for (int i = 0; i < words.capacity(); ++i) {
+          final long count = words.count(i);
           if (count != 0) {
-            final long word = words.mKeys[i];
+            final long word = words.key(i);
             decodeWord(word);
             mWeight = count;
-            mWeightLarge = count < 0 ? words.mLarge.get(word) : null;
+            mWeightLarge = count < 0 ? words.large(word) : null;
             process();
           }
         }
@@ -471,19 +418,19 @@ public class TriangularNeighborColorCountSequence extends Sequence1 {
   }
 
   private Z lastTwo() {
-    final PackedCounts words = mProfiles.mWords;
+    final PackedProfileCounts words = mProfiles.mWords;
     final TwoBottom bottom = new TwoBottom(mN - 1);
     long small = 0;
     Z result = Z.ZERO;
-    for (int j = 0; j < words.mKeys.length; ++j) {
-      final long count = words.mCounts[j];
+    for (int j = 0; j < words.capacity(); ++j) {
+      final long count = words.count(j);
       if (count != 0) {
-        final long ways = bottom.run(words.mKeys[j]);
+        final long ways = bottom.run(words.key(j));
         if (ways != 0) {
           if (count > 0 && ways <= (Long.MAX_VALUE - small) / count) {
             small += ways * count;
           } else {
-            result = result.add((count < 0 ? words.mLarge.get(words.mKeys[j]) : Z.valueOf(count)).multiply(ways));
+            result = result.add((count < 0 ? words.large(words.key(j)) : Z.valueOf(count)).multiply(ways));
           }
         }
       }

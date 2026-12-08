@@ -48,4 +48,22 @@ public class DistinctAutocorrelationTest extends TestCase {
     assertEquals(Z.ZERO, DistinctAutocorrelation.count(3, 0, 0));
     assertEquals(Z.valueOf(literal(new int[3], 0, 1, 66)), DistinctAutocorrelation.count(3, 1, 66));
   }
+
+  public void testTwoFreeDigits() {
+    for (int length = 4; length <= 7; ++length) {
+      for (int min = 0; min <= 1; ++min) {
+        final long[] grid = DistinctAutocorrelationGrid.count(length, min, 4);
+        for (int size = 1; size < grid.length; ++size) {
+          assertEquals(literal(new int[length], 0, min, min + size - 1), grid[size]);
+        }
+      }
+    }
+  }
+
+  public void testAlphabetBlocks() {
+    final Sequence seq = new DistinctAutocorrelationAlphabet(4, 1);
+    for (int size = 1; size <= 10; ++size) {
+      assertEquals(DistinctAutocorrelation.count(4, 1, size), seq.next());
+    }
+  }
 }

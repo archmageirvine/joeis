@@ -18,6 +18,8 @@ import irvine.oeis.BinaryTripleGridProfiles.TailStrip;
  */
 public class BinaryTripleGridSequence extends AbstractSequence {
 
+  private static final int LIMB_BITS = 63;
+
   /** Enumeration of board dimensions. */
   public enum Layout {
     /** Square boards. */
@@ -125,14 +127,31 @@ public class BinaryTripleGridSequence extends AbstractSequence {
       }
     }
 
-    private Z[] transform(final Z[] older) {
-      final Z[] counts = new Z[mSize];
-      Arrays.fill(counts, Z.ZERO);
+    private void transform(final long[] older, final int oldLimbs, final long[] counts, final int limbs) {
+      Arrays.fill(counts, 0, mSize * limbs, 0);
       for (int k = 0; k < mInput.length; ++k) {
-        counts[mInput[k]] = older[k];
+        System.arraycopy(older, k * oldLimbs, counts, mInput[k] * limbs, oldLimbs);
       }
-      apply(mLow, mHigh, counts);
-      return counts;
+      for (int j = 0, stride = limbs; j < mLow.length; ++j, stride <<= 1) {
+        final int low = mLow[j];
+        final int high = mHigh[j];
+        if (low == 1 && high == 2) {
+          continue;
+        }
+        for (int start = 0; start < mSize * limbs; start += 2 * stride) {
+          for (int i = start; i < start + stride; i += limbs) {
+            long carry = 0;
+            for (int b = i, end = i + limbs; b < end; ++b) {
+              final long a = counts[b];
+              final long c = counts[b + stride];
+              final long sum = a + c + carry;
+              counts[b] = low == 1 ? a : low == 2 ? c : sum & Long.MAX_VALUE;
+              counts[b + stride] = high == 1 ? a : high == 2 ? c : sum & Long.MAX_VALUE;
+              carry = sum >>> LIMB_BITS;
+            }
+          }
+        }
+      }
     }
 
     private static void apply(final int[] low, final int[] upper, final Z[] counts) {
@@ -161,7 +180,9 @@ public class BinaryTripleGridSequence extends AbstractSequence {
     private final int mForbidden;
     private final List<Z> mTotals = new ArrayList<>();
     private Plan[] mPlans;
-    private Z[][] mWeights;
+    private long[][] mWeights;
+    private int mLimbs = 1;
+    private int mWorkSize;
 
     private Strip(final int width, final int horizontal, final int order, final int vertical) {
       mWidth = width;
@@ -198,50 +219,73 @@ public class BinaryTripleGridSequence extends AbstractSequence {
 
     private void initialize() {
       mPlans = new Plan[mWords.length];
-      mWeights = new Z[mWords.length][];
+      mWeights = new long[mWords.length][];
       for (int b = 0; b < mWords.length; ++b) {
         final Plan plan = new Plan(mWidth, mWords, mWords[b], mForbidden);
         mPlans[b] = plan;
-        mWeights[b] = new Z[plan.mInput.length];
-        Arrays.fill(mWeights[b], Z.ZERO);
+        mWorkSize = Math.max(mWorkSize, plan.mSize);
+        mWeights[b] = new long[plan.mInput.length];
         for (final int p : plan.mGather) {
           if (p >= 0) {
-            mWeights[b][p] = mWeights[b][p].add(1);
+            ++mWeights[b][p];
           }
         }
       }
     }
 
-    @Override
-    public Z count(final int height) {
-      if (height >= mTotals.size() && mPlans == null) {
-        initialize();
+    private static void add(final long[] to, final int dest, final long[] from, final int src, final int limbs) {
+      long carry = 0;
+      for (int k = 0; k < limbs; ++k) {
+        final long sum = to[dest + k] + from[src + k] + carry;
+        to[dest + k] = sum & Long.MAX_VALUE;
+        carry = sum >>> LIMB_BITS;
       }
-      while (height >= mTotals.size()) {
-        final Z[][] next = new Z[mWords.length][];
-        for (int b = 0; b < mWords.length; ++b) {
-          next[b] = new Z[mPlans[b].mInput.length];
-          Arrays.fill(next[b], Z.ZERO);
-        }
-        Z total = Z.ZERO;
-        for (int b = 0; b < mWords.length; ++b) {
-          final Plan plan = mPlans[b];
-          final Z[] counts = plan.transform(mWeights[b]);
-          for (int c = 0; c < mWords.length; ++c) {
-            final int p = plan.mScatter[c];
-            if (p >= 0 && !counts[p].isZero()) {
-              final Z ways = counts[p];
-              total = total.add(ways);
-              // Keep only the older-row information needed by the next transfer.
-              final int q = mPlans[c].mGather[b];
-              if (q >= 0) {
-                next[c][q] = next[c][q].add(ways);
-              }
+    }
+
+    private Z step(final int limbs, final long[] counts) {
+      final long[][] next = new long[mWords.length][];
+      for (int b = 0; b < mWords.length; ++b) {
+        next[b] = new long[mPlans[b].mInput.length * limbs];
+      }
+      final long[] total = new long[limbs];
+      for (int b = 0; b < mWords.length; ++b) {
+        final Plan plan = mPlans[b];
+        plan.transform(mWeights[b], mLimbs, counts, limbs);
+        for (int c = 0; c < mWords.length; ++c) {
+          final int p = plan.mScatter[c];
+          if (p >= 0) {
+            final int src = p * limbs;
+            add(total, 0, counts, src, limbs);
+            // Keep only the older-row information needed by the next transfer.
+            final int q = mPlans[c].mGather[b];
+            if (q >= 0) {
+              add(next[c], q * limbs, counts, src, limbs);
             }
           }
         }
-        mWeights = next;
-        mTotals.add(total);
+      }
+      mWeights = next;
+      mLimbs = limbs;
+      Z sum = Z.ZERO;
+      for (int k = limbs - 1; k >= 0; --k) {
+        sum = sum.shiftLeft(LIMB_BITS).add(total[k]);
+      }
+      return sum;
+    }
+
+    @Override
+    public Z count(final int height) {
+      if (height >= mTotals.size()) {
+        if (mPlans == null) {
+          initialize();
+        }
+        // Tensor intermediates count grids with some boundary bits fixed.
+        // At most 2^(width * height) possibilities fit in these limbs.
+        final int limbs = Math.toIntExact((long) mWidth * height / LIMB_BITS + 1);
+        final long[] counts = new long[Math.multiplyExact(mWorkSize, limbs)];
+        while (height >= mTotals.size()) {
+          mTotals.add(step(limbs, counts));
+        }
       }
       return mTotals.get(height);
     }
@@ -451,8 +495,51 @@ public class BinaryTripleGridSequence extends AbstractSequence {
     return vPair >= 0 ? new PairStrip(width, h, order, vPair) : new Strip(width, h, order, v);
   }
 
+  private static double orientationCost(final int height, final int width, final int horizontal, final int vertical,
+                                        final int hPair, final int vPair) {
+    if (width >= Integer.SIZE - 1) {
+      return Double.POSITIVE_INFINITY;
+    }
+    if (vPair >= 0) {
+      return 4.0 * Math.max(1, height - 1) * width * (1L << width);
+    }
+    final int order = hPair < 0 ? 3 : 2;
+    final int forbidden = hPair < 0 ? horizontal : 1 << hPair;
+    final int mask = (1 << (order - 1)) - 1;
+    final int[] weights = new int[2];
+    for (int digit = 0; digit < 2; ++digit) {
+      final int low = Plan.permitted(vertical, 2 * digit);
+      final int high = Plan.permitted(vertical, 2 * digit + 1);
+      weights[digit] = low != 0 && high != 0 && low != high ? 2 : 1;
+    }
+    final long[] ordinary = new long[mask + 1];
+    final long[] weighted = new long[mask + 1];
+    ordinary[0] = 1;
+    weighted[0] = 1;
+    for (int i = 0; i < width; ++i) {
+      final long[] next = new long[mask + 1];
+      final long[] nextWeighted = new long[mask + 1];
+      for (int state = 0; state <= mask; ++state) {
+        for (int digit = 0; digit < 2; ++digit) {
+          final int word = 2 * state + digit;
+          if (i < order - 1 || (forbidden & 1 << word) == 0) {
+            next[word & mask] += ordinary[state];
+            nextWeighted[word & mask] += weights[digit] * weighted[state];
+          }
+        }
+      }
+      System.arraycopy(next, 0, ordinary, 0, next.length);
+      System.arraycopy(nextWeighted, 0, weighted, 0, nextWeighted.length);
+    }
+    // The pair tables scale with the number of legal words, not 4^width.
+    // Each active bit doubles the corresponding middle row's tensor.
+    final double words = Arrays.stream(ordinary).sum();
+    return Math.max(1, height - 2) * (words * words + width * (double) Arrays.stream(weighted).sum());
+  }
+
   private Z board(final int rows, final int cols, final int hPair, final int vPair) {
-    final boolean transpose = rows < cols || rows == cols && hPair >= 0 && vPair < 0;
+    final boolean transpose = orientationCost(cols, rows, mVertical, mHorizontal, vPair, hPair)
+      < orientationCost(rows, cols, mHorizontal, mVertical, hPair, vPair);
     final int width = transpose ? rows : cols;
     final int height = transpose ? cols : rows;
     final int hp = transpose ? vPair : hPair;

@@ -62,8 +62,24 @@ public class TriangularNeighborColorCountTest extends TestCase {
       {1, 5, 5, 0, 0, 4, 3}, {1, 6, 4, 6, 0, 0, 1}, {3, 5, 0, 1, 3, 6, 1}, {0, 0}, {1, 1}};
     for (final int[] rule : rules) {
       final Sequence seq = new TriangularNeighborColorCountSequence(rule);
+      final Sequence two = new TriangularNeighborColorCountSequence(true, rule);
       for (int n = 1; n <= 3; ++n) {
-        assertEquals(Z.valueOf(literal(n, rule)), seq.next());
+        final Z expected = Z.valueOf(literal(n, rule));
+        assertEquals(expected, seq.next());
+        assertEquals(expected, two.next());
+      }
+    }
+  }
+
+  public void testSmallRulesExhaustively() {
+    for (int code = 0; code < 256; ++code) {
+      final int[] rule = {code & 3, (code >>> 2) & 3, (code >>> 4) & 3, code >>> 6};
+      final Sequence seq = new TriangularNeighborColorCountSequence(rule);
+      final Sequence two = new TriangularNeighborColorCountSequence(true, rule);
+      for (int n = 1; n <= 3; ++n) {
+        final Z expected = Z.valueOf(literal(n, rule));
+        assertEquals(expected, seq.next());
+        assertEquals(expected, two.next());
       }
     }
   }
@@ -72,8 +88,10 @@ public class TriangularNeighborColorCountTest extends TestCase {
     // With these two colors a zero cannot touch a one, so a connected
     // board must be monochrome. No triangle is regular of degree one.
     final Sequence seq = new TriangularNeighborColorCountSequence(1, 1);
+    final Sequence two = new TriangularNeighborColorCountSequence(true, 1, 1);
     for (int n = 1; n <= 17; ++n) {
       assertEquals(Z.ONE, seq.next());
+      assertEquals(Z.ONE, two.next());
     }
   }
 }

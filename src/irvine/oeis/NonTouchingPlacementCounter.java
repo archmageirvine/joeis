@@ -322,11 +322,13 @@ final class NonTouchingPlacementCounter {
       for (final Map.Entry<Z, Z> entry : counts.entrySet()) {
         final Z blocked = entry.getKey();
         final Z weight = entry.getValue();
-        next.merge(blocked.shiftRight(step.mShift).and(step.mUsable), weight, Z::add);
+        final Z stay = step.mShift == 0 ? blocked.and(step.mUsable) : blocked.shiftRight(step.mShift).and(step.mUsable);
+        next.merge(stay, weight, Z::add);
         if (!blocked.testBit(0)) {
           for (final Placement p : step.mPlacements) {
             if (blocked.and(p.mFootprint).isZero()) {
-              next.merge(blocked.or(p.mHalo).shiftRight(step.mShift).and(step.mUsable), weight, Z::add);
+              next.merge(step.mShift == 0 ? stay.or(p.mHalo) : blocked.or(p.mHalo).shiftRight(step.mShift).and(step.mUsable),
+                weight, Z::add);
             }
           }
         }
@@ -343,7 +345,23 @@ final class NonTouchingPlacementCounter {
         width = Math.max(width, p.mHalo.bitLength());
       }
     }
-    final List<Step> steps = steps(mAnchors);
+    return count(steps(mAnchors), width);
+  }
+
+  // Reuse a slot only after its old placement has retired. The supplied
+  // masks remove retiring slots; new halos already use live slots only.
+  Z countFixedSlots(final Z[] live) {
+    final List<Step> steps = new ArrayList<>();
+    int width = 0;
+    for (final Map.Entry<Integer, List<Placement>> entry : mAnchors.entrySet()) {
+      final Z keep = live[entry.getKey()];
+      width = Math.max(width, keep.bitLength());
+      steps.add(new Step(entry.getValue(), 0, keep));
+    }
+    return count(steps, width);
+  }
+
+  private static Z count(final List<Step> steps, final int width) {
     if (width <= Long.SIZE) {
       return countWords(steps);
     }

@@ -1,0 +1,301 @@
+package irvine.oeis;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import irvine.math.z.Z;
+
+/**
+ * Counts binary triangular grids with a bound on the number of ones in each subtriangle.
+ * @author Gregory Morse
+ */
+public class TriangularSubtriangleLimit extends Sequence0 {
+
+  /** Symmetries required of the grid. */
+  public enum Symmetry {
+    /** No symmetry. */
+    NONE,
+    /** A reflection about an altitude. */
+    MIRROR,
+    /** The 120 degree rotations. */
+    ROTATION,
+    /** Both the rotations and the reflections. */
+    BOTH
+  }
+
+  private static final int[][] ORDERS = {
+    {0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}
+  };
+  private final int mSide;
+  private final int mLimit;
+  private final boolean mUprightOnly;
+  private final Symmetry mSymmetry;
+  private int mN = -1;
+
+  /**
+   * Construct the sequence.
+   * @param side side of each subtriangle, shortened to the board size on smaller boards
+   * @param limit largest permitted number of ones
+   * @param uprightOnly whether to ignore oppositely oriented subtriangles
+   * @param symmetry symmetry required of the grid
+   */
+  public TriangularSubtriangleLimit(final int side, final int limit, final boolean uprightOnly, final Symmetry symmetry) {
+    mSide = side;
+    mLimit = limit;
+    mUprightOnly = uprightOnly;
+    mSymmetry = symmetry;
+  }
+
+  private static int[] representative(final int x, final int y, final int z, final Symmetry symmetry) {
+    if (symmetry == Symmetry.MIRROR) {
+      return new int[] {Math.max(x, y), Math.min(x, y), z};
+    } else if (symmetry == Symmetry.BOTH) {
+      final int hi = Math.max(x, Math.max(y, z));
+      final int lo = Math.min(x, Math.min(y, z));
+      return new int[] {hi, x + y + z - hi - lo, lo};
+    } else if (symmetry == Symmetry.ROTATION) {
+      if (x > Math.max(y, z) || (x >= z && x == y)) {
+        return new int[] {x, y, z};
+      } else if (y > Math.max(z, x) || (y >= x && y == z)) {
+        return new int[] {y, z, x};
+      }
+      return new int[] {z, x, y};
+    }
+    return new int[] {x, y, z};
+  }
+
+  private static int cell(final int n, final int x, final int y) {
+    return x * n - x * (x - 1) / 2 + y;
+  }
+
+  private static boolean subset(final int[] small, final int[] large) {
+    int matched = 0;
+    for (final int x : large) {
+      if (x == small[matched] && ++matched == small.length) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // Upright triangles are obtained by imposing three lower bounds on barycentric coordinates.
+  // Opposite windows impose upper bounds. They can extend past the board's edge;
+  // the cells outside the board contribute no ones.
+  private List<int[]> windows(final int n, final int side, final int[] orbits) {
+    final List<int[]> windows = new ArrayList<>();
+    final Set<String> seen = new HashSet<>();
+    final int length = side * (side + 1) / 2;
+    for (int direction = 0; direction < (mUprightOnly ? 1 : 2); ++direction) {
+      final int slack = direction == 0 ? n - side : n + side - 2;
+      for (int a = 0; a <= slack; ++a) {
+        for (int b = 0; b <= slack - a; ++b) {
+          if (direction != 0 && (a >= n || b >= n || slack - a - b >= n)) {
+            continue;
+          }
+          final int[] window = new int[length];
+          int p = 0;
+          for (int i = 0; i < side; ++i) {
+            for (int j = 0; j < side - i; ++j) {
+              final int x = direction == 0 ? a + i : a - i;
+              final int y = direction == 0 ? b + j : b - j;
+              if (x >= 0 && y >= 0 && x + y < n) {
+                window[p++] = orbits[cell(n, x, y)];
+              }
+            }
+          }
+          if (p > mLimit) {
+            final int[] cells = Arrays.copyOf(window, p);
+            Arrays.sort(cells);
+            if (seen.add(Arrays.toString(cells))) {
+              windows.add(cells);
+            }
+          }
+        }
+      }
+    }
+    windows.sort(Comparator.<int[]>comparingInt(a -> a.length).reversed());
+    final List<int[]> maximal = new ArrayList<>();
+    for (final int[] window : windows) {
+      // Selecting the same orbit may add more than one cell to a window.
+      // Multiset containment therefore eliminates a redundant bound.
+      if (maximal.stream().noneMatch(w -> subset(window, w))) {
+        maximal.add(window);
+      }
+    }
+    return maximal;
+  }
+
+  private static int[] order(final List<int[]> points, final List<int[]> windows) {
+    final int size = points.size();
+    final Integer[] order = new Integer[size];
+    Arrays.setAll(order, k -> k);
+    final int[] working = new int[size];
+    int[] best = null;
+    double bestCost = Double.POSITIVE_INFINITY;
+    for (final int[] axes : ORDERS) {
+      for (final int flip : new int[] {1, -1}) {
+        Arrays.sort(order, Comparator.<Integer>comparingInt(i -> flip * points.get(i)[axes[0]])
+          .thenComparingInt(i -> points.get(i)[axes[1]]));
+        for (int i = 0; i < size; ++i) {
+          working[order[i]] = i;
+        }
+        final int[] activeChanges = new int[size + 1];
+        for (final int[] window : windows) {
+          int first = size;
+          int last = -1;
+          for (final int v : window) {
+            first = Math.min(first, working[v]);
+            last = Math.max(last, working[v]);
+          }
+          ++activeChanges[first + 1];
+          --activeChanges[last + 1];
+        }
+        double cost = 0;
+        int active = 0;
+        for (final int change : activeChanges) {
+          active += change;
+          cost += Math.pow(1.25, active);
+        }
+        if (best == null || cost < bestCost) {
+          bestCost = cost;
+          best = working.clone();
+        }
+      }
+    }
+    return best;
+  }
+
+  private static final class Counter {
+    private static final int CACHE_LIMIT = 400000;
+    private final int[][] mWindows;
+    private final int[][] mWeights;
+    private final int[][] mActive;
+    private final int[][] mAvailable;
+    private final int[] mCapacity;
+    private final List<Map<String, Z>> mCache = new ArrayList<>();
+    private int mCached = 0;
+
+    private Counter(final int size, final List<int[]> windows, final int[] order, final int limit) {
+      mWindows = new int[size][];
+      mWeights = new int[size][];
+      mActive = new int[size][];
+      mAvailable = new int[size][];
+      mCapacity = new int[windows.size()];
+      Arrays.fill(mCapacity, limit);
+      for (final int[] window : windows) {
+        for (int i = 0; i < window.length; ++i) {
+          window[i] = order[window[i]];
+        }
+        Arrays.sort(window);
+      }
+      for (int v = 0; v < size; ++v) {
+        final int[] changed = new int[windows.size()];
+        final int[] weights = new int[windows.size()];
+        final int[] active = new int[windows.size()];
+        final int[] available = new int[windows.size()];
+        int changes = 0;
+        int open = 0;
+        for (int w = 0; w < windows.size(); ++w) {
+          final int[] window = windows.get(w);
+          if (window[0] < v && window[window.length - 1] >= v) {
+            active[open] = w;
+            int cut = window.length - 1;
+            while (window[cut] >= v) {
+              --cut;
+            }
+            available[open++] = window.length - 1 - cut;
+          }
+          int weight = 0;
+          for (final int cell : window) {
+            if (v == cell) {
+              ++weight;
+            }
+          }
+          if (weight != 0) {
+            changed[changes] = w;
+            weights[changes++] = weight;
+          }
+        }
+        mWindows[v] = Arrays.copyOf(changed, changes);
+        mWeights[v] = Arrays.copyOf(weights, changes);
+        mActive[v] = Arrays.copyOf(active, open);
+        mAvailable[v] = Arrays.copyOf(available, open);
+        mCache.add(new HashMap<>());
+      }
+    }
+
+    private Z count(final int depth) {
+      if (depth == mWindows.length) {
+        return Z.ONE;
+      }
+      final Map<String, Z> cache = mCache.get(depth);
+      final char[] profile = new char[mActive[depth].length];
+      for (int i = 0; i < profile.length; ++i) {
+        profile[i] = (char) Math.min(mCapacity[mActive[depth][i]], mAvailable[depth][i]);
+      }
+      final String key = new String(profile);
+      final Z known = cache.get(key);
+      if (known != null) {
+        return known;
+      }
+      final int[] windows = mWindows[depth];
+      final int[] weights = mWeights[depth];
+      Z total = count(depth + 1);
+      boolean possible = true;
+      for (int i = 0; i < windows.length; ++i) {
+        if (mCapacity[windows[i]] < weights[i]) {
+          possible = false;
+          break;
+        }
+      }
+      if (possible) {
+        for (int i = 0; i < windows.length; ++i) {
+          mCapacity[windows[i]] -= weights[i];
+        }
+        total = total.add(count(depth + 1));
+        for (int i = 0; i < windows.length; ++i) {
+          mCapacity[windows[i]] += weights[i];
+        }
+      }
+      if (mCached < CACHE_LIMIT) {
+        cache.put(key, total);
+        ++mCached;
+      }
+      return total;
+    }
+  }
+
+  @Override
+  public Z next() {
+    final int n = ++mN;
+    if (n == 0) {
+      return Z.ONE;
+    }
+    final Map<Integer, Integer> indices = new HashMap<>();
+    final List<int[]> points = new ArrayList<>();
+    final int[] orbits = new int[n * (n + 1) / 2];
+    for (int x = 0; x < n; ++x) {
+      for (int y = 0; y < n - x; ++y) {
+        final int[] p = representative(x, y, n - 1 - x - y, mSymmetry);
+        final int key = cell(n, p[0], p[1]);
+        final int index = indices.computeIfAbsent(key, k -> {
+          points.add(p);
+          return points.size() - 1;
+        });
+        orbits[cell(n, x, y)] = index;
+      }
+    }
+    final int side = Math.min(n, mSide);
+    if (mLimit >= side * (side + 1) / 2) {
+      return Z.ONE.shiftLeft(points.size());
+    }
+    final List<int[]> windows = windows(n, side, orbits);
+    return new Counter(points.size(), windows, order(points, windows), mLimit).count(0);
+  }
+}

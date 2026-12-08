@@ -36,6 +36,7 @@ public class NeighborPaletteReductionTest extends TestCase {
     for (int r = 1; r <= 2; ++r) {
       for (int c = 1; c <= 3; ++c) {
         assertEquals(Z.valueOf(literal(new int[r * c], 0, r, c, original)), a.matrixElement(r, c));
+        assertEquals(a.matrixElement(r, c), a.wideStrip(c).a(r));
       }
     }
   }
@@ -47,6 +48,12 @@ public class NeighborPaletteReductionTest extends TestCase {
     check(new int[] {2, 1, 0, 3, 4}, 2, 1);
     check(new int[] {2, 3, 0, 1, 4}, 2, 3, 0, 1);
     check(new int[] {3, 2, 1, 0, 4}, 3, 2, 1);
+    // Neither member of the closed 3/4 pair can occur at the first
+    // occupied cell of its top row, which has at most two such neighbors.
+    check(new int[] {2, 1, 0, 4, 3}, 2, 1, 0);
+    // A four requires all its neighbors to be ones, so it cannot
+    // supply the required four-neighbor of a three.
+    check(new int[] {2, 1, 0, 4, 1}, 2, 1, 0, 4, 1);
   }
 
   public void testBinaryDimers() {
@@ -54,5 +61,12 @@ public class NeighborPaletteReductionTest extends TestCase {
     for (int n = 0; n <= 3; ++n) {
       assertEquals(Z.valueOf(literal(new int[n * n], 0, n, n, new int[] {2, 1})), a.matrixElement(n, n));
     }
+  }
+
+  public void testWideStrip() {
+    // A one-color board whose cells all require zero neighbors of an
+    // unavailable color has exactly one filling at any dimensions.
+    final NeighborColorCountArray a = new NeighborColorCountArray(1, 1, 1, 1);
+    assertEquals(Z.ONE, a.matrixElement(64, 65));
   }
 }

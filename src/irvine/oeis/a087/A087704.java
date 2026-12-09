@@ -6,7 +6,6 @@ import irvine.oeis.Sequence2;
 
 /**
  * A087704 Number of steps for iteration of map x -&gt; (5/3)*floor(x) to reach an integer &gt; n when started at n, or -1 if no such integer is ever reached.
-11
  * @author Sean A. Irvine
  */
 public class A087704 extends Sequence2 {

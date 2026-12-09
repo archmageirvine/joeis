@@ -6,7 +6,6 @@ import irvine.oeis.Sequence2;
 
 /**
  * A087705 First integer &gt; n reached under iteration of map x -&gt; (5/3)*floor(x) when started at n, or -1 if no such integer is ever reached.
-11
  * @author Sean A. Irvine
  */
 public class A087705 extends Sequence2 {

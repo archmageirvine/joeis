@@ -654,12 +654,12 @@ public final class BinaryRowReductionCensus {
 
   /** Immutable ordered stream of distinct orbit representatives. */
   private static final class OrbitFile {
-    final Path path;
-    final long length;
+    final Path mPath;
+    final long mLength;
 
     OrbitFile(final Path path, final long length) {
-      this.path = path;
-      this.length = length;
+      mPath = path;
+      mLength = length;
     }
   }
 
@@ -686,14 +686,14 @@ public final class BinaryRowReductionCensus {
 
     OrbitReader(final OrbitFile file, final long done, final long last, final long offset, final boolean bulk)
       throws IOException {
-      final FileChannel channel = FileChannel.open(file.path, StandardOpenOption.READ);
+      final FileChannel channel = FileChannel.open(file.mPath, StandardOpenOption.READ);
       try {
         channel.position(offset);
         mChannel = channel;
         mInput = bulk ? null : new DataInputStream(new BufferedInputStream(Channels.newInputStream(channel), 1 << 16));
         mBytes = bulk ? new byte[1 << 16] : null;
         mBuffer = bulk ? ByteBuffer.wrap(mBytes) : null;
-        mRest = file.length - done;
+        mRest = file.mLength - done;
         mHead = last;
         mFirst = done == 0;
         mOffset = offset;
@@ -834,17 +834,17 @@ public final class BinaryRowReductionCensus {
     }
 
     synchronized boolean owns(final OrbitFile file) {
-      return mFiles.contains(file.path);
+      return mFiles.contains(file.mPath);
     }
 
     synchronized void release(final OrbitFile file) throws IOException {
-      if (!mFiles.contains(file.path) || !file.path.getParent().equals(mDir)
-        || !file.path.getFileName().toString().matches("layer-[0-9]+\\.bin")) {
+      if (!mFiles.contains(file.mPath) || !file.mPath.getParent().equals(mDir)
+        || !file.mPath.getFileName().toString().matches("layer-[0-9]+\\.bin")) {
         throw new IllegalArgumentException("refusing to delete an unowned BFS file");
       }
-      final long size = Files.size(file.path);
-      Files.delete(file.path);
-      mFiles.remove(file.path);
+      final long size = Files.size(file.mPath);
+      Files.delete(file.mPath);
+      mFiles.remove(file.mPath);
       mLive -= size;
     }
 
@@ -871,16 +871,16 @@ public final class BinaryRowReductionCensus {
     private List<OrbitFile> mSaved = List.of();
 
     private static final class Progress {
-      final Path path;
-      final List<String> records = new ArrayList<>();
-      final List<OrbitFile> segments = new ArrayList<>();
-      long done;
-      long last;
-      long offset;
+      final Path mPath;
+      final List<String> mRecords = new ArrayList<>();
+      final List<OrbitFile> mSegments = new ArrayList<>();
+      long mDone;
+      long mLast;
+      long mOffset;
 
       Progress(final Path path, final String header) {
-        this.path = path;
-        records.add(header);
+        mPath = path;
+        mRecords.add(header);
       }
     }
 
@@ -978,7 +978,7 @@ public final class BinaryRowReductionCensus {
       }
       final OrbitFile old = readLayer(lines.get(1), disk);
       final OrbitFile now = readLayer(lines.get(2), disk);
-      if (old.path.equals(now.path) || now.length < 1 || disk.mRetained > disk.mLimit) {
+      if (old.mPath.equals(now.mPath) || now.mLength < 1 || disk.mRetained > disk.mLimit) {
         throw new IOException("Invalid checkpoint layers or disk budget");
       }
       mSaved = List.of(old, now);
@@ -986,21 +986,21 @@ public final class BinaryRowReductionCensus {
       for (final String v : lines.get(3).split(" ")) {
         result.add(Long.parseLong(v));
       }
-      if (result.get(0) != 1 || result.get(result.size() - 1) < now.length
-          || (result.size() == 1) != (old.length == 0)) {
+      if (result.get(0) != 1 || result.get(result.size() - 1) < now.mLength
+          || (result.size() == 1) != (old.mLength == 0)) {
         throw new IOException("Invalid checkpoint counts");
       }
       return result;
     }
 
     private static String describe(final OrbitFile f, final DiskBudget disk) throws IOException {
-      return f.path.getFileName() + " " + f.length + " " + Files.size(f.path) + " " + digest(f.path, disk);
+      return f.mPath.getFileName() + " " + f.mLength + " " + Files.size(f.mPath) + " " + digest(f.mPath, disk);
     }
 
     private Progress readSegments(final DiskBudget disk, final OrbitFile old, final OrbitFile now) throws IOException {
-      final Path path = mRoot.resolve(now.path.getFileName() + ".segments.txt");
-      final long bytes = Files.size(now.path);
-      final String header = "row-census-segments-v1 " + old.path.getFileName() + " " + now.length + " " + bytes;
+      final Path path = mRoot.resolve(now.mPath.getFileName() + ".segments.txt");
+      final long bytes = Files.size(now.mPath);
+      final String header = "row-census-segments-v1 " + old.mPath.getFileName() + " " + now.mLength + " " + bytes;
       final Progress p = new Progress(path, header);
       if (!Files.exists(path, LinkOption.NOFOLLOW_LINKS)) {
         return p;
@@ -1013,8 +1013,8 @@ public final class BinaryRowReductionCensus {
         throw new IOException("Census segments do not belong to these input layers");
       }
       final Set<Path> seen = new HashSet<>();
-      seen.add(old.path);
-      seen.add(now.path);
+      seen.add(old.mPath);
+      seen.add(now.mPath);
       for (int i = 1; i < lines.size(); ++i) {
         final String row = lines.get(i);
         final String[] parts = row.split(" ", 4);
@@ -1024,32 +1024,32 @@ public final class BinaryRowReductionCensus {
         final long done = Long.parseLong(parts[0]);
         final long last = Long.parseLong(parts[1]);
         final long offset = Long.parseLong(parts[2]);
-        if (done <= p.done || done > now.length || offset <= p.offset || offset > bytes
-            || (done == now.length) != (offset == bytes) || p.done > 0 && last <= p.last) {
+        if (done <= p.mDone || done > now.mLength || offset <= p.mOffset || offset > bytes
+            || (done == now.mLength) != (offset == bytes) || p.mDone > 0 && last <= p.mLast) {
           throw new IOException("Noncontiguous census segment manifest");
         }
         final OrbitFile f = readLayer(parts[3], disk);
-        if (!seen.add(f.path)) {
+        if (!seen.add(f.mPath)) {
           throw new IOException("Repeated census segment");
         }
-        p.done = done;
-        p.last = last;
-        p.offset = offset;
-        p.records.add(row);
-        p.segments.add(f);
+        p.mDone = done;
+        p.mLast = last;
+        p.mOffset = offset;
+        p.mRecords.add(row);
+        p.mSegments.add(f);
       }
       return p;
     }
 
     private void saveSegment(final DiskBudget disk, final Progress p, final OrbitFile f) throws IOException {
-      if (p.records.size() >= 32768) {
+      if (p.mRecords.size() >= 32768) {
         throw new IOException("Census segment manifest limit; choose larger batches");
       }
-      final String check = " " + f.length + " " + Files.size(f.path) + " " + digest(f.path, disk);
+      final String check = " " + f.mLength + " " + Files.size(f.mPath) + " " + digest(f.mPath, disk);
       final OrbitFile copy = retain(f, disk);
-      p.segments.add(copy);
-      mWritten.add(copy.path);
-      p.records.add(p.done + " " + p.last + " " + p.offset + " " + copy.path.getFileName() + check);
+      p.mSegments.add(copy);
+      mWritten.add(copy.mPath);
+      p.mRecords.add(p.mDone + " " + p.mLast + " " + p.mOffset + " " + copy.mPath.getFileName() + check);
       publishSegments(p);
       if (COMPACT_SEGMENTS) {
         compactSegments(disk, p);
@@ -1059,8 +1059,8 @@ public final class BinaryRowReductionCensus {
     private void publishSegments(final Progress p) throws IOException {
       final Path stage = Files.createTempFile(mRoot, "segments-", ".tmp");
       try {
-        Files.write(stage, p.records);
-        Files.move(stage, p.path, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        Files.write(stage, p.mRecords);
+        Files.move(stage, p.mPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
       } finally {
         Files.deleteIfExists(stage);
       }
@@ -1070,7 +1070,7 @@ public final class BinaryRowReductionCensus {
       if (segmentCount == 0) {
         return 0;
       }
-      final String row = p.records.get(segmentCount);
+      final String row = p.mRecords.get(segmentCount);
       return Long.parseLong(row.substring(0, row.indexOf(' ')));
     }
 
@@ -1078,98 +1078,98 @@ public final class BinaryRowReductionCensus {
       // Four adjacent spans of the same size form one larger span.
       // Leave all data loaded from an earlier invocation untouched.
       final int fanIn = 4;
-      while (p.segments.size() >= fanIn) {
-        final int end = p.segments.size();
+      while (p.mSegments.size() >= fanIn) {
+        final int end = p.mSegments.size();
         final int start = end - fanIn;
         final long stride = cursor(p, end) - cursor(p, end - 1);
         for (int i = start; i < end; ++i) {
-          if (!mWritten.contains(p.segments.get(i).path) || cursor(p, i + 1) - cursor(p, i) != stride) {
+          if (!mWritten.contains(p.mSegments.get(i).mPath) || cursor(p, i + 1) - cursor(p, i) != stride) {
             return;
           }
         }
-        final List<OrbitFile> previous = new ArrayList<>(p.segments.subList(start, end));
+        final List<OrbitFile> previous = new ArrayList<>(p.mSegments.subList(start, end));
         final OrbitFile merged = mergeRuns(disk, previous);
-        final String check = " " + merged.length + " " + Files.size(merged.path) + " " + digest(merged.path, disk);
+        final String check = " " + merged.mLength + " " + Files.size(merged.mPath) + " " + digest(merged.mPath, disk);
         final OrbitFile copy = retain(merged, disk);
-        p.segments.subList(start, end).clear();
-        p.segments.add(copy);
-        p.records.subList(start + 1, end + 1).clear();
-        p.records.add(p.done + " " + p.last + " " + p.offset + " " + copy.path.getFileName() + check);
-        mWritten.add(copy.path);
+        p.mSegments.subList(start, end).clear();
+        p.mSegments.add(copy);
+        p.mRecords.subList(start + 1, end + 1).clear();
+        p.mRecords.add(p.mDone + " " + p.mLast + " " + p.mOffset + " " + copy.mPath.getFileName() + check);
+        mWritten.add(copy.mPath);
         // Publish first so that an interruption cannot lose a span.
         publishSegments(p);
         for (final OrbitFile f : previous) {
-          final long size = Files.size(f.path);
-          Files.delete(f.path);
+          final long size = Files.size(f.mPath);
+          Files.delete(f.mPath);
           synchronized (disk) {
             disk.mRetained -= size;
           }
-          mWritten.remove(f.path);
+          mWritten.remove(f.mPath);
         }
       }
     }
 
     private OrbitFile seal(final DiskBudget disk, final Progress p, final OrbitFile merged) throws IOException {
-      if (p.segments.size() < 2 || !COMPACT_SEGMENTS || merged.length < (1 << 20)) {
+      if (p.mSegments.size() < 2 || !COMPACT_SEGMENTS || merged.mLength < (1 << 20)) {
         return merged;
       }
-      final String check = " " + merged.length + " " + Files.size(merged.path) + " " + digest(merged.path, disk);
+      final String check = " " + merged.mLength + " " + Files.size(merged.mPath) + " " + digest(merged.mPath, disk);
       final OrbitFile copy = retain(merged, disk);
-      final List<OrbitFile> previous = new ArrayList<>(p.segments);
-      p.segments.clear();
-      p.segments.add(copy);
-      p.records.subList(1, p.records.size()).clear();
-      p.records.add(p.done + " " + p.last + " " + p.offset + " " + copy.path.getFileName() + check);
-      mWritten.add(copy.path);
+      final List<OrbitFile> previous = new ArrayList<>(p.mSegments);
+      p.mSegments.clear();
+      p.mSegments.add(copy);
+      p.mRecords.subList(1, p.mRecords.size()).clear();
+      p.mRecords.add(p.mDone + " " + p.mLast + " " + p.mOffset + " " + copy.mPath.getFileName() + check);
+      mWritten.add(copy.mPath);
       // The merge is complete, but this is not yet a distance layer:
       // the final old/current exclusion and weighted count still run.
       publishSegments(p);
       for (final OrbitFile f : previous) {
-        if (mWritten.remove(f.path)) {
-          final long size = Files.size(f.path);
-          Files.delete(f.path);
+        if (mWritten.remove(f.mPath)) {
+          final long size = Files.size(f.mPath);
+          Files.delete(f.mPath);
           synchronized (disk) {
             disk.mRetained -= size;
           }
         }
       }
-      System.out.printf("Saved merged candidate set of %,d representatives%n", copy.length);
+      System.out.printf("Saved merged candidate set of %,d representatives%n", copy.mLength);
       return copy;
     }
 
     private void discardNewSegments(final DiskBudget disk, final Progress p) throws IOException {
       // A successfully committed new layer no longer needs its
       // candidate runs. Only delete files created in this invocation.
-      for (final OrbitFile f : p.segments) {
-        if (mWritten.remove(f.path)) {
-          final long size = Files.size(f.path);
-          Files.delete(f.path);
+      for (final OrbitFile f : p.mSegments) {
+        if (mWritten.remove(f.mPath)) {
+          final long size = Files.size(f.mPath);
+          Files.delete(f.mPath);
           disk.mRetained -= size;
         }
       }
-      Files.deleteIfExists(p.path);
+      Files.deleteIfExists(p.mPath);
     }
 
     private OrbitFile retain(final OrbitFile file, final DiskBudget disk) throws IOException {
-      if (file.path.getParent().equals(mRoot)) {
+      if (file.mPath.getParent().equals(mRoot)) {
         return file;
       }
-      final long size = Files.size(file.path);
+      final long size = Files.size(file.mPath);
       final Path dest = Files.createTempFile(mRoot, "layer-", ".bin");
       try {
-        Files.move(file.path, dest, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        Files.move(file.mPath, dest, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
       } catch (final IOException | RuntimeException e) {
         Files.deleteIfExists(dest);
         throw e;
       }
       synchronized (disk) {
-        if (!disk.mFiles.remove(file.path)) {
+        if (!disk.mFiles.remove(file.mPath)) {
           throw new IOException("Cannot retain an unowned scratch file");
         }
         disk.mLive -= size;
         disk.mRetained += size;
       }
-      return new OrbitFile(dest, file.length);
+      return new OrbitFile(dest, file.mLength);
     }
 
     List<OrbitFile> save(final int n, final DiskBudget disk, final List<Long> result,
@@ -1196,23 +1196,23 @@ public final class BinaryRowReductionCensus {
       // checkpoint loaded from a prior invocation, unless it was replaced
       // during this invocation; this never deletes pre-existing user files.
       for (final OrbitFile f : mSaved) {
-        if (!f.path.equals(a.path) && !f.path.equals(b.path)) {
+        if (!f.mPath.equals(a.mPath) && !f.mPath.equals(b.mPath)) {
           if (disk.owns(f)) {
             throw new IOException("Unexpected scratch layer in checkpoint");
           }
-          if (mWritten.contains(f.path)) {
-            final long size = Files.size(f.path);
-            Files.delete(f.path);
-            mWritten.remove(f.path);
+          if (mWritten.contains(f.mPath)) {
+            final long size = Files.size(f.mPath);
+            Files.delete(f.mPath);
+            mWritten.remove(f.mPath);
             disk.mRetained -= size;
           }
         }
       }
       if (a != old) {
-        mWritten.add(a.path);
+        mWritten.add(a.mPath);
       }
       if (b != now) {
-        mWritten.add(b.path);
+        mWritten.add(b.mPath);
       }
       mSaved = List.of(a, b);
       return mSaved;
@@ -1463,14 +1463,14 @@ public final class BinaryRowReductionCensus {
 
   private void generateExternal(final DiskBudget disk, final OrbitReader in, final RunBuilder runs,
                                 final Checkpoint.Progress p, final long end) throws IOException {
-    while (in.mPresent && p.done < end) {
-      if ((p.done & 4095) == 0) {
+    while (in.mPresent && p.mDone < end) {
+      if ((p.mDone & 4095) == 0) {
         disk.checkTime();
       }
       emitNeighbours(in.mHead, runs);
-      p.last = in.mHead;
-      p.offset = in.mOffset;
-      ++p.done;
+      p.mLast = in.mHead;
+      p.mOffset = in.mOffset;
+      ++p.mDone;
       in.advance();
     }
   }
@@ -1493,16 +1493,16 @@ public final class BinaryRowReductionCensus {
   }
 
   private static final class Batch {
-    final Future<OrbitFile> run;
-    final long end;
-    final long last;
-    final long offset;
+    final Future<OrbitFile> mRun;
+    final long mEnd;
+    final long mLast;
+    final long mOffset;
 
     Batch(final Future<OrbitFile> run, final long end, final long last, final long offset) {
-      this.run = run;
-      this.end = end;
-      this.last = last;
-      this.offset = offset;
+      mRun = run;
+      mEnd = end;
+      mLast = last;
+      mOffset = offset;
     }
   }
 
@@ -1512,12 +1512,12 @@ public final class BinaryRowReductionCensus {
       throws IOException, InterruptedException {
     final ExecutorService pool = Executors.newFixedThreadPool(workers);
     final ArrayDeque<Batch> queue = new ArrayDeque<>();
-    long read = progress.done;
-    try (OrbitReader in = new OrbitReader(current, progress.done, progress.last, progress.offset)) {
-      while (read < current.length || !queue.isEmpty()) {
-        while (queue.size() < workers && read < current.length) {
+    long read = progress.mDone;
+    try (OrbitReader in = new OrbitReader(current, progress.mDone, progress.mLast, progress.mOffset)) {
+      while (read < current.mLength || !queue.isEmpty()) {
+        while (queue.size() < workers && read < current.mLength) {
           disk.checkTime();
-          final long[] keys = new long[(int) Math.min(slice, current.length - read)];
+          final long[] keys = new long[(int) Math.min(slice, current.mLength - read)];
           long last = 0;
           long offset = 0;
           for (int i = 0; i < keys.length; ++i) {
@@ -1547,7 +1547,7 @@ public final class BinaryRowReductionCensus {
         final Batch next = queue.removeFirst();
         final OrbitFile file;
         try {
-          file = next.run.get();
+          file = next.mRun.get();
         } catch (final ExecutionException e) {
           final Throwable cause = e.getCause();
           if (cause instanceof RuntimeException) {
@@ -1555,11 +1555,11 @@ public final class BinaryRowReductionCensus {
           }
           throw new IOException("Batch failed", cause);
         }
-        progress.done = next.end;
-        progress.last = next.last;
-        progress.offset = next.offset;
+        progress.mDone = next.mEnd;
+        progress.mLast = next.mLast;
+        progress.mOffset = next.mOffset;
         checkpoint.saveSegment(disk, progress, file);
-        System.out.printf("Saved depth %d at %,d/%,d predecessors%n", depth, progress.done, current.length);
+        System.out.printf("Saved depth %d at %,d/%,d predecessors%n", depth, progress.mDone, current.mLength);
       }
     } finally {
       pool.shutdownNow();
@@ -1677,7 +1677,7 @@ public final class BinaryRowReductionCensus {
       result.add(1L);
       old = new OrbitFile(disk.file(), 0);
       current = new OrbitFile(disk.file(), 1);
-      try (OrbitWriter out = new OrbitWriter(disk, current.path)) {
+      try (OrbitWriter out = new OrbitWriter(disk, current.mPath)) {
         out.write(packDiskKey(mIdentity));
       }
       System.out.printf("%d 0 1 1%n", mN);
@@ -1702,40 +1702,42 @@ public final class BinaryRowReductionCensus {
       if (slice == 0) {
         final RunBuilder runs = new RunBuilder(disk, chunk);
         try (OrbitReader in = new OrbitReader(current)) {
-          generateExternal(disk, in, runs, progress, current.length);
+          generateExternal(disk, in, runs, progress, current.mLength);
         }
         candidates = runs.finish();
       } else {
-        if (progress.done != 0) {
-          System.out.printf("Resuming depth %d at %,d/%,d predecessors%n", d, progress.done, current.length);
+        if (progress.mDone != 0) {
+          System.out.printf("Resuming depth %d at %,d/%,d predecessors%n", d, progress.mDone, current.mLength);
         }
         if (workers > 1) {
           parallelBatches(disk, old, current, checkpoint, progress, chunk, (int) slice, workers, d);
-        } else try (OrbitReader in = new OrbitReader(current, progress.done, progress.last, progress.offset)) {
-          while (progress.done < current.length) {
-            disk.checkTime();
-            final RunBuilder runs = new RunBuilder(disk, chunk);
-            final long end = progress.done + Math.min(slice, current.length - progress.done);
-            generateExternal(disk, in, runs, progress, end);
-            if (progress.done != end) {
-              throw new IOException("Did not read the complete predecessor batch");
+        } else {
+          try (OrbitReader in = new OrbitReader(current, progress.mDone, progress.mLast, progress.mOffset)) {
+            while (progress.mDone < current.mLength) {
+              disk.checkTime();
+              final RunBuilder runs = new RunBuilder(disk, chunk);
+              final long end = progress.mDone + Math.min(slice, current.mLength - progress.mDone);
+              generateExternal(disk, in, runs, progress, end);
+              if (progress.mDone != end) {
+                throw new IOException("Did not read the complete predecessor batch");
+              }
+              // The final merge always filters against both prior layers.
+              // Mixing early-filtered and unfiltered runs gives the same set.
+              final OrbitFile sorted = runs.finish();
+              checkpoint.saveSegment(disk, progress,
+                DEFER_FILTER ? sorted : unvisitedCandidates(disk, sorted, old, current));
+              System.out.printf("Saved depth %d at %,d/%,d predecessors%n", d, progress.mDone, current.mLength);
             }
-            // The final merge always filters against both prior layers.
-            // Mixing early-filtered and unfiltered runs gives the same set.
-            final OrbitFile sorted = runs.finish();
-            checkpoint.saveSegment(disk, progress,
-              DEFER_FILTER ? sorted : unvisitedCandidates(disk, sorted, old, current));
-            System.out.printf("Saved depth %d at %,d/%,d predecessors%n", d, progress.done, current.length);
           }
         }
-        candidates = checkpoint.seal(disk, progress, mergeSegments(disk, progress.segments, workers));
+        candidates = checkpoint.seal(disk, progress, mergeSegments(disk, progress.mSegments, workers));
       }
       final Path next = disk.file();
       long len = 0;
       final long total;
       try (OrbitReader pot = new OrbitReader(candidates); OrbitReader prev = new OrbitReader(old);
            OrbitReader now = new OrbitReader(current); OrbitWriter out = new OrbitWriter(disk, next);
-           WeightedKeys weights = new WeightedKeys(disk, candidates.length > (1 << 20) ? workers : 1)) {
+           WeightedKeys weights = new WeightedKeys(disk, candidates.mLength > (1 << 20) ? workers : 1)) {
         long processed = 0;
         while (pot.mPresent) {
           if ((processed++ & 65535) == 0) {
@@ -1779,7 +1781,7 @@ public final class BinaryRowReductionCensus {
     }
     if (checkpoint == null) {
       disk.release(old);
-      if (current.length != 0) {
+      if (current.mLength != 0) {
         disk.release(current);
       }
     }
@@ -1833,6 +1835,11 @@ public final class BinaryRowReductionCensus {
     }
   }
 
+  /**
+   * Main.
+   * @param args see below
+   * @throws Exception if an error occurs
+   */
   public static void main(final String[] args) throws Exception {
     if (args.length == 3 && "--bench-reader".equals(args[0])) {
       benchmarkRead(Path.of(args[1]), Long.parseLong(args[2]));

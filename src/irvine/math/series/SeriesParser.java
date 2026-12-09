@@ -344,15 +344,24 @@ public class SeriesParser {
     return result;
   }
 
+  private static boolean isConstantSeries(final Series<Q> s) {
+    return s.bound() == 0;
+  }
+
   private Series<Q> parseFactor() {
     Series<Q> base = parseBase();
     if (match(TokenType.OP, "^")) {
       consume(); // consume ^
       final Series<Q> exponentSeries = parseFactor();
-      // Warning: This makes (unchecked) assumption that the exponent is a single simple integer
-      final Q exponent = exponentSeries.coeff(0);
-      // Decide between simple integer powers and other rational powers
-      base = exponent.isInteger() ? SQ.pow(base, exponent.toZ().longValueExact()) : SQ.powE(base, exponent);
+      if (isConstantSeries(exponentSeries)) {
+        final Q exponent = exponentSeries.coeff(0);
+        base = exponent.isInteger()
+          ? SQ.pow(base, exponent.toZ().longValueExact())
+          : SQ.powE(base, exponent);
+      } else {
+        // General power series exponentiation
+        base = SQ.pow(base, exponentSeries);
+      }
     }
     return base;
   }

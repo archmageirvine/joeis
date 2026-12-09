@@ -4,7 +4,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A087706 A087705/5.
-11
  * @author Sean A. Irvine
  */
 public class A087706 extends SimpleTransformSequence {

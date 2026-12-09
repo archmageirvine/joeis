@@ -642,4 +642,18 @@ public class SeriesRing<E> extends AbstractField<Series<E>> {
     }
     throw new RuntimeException("Could not determine is series is 0");
   }
+
+  @SuppressWarnings("unchecked")
+  public Series<E> pow(final Series<E> base, final Series<E> exponent) {
+    if (mElementField != Rationals.SINGLETON) {
+      throw new UnsupportedOperationException("Series exponentiation requires SeriesRing<Q>, got: " + mElementField);
+    }
+    final Series<Q> qBase = (Series<Q>) base;
+    final Series<Q> qExponent = (Series<Q>) exponent;
+    // LOG1P evaluates ln(1 + u), so pass base - 1 (requires base.coeff(0) == 1)
+    final Series<Q> u = SQ.subtract(qBase, SQ.one());
+    final Series<Q> logBase = RationalSeriesEnum.LOG1P.s(u);
+    final Series<Q> resultQ = RationalSeriesEnum.EXP.s(SQ.multiply(qExponent, logBase));
+    return (Series<E>) resultQ;
+  }
 }

@@ -4,10 +4,14 @@
 
 <suppressions>
     <suppress checks="PackageHtml" files=".*test/.*"/>
+    <suppress checks="FileLength" files=".*A018190.java"/>
+    <suppress checks="FileLength" files=".*A028451.java"/>
     <suppress checks="FileLength" files=".*BinaryLambdaCensus.java"/>
+    <suppress checks="FileLength" files=".*BinaryRowReductionCensus.java"/>
+    <suppress checks="FileLength" files=".*CR.java"/>
     <suppress checks="FileLength" files=".*Canonical.java"/>
     <suppress checks="FileLength" files=".*CliFlags.java"/>
-    <suppress checks="FileLength" files=".*CR.java"/>
+    <suppress checks="FileLength" files=".*CoordSet2.java"/>
     <suppress checks="FileLength" files=".*CycleIndex.java"/>
     <suppress checks="FileLength" files=".*FactorSequence.java"/>
     <suppress checks="FileLength" files=".*GenerateGraphs.java"/>
@@ -20,17 +24,25 @@
     <suppress checks="FileLength" files=".*PlantriTest.java"/>
     <suppress checks="FileLength" files=".*PolynomialFieldSequence.java"/>
     <suppress checks="FileLength" files=".*PolynomialRingField.java"/>
+    <suppress checks="FileLength" files=".*RationalBlockSpectra.java"/>
+    <suppress checks="FileLength" files=".*RationalGroupCensus.java"/>
+    <suppress checks="FileLength" files=".*RationalIndexTwoSpectra.java"/>
     <suppress checks="FileLength" files=".*SchreierSims.java"/>
     <suppress checks="FileLength" files=".*SymmetricGroupTest.java"/>
     <suppress checks="FileLength" files=".*Twiddler.java"/>
-    <suppress checks="FileLength" files=".*CoordSet2.java"/>
     <suppress checks="FileLength" files=".*Z.java"/>
     <suppress checks="FileLength" files=".*ZUtils.java"/>
-    <suppress checks="FileLength" files=".*A018190.java"/>
-    <suppress checks="FileLength" files=".*A028451.java"/>
     <suppress checks="JavadocMethod" files=".*Tests?.java"/>
-    <suppress checks="MethodLength" files=".*AllTests.java"/>
+    <suppress checks="MethodLength" files=".*A010089.java"/>
+    <suppress checks="MethodLength" files=".*A018190.java"/>
+    <suppress checks="MethodLength" files=".*A028486.java"/>
+    <suppress checks="MethodLength" files=".*A033511.java"/>
+    <suppress checks="MethodLength" files=".*A064297.java"/>
+    <suppress checks="MethodLength" files=".*A070911.java"/>
+    <suppress checks="MethodLength" files=".*A335798.java"/>
+    <suppress checks="MethodLength" files=".*A402445.java"/>
     <suppress checks="MethodLength" files=".*AbstractInspector.java"/>
+    <suppress checks="MethodLength" files=".*AllTests.java"/>
     <suppress checks="MethodLength" files=".*BinaryLambdaCensus.java"/>
     <suppress checks="MethodLength" files=".*BipScanner.java"/>
     <suppress checks="MethodLength" files=".*Canonical.java"/>
@@ -43,15 +55,8 @@
     <suppress checks="MethodLength" files=".*PolynomialFieldSequence.java"/>
     <suppress checks="MethodLength" files=".*PolytopeC3Scanner.java"/>
     <suppress checks="MethodLength" files=".*PolytopeScanner.java"/>
+    <suppress checks="MethodLength" files=".*RationalGroupCensus.java"/>
     <suppress checks="MethodLength" files=".*RecurrenceReflector.java"/>
-    <suppress checks="MethodLength" files=".*A010089.java"/>
-    <suppress checks="MethodLength" files=".*A018190.java"/>
-    <suppress checks="MethodLength" files=".*A028486.java"/>
-    <suppress checks="MethodLength" files=".*A033511.java"/>
-    <suppress checks="MethodLength" files=".*A064297.java"/>
-    <suppress checks="MethodLength" files=".*A070911.java"/>
-    <suppress checks="MethodLength" files=".*A335798.java"/>
-    <suppress checks="MethodLength" files=".*A402445.java"/>
     <suppress checks="ParameterNumber" files=".*A006372.java"/>
     <suppress checks="ParameterNumber" files=".*A295193.java"/>
     <suppress checks="ParameterNumber" files=".*A393490.java"/>
@@ -61,12 +66,15 @@
     <suppress checks="ParameterNumber" files=".*A395035.java"/>
     <suppress checks="ParameterNumber" files=".*A395036.java"/>
     <suppress checks="ParameterNumber" files=".*A400685.java"/>
+    <suppress checks="ParameterNumber" files=".*A402167.java"/>
     <suppress checks="ParameterNumber" files=".*A402406.java"/>
     <suppress checks="ParameterNumber" files=".*A402445.java"/>
+    <suppress checks="ParameterNumber" files=".*BinaryRowReductionCensus.java"/>
     <suppress checks="ParameterNumber" files=".*BipExtensionFinder.java"/>
     <suppress checks="ParameterNumber" files=".*BipScanner.java"/>
     <suppress checks="ParameterNumber" files=".*Canon.java"/>
     <suppress checks="ParameterNumber" files=".*Canonical.java"/>
+    <suppress checks="ParameterNumber" files=".*CompressedRegisterMachineCensus.java"/>
     <suppress checks="ParameterNumber" files=".*DispatchVec.java"/>
     <suppress checks="ParameterNumber" files=".*DoRef.java"/>
     <suppress checks="ParameterNumber" files=".*InvarProc.java"/>
@@ -80,13 +88,15 @@
     <suppress checks="ParameterNumber" files=".*NautyUtil.java"/>
     <suppress checks="ParameterNumber" files=".*Planarity.java"/>
     <suppress checks="ParameterNumber" files=".*Plantri.java"/>
+    <suppress checks="ParameterNumber" files=".*Polyiamond.java"/>
     <suppress checks="ParameterNumber" files=".*PolytopeC3Scanner.java"/>
     <suppress checks="ParameterNumber" files=".*PolytopeScanner.java"/>
-    <suppress checks="ParameterNumber" files=".*QuadrangulationP1ExtenderReducer.java"/>
     <suppress checks="ParameterNumber" files=".*QuadrangulationMin3Scanner.java"/>
     <suppress checks="ParameterNumber" files=".*QuadrangulationNf4Scanner.java"/>
+    <suppress checks="ParameterNumber" files=".*QuadrangulationP1ExtenderReducer.java"/>
+    <suppress checks="ParameterNumber" files=".*RationalBlockSpectra.java"/>
+    <suppress checks="ParameterNumber" files=".*RationalIndexTwoSpectra.java"/>
     <suppress checks="ParameterNumber" files=".*UserLevelProc.java"/>
-    <suppress checks="ParameterNumber" files=".*Polyiamond.java"/>
     <suppress checks="" files=".*GrammarLexer.java"/>
     <suppress checks="" files=".*GrammarParser.java"/>
     <suppress checks="" files="org/teherba/*"/>

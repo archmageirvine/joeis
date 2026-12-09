@@ -1,0 +1,16 @@
+package irvine.oeis.a275;
+
+import irvine.oeis.CanonicalOffsetColorArray;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A275129 Number of n X 6 0..2 arrays with no element equal to any value at offset (-2,-2) (-1,0) or (-1,1) and new values introduced in order 0..2.
+ * @author Gregory Morse
+ */
+public class A275129 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A275129() {
+    super(1, new CanonicalOffsetColorArray(1, 1, 1, new int[] {-2, -2}, new int[] {-1, 0}, new int[] {-1, 1}), 1, n -> new int[] {n, 6});
+  }
+}

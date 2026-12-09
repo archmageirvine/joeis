@@ -1,0 +1,15 @@
+package irvine.oeis.a262;
+
+import irvine.oeis.ExchangeableModularLineArray;
+
+/**
+ * A262917 T(n,k)=Number of (n+1)X(k+1) 0..1 arrays with each row divisible by 3 and each column divisible by 7, read as a binary number with top and left being the most significant bits.
+ * @author Gregory Morse
+ */
+public class A262917 extends ExchangeableModularLineArray {
+
+  /** Construct the sequence. */
+  public A262917() {
+    super(1, 2, 2, 2, 2, 3, 0, true, 7, 0, true);
+  }
+}

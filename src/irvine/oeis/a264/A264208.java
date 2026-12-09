@@ -1,0 +1,15 @@
+package irvine.oeis.a264;
+
+import irvine.oeis.GridDisplacementPermutation;
+
+/**
+ * A264208 Number of (2+1)X(n+1) arrays of permutations of 0..n*3+2 with each element having index change +-(.,.) 0,0 0,2 or 1,0.
+ * @author Gregory Morse
+ */
+public class A264208 extends GridDisplacementPermutation {
+
+  /** Construct the sequence. */
+  public A264208() {
+    super(1, 3, 2, false, new int[] {-1, 0}, new int[] {0, -2}, new int[] {0, 0}, new int[] {0, 2}, new int[] {1, 0});
+  }
+}

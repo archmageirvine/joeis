@@ -10,11 +10,16 @@ import junit.framework.TestCase;
  */
 public class KingNeighborTableTest extends TestCase {
 
-  private static long brute(final int rows, final int cols, final int directions, final boolean equal, final int allowed) {
+  private static final int[] MASKS = {15, 7, 11, 13, 14, 3, 9, 10};
+
+  private static long brute(final int rows, final int cols, final int directions, final boolean equal, final boolean onesOnly, final int allowed) {
     long result = 0;
-    for (int bits = 0; bits < 1 << (rows * cols); bits += 2) {
+    for (int bits = 0; bits < 1 << (rows * cols); bits += onesOnly ? 1 : 2) {
       boolean valid = true;
       for (int i = 0; i < rows * cols && valid; ++i) {
+        if (onesOnly && (bits & (1 << i)) == 0) {
+          continue;
+        }
         int count = 0;
         for (int j = 0; j < rows * cols; ++j) {
           final int dr = j / cols - i / cols;
@@ -37,15 +42,31 @@ public class KingNeighborTableTest extends TestCase {
 
   public void testFrontierAndTranspose() {
     final Directions[] directions = Directions.values();
-    final int[] masks = {15, 7, 11, 13, 14, 3};
     for (int d = 0; d < directions.length; ++d) {
       for (final boolean equal : new boolean[] {false, true}) {
         final KingNeighborTable table = new KingNeighborTable(directions[d], equal, 0, 1, 3);
         for (int n = 1; n <= 3; ++n) {
           for (int k = 1; k <= 4; ++k) {
-            final Z expect = Z.valueOf(brute(n, k, masks[d], equal, 11));
+            final Z expect = Z.valueOf(brute(n, k, MASKS[d], equal, false, 11));
             assertEquals(expect, table.count(n, k, directions[d]));
             assertEquals(expect, table.matrixElement(n, k));
+          }
+        }
+      }
+    }
+  }
+
+  public void testOnesOnly() {
+    for (final Directions direction : Directions.values()) {
+      for (int w = 1; w <= 3; ++w) {
+        for (final int[] rule : new int[][] {{0}, {1}, {2}, {0, 2}, {1, 2, 3}}) {
+          int mask = 0;
+          for (final int k : rule) {
+            mask |= 1 << k;
+          }
+          final Sequence seq = new KingNeighborArray(w, direction, rule);
+          for (int h = 1; h <= 4; ++h) {
+            assertEquals(Z.valueOf(brute(h, w, MASKS[direction.ordinal()], true, true, mask)), seq.next());
           }
         }
       }

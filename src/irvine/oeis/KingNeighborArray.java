@@ -4,8 +4,8 @@ import irvine.math.z.Z;
 import irvine.util.array.DynamicIntArray;
 
 /**
- * Counts binary strips with specified numbers of equal or unequal king neighbors.
- * The top left entry is zero. Only neighbors inside the strip are counted.
+ * Counts binary strips with specified numbers of neighbors.
+ * Only neighbors inside the strip are counted.
  * @author Gregory Morse
  */
 public class KingNeighborArray extends Sequence1 {
@@ -23,7 +23,11 @@ public class KingNeighborArray extends Sequence1 {
     /** Vertical and both diagonal directions. */
     VERTICAL_BOTH_DIAGONALS,
     /** Horizontal and vertical directions. */
-    VERTICAL;
+    VERTICAL,
+    /** Horizontal and antidiagonal directions. */
+    HORIZONTAL_ANTIDIAGONAL,
+    /** Vertical and antidiagonal directions. */
+    VERTICAL_ONLY_ANTIDIAGONAL;
 
     Directions transpose() {
       switch (this) {
@@ -31,6 +35,10 @@ public class KingNeighborArray extends Sequence1 {
           return VERTICAL_BOTH_DIAGONALS;
         case VERTICAL_BOTH_DIAGONALS:
           return DIAGONAL_ANTIDIAGONAL;
+        case HORIZONTAL_ANTIDIAGONAL:
+          return VERTICAL_ONLY_ANTIDIAGONAL;
+        case VERTICAL_ONLY_ANTIDIAGONAL:
+          return HORIZONTAL_ANTIDIAGONAL;
         default:
           return this;
       }
@@ -38,12 +46,14 @@ public class KingNeighborArray extends Sequence1 {
 
     boolean includes(final int dr, final int dc) {
       if (dr == 0) {
-        return dc != 0 && this != VERTICAL_BOTH_DIAGONALS;
+        return dc != 0 && this != VERTICAL_BOTH_DIAGONALS && this != VERTICAL_ONLY_ANTIDIAGONAL;
       }
       if (dc == 0) {
-        return this != DIAGONAL_ANTIDIAGONAL;
+        return this != DIAGONAL_ANTIDIAGONAL && this != HORIZONTAL_ANTIDIAGONAL;
       }
-      return this != VERTICAL && (dr == dc ? this != VERTICAL_ANTIDIAGONAL : this != VERTICAL_DIAGONAL);
+      return this != VERTICAL && (dr == dc
+        ? this != VERTICAL_ANTIDIAGONAL && this != HORIZONTAL_ANTIDIAGONAL && this != VERTICAL_ONLY_ANTIDIAGONAL
+        : this != VERTICAL_DIAGONAL);
     }
   }
 
@@ -51,6 +61,7 @@ public class KingNeighborArray extends Sequence1 {
   private final int mMask;
   private final int mAllowed;
   private final boolean mEqual;
+  private final boolean mOnesOnly;
   private final int[] mUp;
   private final int[] mAcross;
   private final int[] mDown;
@@ -60,7 +71,7 @@ public class KingNeighborArray extends Sequence1 {
   private Z mFirst;
 
   /**
-   * Construct the counting sequence for a fixed strip width.
+   * Construct the counting sequence for a fixed strip width, with upper left entry zero.
    * @param width strip width
    * @param equal count equal neighbors if true, unequal neighbors otherwise
    * @param allowed allowed numbers of matching neighbors
@@ -70,25 +81,40 @@ public class KingNeighborArray extends Sequence1 {
   }
 
   /**
-   * Construct the counting sequence for a fixed strip and a subset of king moves.
+   * Construct the counting sequence for a fixed strip and a subset of king moves, with upper left entry zero.
    * @param width strip width
    * @param directions directions between consecutive rows
    * @param equal count equal neighbors if true, unequal neighbors otherwise
    * @param allowed allowed numbers of matching neighbors
    */
   protected KingNeighborArray(final int width, final Directions directions, final boolean equal, final int... allowed) {
+    this(width, directions, equal, false, allowed);
+  }
+
+  /**
+   * Construct the counting sequence for a fixed strip with a neighbor constraint only on 1s.
+   * @param width strip width
+   * @param directions allowed neighbor directions
+   * @param allowed allowed numbers of neighboring 1s
+   */
+  protected KingNeighborArray(final int width, final Directions directions, final int... allowed) {
+    this(width, directions, true, true, allowed);
+  }
+
+  private KingNeighborArray(final int width, final Directions directions, final boolean equal, final boolean onesOnly, final int... allowed) {
     if (width < 1 || width > 15) {
       throw new IllegalArgumentException("Invalid strip width: " + width);
     }
     mWidth = width;
     mMask = (1 << width) - 1;
     mEqual = equal;
+    mOnesOnly = onesOnly;
     int mask = 0;
     for (final int count : allowed) {
       mask |= 1 << count;
     }
     mAllowed = mask;
-    mFollowers = new int[1 << (2 * width - 1)][];
+    mFollowers = new int[1 << (2 * width - (mOnesOnly ? 0 : 1))][];
     mBottom = new boolean[mFollowers.length];
     mUp = new int[width];
     mAcross = new int[width];
@@ -116,7 +142,11 @@ public class KingNeighborArray extends Sequence1 {
   }
 
   private boolean accepts(final int above, final int row, final int below, final int col) {
-    final boolean one = ((row & (1 << col)) != 0) == mEqual;
+    final boolean cell = (row & (1 << col)) != 0;
+    if (mOnesOnly && !cell) {
+      return true;
+    }
+    final boolean one = cell == mEqual;
     final int count = equal(above, mUp[col], one) + equal(row, mAcross[col], one) + equal(below, mDown[col], one);
     return (mAllowed & (1 << count)) != 0;
   }
@@ -133,7 +163,7 @@ public class KingNeighborArray extends Sequence1 {
   // Complementing every bit preserves all equal and unequal neighbor counts.
   private int state(final int row, final int below) {
     final int pair = (row << mWidth) | below;
-    return Math.min(pair, pair ^ ((mFollowers.length << 1) - 1));
+    return mOnesOnly ? pair : Math.min(pair, pair ^ ((mFollowers.length << 1) - 1));
   }
 
   // When the next row reaches column c, the window at c - 1 is complete.
@@ -159,7 +189,7 @@ public class KingNeighborArray extends Sequence1 {
     mRows = new Z[mFollowers.length];
     mFirst = Z.ZERO;
     final DynamicIntArray work = new DynamicIntArray();
-    for (int row = 0; row <= mMask; row += 2) {
+    for (int row = 0; row <= mMask; row += mOnesOnly ? 1 : 2) {
       if (bottom(-1, row)) {
         mFirst = mFirst.add(1);
       }

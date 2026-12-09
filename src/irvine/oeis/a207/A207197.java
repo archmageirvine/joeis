@@ -1,0 +1,16 @@
+package irvine.oeis.a207;
+
+import irvine.oeis.TranslatedPatternArray;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A207197 Number of nX4 0..2 arrays avoiding the pattern z-1 z-1 z in any row or column.
+ * @author Gregory Morse
+ */
+public class A207197 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A207197() {
+    super(1, new TranslatedPatternArray(1, 1, 1, 3, "HV", new int[] {0, 1}), 1, n -> new int[] {n, 4});
+  }
+}

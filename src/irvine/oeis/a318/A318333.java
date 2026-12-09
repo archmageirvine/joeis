@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A318333 The 10-adic integer a_6 = ...17275390626 satisfying a_6^5 + 1 = a_7, a_7^5 + 1 = a_8, ... , a_4^5 + 1 =
+ * A318333 The 10-adic integer a_6 = ...17275390626 satisfying a_6^5 + 1 = a_7, a_7^5 + 1 = a_8, ... , a_4^5 + 1 = a_5 and a_5^5 + 1 = a_6.
  * a_5 and a_5^5 + 1 = a_6.
  * @author Gregory Morse
  */

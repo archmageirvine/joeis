@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A226908 L.g.f. L(x) = Sum_{n&gt;=1} a(n)*x^n/n  satisfies:  exp(L(x)) = 1 + x*exp( Sum_{n&gt;=1}
+ * A226908 L.g.f. L(x) = Sum_{n&gt;=1} a(n)*x^n/n  satisfies:  exp(L(x)) = 1 + x*exp( Sum_{n&gt;=1} a(n)*exp(L(x^n))*x^n/n ).
  * a(n)*exp(L(x^n))*x^n/n ).
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ca.BinaryIntegerAutomaton;
 
 /**
- * A356195 The binary expansion of a(n) is obtained by applying the totalistic cellular automaton with rule 2*n to
+ * A356195 The binary expansion of a(n) is obtained by applying the totalistic cellular automaton with rule 2*n to the binary expansion of n.
  * the binary expansion of n.
  * @author Gregory Morse
  */

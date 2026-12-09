@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A369686 LCM-transform of A359804.
+ * A369686 LCM-transform of A359804 (see Comment and links).
  * @author Gregory Morse
  */
 public class A369686 extends Sequence1 {

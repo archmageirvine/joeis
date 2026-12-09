@@ -3,7 +3,7 @@ package irvine.oeis.a087;
 import irvine.oeis.InverseSequence;
 
 /**
- * A087706 A087705/5.
+ * A087710 Least k &gt;= 6 such that A087666(k) = n.
  * @author Sean A. Irvine
  */
 public class A087710 extends InverseSequence {

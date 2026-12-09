@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.EqualNeighborEnergySequence;
 
 /**
- * A146521 Number of n X n arrays of squares of integers summing to 27 with every element equal to at least one
+ * A146521 Number of n X n arrays of squares of integers summing to 27 with every element equal to at least one neighbor.
  * neighbor.
  * @author Gregory Morse
  */

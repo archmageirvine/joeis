@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A087707.
+ * A402953 allocated for Charles Kusniec.
  * @author Sean A. Irvine
  */
 public class A402953 extends Sequence1 {

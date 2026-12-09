@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A168131 Number of squares and rectangles that are created at the n-th stage in the corner toothpick structure.
+ * A168131 Number of squares and rectangles that are created at the n-th stage in the corner toothpick structure (see A152980, A153006).
  * @author Gregory Morse
  */
 public class A168131 extends CachedSequence {

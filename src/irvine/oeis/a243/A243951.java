@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A243951 Self-convolution square-root of A243950, which is the sums of the squares of the q-binomial coefficients
+ * A243951 Self-convolution square-root of A243950, which is the sums of the squares of the q-binomial coefficients for q=2 in rows of triangle A022166.
  * for q=2 in rows of triangle A022166.
  * @author Gregory Morse
  */

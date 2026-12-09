@@ -4,7 +4,7 @@ import irvine.oeis.QFactorialPolynomials;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A384454 Square array A(n,k), n &gt;= 0, k &gt;= 0, read by antidiagonals downwards, where A(n,k) is the n-th
+ * A384454 Square array A(n,k), n &gt;= 0, k &gt;= 0, read by antidiagonals downwards, where A(n,k) is the n-th q-factorial number for q=-k.
  * q-factorial number for q=-k.
  * @author Gregory Morse
  */

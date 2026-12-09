@@ -9,7 +9,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a099.A099377;
 
 /**
- * A349477 Numbers k such that the sequence of elements of the continued fraction of the harmonic mean of the
+ * A349477 Numbers k such that the sequence of elements of the continued fraction of the harmonic mean of the divisors of k is palindromic.
  * divisors of k is palindromic.
  * @author Gregory Morse
  */

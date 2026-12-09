@@ -8,7 +8,7 @@ import irvine.oeis.PartitionGapStatistics.Gaps;
 import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
- * A237665 Number of partitions of n such that the distinct terms arranged in increasing order form a string of two
+ * A237665 Number of partitions of n such that the distinct terms arranged in increasing order form a string of two or more consecutive integers.
  * or more consecutive integers.
  * @author Gregory Morse
  */

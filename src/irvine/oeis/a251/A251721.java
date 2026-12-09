@@ -5,7 +5,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A251721 Square array of permutations: A(row,col) = A249822(row, A249821(row+1, col)), read by antidiagonals
+ * A251721 Square array of permutations: A(row,col) = A249822(row, A249821(row+1, col)), read by antidiagonals A(1,1), A(1,2), A(2,1), A(1,3), A(2,2), A(3,1), ...
  * A(1,1), A(1,2), A(2,1), A(1,3), A(2,2), A(3,1), ...
  * @author Gregory Morse
  */

@@ -3,7 +3,7 @@ package irvine.oeis.a182;
 import irvine.oeis.BranchingToothpickSequence;
 
 /**
- * A182838 H-toothpick sequence in the first quadrant starting with a D-toothpick placed on the diagonal [(0,1),
+ * A182838 H-toothpick sequence in the first quadrant starting with a D-toothpick placed on the diagonal [(0,1), (1,2)] (see Comments for precise definition).
  * (1,2)] (see Comments for precise definition).
  * @author Gregory Morse
  */

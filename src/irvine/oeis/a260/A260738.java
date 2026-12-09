@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LudicSieve;
 
 /**
- * A260738 Row index to A255127: a(1) = 0; for n &gt; 1, a(n) = number of the stage where n is removed in the sieve
+ * A260738 Row index to A255127: a(1) = 0; for n &gt; 1, a(n) = number of the stage where n is removed in the sieve which produces Ludic numbers.
  * which produces Ludic numbers.
  * @author Gregory Morse
  */

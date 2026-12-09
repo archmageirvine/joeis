@@ -3,7 +3,7 @@ package irvine.oeis.a096;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A096518 Solutions to A096509[x]=7; number of prime-powers [including primes] in the neighborhood of x with
+ * A096518 Solutions to A096509[x]=7; number of prime-powers [including primes] in the neighborhood of x with Ceiling[Log[x]] radius equals 7.
  * Ceiling[Log[x]] radius equals 7.
  * @author Gregory Morse
  */

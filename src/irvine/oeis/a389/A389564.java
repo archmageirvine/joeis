@@ -3,7 +3,7 @@ package irvine.oeis.a389;
 import irvine.oeis.PolygonDissectionSequence;
 
 /**
- * A389564 Number of chiral pairs of asymmetric polyominoes with n heptagonal cells of the hyperbolic regular tiling
+ * A389564 Number of chiral pairs of asymmetric polyominoes with n heptagonal cells of the hyperbolic regular tiling with Schl\u00e4fli symbol {7,oo}.
  * with Schläfli symbol {7,oo}.
  * @author Gregory Morse
  */

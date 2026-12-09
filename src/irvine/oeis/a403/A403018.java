@@ -7,7 +7,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a007.A007953;
 
 /**
- * A087707.a(n) = 9*floor(log_10(n+1)) + A007953(n+1) - 1.
+ * A403018 allocated for Hermann Gruber.
  * @author Sean A. Irvine
  */
 public class A403018 extends Sequence0 {

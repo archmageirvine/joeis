@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
- * A095789 Main diagonal of table A095788 of iterated binomial transforms of A095148, which also forms the
+ * A095789 Main diagonal of table A095788 of iterated binomial transforms of A095148, which also forms the antidiagonal sums shift right.
  * antidiagonal sums shift right.
  * @author Gregory Morse
  */

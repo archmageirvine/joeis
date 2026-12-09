@@ -4,7 +4,7 @@ import irvine.oeis.PolygonDissectionSequence;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A370062 Array read by antidiagonals: T(n,k) is the number of achiral dissections of a polygon into n k-gons by
+ * A370062 Array read by antidiagonals: T(n,k) is the number of achiral dissections of a polygon into n k-gons by nonintersecting diagonals, n &gt;= 1, k &gt;= 3.
  * nonintersecting diagonals, n &gt;= 1, k &gt;= 3.
  * @author Gregory Morse
  */

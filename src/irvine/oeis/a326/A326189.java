@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a302.A302042;
 
 /**
- * A326189 Number of distinct nonnegative integers reachable by a nonempty sequence of A032742 or A302042 transitions.
+ * A326189 Number of distinct nonnegative integers that are reachable from n with some nonempty combination of transitions x -&gt; A032742(x) and x -&gt; A302042(x).
  * @author Gregory Morse
  */
 public class A326189 extends Sequence1 {

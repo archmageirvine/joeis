@@ -5,7 +5,7 @@ import irvine.oeis.CachedSequence;
 import irvine.oeis.EratosthenesFactorization;
 
 /**
- * A269359 Self-inverse permutation of natural numbers: a(1)=1, a(A269360(n)) = A250469(1+a(n)), a(A250469(1+n)) =
+ * A269359 Self-inverse permutation of natural numbers: a(1)=1, a(A269360(n)) = A250469(1+a(n)), a(A250469(1+n)) = A269360(a(n)).
  * A269360(a(n)).
  * @author Gregory Morse
  */

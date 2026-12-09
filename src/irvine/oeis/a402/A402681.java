@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402681.
+ * A402681 allocated for Bernard Schott.
  * @author Sean A. Irvine
  */
 public class A402681 extends Sequence1 {

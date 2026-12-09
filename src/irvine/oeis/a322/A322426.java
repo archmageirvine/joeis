@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.LookToTheLeftSequence;
 
 /**
- * A322426 Array read by downwards antidiagonals of the look-to-the-left words.
+ * A322426 Array read by downwards antidiagonals: A(n, k) is the k-th term of a "Look to the left" sequence starting with 1,2,...,n  (see A293630).
  * @author Gregory Morse
  */
 public class A322426 extends AbstractSequence {

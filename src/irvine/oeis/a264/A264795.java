@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ModuloOrderedArrays;
 
 /**
- * A264795 Number of 2Xn arrays of permutations of 0..n*2-1 with rows nondecreasing modulo 2 and columns
+ * A264795 Number of 2Xn arrays of permutations of 0..n*2-1 with rows nondecreasing modulo 2 and columns nondecreasing modulo 7.
  * nondecreasing modulo 7.
  * @author Gregory Morse
  */

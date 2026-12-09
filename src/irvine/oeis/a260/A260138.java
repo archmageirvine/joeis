@@ -4,7 +4,7 @@ import irvine.oeis.PerimeterPatternGrid;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A260138 T(n,k)=Number of (n+2)X(k+2) 0..1 arrays with each 3X3 subblock having clockwise perimeter pattern
+ * A260138 T(n,k)=Number of (n+2)X(k+2) 0..1 arrays with each 3X3 subblock having clockwise perimeter pattern 00010101 01010101 or 01010111.
  * 00010101 01010101 or 01010111.
  * @author Gregory Morse
  */

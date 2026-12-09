@@ -4,7 +4,7 @@ import irvine.oeis.MonotonePrimeSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A251460 Number of (n+1) X (1+1) 0..2 arrays with every 2 X 2 subblock summing to a prime and those sums
+ * A251460 Number of (n+1) X (1+1) 0..2 arrays with every 2 X 2 subblock summing to a prime and those sums nondecreasing in every row and column.
  * nondecreasing in every row and column.
  * @author Georg Fischer
  * @author Gregory Morse

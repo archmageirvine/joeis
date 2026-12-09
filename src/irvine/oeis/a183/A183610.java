@@ -4,7 +4,7 @@ import irvine.oeis.PartitionMultinomialPowers;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A183610 Rectangular table where T(n,k) is the sum of the n-th powers of the k-th row of multinomial coefficients
+ * A183610 Rectangular table where T(n,k) is the sum of the n-th powers of the k-th row of multinomial coefficients in triangle A036038 for n&gt;=0, k&gt;=0, as read by antidiagonals.
  * in triangle A036038 for n&gt;=0, k&gt;=0, as read by antidiagonals.
  * @author Gregory Morse
  */

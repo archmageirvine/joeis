@@ -5,7 +5,7 @@ import irvine.oeis.OrthogonalBinaryVectors;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A225987 T(n,k)=Number of pairs of orthogonal (-x,y) vectors of length k*(x+y), where x/y is the n-th rational
+ * A225987 T(n,k)=Number of pairs of orthogonal (-x,y) vectors of length k*(x+y), where x/y is the n-th rational &lt;= 1, ordered first by y and then x, e.g. 1/1, 1/2, 1/3, 2/3, 1/4, 3/4 ...
  * &lt;= 1, ordered first by y and then x, e.g. 1/1, 1/2, 1/3, 2/3, 1/4, 3/4 ...
  * @author Gregory Morse
  */

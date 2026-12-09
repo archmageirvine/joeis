@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.NeighborColorCountArray;
 
 /**
- * A198007 Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical
+ * A198007 Number of n X n 0..4 arrays with each element x equal to the number of its horizontal and vertical neighbors equal to 3,3,0,1,2 for x=0,1,2,3,4.
  * neighbors equal to 3,3,0,1,2 for x=0,1,2,3,4.
  * @author Gregory Morse
  */

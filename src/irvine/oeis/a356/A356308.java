@@ -3,7 +3,7 @@ package irvine.oeis.a356;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A356308 a(n) = gcd(n, A356301(n)), where A356301(n) is the nearest common ancestor of A000265(sigma(n)) and
+ * A356308 a(n) = gcd(n, A356301(n)), where A356301(n) is the nearest common ancestor of A000265(sigma(n)) and A000265(n) in the A253563-tree.
  * A000265(n) in the A253563-tree.
  * @author Gregory Morse
  */

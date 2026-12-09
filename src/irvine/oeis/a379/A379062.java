@@ -5,7 +5,7 @@ import irvine.oeis.a377.A377091;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A379062 First differences of A377091, as in A379061, but take the square root of the magnitude of the difference,
+ * A379062 First differences of A377091, as in A379061, but take the square root of the magnitude of the difference, keeping the sign.
  * keeping the sign.
  * @author Gregory Morse
  */

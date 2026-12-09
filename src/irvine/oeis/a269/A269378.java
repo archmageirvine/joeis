@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LuckySieve;
 
 /**
- * A269378 Inverse permutation to A269377.
+ * A269378 Permutation of natural numbers: a(1) = 0, after which a(2n) = 1 + 2*a(n), a(2n+1) = 2 * a(A269370(n)).
  * @author Gregory Morse
  */
 public class A269378 extends LambdaSequence {

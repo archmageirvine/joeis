@@ -7,7 +7,7 @@ import irvine.oeis.a252.A252463;
 import irvine.oeis.transform.RestrictedGrowthTransformSequence;
 
 /**
- * A322805 Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) =&gt; f(i) = f(j), where
+ * A322805 Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) =&gt; f(i) = f(j), where f(1)=0, f(2)=1, f(n)=-1 for odd primes, and f(n) = A252463(n) for any other number.
  * f(1)=0, f(2)=1, f(n)=-1 for odd primes, and f(n) = A252463(n) for any other number.
  * @author Gregory Morse
  */

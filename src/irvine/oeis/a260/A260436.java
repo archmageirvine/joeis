@@ -6,7 +6,7 @@ import irvine.oeis.LuckySieve;
 import irvine.oeis.LudicSieve;
 
 /**
- * A260436 Permutation mapping from Ludic sieve to Lucky sieve: a(1) = 1, for n &gt; 1: a(n) = A255551(A260738(n),
+ * A260436 Permutation mapping from Ludic sieve to Lucky sieve: a(1) = 1, for n &gt; 1: a(n) = A255551(A260738(n), A260739(n)).
  * A260739(n)).
  * @author Gregory Morse
  */

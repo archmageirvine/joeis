@@ -6,7 +6,7 @@ import irvine.oeis.DurfeePartitionStatistics.Mode;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A115994 Triangle read by rows: T(n,k) is number of partitions of n with Durfee square of size k (n&gt;=1;
+ * A115994 Triangle read by rows: T(n,k) is number of partitions of n with Durfee square of size k (n&gt;=1; 1&lt;=k&lt;=floor(sqrt(n))).
  * 1&lt;=k&lt;=floor(sqrt(n))).
  * @author Gregory Morse
  */

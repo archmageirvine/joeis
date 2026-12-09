@@ -3,7 +3,7 @@ package irvine.oeis.a372;
 import irvine.oeis.a371.CollatzExpansionArray;
 
 /**
- * A372360 Array read by upward antidiagonals: A(n, k) = A000120(A372361(n, k)), n,k &gt;= 1; Binary weights of
+ * A372360 Array read by upward antidiagonals: A(n, k) = A000120(A372361(n, k)), n,k &gt;= 1; Binary weights of terms of arrays A372359 and A372361.
  * terms of arrays A372359 and A372361.
  * @author Gregory Morse
  */

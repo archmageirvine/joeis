@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402167 Greedy minimal addition Venn diagram.
+ * A402167 allocated for Gordon Hamilton.
  * @author Sean A. Irvine
  */
 public class A402167 extends Sequence1 {

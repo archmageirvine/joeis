@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A125012 Numbers k for which nontrivial positive magic squares of exactly 5 different orders with magic sum k
+ * A125012 Numbers k for which nontrivial positive magic squares of exactly 5 different orders with magic sum k exist. For a definition of nontrivial positive magic squares, see A125005.
  * exist. For a definition of nontrivial positive magic squares, see A125005.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a359.A359804;
 
 /**
- * A363594 Half the even term following each pair of consecutive odd terms in A359804.
+ * A363594 a(n) = the n-th instance of b(k)/2 such that b(k-1) and b(k-2) are both odd, where b(n) = A359804(n).
  * @author Gregory Morse
  */
 public class A363594 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.ColorOrbitBlockArray;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A210823 Number of (n+1)X(n+1) 0..3 symmetric matrices containing all values 0..3 with every 2X2 subblock having
+ * A210823 Number of (n+1)X(n+1) 0..3 symmetric matrices containing all values 0..3 with every 2X2 subblock having one, three or four distinct values, and new values 0..3 introduced in lower triangle row major order.
  * one, three or four distinct values, and new values 0..3 introduced in lower triangle row major order.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.CachedSequence;
 import irvine.oeis.a347.A347381;
 
 /**
- * A374204 a(n) is the minimum value of A347381 that it obtains among divisors of n larger than 1. By convention
+ * A374204 a(n) is the minimum value of A347381 that it obtains among divisors of n larger than 1. By convention a(1) = 0.
  * a(1) = 0.
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A302050 An analog of Möbius function (A008683) for nonstandard factorization based on the sieve of Eratosthenes
+ * A302050 An analog of M\u00f6bius function (A008683) for nonstandard factorization based on the sieve of Eratosthenes (A083221).
  * (A083221).
  * @author Gregory Morse
  */

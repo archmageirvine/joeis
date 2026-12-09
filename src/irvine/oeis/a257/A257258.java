@@ -4,7 +4,7 @@ import irvine.oeis.LudicSieve;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A257258 Square array A(row,col) = (1/2) * (A255127(row,col+1) - A255127(row,col)): half of the first differences
+ * A257258 Square array A(row,col) = (1/2) * (A255127(row,col+1) - A255127(row,col)): half of the first differences of each row of Ludic array.
  * of each row of Ludic array.
  * @author Gregory Morse
  */

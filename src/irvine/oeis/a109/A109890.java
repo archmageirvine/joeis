@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A109890 Least unused divisor or multiple of the sum of the preceding terms, starting with 1.
+ * A109890 a(1)=1; for n&gt;1, a(n) is the smallest number not already present which is a divisor or a multiple of a(1)+...+a(n-1).
  * @author Gregory Morse
  */
 public class A109890 extends Sequence1 {

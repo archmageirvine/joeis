@@ -3,7 +3,7 @@ package irvine.oeis.a320;
 import irvine.oeis.JacobiThetaProductSequence;
 
 /**
- * A320970 Expansion of Product_{k&gt;0} theta_4(q^k)/theta_3(q^k), where theta_3() and theta_4() are the Jacobi
+ * A320970 Expansion of Product_{k&gt;0} theta_4(q^k)/theta_3(q^k), where theta_3() and theta_4() are the Jacobi theta functions.
  * theta functions.
  * @author Gregory Morse
  */

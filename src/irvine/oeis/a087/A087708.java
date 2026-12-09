@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A087707.
+ * A087708 First integer &gt; n reached under iteration of map x -&gt; (5/3)*ceiling(x) when started at n, or -1 if no such integer is ever reached.
  * @author Sean A. Irvine
  */
 public class A087708 extends Sequence1 {

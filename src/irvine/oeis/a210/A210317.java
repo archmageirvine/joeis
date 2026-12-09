@@ -4,7 +4,7 @@ import irvine.oeis.ColorOrbitBlockArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A210317 Number of (n+1)X6 0..3 arrays containing all values 0..3 with every 2X2 subblock having two or three
+ * A210317 Number of (n+1)X6 0..3 arrays containing all values 0..3 with every 2X2 subblock having two or three distinct values, and new values 0..3 introduced in row major order.
  * distinct values, and new values 0..3 introduced in row major order.
  * @author Gregory Morse
  */

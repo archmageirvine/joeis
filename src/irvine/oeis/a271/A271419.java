@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LudicSieve;
 
 /**
- * A271419 If n is a ludic number, a(n)=0; if n is not a ludic number, a(n) is the ludic number that rejects n from
+ * A271419 If n is a ludic number, a(n)=0; if n is not a ludic number, a(n) is the ludic number that rejects n from the ludic number sieve.
  * the ludic number sieve.
  * @author Gregory Morse
  */

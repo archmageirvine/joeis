@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402903
+ * A402903 allocated for Jamar Johnson.
  * @author Sean A. Irvine
  */
 public class A402903 extends Sequence1 {

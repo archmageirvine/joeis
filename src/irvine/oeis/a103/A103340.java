@@ -4,7 +4,7 @@ import irvine.math.q.Q;
 import irvine.math.z.Z;
 
 /**
- * A103340 Denominator of the unitary harmonic mean (i.e., the harmonic mean of the unitary divisors) of the
+ * A103340 Denominator of the unitary harmonic mean (i.e., the harmonic mean of the unitary divisors) of the positive integer n.
  * positive integer n.
  * @author Gregory Morse
  */

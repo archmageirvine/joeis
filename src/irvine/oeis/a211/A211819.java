@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.SymmetricZeroSumGrid;
 
 /**
- * A211819 Number of (n+1)X(n+1) -10..10 symmetric matrices with every 2X2 subblock having sum zero and one, three
+ * A211819 Number of (n+1)X(n+1) -10..10 symmetric matrices with every 2X2 subblock having sum zero and one, three or four distinct values.
  * or four distinct values.
  * @author Gregory Morse
  */

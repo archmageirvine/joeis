@@ -4,7 +4,7 @@ import irvine.oeis.BoundedPartitionPartTotals;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A210485 Number T(n,k) of parts in all partitions of n in which no part occurs more than k times; triangle T(n,k),
+ * A210485 Number T(n,k) of parts in all partitions of n in which no part occurs more than k times; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
  * n&gt;=0, 0&lt;=k&lt;=n, read by rows.
  * @author Gregory Morse
  */

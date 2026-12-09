@@ -7,7 +7,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A116855 Triangle read by rows, constructed from binomial transforms of prefixes of A000255 (see Comments for
+ * A116855 Triangle read by rows, constructed from binomial transforms of prefixes of A000255 (see Comments for precise definition).
  * precise definition).
  * @author Gregory Morse
  */

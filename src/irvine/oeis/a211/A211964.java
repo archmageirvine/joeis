@@ -4,7 +4,7 @@ import irvine.oeis.a220.A220478;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A211964 Right triangle from the snowflake (or E-toothpick) structure of A161330 (see Comments lines for
+ * A211964 Right triangle from the snowflake (or E-toothpick) structure of A161330 (see Comments lines for definition).
  * definition).
  * @author Gregory Morse
  */

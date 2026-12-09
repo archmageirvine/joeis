@@ -11,7 +11,7 @@ import irvine.oeis.RecordSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A354710 Record values of A009101 applied to the product of the decimal digits of n.
+ * A354710 Records in A009101.
  * @author Gregory Morse
  */
 public class A354710 extends RecordSequence {

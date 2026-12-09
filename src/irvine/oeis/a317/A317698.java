@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A317698 The 10-adic integer a = ...580984952634 satisfying a^3 + 1 = b, b^3 + 1 = c, c^3 + 1 = d, and d^3 + 1 =
+ * A317698 The 10-adic integer a = ...580984952634 satisfying a^3 + 1 = b, b^3 + 1 = c, c^3 + 1 = d, and d^3 + 1 = a.
  * a.
  * @author Gregory Morse
  */

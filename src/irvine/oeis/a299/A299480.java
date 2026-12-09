@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A087707
+ * A299480 List of pairs (a,b) where in the n-th pair, a = number of odd divisors of n and b = number of even divisors of n.
  * @author Sean A. Irvine
  */
 public class A299480 extends GfSequence {

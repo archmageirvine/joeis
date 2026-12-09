@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A322086 One of the two successive approximations up to 13^n for the 13-adic integer sqrt(3). Here the 9 (mod 13)
+ * A322086 One of the two successive approximations up to 13^n for the 13-adic integer sqrt(3). Here the 9 (mod 13) case (except for n = 0).
  * case (except for n = 0).
  * @author Gregory Morse
  */

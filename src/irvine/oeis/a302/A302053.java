@@ -3,7 +3,7 @@ package irvine.oeis.a302;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A302053 Squares (A000290) analog for nonstandard factorization process based on the sieve of Eratosthenes
+ * A302053 Squares (A000290) analog for nonstandard factorization process based on the sieve of Eratosthenes (A083221).
  * (A083221).
  * @author Gregory Morse
  */

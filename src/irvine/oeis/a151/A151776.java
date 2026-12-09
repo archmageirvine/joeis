@@ -5,7 +5,7 @@ import irvine.math.lattice.MonotoneLatticeGrowth;
 import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
- * A151776 Number of ON states after n generations of cellular automaton based on f.c.c. lattice with each cell
+ * A151776 Number of ON states after n generations of cellular automaton based on f.c.c. lattice with each cell adjacent to its twelve neighbors.
  * adjacent to its twelve neighbors.
  * @author Gregory Morse
  */

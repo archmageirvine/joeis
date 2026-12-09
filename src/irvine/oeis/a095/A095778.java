@@ -3,7 +3,7 @@ package irvine.oeis.a095;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A095778 Values of n for which A095777(n) is 9 (those terms which are expressible in decimal digits for bases 2
+ * A095778 Values of n for which A095777(n) is 9 (those terms which are expressible in decimal digits for bases 2 through 10, but not for base 11).
  * through 10, but not for base 11).
  * @author Gregory Morse
  */

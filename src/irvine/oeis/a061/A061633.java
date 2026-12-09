@@ -4,7 +4,7 @@ import irvine.oeis.DiskWallInvariants;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A061633 Ooguri-Vafa invariants of disk degeneracies with boundary class 1 in the O(K) -&gt; P^2 geometry (brane I
+ * A061633 Ooguri-Vafa invariants of disk degeneracies with boundary class 1 in the O(K) -&gt; P^2 geometry (brane I or II).
  * or II).
  * @author Gregory Morse
  */

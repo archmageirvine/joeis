@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A170906 Triangle read by rows: T(n,k) = number of cells that are turned from OFF to ON at stage k of the cellular
+ * A170906 Triangle read by rows: T(n,k) = number of cells that are turned from OFF to ON at stage k of the cellular automaton in the 30-60-90 triangle of hexagons defined in Comments.
  * automaton in the 30-60-90 triangle of hexagons defined in Comments.
  * @author Gregory Morse
  */

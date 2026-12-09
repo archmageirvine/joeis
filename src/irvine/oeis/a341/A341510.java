@@ -6,7 +6,7 @@ import irvine.oeis.a005.DoudnaTree;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A341510 Symmetric square array A(n,k) = A005940(1+A156552(n)+A156552(k)), read by antidiagonals starting with
+ * A341510 Symmetric square array A(n,k) = A005940(1+A156552(n)+A156552(k)), read by antidiagonals starting with A(1,1).
  * A(1,1).
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A322563 One of the two successive approximations up to 17^n for 17-adic integer sqrt(-2). This is the 7 (mod 17)
+ * A322563 One of the two successive approximations up to 17^n for 17-adic integer sqrt(-2). This is the 7 (mod 17) case (except for n = 0).
  * case (except for n = 0).
  * @author Gregory Morse
  */

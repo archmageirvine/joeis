@@ -3,7 +3,7 @@ package irvine.oeis.a096;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A096511 Numbers k such that A096509(k) = 0; i.e., the number of prime powers (including primes) in the
+ * A096511 Numbers k such that A096509(k) = 0; i.e., the number of prime powers (including primes) in the neighborhood of k with radius ceiling(log(k)) is 0.
  * neighborhood of k with radius ceiling(log(k)) is 0.
  * @author Gregory Morse
  */

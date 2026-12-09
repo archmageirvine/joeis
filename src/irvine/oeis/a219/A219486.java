@@ -3,7 +3,7 @@ package irvine.oeis.a219;
 import irvine.oeis.FibonacciSubsetSumSequence;
 
 /**
- * A219486 Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence
+ * A219486 Number of representations of n as a sum of distinct elements of the generalized Fibonacci sequence beginning 3, 8, 11, 19, 30, 49, ....
  * beginning 3, 8, 11, 19, 30, 49, ....
  * @author Gregory Morse
  */

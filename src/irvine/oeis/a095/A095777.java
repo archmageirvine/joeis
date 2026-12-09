@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A095777 Number of successive bases starting at 2 in which n uses only decimal digits, or 0 if all bases work.
+ * A095777 Number of terms generated for n in increasing bases starting at 2 until the last term with only decimal digits is reached, or 0 where the number of such terms would be infinite (n&lt;10).
  * @author Gregory Morse
  */
 public class A095777 extends LambdaSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A106505 Ordered and uniqued length of side common to the two angles, one being the double of the other, of a
+ * A106505 Ordered and uniqued length of side common to the two angles, one being the double of the other, of a primitive integer-sided triangle.
  * primitive integer-sided triangle.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.DurfeePartitionStatistics.Mode;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A116858 Triangle read by rows: T(n,k) is the number of partitions into distinct parts having Durfee square of
+ * A116858 Triangle read by rows: T(n,k) is the number of partitions into distinct parts having Durfee square of size k (n&gt;=1, k&gt;=1).
  * size k (n&gt;=1, k&gt;=1).
  * @author Gregory Morse
  */

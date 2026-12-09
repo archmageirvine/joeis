@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A147552 Consider the cellular automaton based on the f.c.c. lattice described in A151776; sequence gives number of
+ * A147552 Consider the cellular automaton based on the f.c.c. lattice described in A151776; sequence gives number of ON cells in generation n that lie in the (x,y) plane.
  * ON cells in generation n that lie in the (x,y) plane.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.DurfeePartitionStatistics.Mode;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A268187 Triangle read by rows: T(n,k) is the number of no-leg partitions of n having Durfee square of size k (n
+ * A268187 Triangle read by rows: T(n,k) is the number of no-leg partitions of n having Durfee square of size k (n &gt;= 1, 1 &lt;= k &lt;= floor(sqrt(n))). Also, number of no-arm partitions of n having Durfee square of size k.
  * &gt;= 1, 1 &lt;= k &lt;= floor(sqrt(n))). Also, number of no-arm partitions of n having Durfee square of size k.
  * @author Gregory Morse
  */

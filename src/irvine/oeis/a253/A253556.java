@@ -6,7 +6,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.SieveTree;
 
 /**
- * A253556 Number of odd labels greater than 1 on the path from n to 1 in the tree of Eratosthenes.
+ * A253556 a(1) = 0; after which, a(2n) = a(n), a(2n+1) = 1 + a(A250470(n)).
  * @author Gregory Morse
  */
 public class A253556 extends CachedSequence {

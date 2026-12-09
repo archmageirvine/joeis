@@ -8,7 +8,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A250095 Positive integers k such that the numerator of the harmonic mean of the proper divisors of k is equal to
+ * A250095 Positive integers k such that the numerator of the harmonic mean of the proper divisors of k is equal to k.
  * k.
  * @author Gregory Morse
  */

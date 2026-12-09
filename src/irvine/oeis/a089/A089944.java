@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A089944 Square array, read by antidiagonals, where the n-th row is the n-th binomial transform of the natural
+ * A089944 Square array, read by antidiagonals, where the n-th row is the n-th binomial transform of the natural numbers, with T(0,k) = (k+1) for k&gt;=0.
  * numbers, with T(0,k) = (k+1) for k&gt;=0.
  * @author Gregory Morse
  */

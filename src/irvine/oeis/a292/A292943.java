@@ -5,7 +5,7 @@ import irvine.oeis.CachedSequence;
 import irvine.oeis.a252.A252463;
 
 /**
- * A292943 a(n) = A292944(A243071(n)); Base-2 expansion of a(n) encodes the steps where numbers of the form 6k+3 are
+ * A292943 a(n) = A292944(A243071(n)); Base-2 expansion of a(n) encodes the steps where numbers of the form 6k+3 are encountered when map x -&gt; A252463(x) is iterated down to 1, starting from x=n.
  * encountered when map x -&gt; A252463(x) is iterated down to 1, starting from x=n.
  * @author Gregory Morse
  */

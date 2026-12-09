@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.SymmetricZeroSumGrid;
 
 /**
- * A211471 Number of (n+1)X(n+1) -8..8 symmetric matrices with every 2X2 subblock having sum zero and three or four
+ * A211471 Number of (n+1)X(n+1) -8..8 symmetric matrices with every 2X2 subblock having sum zero and three or four distinct values.
  * distinct values.
  * @author Gregory Morse
  */

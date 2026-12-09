@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
- * A165161 Numerator of the n-th term in the first differences of the binomial transform of the "original" Bernoulli
+ * A165161 Numerator of the n-th term in the first differences of the binomial transform of the "original" Bernoulli numbers.
  * numbers.
  * @author Gregory Morse
  */

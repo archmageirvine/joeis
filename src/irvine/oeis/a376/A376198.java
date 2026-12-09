@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.a002.A002808;
 
 /**
- * A376198 Least-missing-prime/composite permutation.
+ * A376198 a(1) = 1, a(2) = 2. Thereafter, let smc and smp denote the smallest missing composite and smallest missing prime. If a(n) is composite, then if a(n) = 2*smp then a(n+1) = smp, otherwise a(n+1) = smc; if a(n) is a prime, then if smp &lt; smc, a(n+1) = smp, otherwise a(n+1) = smc.
  * @author Gregory Morse
  */
 public class A376198 extends Sequence1 {

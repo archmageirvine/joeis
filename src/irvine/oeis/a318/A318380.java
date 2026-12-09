@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A318380 The 10-adic integer a_1 = ...7705078125000000001 satisfying a_1^9 + 1 = a_2, a_2^9 + 1 = a_3, ... , a_9^9
+ * A318380 The 10-adic integer a_1 = ...7705078125000000001 satisfying a_1^9 + 1 = a_2, a_2^9 + 1 = a_3, ... , a_9^9 + 1 = a_0 and a_0^9 + 1 = a_1.
  * + 1 = a_0 and a_0^9 + 1 = a_1.
  * @author Gregory Morse
  */

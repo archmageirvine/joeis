@@ -4,7 +4,7 @@ import irvine.oeis.a002.A002808;
 import irvine.oeis.transform.BinomialTransform;
 
 /**
- * A377036 First term of the n-th differences of the composite numbers. Inverse zero-based binomial transform of
+ * A377036 First term of the n-th differences of the composite numbers. Inverse zero-based binomial transform of A002808.
  * A002808.
  * @author Gregory Morse
  */

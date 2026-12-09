@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A321072 One of the two successive approximations up to 11^n for the 11-adic integer sqrt(3). Here the 5 (mod 11)
+ * A321072 One of the two successive approximations up to 11^n for the 11-adic integer sqrt(3). Here the 5 (mod 11) case (except for n = 0).
  * case (except for n = 0).
  * @author Gregory Morse
  */

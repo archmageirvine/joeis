@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.PartitionMultiplicityProducts;
 
 /**
- * A266325 Smallest integer m such that there is a partition of m with product of multiplicities of parts equal to
+ * A266325 Smallest integer m such that there is a partition of m with product of multiplicities of parts equal to n.
  * n.
  * @author Gregory Morse
  */

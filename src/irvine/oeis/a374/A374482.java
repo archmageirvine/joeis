@@ -7,7 +7,7 @@ import irvine.oeis.a005.DoudnaTree;
 import irvine.oeis.a347.A347381;
 
 /**
- * A374482 Indices of records in A347381, where A347381 is the distance from n to the nearest common ancestor of n
+ * A374482 Indices of records in A347381, where A347381 is the distance from n to the nearest common ancestor of n and sigma(n) in the Doudna-tree (A005940).
  * and sigma(n) in the Doudna-tree (A005940).
  * @author Gregory Morse
  */

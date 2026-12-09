@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A326764 Lexicographically earliest array with distinct entries along each queen line in three dimensions.
+ * A326764 Lexicographically earliest array T(x,y,z) of nonnegative integers with x, y, z &gt;= 0, such that the terms alongside any line parallel to any of the 13 axes of rotation of a cube are distinct.
  * @author Gregory Morse
  */
 public class A326764 extends Sequence0 {

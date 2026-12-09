@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A087707
+ * A292526 Expansion of x^1 * (1-x^1) / (1+x^1)^2 - x^4 * (1-x^3) * (1+x^3)^2 + x^9 * (1-x^5) / (1+x^5)^2 - ... in powers of x.
  * @author Sean A. Irvine
  */
 public class A292526 extends GfSequence {

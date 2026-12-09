@@ -4,7 +4,7 @@ import irvine.oeis.ConsecutivePartitionRows;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A285356 Numbers n such that the entries in the n-th row of the irregular triangle A237591 are in nonincreasing
+ * A285356 Numbers n such that the entries in the n-th row of the irregular triangle A237591 are in nonincreasing order.
  * order.
  * @author Gregory Morse
  */

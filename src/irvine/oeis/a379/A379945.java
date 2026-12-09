@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A379945 Irregular triangle read by rows: T(n, k) is the numerator of the harmonic mean of all positive divisors
+ * A379945 Irregular triangle read by rows: T(n, k) is the numerator of the harmonic mean of all positive divisors of n except the k-th of them.
  * of n except the k-th of them.
  * @author Gregory Morse
  */

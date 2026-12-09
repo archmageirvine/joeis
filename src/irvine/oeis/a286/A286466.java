@@ -5,7 +5,7 @@ import irvine.oeis.a112.A112049;
 import irvine.oeis.transform.PairTransformSequence;
 
 /**
- * A286466 Compound filter: a(n) = P(A112049(n), A046523(n)), where P(n,k) is sequence A000027 used as a pairing
+ * A286466 Compound filter: a(n) = P(A112049(n), A046523(n)), where P(n,k) is sequence A000027 used as a pairing function.
  * function.
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.SymmetricZeroSumGrid;
 
 /**
- * A211446 Number of (n+1) X (n+1) -7..7 symmetric matrices with every 2 X 2 subblock having sum zero and three or
+ * A211446 Number of (n+1) X (n+1) -7..7 symmetric matrices with every 2 X 2 subblock having sum zero and three or four distinct values.
  * four distinct values.
  * @author Gregory Morse
  */

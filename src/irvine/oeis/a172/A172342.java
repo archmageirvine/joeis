@@ -6,7 +6,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.ProductRatioTriangle;
 
 /**
- * A172342 Triangle t(n,k) read by rows: fibonomial ratios c(n)/(c(k)*c(n-k)) where c are partial products of a
+ * A172342 Triangle t(n,k) read by rows: fibonomial ratios c(n)/(c(k)*c(n-k)) where c are partial products of a generalized Fibonacci sequence with multiplier m=5.
  * generalized Fibonacci sequence with multiplier m=5.
  * @author Gregory Morse
  */

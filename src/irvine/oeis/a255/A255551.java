@@ -4,7 +4,7 @@ import irvine.oeis.LuckySieve;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A255551 Lucky / Unlucky array, shifted version, read by antidiagonals A(1,1), A(1,2), A(2,1), A(1,3), A(2,2),
+ * A255551 Lucky / Unlucky array, shifted version, read by antidiagonals A(1,1), A(1,2), A(2,1), A(1,3), A(2,2), A(3,1), ...
  * A(3,1), ...
  * @author Gregory Morse
  */

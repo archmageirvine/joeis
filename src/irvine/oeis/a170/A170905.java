@@ -5,7 +5,7 @@ import irvine.math.lattice.MonotoneLatticeGrowth;
 import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
- * A170905 Consider the hexagonal cellular automaton defined in A151723, A151724; a(n) = number of cells that go
+ * A170905 Consider the hexagonal cellular automaton defined in A151723, A151724; a(n) = number of cells that go from OFF to ON at stage n, if we only look at a 60-degree wedge (including the two bounding edges).
  * from OFF to ON at stage n, if we only look at a 60-degree wedge (including the two bounding edges).
  * @author Gregory Morse
  */

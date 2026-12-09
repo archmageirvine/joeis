@@ -6,7 +6,7 @@ import irvine.oeis.a027.A027907;
 import irvine.oeis.transform.LogDerivativeTransform;
 
 /**
- * A198203 G.f.: exp( Sum_{n&gt;=0} [ Sum_{k=0..2*n} A027907(n,k)^n * x^k ]* x^n/n ), where A027907 is the triangle
+ * A198203 G.f.: exp( Sum_{n&gt;=0} [ Sum_{k=0..2*n} A027907(n,k)^n * x^k ]* x^n/n ), where A027907 is the triangle of trinomial coefficients.
  * of trinomial coefficients.
  * @author Gregory Morse
  */

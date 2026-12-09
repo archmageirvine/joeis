@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A087707.
+ * A300409 Number of centered triangular numbers dividing n.
  * @author Sean A. Irvine
  */
 public class A300409 extends GfSequence {

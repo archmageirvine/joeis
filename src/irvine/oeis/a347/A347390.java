@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A347390 Odd numbers k that can be factored to such a pair of coprime factors x and y that A347381(k) &lt;
+ * A347390 Odd numbers k that can be factored to such a pair of coprime factors x and y that A347381(k) &lt; min(A347381(x), A347381(y)).
  * min(A347381(x), A347381(y)).
  * @author Gregory Morse
  */

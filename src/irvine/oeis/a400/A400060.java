@@ -7,7 +7,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a401.A401442;
 
 /**
- * A087707.a(n) = Sum_{k=0..floor((n-1)/2)} A401442(k+1)*a(n-2*k-1), where a(0) = 1.
+ * A400060 allocated for Adrian Morgan.
  * @author Sean A. Irvine
  */
 public class A400060 extends CachedSequence {

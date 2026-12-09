@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ca.BinaryIntegerAutomaton;
 
 /**
- * A356215 The binary expansion of a(n) is obtained by applying the elementary cellular automaton with rule (2*n)
+ * A356215 The binary expansion of a(n) is obtained by applying the elementary cellular automaton with rule (2*n) mod 16 to the binary expansion of n.
  * mod 16 to the binary expansion of n.
  * @author Gregory Morse
  */

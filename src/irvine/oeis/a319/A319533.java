@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A319533 The 10-adic integer z = ...6063360000129 satisfying z^7 + 1 = w, w^7 + 1 = x, x^7 + 1 = y, and y^7 + 1 =
+ * A319533 The 10-adic integer z = ...6063360000129 satisfying z^7 + 1 = w, w^7 + 1 = x, x^7 + 1 = y, and y^7 + 1 = z.
  * z.
  * @author Gregory Morse
  */

@@ -5,7 +5,7 @@ import irvine.math.lattice.MonotoneLatticeGrowth;
 import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
- * A161645 First differences of A161644: number of new ON cells at generation n of the triangular cellular automaton
+ * A161645 First differences of A161644: number of new ON cells at generation n of the triangular cellular automaton described in A161644.
  * described in A161644.
  * @author Gregory Morse
  */

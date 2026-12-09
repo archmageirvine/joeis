@@ -5,7 +5,7 @@ import irvine.oeis.a005.DoudnaTree;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A341521 Triangular array T(n,k) = A156552(A005940(1+n)*A005940(1+k)), read by rows, with n &gt;= 0, 0 &lt;= k
+ * A341521 Triangular array T(n,k) = A156552(A005940(1+n)*A005940(1+k)), read by rows, with n &gt;= 0, 0 &lt;= k &lt;= n.
  * &lt;= n.
  * @author Gregory Morse
  */

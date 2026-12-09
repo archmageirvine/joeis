@@ -5,7 +5,7 @@ import irvine.oeis.a005.DoudnaTree;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A348041 Square array read by antidiagonals. A(n,k) is the nearest common ancestor of n and k in the Doudna tree
+ * A348041 Square array read by antidiagonals. A(n,k) is the nearest common ancestor of n and k in the Doudna tree (A005940).
  * (A005940).
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.oeis.LuckySieve;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A255545 Lucky / Unlucky array: Each row starts with n-th lucky number, followed by all unlucky numbers removed at
+ * A255545 Lucky / Unlucky array: Each row starts with n-th lucky number, followed by all unlucky numbers removed at stage n of the sieve.
  * stage n of the sieve.
  * @author Gregory Morse
  */

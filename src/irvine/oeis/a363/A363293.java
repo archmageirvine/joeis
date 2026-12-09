@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.gf.DilatedExponentialSequence;
 
 /**
- * A363293 G.f. A(x) satisfies: A(x) = x * exp( A(x)^2/x - A(-x^2)^2/(2*x^2) + A(x^3)^2/(3*x^3) - A(-x^4)^2/(4*x^4)
+ * A363293 G.f. A(x) satisfies: A(x) = x * exp( A(x)^2/x - A(-x^2)^2/(2*x^2) + A(x^3)^2/(3*x^3) - A(-x^4)^2/(4*x^4) + ... ).
  * + ... ).
  * @author Gregory Morse
  */

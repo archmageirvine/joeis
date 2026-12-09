@@ -8,7 +8,7 @@ import irvine.oeis.a163.A163511;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A364571 a(n) = A297171(A163511(n)), where A297171 is the Möbius transform of the inverse permutation of A163511.
+ * A364571 a(n) = A297171(A163511(n)), where A297171 is the M\u00f6bius transform of the inverse permutation of A163511.
  * @author Gregory Morse
  */
 public class A364571 extends SimpleTransformSequence {

@@ -10,7 +10,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a099.A099377;
 
 /**
- * A349502 Numbers k such that the continued fraction of the harmonic mean of the divisors of k contains distinct
+ * A349502 Numbers k such that the continued fraction of the harmonic mean of the divisors of k contains distinct elements.
  * elements.
  * @author Gregory Morse
  */

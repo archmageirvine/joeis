@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.MonotoneWindowSumArrays;
 
 /**
- * A251968 Number of (n+1) X (n+1) 0..3 arrays with nondecreasing sum of every two consecutive values in every row
+ * A251968 Number of (n+1) X (n+1) 0..3 arrays with nondecreasing sum of every two consecutive values in every row and column.
  * and column.
  * @author Gregory Morse
  */

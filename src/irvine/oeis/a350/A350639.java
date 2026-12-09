@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A350639 a(n) is the number of connected components in the set of cells added at stage n of the cellular automaton
+ * A350639 a(n) is the number of connected components in the set of cells added at stage n of the cellular automaton described in A350632.
  * described in A350632.
  * @author Gregory Morse
  */

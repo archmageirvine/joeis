@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LudicSieve;
 
 /**
- * A302037 A bigomega (A001222) analog  based on the Ludic sieve (A255127): a(1) = 0; for n &gt; 1, a(n) = 1 +
+ * A302037 A bigomega (A001222) analog  based on the Ludic sieve (A255127): a(1) = 0; for n &gt; 1, a(n) = 1 + a(A302032(n)).
  * a(A302032(n)).
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.oeis.transform.BinomialTransformTerms;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A095788 Table, read by antidiagonals, of iterated binomial transforms of A095148, which also forms the
+ * A095788 Table, read by antidiagonals, of iterated binomial transforms of A095148, which also forms the antidiagonal sums shift right.
  * antidiagonal sums shift right.
  * @author Gregory Morse
  */

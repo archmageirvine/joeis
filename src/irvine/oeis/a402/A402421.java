@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A400000 The city-building sequence: a(n) = the height h of the shortest building which can see exactly h earlier buildings.
+ * A402421 allocated for Gerhard Kirchner.
  * @author Sean A. Irvine
  */
 public class A402421 extends CachedSequence {

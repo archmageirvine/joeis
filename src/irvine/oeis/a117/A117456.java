@@ -6,7 +6,7 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A117456 Triangle read by rows: T(n,k) is the number of partitions of n in which every integer from the smallest
+ * A117456 Triangle read by rows: T(n,k) is the number of partitions of n in which every integer from the smallest part to the largest part occurs and the number of parts is k (1&lt;=k&lt;=n).
  * part to the largest part occurs and the number of parts is k (1&lt;=k&lt;=n).
  * @author Gregory Morse
  */

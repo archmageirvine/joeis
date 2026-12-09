@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A302055 An arithmetic derivative analog for nonstandard factorization process based on the sieve of Eratosthenes
+ * A302055 An arithmetic derivative analog for nonstandard factorization process based on the sieve of Eratosthenes (A083221).
  * (A083221).
  * @author Gregory Morse
  */

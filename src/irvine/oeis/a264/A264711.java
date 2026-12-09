@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ModuloOrderedArrays;
 
 /**
- * A264711 Number of 3Xn arrays of permutations of 0..n*3-1 with rows nondecreasing modulo 3 and columns
+ * A264711 Number of 3Xn arrays of permutations of 0..n*3-1 with rows nondecreasing modulo 3 and columns nondecreasing modulo 6.
  * nondecreasing modulo 6.
  * @author Gregory Morse
  */

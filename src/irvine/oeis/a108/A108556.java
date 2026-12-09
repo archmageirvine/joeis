@@ -5,7 +5,7 @@ import irvine.math.z.Integers;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A108556 Triangle, read by rows, where row n equals the inverse binomial transform of the crystal ball sequence
+ * A108556 Triangle, read by rows, where row n equals the inverse binomial transform of the crystal ball sequence for D_n lattice.
  * for D_n lattice.
  * @author Gregory Morse
  */

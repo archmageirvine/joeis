@@ -6,7 +6,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A329154 Coefficients of polynomials related to the sum of Gaussian binomial coefficients for q = 2. Triangle read
+ * A329154 Coefficients of polynomials related to the sum of Gaussian binomial coefficients for q = 2. Triangle read by rows, T(n,k) for 0 &lt;= k &lt;= n.
  * by rows, T(n,k) for 0 &lt;= k &lt;= n.
  * @author Gregory Morse
  */

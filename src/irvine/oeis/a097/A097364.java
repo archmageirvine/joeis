@@ -6,7 +6,7 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A097364 Triangle read by rows, 0 &lt;= k &lt; n: T(n,k) = number of partitions of n such that the differences
+ * A097364 Triangle read by rows, 0 &lt;= k &lt; n: T(n,k) = number of partitions of n such that the differences between greatest and smallest parts are k.
  * between greatest and smallest parts are k.
  * @author Gregory Morse
  */

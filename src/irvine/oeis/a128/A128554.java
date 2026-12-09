@@ -4,7 +4,7 @@ import irvine.oeis.GaussianBinomialPolynomials;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A128554 Column 4 of triangle A128545; a(n) is the coefficient of q^(4n+16) in the central q-binomial coefficient
+ * A128554 Column 4 of triangle A128545; a(n) is the coefficient of q^(4n+16) in the central q-binomial coefficient [2n+8,n+4].
  * [2n+8,n+4].
  * @author Gregory Morse
  */

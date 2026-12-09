@@ -7,7 +7,7 @@ import irvine.oeis.transform.BinomialTransformTerms;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A330140 Triangle read by rows: binomial transform of a signed variant of triangle A026300 with alternating signs
+ * A330140 Triangle read by rows: binomial transform of a signed variant of triangle A026300 with alternating signs in each column.
  * in each column.
  * @author Gregory Morse
  */

@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A359804 Least unused multiple of the first prime that divides neither of the preceding two terms.
+ * A359804 a(1) = 1, a(2) = 2; thereafter let p be the smallest prime that does not divide a(n-2)*a(n-1), then a(n) is the smallest multiple of p that is not yet in the sequence.
  * @author Gregory Morse
  */
 public class A359804 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.RowMultisetMatrix;
 
 /**
- * A377003 Number of inequivalent 2*n X 6 binary arrays with row sums 3 and column sums n up to row and column
+ * A377003 Number of inequivalent 2*n X 6 binary arrays with row sums 3 and column sums n up to row and column permutations.
  * permutations.
  * @author Gregory Morse
  */

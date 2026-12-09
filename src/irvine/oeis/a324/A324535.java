@@ -6,7 +6,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A324535 An analog of sigma(n)-n (A001065) for nonstandard factorization based on the sieve of Eratosthenes
+ * A324535 An analog of sigma(n)-n (A001065) for nonstandard factorization based on the sieve of Eratosthenes (A083221).
  * (A083221).
  * @author Gregory Morse
  */

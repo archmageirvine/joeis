@@ -3,7 +3,7 @@ package irvine.oeis.a369;
 import irvine.oeis.transform.RestrictedGrowthTransformSequence;
 
 /**
- * A369459 Lexicographically earliest infinite sequence such that a(i) = a(j) =&gt; A369458(i) = A369458(j) for all
+ * A369459 Lexicographically earliest infinite sequence such that a(i) = a(j) =&gt; A369458(i) = A369458(j) for all i, j &gt;= 0.
  * i, j &gt;= 0.
  * @author Gregory Morse
  */

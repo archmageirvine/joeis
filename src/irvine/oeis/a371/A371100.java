@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A371100 Array A read by upward antidiagonals in which the entry A(n,k) in row n and column k is defined by A(n,
+ * A371100 Array A read by upward antidiagonals in which the entry A(n,k) in row n and column k is defined by A(n, k) = 4^n*(6*k - 3 - 2*(-1)^n) + (4^n - 1)/3, n,k &gt;= 1.
  * k) = 4^n*(6*k - 3 - 2*(-1)^n) + (4^n - 1)/3, n,k &gt;= 1.
  * @author Gregory Morse
  */

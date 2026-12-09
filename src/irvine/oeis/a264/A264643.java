@@ -4,7 +4,7 @@ import irvine.oeis.ModuloOrderedArrays;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A264643 T(n,k)=Number of nXk arrays of permutations of 0..n*k-1 with rows nondecreasing modulo 3 and columns
+ * A264643 T(n,k)=Number of nXk arrays of permutations of 0..n*k-1 with rows nondecreasing modulo 3 and columns nondecreasing modulo 4.
  * nondecreasing modulo 4.
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
 
 /**
- * A211023 Value on the axis y of the endpoint of the structure of A211000 if the index is prime.
+ * A211023 Value on the axis "y" of the endpoint of the structure of A211000 if the index is prime.
  * @author Gregory Morse
  */
 public class A211023 extends Sequence1 {

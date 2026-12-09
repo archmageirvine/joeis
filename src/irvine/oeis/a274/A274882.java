@@ -4,7 +4,7 @@ import irvine.oeis.GaussianBinomialPolynomials;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A274882 a(n) is the largest coefficient of q-binomial(2*n, n) / q-binomial(n+1, 1), which are the q-Catalan
+ * A274882 a(n) is the largest coefficient of q-binomial(2*n, n) / q-binomial(n+1, 1), which are the q-Catalan polynomials.
  * polynomials.
  * @author Gregory Morse
  */

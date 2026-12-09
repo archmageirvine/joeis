@@ -6,7 +6,7 @@ import irvine.oeis.transform.BinomialTransformTerms;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A089899 Square array, read by antidiagonals, where the n-th row is the binomial transform of (1+x+x^2)^n,
+ * A089899 Square array, read by antidiagonals, where the n-th row is the binomial transform of (1+x+x^2)^n, starting with n=0.
  * starting with n=0.
  * @author Gregory Morse
  */

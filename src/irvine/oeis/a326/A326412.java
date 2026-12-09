@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.InversionSequencePatterns;
 
 /**
- * A326412 Number of inversion sequences of length n where all consecutive subsequences i,j,k satisfy i &gt;= j
+ * A326412 Number of inversion sequences of length n where all consecutive subsequences i,j,k satisfy i &gt;= j &lt;= k or i &lt;= j &gt;= k.
  * &lt;= k or i &lt;= j &gt;= k.
  * @author Gregory Morse
  */

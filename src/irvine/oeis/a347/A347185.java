@@ -7,7 +7,7 @@ import irvine.oeis.cons.CertifiedDecimalExpansionSequence;
 import irvine.oeis.cons.NestedRadical;
 
 /**
- * A347185 Decimal expansion of (2 + (3 + (5 + (7 + ...)^(1/3))^(1/3))^(1/3))^(1/3), continued cube root map applied
+ * A347185 Decimal expansion of (2 + (3 + (5 + (7 + ...)^(1/3))^(1/3))^(1/3))^(1/3), continued cube root map applied to primes.
  * to primes.
  * @author Gregory Morse
  */

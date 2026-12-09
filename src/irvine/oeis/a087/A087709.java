@@ -3,7 +3,7 @@ package irvine.oeis.a087;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A087706 A087705/5.
+ * A087709 A087708/5.
  * @author Sean A. Irvine
  */
 public class A087709 extends SimpleTransformSequence {

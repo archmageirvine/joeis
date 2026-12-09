@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A125006 Numbers k for which nontrivial positive magic squares with magic sum k exist. For a definition of
+ * A125006 Numbers k for which nontrivial positive magic squares with magic sum k exist. For a definition of nontrivial positive magic squares, see A125005.
  * nontrivial positive magic squares, see A125005.
  * @author Gregory Morse
  */

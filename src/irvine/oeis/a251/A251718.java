@@ -6,7 +6,7 @@ import irvine.oeis.EratosthenesSieveArray;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A251718 a(n) = smallest positive integer k such that both A083221(k, n) and A083221(k+1, n) have at most two
+ * A251718 a(n) = smallest positive integer k such that both A083221(k, n) and A083221(k+1, n) have at most two prime factors (are primes or semiprimes).
  * prime factors (are primes or semiprimes).
  * @author Gregory Morse
  */

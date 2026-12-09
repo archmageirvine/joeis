@@ -4,7 +4,7 @@ package irvine.oeis.a186;
 import irvine.oeis.gf.EgfSequence;
 
 /**
- * A186364 Number of cycle-up-down permutations of {1,2,...,n} having no fixed points. A permutation is said to be cycle-up-down if it is a product of up-down cycles. A cycle (b(1), b(2), ...) is said to be up-down if, when written with its smallest element in the fi
+ * A186364 Number of cycle-up-down permutations of {1,2,...,n} having no fixed points. A permutation is said to be cycle-up-down if it is a product of up-down cycles. A cycle (b(1), b(2), ...) is said to be up-down if, when written with its smallest element in the first position, it satisfies b(1)&lt;b(2)&gt;b(3)&lt;... .
  * @author Teherba Rabochaya
  */
 public class A186364 extends EgfSequence {

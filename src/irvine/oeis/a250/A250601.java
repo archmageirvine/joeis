@@ -4,7 +4,7 @@ import irvine.oeis.MonotoneWindowSumArrays;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A250601 T(n,k)=Number of (n+2)X(k+2) 0..2 arrays with nondecreasing sum of every three consecutive values in
+ * A250601 T(n,k)=Number of (n+2)X(k+2) 0..2 arrays with nondecreasing sum of every three consecutive values in every row and column.
  * every row and column.
  * @author Gregory Morse
  */

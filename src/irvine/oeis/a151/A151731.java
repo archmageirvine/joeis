@@ -5,7 +5,7 @@ import irvine.math.lattice.MonotoneLatticeGrowth;
 import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
- * A151731 Number of ON states after n generations of cellular automaton based on square grid with each cell
+ * A151731 Number of ON states after n generations of cellular automaton based on square grid with each cell adjacent to its eight neighbors.
  * adjacent to its eight neighbors.
  * @author Gregory Morse
  */

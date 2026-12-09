@@ -6,7 +6,7 @@ import irvine.oeis.a252.A252463;
 import irvine.oeis.transform.RestrictedGrowthTransformSequence;
 
 /**
- * A323080 Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) =&gt; f(i) = f(j), where
+ * A323080 Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) =&gt; f(i) = f(j), where f(1)=0, and f(n) = A252463(n) for n &gt; 1.
  * f(1)=0, and f(n) = A252463(n) for n &gt; 1.
  * @author Gregory Morse
  */

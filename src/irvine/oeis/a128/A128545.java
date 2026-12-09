@@ -4,7 +4,7 @@ import irvine.oeis.GaussianBinomialPolynomials;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A128545 Triangle, read by rows, where T(n,k) is the coefficient of q^(n*k) in the q-binomial coefficient [2*n, n]
+ * A128545 Triangle, read by rows, where T(n,k) is the coefficient of q^(n*k) in the q-binomial coefficient [2*n, n] for n &gt;= k &gt;= 0.
  * for n &gt;= k &gt;= 0.
  * @author Gregory Morse
  */

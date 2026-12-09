@@ -5,7 +5,7 @@ import irvine.math.lattice.MonotoneLatticeGrowth;
 import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
- * A350632 a(n) is the total number of ON cells at stage n of a cellular automaton where cells are turned ON when
+ * A350632 a(n) is the total number of ON cells at stage n of a cellular automaton where cells are turned ON when they have one or two neighbors ON (see Comments for precise definition).
  * they have one or two neighbors ON (see Comments for precise definition).
  * @author Gregory Morse
  */

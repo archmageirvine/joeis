@@ -5,7 +5,7 @@ import irvine.oeis.transform.BinomialTransformTerms;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A116672 Triangle read by rows in which the binomial transform of the n-th row gives the Euler transform of the
+ * A116672 Triangle read by rows in which the binomial transform of the n-th row gives the Euler transform of the n-th diagonal of Pascal's triangle (A007318).
  * n-th diagonal of Pascal's triangle (A007318).
  * @author Gregory Morse
  */

@@ -3,7 +3,7 @@ package irvine.oeis.a146;
 import irvine.oeis.EqualNeighborEnergySequence;
 
 /**
- * A146300 Number of n X n arrays of squares of integers summing to 9 with every element equal to at least one
+ * A146300 Number of n X n arrays of squares of integers summing to 9 with every element equal to at least one neighbor.
  * neighbor.
  * @author Gregory Morse
  */

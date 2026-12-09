@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A339399 Pairwise listing of the partitions of k into two parts (s,t), with 0 &lt; s &lt;= t ordered by increasing
+ * A339399 Pairwise listing of the partitions of k into two parts (s,t), with 0 &lt; s &lt;= t ordered by increasing values of s and where k = 2,3,... .
  * values of s and where k = 2,3,... .
  * @author Gregory Morse
  */

@@ -3,7 +3,7 @@ package irvine.oeis.a348;
 import irvine.oeis.FilterSequence;
 
 /**
- * A348827 Nonsquare numbers k such that the denominator of the harmonic mean of the divisors of k is larger than
+ * A348827 Nonsquare numbers k such that the denominator of the harmonic mean of the divisors of k is larger than 2*k.
  * 2*k.
  * @author Gregory Morse
  */

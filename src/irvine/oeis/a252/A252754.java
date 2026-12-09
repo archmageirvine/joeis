@@ -5,7 +5,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.SieveTree;
 
 /**
- * A252754 Inverse of "Tree of Eratosthenes" permutation: a(1) = 0, after which, a(2n) = 1 + 2*a(n), a(2n+1) = 2 *
+ * A252754 Inverse of "Tree of Eratosthenes" permutation: a(1) = 0, after which, a(2n) = 1 + 2*a(n), a(2n+1) = 2 * a(A268674(2n+1)).
  * a(A268674(2n+1)).
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A116673 Row sums of triangle A116672, in which the binomial transform of the n-th row lists the Euler transform
+ * A116673 Row sums of triangle A116672, in which the binomial transform of the n-th row lists the Euler transform of the n-th sequence in A007318 (Pascal's Triangle).
  * of the n-th sequence in A007318 (Pascal's Triangle).
  * @author Gregory Morse
  */

@@ -3,7 +3,7 @@ package irvine.oeis.a246;
 import irvine.oeis.CoprimeTriangleSequence;
 
 /**
- * A246429 List of c, where c is positive integer solutions of 1/a + 1/b = 1/c and a&gt;b&gt;c and gcd(a,b,c)=1,
+ * A246429 List of c, where c is positive integer solutions of 1/a + 1/b = 1/c and a&gt;b&gt;c and gcd(a,b,c)=1, sorted by ascending a, then b.
  * sorted by ascending a, then b.
  * @author Gregory Morse
  */

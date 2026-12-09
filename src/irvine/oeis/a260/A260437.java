@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LuckySieve;
 
 /**
- * A260437 Column index to A255543: if n is Lucky number then a(n) = 0, otherwise a(n) = the position at the stage
+ * A260437 Column index to A255543: if n is Lucky number then a(n) = 0, otherwise a(n) = the position at the stage where n is removed in the Lucky sieve.
  * where n is removed in the Lucky sieve.
  * @author Gregory Morse
  */

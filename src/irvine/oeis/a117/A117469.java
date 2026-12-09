@@ -6,7 +6,7 @@ import irvine.oeis.PartitionGapStatistics.Gaps;
 import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
- * A117469 The largest part summed over all partitions of n in which every integer from the smallest part to the
+ * A117469 The largest part summed over all partitions of n in which every integer from the smallest part to the largest part occurs.
  * largest part occurs.
  * @author Gregory Morse
  */

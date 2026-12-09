@@ -6,7 +6,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A324546 An analog of deficiency (A033879) for nonstandard factorization based on the sieve of Eratosthenes
+ * A324546 An analog of deficiency (A033879) for nonstandard factorization based on the sieve of Eratosthenes (A083221).
  * (A083221).
  * @author Gregory Morse
  */

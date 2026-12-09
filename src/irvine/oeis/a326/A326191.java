@@ -7,7 +7,6 @@ import irvine.oeis.a302.A302042;
 
 /**
  * A326191 Length of the longest path to 1 when starting from x=n and on each iteration step one may always choose either transition x -&gt; A032742(x) or x -&gt; A302042(x).
- * either transition x -&gt; A032742(x) or x -&gt; A302042(x).
  * @author Gregory Morse
  */
 public class A326191 extends CachedSequence {

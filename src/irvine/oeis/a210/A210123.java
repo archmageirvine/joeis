@@ -5,7 +5,6 @@ import irvine.oeis.triangle.ArraySelector;
 
 /**
  * A210123 Number of (n+1)X7 0..3 arrays with every 2X2 subblock having two or four distinct values, and new values 0..3 introduced in row major order.
- * 0..3 introduced in row major order.
  * @author Gregory Morse
  */
 public class A210123 extends ArraySelector {

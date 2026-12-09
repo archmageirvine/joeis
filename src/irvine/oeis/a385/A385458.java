@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A385458 Triangle read by rows: T(n,k) = exponent of the highest power of 2 dividing each Fibonomial coefficient fibonomial(n, k).
- * fibonomial(n, k).
  * @author Gregory Morse
  */
 public class A385458 extends SimpleTransformSequence {

@@ -8,7 +8,6 @@ import irvine.oeis.Sequence1;
 
 /**
  * A181391 Van Eck's sequence: For n &gt;= 1, if there exists an m &lt; n such that a(m) = a(n), take the largest such m and set a(n+1) = n-m; otherwise a(n+1) = 0. Start with a(1)=0.
- * take the largest such m and set a(n+1) = n-m; otherwise a(n+1) = 0. Start with a(1)=0.
  * @author Gregory Morse
  */
 public class A181391 extends Sequence1 {

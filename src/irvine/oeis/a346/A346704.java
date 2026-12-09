@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A346704 Product of primes at even positions in the weakly increasing list (with multiplicity) of prime factors of n.
- * n.
  * @author Gregory Morse
  */
 public class A346704 extends LambdaSequence {

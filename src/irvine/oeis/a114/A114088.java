@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A114088 Triangle read by rows: T(n,k) is number of partitions of n whose tail below its Durfee square has k parts (n &gt;= 1; 0 &lt;= k &lt;= n-1).
- * (n &gt;= 1; 0 &lt;= k &lt;= n-1).
  * @author Gregory Morse
  */
 public class A114088 extends LambdaTriangle {

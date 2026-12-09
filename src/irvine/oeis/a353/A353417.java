@@ -7,7 +7,6 @@ import irvine.oeis.a252.A252463;
 
 /**
  * A353417 a(n) = A113415(A252463(n)), where A113415 is the arithmetic mean between the number of odd divisors and their sum, and A252463 is the hybrid shift.
- * their sum, and A252463 is the hybrid shift.
  * @author Gregory Morse
  */
 public class A353417 extends CachedSequence {

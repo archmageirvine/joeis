@@ -9,7 +9,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A247081 Positive integers k such that the numerator of the harmonic mean of the nontrivial divisors of k is equal to k.
- * to k.
  * @author Gregory Morse
  */
 public class A247081 extends FilterPositionSequence {

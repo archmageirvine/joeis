@@ -8,7 +8,6 @@ import irvine.oeis.AbstractSequence;
 
 /**
  * A361922 Infinitary phi-practical numbers: numbers m such that each k &lt;= m is a subsum of a the multiset {iphi(d) : d infinitary divisor of m}, where iphi is an infinitary analog of Euler's phi function (A091732).
- * {iphi(d) : d infinitary divisor of m}, where iphi is an infinitary analog of Euler's phi function (A091732).
  * @author Gregory Morse
  */
 public class A361922 extends AbstractSequence {

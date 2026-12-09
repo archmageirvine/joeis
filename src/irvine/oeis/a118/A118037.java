@@ -4,7 +4,6 @@ import irvine.oeis.InterleaveSequence;
 
 /**
  * A118037 Antidiagonal sums of triangle A118032, where the row sums of the matrix square of A118032 forms a bisection of this sequence.
- * bisection of this sequence.
  * @author Gregory Morse
  */
 public class A118037 extends InterleaveSequence {

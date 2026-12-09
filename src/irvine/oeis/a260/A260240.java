@@ -5,7 +5,6 @@ import irvine.oeis.PerimeterPatternGrid;
 
 /**
  * A260240 Number of (n+2)X(n+2) 0..1 arrays with each 3X3 subblock having clockwise perimeter pattern 00000001 00000101 or 00001001.
- * 00000101 or 00001001.
  * @author Gregory Morse
  */
 public class A260240 extends LambdaSequence {

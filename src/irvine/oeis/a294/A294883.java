@@ -10,7 +10,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A294883 Number of divisors of n that are irreducible when their binary expansion is interpreted as polynomial over GF(2).
- * over GF(2).
  * @author Gregory Morse
  */
 public class A294883 extends SimpleTransformSequence {

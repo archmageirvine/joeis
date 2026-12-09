@@ -4,7 +4,6 @@ import irvine.oeis.FilterPositionSequence;
 
 /**
  * A236841 Numbers that occur as results of downward remultiplication (N -&gt; GF(2)[X]) of some number; A234741 sorted and duplicates removed.
- * sorted and duplicates removed.
  * @author Gregory Morse
  */
 public class A236841 extends FilterPositionSequence {

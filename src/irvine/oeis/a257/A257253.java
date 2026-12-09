@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A257253 Square array A(row,col) = (1/2) * (A083221(row,col+1) - A083221(row,col)): half of the first differences of each row of array constructed from the sieve of Eratosthenes.
- * of each row of array constructed from the sieve of Eratosthenes.
  * @author Gregory Morse
  */
 public class A257253 extends LambdaArray {

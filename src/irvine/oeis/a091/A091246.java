@@ -7,7 +7,6 @@ import irvine.oeis.memory.SequenceOrdinals;
 
 /**
  * A091246 Inverse function of A091242: position in A091242 if the n-th GF(2)[X] polynomial is reducible, 0 otherwise.
- * otherwise.
  * @author Gregory Morse
  */
 public class A091246 extends CachedSequence {

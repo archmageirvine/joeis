@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A147086 Number of n X n binary arrays symmetric about main diagonal with all ones connected only in a 10001-11111 pattern in any orientation.
- * pattern in any orientation.
  * @author Gregory Morse
  */
 public class A147086 extends NonTouchingPolyominoSequence {

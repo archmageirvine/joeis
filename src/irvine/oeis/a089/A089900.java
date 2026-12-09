@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A089900 Square array, read by antidiagonals, where the n-th row is the n-th binomial transform of the factorials, starting with row 0: {1!,2!,3!,...}.
- * starting with row 0: {1!,2!,3!,...}.
  * @author Gregory Morse
  */
 public class A089900 extends LambdaArray {

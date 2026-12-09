@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A234742 Product of the binary encodings of the irreducible factors (with multiplicity) of the polynomial over GF(2) whose encoding is n.
- * GF(2) whose encoding is n.
  * @author Gregory Morse
  */
 public class A234742 extends SimpleTransformSequence {

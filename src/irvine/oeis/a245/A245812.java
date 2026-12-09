@@ -6,7 +6,6 @@ import irvine.oeis.CachedSequence;
 
 /**
  * A245812 Self-inverse permutation of natural numbers: a(0) = 0, a(1) = 1, and for n &gt; 1, if A065620(n) &lt; 0, a(n) = A065621(1+a(-(A065620(n)))), otherwise a(n) = A048724(a(A065620(n)-1)).
- * a(n) = A065621(1+a(-(A065620(n)))), otherwise a(n) = A048724(a(A065620(n)-1)).
  * @author Gregory Morse
  */
 public class A245812 extends CachedSequence {

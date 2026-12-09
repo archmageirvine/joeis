@@ -5,7 +5,6 @@ import irvine.oeis.MonotoneWindowSumArrays;
 
 /**
  * A250863 Number of (n+2)X(3+2) 0..3 arrays with nondecreasing sum of every three consecutive values in every row and column.
- * and column.
  * @author Gregory Morse
  */
 public class A250863 extends LambdaSequence {

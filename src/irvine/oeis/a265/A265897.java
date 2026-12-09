@@ -4,7 +4,6 @@ import irvine.oeis.FilterPositionSequence;
 
 /**
  * A265897 Numbers n for which (2n+1)! / n! [= A000407(n)] is &gt;= k! but &lt; 2*k! for some k; positions of ones in A265891.
- * in A265891.
  * @author Gregory Morse
  */
 public class A265897 extends FilterPositionSequence {

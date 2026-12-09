@@ -5,7 +5,6 @@ import irvine.oeis.SymmetricZeroSumGrid;
 
 /**
  * A211555 Number of (n+1)X(n+1) -9..9 symmetric matrices with every 2X2 subblock having sum zero and one, three or four distinct values.
- * four distinct values.
  * @author Gregory Morse
  */
 public class A211555 extends LambdaSequence {

@@ -7,7 +7,6 @@ import irvine.oeis.cons.NestedRadical;
 
 /**
  * A273580 Decimal expansion of the infinite nested radical sqrt(F_0 + sqrt(F_1 + sqrt(F_3 + ...))), where F_k are the Fermat numbers A000215.
- * the Fermat numbers A000215.
  * @author Gregory Morse
  */
 public class A273580 extends CertifiedDecimalExpansionSequence {

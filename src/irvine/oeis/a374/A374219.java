@@ -17,7 +17,6 @@ import irvine.oeis.a347.A347381;
 
 /**
  * A374219 Composite numbers k such that A347381 obtains the same value for all divisors of k that are larger than one, where A347381 is the distance from n to the nearest common ancestor of n and sigma(n) in the Doudna-tree (A005940).
- * where A347381 is the distance from n to the nearest common ancestor of n and sigma(n) in the Doudna-tree (A005940).
  * @author Gregory Morse
  */
 public class A374219 extends Sequence1 {

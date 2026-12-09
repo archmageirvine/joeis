@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A321076 One of the two successive approximations up to 11^n for 11-adic integer sqrt(5). Here the 4 (mod 11) case (except for n = 0).
- * (except for n = 0).
  * @author Gregory Morse
  */
 public class A321076 extends LambdaSequence {

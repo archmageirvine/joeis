@@ -5,7 +5,6 @@ import irvine.oeis.triangle.ArraySelector;
 
 /**
  * A251478 Number of (n+1)X(4+1) 0..3 arrays with every 2X2 subblock summing to a prime and those sums nondecreasing in every row and column.
- * in every row and column.
  * @author Gregory Morse
  */
 public class A251478 extends ArraySelector {

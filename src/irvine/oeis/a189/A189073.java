@@ -4,7 +4,6 @@ import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
  * A189073 Triangle read by rows: T(n,k) is the number of inversions in k-compositions of n for n &gt;= 3, 2 &lt;= k &lt;= n-1.
- * &lt;= n-1.
  * @author Gregory Morse
  */
 public class A189073 extends GeneratingFunctionTriangle {

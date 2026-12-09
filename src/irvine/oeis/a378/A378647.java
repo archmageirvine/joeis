@@ -6,7 +6,6 @@ import irvine.oeis.a103.A103977;
 
 /**
  * A378647 Dirichlet convolution of A074206 and A103977, where A074206 is the number of ordered factorizations of n, and A103977 is the Zumkeller deficiency of n.
- * and A103977 is the Zumkeller deficiency of n.
  * @author Gregory Morse
  */
 public class A378647 extends DirichletConvolutionSequence {

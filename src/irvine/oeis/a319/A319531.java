@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A319531 The 10-adic integer x = ...7537010000001 satisfying x^7 + 1 = y, y^7 + 1 = z, z^7 + 1 = w, and w^7 + 1 = x.
- * x.
  * @author Gregory Morse
  */
 public class A319531 extends LambdaSequence {

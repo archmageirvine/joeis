@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A125230 Triangle T(n,k) (0&lt;=k&lt;=n) read by rows in which column k contains the binomial transform of the sequence of k 0's, (k+1) 1's, followed by 0's.
- * sequence of k 0's, (k+1) 1's, followed by 0's.
  * @author Gregory Morse
  */
 public class A125230 extends LambdaTriangle {

@@ -4,7 +4,6 @@ import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A358591 Number of 2n-node rooted trees whose height, number of leaves, and number of internal (non-leaf) nodes are all equal.
- * are all equal.
  * @author Gregory Morse
  */
 public class A358591 extends IntegerGfSequence {

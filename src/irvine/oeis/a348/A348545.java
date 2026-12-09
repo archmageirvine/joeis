@@ -4,7 +4,6 @@ import irvine.oeis.base.LastDigitProductSequence;
 
 /**
  * A348545 Positive integers with final digit 9 that are equal to the product of two integers ending with the same digit.
- * digit.
  * @author Gregory Morse
  */
 public class A348545 extends LastDigitProductSequence {

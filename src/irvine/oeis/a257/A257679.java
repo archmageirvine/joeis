@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A257679 The smallest nonzero digit present in the factorial base representation (A007623) of n, 0 if no nonzero digits present.
- * digits present.
  * @author Gregory Morse
  */
 public class A257679 extends SimpleTransformSequence {

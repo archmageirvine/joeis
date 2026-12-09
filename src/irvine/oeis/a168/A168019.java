@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A168019 Square array A(n,k) read by antidiagonals, in which row n lists the number of partitions of n into parts divisible by k+1.
- * divisible by k+1.
  * @author Gregory Morse
  */
 public class A168019 extends LambdaArray {

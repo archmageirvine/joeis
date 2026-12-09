@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A365805 a(n) = largest exponent m for which a representation of the form A163511(n) = k^m exists (for some k). a(0) = 0 by convention.
- * a(0) = 0 by convention.
  * @author Gregory Morse
  */
 public class A365805 extends SimpleTransformSequence {

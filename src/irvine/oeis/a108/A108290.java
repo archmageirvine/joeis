@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A108290 Triangle, read by rows, such that row n equals the inverse binomial transform of row n of table A060543, where A060543(n,k) = C(n+n*k+k, n*k+k).
- * where A060543(n,k) = C(n+n*k+k, n*k+k).
  * @author Gregory Morse
  */
 public class A108290 extends LambdaTriangle {

@@ -10,7 +10,6 @@ import irvine.oeis.a099.A099377;
 
 /**
  * A349473 Irregular triangle read by rows: the n-th row contains the elements in the continued fraction of the harmonic mean of the divisors of n.
- * harmonic mean of the divisors of n.
  * @author Gregory Morse
  */
 public class A349473 extends A099377 {

@@ -9,7 +9,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A236848 Numbers that have at least one prime divisor encoding a reducible polynomial in ring GF(2)[X]; multiples of terms of A091209.
- * of terms of A091209.
  * @author Gregory Morse
  */
 public class A236848 extends FilterSequence {

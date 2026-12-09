@@ -6,7 +6,6 @@ import irvine.oeis.a001.A001317;
 
 /**
  * A099885 Central terms of the rows of the XOR difference triangle of the powers of 2 (A099884) so that a(n) = A099884(n, floor(n/2)).
- * A099884(n, floor(n/2)).
  * @author Gregory Morse
  */
 public class A099885 extends Sequence0 {

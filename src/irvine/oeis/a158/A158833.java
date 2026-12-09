@@ -4,7 +4,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A158833 A diagonal in the array A158825 of coefficients of successive iterations of x*C(x), where C(x) is the Catalan function (A000108).
- * Catalan function (A000108).
  * @author Gregory Morse
  */
 public class A158833 extends LambdaSequence {

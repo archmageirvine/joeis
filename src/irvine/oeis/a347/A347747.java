@@ -4,7 +4,6 @@ import irvine.oeis.base.LastDigitProductSequence;
 
 /**
  * A347747 Positive integers with final digit 6 that are equal to the product of two integers ending with the same digit.
- * digit.
  * @author Gregory Morse
  */
 public class A347747 extends LastDigitProductSequence {

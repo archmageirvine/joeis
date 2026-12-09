@@ -6,7 +6,6 @@ import irvine.oeis.triangle.BaseTriangle;
 
 /**
  * A136388 Triangle read by rows of coefficients of Chebyshev-like polynomials P_{n,2}(x) with 0 omitted (exponents in increasing order).
- * P_{n,2}(x) with 0 omitted (exponents in increasing order).
  * @author Gregory Morse
  */
 public class A136388 extends BaseTriangle {

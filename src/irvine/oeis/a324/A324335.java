@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A324335 a(n) = A323363(A005940(1+n)), where A005940 is the Doudna sequence and A323363 is the Dirichlet inverse of Dedekind's psi.
- * of Dedekind's psi.
  * @author Gregory Morse
  */
 public class A324335 extends SimpleTransformSequence {

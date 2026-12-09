@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A101515 Symmetric square array, read by antidiagonals, such that the inverse binomial transform of row n forms the sequence: {C(n,k)*A101514(k), 0&lt;=k&lt;=n}, where A101514 equals the main diagonal shift right.
- * the sequence: {C(n,k)*A101514(k), 0&lt;=k&lt;=n}, where A101514 equals the main diagonal shift right.
  * @author Gregory Morse
  */
 public class A101515 extends LambdaArray {

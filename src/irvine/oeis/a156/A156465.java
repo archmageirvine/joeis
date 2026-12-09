@@ -4,7 +4,6 @@ import irvine.oeis.SymmetricSquareMatrixMarginSequence;
 
 /**
  * A156465 Number of n X n arrays of squares of integers, symmetric under 90 degree rotation, with all rows summing to 16.
- * to 16.
  * @author Gregory Morse
  */
 public class A156465 extends SymmetricSquareMatrixMarginSequence {

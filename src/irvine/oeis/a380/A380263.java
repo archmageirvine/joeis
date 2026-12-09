@@ -10,7 +10,6 @@ import irvine.oeis.a377.A377091;
 
 /**
  * A380263 a(n) is the minimum number of elements to add to the set {A377091(k), k = 0..n} in order to obtain an integer interval.
- * integer interval.
  * @author Gregory Morse
  */
 public class A380263 extends AbstractSequence {

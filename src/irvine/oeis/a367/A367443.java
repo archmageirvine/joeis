@@ -8,7 +8,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A367443 a(n) is the number of free polyominoes that can be obtained from the polyomino with binary code A246521(n+1) by adding one cell.
- * A246521(n+1) by adding one cell.
  * @author Gregory Morse
  */
 public class A367443 extends SimpleTransformSequence {

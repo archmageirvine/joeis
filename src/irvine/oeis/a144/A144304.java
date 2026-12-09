@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A144304 Square array A(n,m), n&gt;=0, m&gt;=0, read by antidiagonals: A(n,m) = n-th number of the m-th iteration of the hyperbinomial transform on sequence A001858.
- * of the hyperbinomial transform on sequence A001858.
  * @author Gregory Morse
  */
 public class A144304 extends LambdaArray {

@@ -5,8 +5,6 @@ import irvine.oeis.FilterPositionSequence;
 
 /**
  * A358675 Numbers k such that for all nontrivial factorizations of k as x*y, the sum (x * y') + (x' * y) will generate at least one carry when the addition is done in the primorial base. Here n' stands for A003415(n), the arithmetic derivative of n.
- * generate at least one carry when the addition is done in the primorial base. Here n' stands for A003415(n), the
- * arithmetic derivative of n.
  * @author Gregory Morse
  */
 public class A358675 extends FilterPositionSequence {

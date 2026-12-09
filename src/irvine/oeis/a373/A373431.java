@@ -4,7 +4,6 @@ import irvine.oeis.a001.A001263;
 
 /**
  * A373431 Triangle read by rows: Coefficients of the polynomials N(n, x) * EZ(n, x), where N denote the Narayana polynomials A131198 and EZ the Eulerian zig-zag polynomials A205497.
- * polynomials A131198 and EZ the Eulerian zig-zag polynomials A205497.
  * @author Gregory Morse
  */
 public class A373431 extends ZigZagEulerianProductSequence {

@@ -8,7 +8,6 @@ import irvine.oeis.Sequence0;
 
 /**
  * A266477 Triangle read by rows in which T(n,k) is the number of partitions of n with product of multiplicities of parts equal to k; n&gt;=0, 1&lt;=k&lt;=A266480(n).
- * parts equal to k; n&gt;=0, 1&lt;=k&lt;=A266480(n).
  * @author Gregory Morse
  */
 public class A266477 extends Sequence0 {

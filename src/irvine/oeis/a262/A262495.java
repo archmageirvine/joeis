@@ -8,8 +8,6 @@ import irvine.oeis.triangle.DirectArray;
 
 /**
  * A262495 Number T(n,k) of partitions of n into parts of exactly k sorts which are introduced in ascending order such that sorts of adjacent parts are different; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
- * ascending order such that sorts of adjacent parts are different; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n,
- * read by rows.
  * @author Gregory Morse
  */
 public class A262495 extends AbstractSequence implements DirectArray {

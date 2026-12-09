@@ -7,7 +7,6 @@ import irvine.oeis.triangle.ProductRatioTriangle;
 
 /**
  * A172343 Triangle t(n,k) read by rows: fibonomial ratios c(n)/(c(k)*c(n-k)) where c are partial products of a generalized Fibonacci sequence with multiplier m=6.
- * generalized Fibonacci sequence with multiplier m=6.
  * @author Gregory Morse
  */
 public class A172343 extends ProductRatioTriangle {

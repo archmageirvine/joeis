@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A192721 The number of pairs of permutations in the product group S_n X S_n with k common descents, n &gt;= 1 and 0 &lt;= k &lt;= n-1.
- * 0 &lt;= k &lt;= n-1.
  * @author Gregory Morse
  */
 public class A192721 extends LambdaTriangle {

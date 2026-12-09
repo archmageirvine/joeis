@@ -9,7 +9,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A366891 Lexicographically earliest infinite sequence such that a(i) = a(j) =&gt; A365425(i) = A365425(j), A206787(A163511(i)) = A206787(A163511(j)) and A336651(A163511(n)) = A336651(A163511(j)) for all i, j &gt;= 0.
- * A206787(A163511(i)) = A206787(A163511(j)) and A336651(A163511(n)) = A336651(A163511(j)) for all i, j &gt;= 0.
  * @author Gregory Morse
  */
 public class A366891 extends RestrictedGrowthTransformSequence {

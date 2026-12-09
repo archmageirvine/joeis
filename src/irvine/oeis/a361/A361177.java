@@ -7,7 +7,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A361177 Exponentially powerful numbers: numbers whose exponents in their canonical prime factorization are all powerful numbers (A001694).
- * powerful numbers (A001694).
  * @author Gregory Morse
  */
 public class A361177 extends FilterSequence {

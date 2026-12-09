@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A257684 Discard the rightmost digit from the factorial base representation of n and subtract one from all remaining nonzero digits, then convert back to decimal.
- * remaining nonzero digits, then convert back to decimal.
  * @author Gregory Morse
  */
 public class A257684 extends SimpleTransformSequence {

@@ -8,7 +8,6 @@ import irvine.oeis.a074.A074685;
 
 /**
  * A130371 Signature permutation of a Catalan automorphism: apply *A074685 to the last subtree, if the root degree (A057515(n)) is odd.
- * (A057515(n)) is odd.
  * @author Gregory Morse
  */
 public class A130371 extends CatalanTreePermutation {

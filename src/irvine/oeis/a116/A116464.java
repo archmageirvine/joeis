@@ -7,7 +7,6 @@ import irvine.oeis.triangle.BaseTriangle;
 
 /**
  * A116464 Triangle read by rows: T(n,k) is the number of partitions of n into odd parts and having Durfee square of size k (n&gt;=1, k&gt;=1).
- * size k (n&gt;=1, k&gt;=1).
  * @author Gregory Morse
  */
 public class A116464 extends BaseTriangle {

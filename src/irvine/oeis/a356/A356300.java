@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A356300 Square array read by antidiagonals. A(n,k) is the nearest common ancestor of n and k in the binary tree depicted in A253563.
- * depicted in A253563.
  * @author Gregory Morse
  */
 public class A356300 extends LambdaArray {

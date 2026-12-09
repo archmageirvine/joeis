@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A095788 Table, read by antidiagonals, of iterated binomial transforms of A095148, which also forms the antidiagonal sums shift right.
- * antidiagonal sums shift right.
  * @author Gregory Morse
  */
 public class A095788 extends LambdaArray {

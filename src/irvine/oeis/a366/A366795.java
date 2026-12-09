@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A366795 a(n) = A344695(A005940(1+n)), where A344695(n) = gcd(psi(n), sigma(n)), and A005940 is the Doudna sequence.
- * sequence.
  * @author Gregory Morse
  */
 public class A366795 extends SimpleTransformSequence {

@@ -5,7 +5,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A374483 Record values in A347381, where A347381 is the distance from n to the nearest common ancestor of n and sigma(n) in the Doudna-tree (A005940).
- * sigma(n) in the Doudna-tree (A005940).
  * @author Gregory Morse
  */
 public class A374483 extends SimpleTransformSequence {

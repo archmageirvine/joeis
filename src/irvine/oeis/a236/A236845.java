@@ -5,7 +5,6 @@ import irvine.oeis.FilterPositionSequence;
 
 /**
  * A236845 Numbers that occur in more than one way as results of "upward" remultiplication (GF(2)[X] -&gt; N) of some number.
- * some number.
  * @author Gregory Morse
  */
 public class A236845 extends FilterPositionSequence {

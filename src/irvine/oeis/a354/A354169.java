@@ -11,7 +11,6 @@ import irvine.oeis.Sequence0;
 
 /**
  * A354169 a(0) = 0, a(1) = 1, a(2) = 2; for k &gt;= 2, given a(k), the sequence is extended by adjoining two terms: a(2*k-1) = smallest m &gt;= 0 not among a(0) .. a(k) such that {m, a(k), a(k+1), ..., a(2*k-2)} are pairwise disjoint in binary, and a(2*k) = smallest m &gt;= 0 not among a(0) .. a(k) such that {m, a(k), ..., a(2*k-1)} are pairwise disjoint in binary.
- * The weight-two bound is proved by De Vlieger, Scheuerle, Sigrist, Sloane and Trump.
  * @author Gregory Morse
  */
 public class A354169 extends Sequence0 {

@@ -5,7 +5,6 @@ import irvine.oeis.transform.BinomialTransform;
 
 /**
  * A380412 First term of the n-th differences of the strict partition numbers. Inverse zero-based binomial transform of A000009.
- * of A000009.
  * @author Gregory Morse
  */
 public class A380412 extends BinomialTransform {

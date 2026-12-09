@@ -5,7 +5,6 @@ import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
  * A344027 Arithmetic derivative applied to prime shift array: Square array A(n,k) = A003415(A246278(n,k)), read by falling antidiagonals.
- * falling antidiagonals.
  * @author Gregory Morse
  */
 public class A344027 extends PrimeShiftArray {

@@ -11,7 +11,6 @@ import irvine.oeis.Sequence0;
 
 /**
  * A125810 Triangle of q-Bell number coefficients, read by rows that form polynomials in q, giving the eigensequence for the triangle of q-binomial coefficients.
- * for the triangle of q-binomial coefficients.
  * @author Gregory Morse
  */
 public class A125810 extends Sequence0 {

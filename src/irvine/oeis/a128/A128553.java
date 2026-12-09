@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A128553 Column 3 of triangle A128545; a(n) is the coefficient of q^(3n+9) in the central q-binomial coefficient [2n+6,n+3].
- * [2n+6,n+3].
  * @author Gregory Morse
  */
 public class A128553 extends LambdaSequence {

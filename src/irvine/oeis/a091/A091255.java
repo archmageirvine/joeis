@@ -7,9 +7,6 @@ import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
  * A091255 Square array computed from gcd(P(x),P(y)) where P(x) and P(y) are polynomials with coefficients in {0,1} given by the binary expansions of x and y, and the polynomial calculation is done over GF(2), with the result converted back to a binary number, and then expressed in decimal.  Array is symmetric, and is read by falling antidiagonals.
- * given by the binary expansions of x and y, and the polynomial calculation is done over GF(2), with the result
- * converted back to a binary number, and then expressed in decimal.  Array is symmetric, and is read by falling
- * antidiagonals.
  * @author Gregory Morse
  */
 public class A091255 extends AntidiagonalSequence {

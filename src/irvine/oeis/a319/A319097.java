@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A319097 One of the three successive approximations up to 7^n for 7-adic integer 6^(1/3). This is the 3 (mod 7) case (except for n = 0).
- * case (except for n = 0).
  * @author Gregory Morse
  */
 public class A319097 extends LambdaSequence {

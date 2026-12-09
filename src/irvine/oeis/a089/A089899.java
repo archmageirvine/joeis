@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A089899 Square array, read by antidiagonals, where the n-th row is the binomial transform of (1+x+x^2)^n, starting with n=0.
- * starting with n=0.
  * @author Gregory Morse
  */
 public class A089899 extends LambdaArray {

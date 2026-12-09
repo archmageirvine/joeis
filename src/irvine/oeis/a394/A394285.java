@@ -6,7 +6,6 @@ import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A394285 Number of ordered rooted trees with node weights summing to n; such that the root has weight 0, non-root nodes have positive integer weights, and only nodes of even weight can have branches.
- * non-root nodes have positive integer weights, and only nodes of even weight can have branches.
  * @author Gregory Morse
  */
 public class A394285 extends IntegerGfSequence {

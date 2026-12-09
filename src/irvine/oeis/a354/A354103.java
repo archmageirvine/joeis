@@ -7,7 +7,6 @@ import irvine.oeis.transform.DirectTransformSequence;
 
 /**
  * A354103 a(n) = sigma(A267099(n)), where A267099 is fully multiplicative involution swapping the positions of 4k+1 and 4k+3 primes, and sigma is the sum of divisors function.
- * and 4k+3 primes, and sigma is the sum of divisors function.
  * @author Gregory Morse
  */
 public class A354103 extends DirectTransformSequence {

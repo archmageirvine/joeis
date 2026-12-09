@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A257255 Square array A(row,col) = A255545(row,col+1) - A255545(row,col): the first differences of each row of Lucky-Unlucky array.
- * Lucky-Unlucky array.
  * @author Gregory Morse
  */
 public class A257255 extends LambdaArray {

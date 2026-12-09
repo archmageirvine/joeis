@@ -4,7 +4,6 @@ import irvine.oeis.PartitionGapSequence;
 
 /**
  * A179254 Number of partitions of n into distinct parts such that the successive differences of consecutive parts are strictly increasing.
- * are strictly increasing.
  * @author Gregory Morse
  */
 public class A179254 extends PartitionGapSequence {

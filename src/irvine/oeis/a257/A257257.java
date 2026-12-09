@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A257257 Square array A(row,col) = A255127(row,col+1) - A255127(row,col): the first differences of each row of Ludic array.
- * Ludic array.
  * @author Gregory Morse
  */
 public class A257257 extends LambdaArray {

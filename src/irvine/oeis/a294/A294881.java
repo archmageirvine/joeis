@@ -10,7 +10,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A294881 Number of proper divisors of n that are irreducible when their binary expansion is interpreted as polynomial over GF(2).
- * polynomial over GF(2).
  * @author Gregory Morse
  */
 public class A294881 extends SimpleTransformSequence {

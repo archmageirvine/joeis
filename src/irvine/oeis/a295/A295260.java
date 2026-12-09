@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A295260 Array read by antidiagonals: T(n,k) = number of nonequivalent dissections of a polygon into n k-gons by nonintersecting diagonals up to rotation and reflection (k &gt;= 3).
- * nonintersecting diagonals up to rotation and reflection (k &gt;= 3).
  * @author Gregory Morse
  */
 public class A295260 extends LambdaArray {

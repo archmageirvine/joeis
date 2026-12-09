@@ -6,7 +6,6 @@ import irvine.oeis.a072.A072796;
 
 /**
  * A123503 An involution of nonnegative integers: signature permutation of a nonrecursive Catalan automorphism, row 253 of table A089840.
- * 253 of table A089840.
  * @author Gregory Morse
  */
 public class A123503 extends CatalanTreePermutation {

@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A147170 Number of n X n binary arrays with all ones connected only in a 1000-1111-0010-0010 pattern in any orientation.
- * orientation.
  * @author Gregory Morse
  */
 public class A147170 extends NonTouchingPolyominoSequence {

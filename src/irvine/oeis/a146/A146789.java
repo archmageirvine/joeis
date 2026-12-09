@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A146789 Number of n X n binary arrays symmetric under 90 degree rotation with all ones connected only in a 0100-1100-1111 pattern in any orientation.
- * 0100-1100-1111 pattern in any orientation.
  * @author Gregory Morse
  */
 public class A146789 extends NonTouchingPolyominoSequence {

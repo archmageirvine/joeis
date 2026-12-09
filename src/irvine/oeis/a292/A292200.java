@@ -6,7 +6,6 @@ import irvine.oeis.CarlitzCompositionSequence.PartSet;
 
 /**
  * A292200 Number of Sommerville symmetrical cyclic compositions (on symmetric necklaces) of n that are Carlitz (adjacent parts on the circle are distinct).
- * (adjacent parts on the circle are distinct).
  * @author Gregory Morse
  */
 public class A292200 extends CarlitzCompositionSequence {

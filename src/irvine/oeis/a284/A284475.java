@@ -6,7 +6,6 @@ import irvine.oeis.a323.A323345;
 
 /**
  * A284475 Total number of parts in all partitions of n into equal parts, minus the total number of parts in all partitions of n into consecutive parts.
- * partitions of n into consecutive parts.
  * @author Gregory Morse
  */
 public class A284475 extends LambdaSequence {

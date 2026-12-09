@@ -4,7 +4,6 @@ import irvine.oeis.triangle.TriangleSelector;
 
 /**
  * A126461 Column 0 of triangle A126460; equals the number of subpartitions of the partition {(k^2 + 3*k - 4)*k/6, k&gt;=0}.
- * k&gt;=0}.
  * @author Gregory Morse
  */
 public class A126461 extends TriangleSelector {

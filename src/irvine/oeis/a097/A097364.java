@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A097364 Triangle read by rows, 0 &lt;= k &lt; n: T(n,k) = number of partitions of n such that the differences between greatest and smallest parts are k.
- * between greatest and smallest parts are k.
  * @author Gregory Morse
  */
 public class A097364 extends LambdaTriangle {

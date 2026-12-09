@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A145970 Number of n X n binary arrays symmetric under 90-degree rotation with all ones connected only in a 1 X 5 or 5 X 1 block.
- * or 5 X 1 block.
  * @author Gregory Morse
  */
 public class A145970 extends NonTouchingPolyominoSequence {

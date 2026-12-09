@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A145793 Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only either four adjacent vertically or four adjacent horizontally.
- * either four adjacent vertically or four adjacent horizontally.
  * @author Gregory Morse
  */
 public class A145793 extends NonTouchingPolyominoSequence {

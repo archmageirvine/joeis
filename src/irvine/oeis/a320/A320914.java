@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A320914 One of the three successive approximations up to 13^n for 13-adic integer 5^(1/3). This is the 7 (mod 13) case (except for n = 0).
- * case (except for n = 0).
  * @author Gregory Morse
  */
 public class A320914 extends LambdaSequence {

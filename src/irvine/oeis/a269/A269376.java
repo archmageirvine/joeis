@@ -6,7 +6,6 @@ import irvine.oeis.LuckySieve;
 
 /**
  * A269376 Permutation of nonnegative integers: a(1) = 0, a(2) = 1, a(2n) = 2*a(n), a(2n+1) = 1 + 2*a(A269370(2n+1)).
- * 2*a(A269370(2n+1)).
  * @author Gregory Morse
  */
 public class A269376 extends LambdaSequence {

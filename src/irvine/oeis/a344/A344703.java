@@ -6,7 +6,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A344703 Numbers k for which sigma(k^2) and psi(k^2) share a factor, where sigma is the sum of divisors, A000203, and psi is the Dedekind psi function, A001615.
- * and psi is the Dedekind psi function, A001615.
  * @author Gregory Morse
  */
 public class A344703 extends FilterSequence {

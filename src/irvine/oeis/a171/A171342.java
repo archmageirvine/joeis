@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A171342 Number of 1..n integer arrays v[1..5] of length 5 with all autocorrelation values sum(i){v[i]*v[i-k]} distinct for k in 0..4.
- * distinct for k in 0..4.
  * @author Gregory Morse
  */
 public class A171342 extends LambdaSequence {

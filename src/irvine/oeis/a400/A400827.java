@@ -7,7 +7,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A400827 Numbers m such that the locations of nonzero digits in the primorial base representations (A049345) of m and m' are equal, where m' is the arithmetic derivative of m, A003415.
- * and m' are equal, where m' is the arithmetic derivative of m, A003415.
  * @author Gregory Morse
  */
 public class A400827 extends FilterSequence {

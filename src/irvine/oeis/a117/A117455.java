@@ -7,7 +7,6 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
  * A117455 Sum of the differences between the largest part and smallest part over all partitions of n into distinct parts.
- * parts.
  * @author Gregory Morse
  */
 public class A117455 extends LambdaSequence {

@@ -5,8 +5,6 @@ import irvine.oeis.AbstractSequence;
 
 /**
  * A348288 Variation on the Inventory Sequence A342585: the same rules as A342585 are used except that the terms count the occurrences of the iterating number, treated as a string, in the string concatenation of all previous terms. See the Comments.
- * count the occurrences of the iterating number, treated as a string, in the string concatenation of all previous
- * terms. See the Comments.
  * @author Gregory Morse
  */
 public class A348288 extends AbstractSequence {

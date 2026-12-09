@@ -7,7 +7,6 @@ import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
  * A306518 Square array A(n,k), n &gt;= 0, k &gt;= 1, read by antidiagonals, where column k is the expansion of Product_{d|k} theta_3(q^d).
- * Product_{d|k} theta_3(q^d).
  * @author Gregory Morse
  */
 public class A306518 extends AntidiagonalSequence {

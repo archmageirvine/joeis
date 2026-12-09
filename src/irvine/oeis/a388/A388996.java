@@ -7,7 +7,6 @@ import irvine.oeis.triangle.PrimeShiftStatistics;
 
 /**
  * A388996 Square array A(n,k) = A017666(A389088(n,k)), read by falling antidiagonals; denominator of the abundancy index as applied onto special prime shift array A389088.
- * index as applied onto special prime shift array A389088.
  * @author Gregory Morse
  */
 public class A388996 extends PrimeShiftArray {

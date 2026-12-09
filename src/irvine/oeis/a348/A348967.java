@@ -8,7 +8,6 @@ import irvine.oeis.AbstractSequence;
 
 /**
  * A348967 Variation on the Inventory Sequence A342585: record the number of occurrences of the pair difference of all adjacent terms until 0 is recorded, then restart the count from 0. Start with a(0) = 0. See the Comments.
- * all adjacent terms until 0 is recorded, then restart the count from 0. Start with a(0) = 0. See the Comments.
  * @author Gregory Morse
  */
 public class A348967 extends AbstractSequence {

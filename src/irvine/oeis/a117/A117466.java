@@ -7,7 +7,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A117466 Triangle read by rows: T(n,k) is the number of partitions of n in which every integer from the smallest part k to the largest part occurs (1&lt;=k&lt;=n).
- * part k to the largest part occurs (1&lt;=k&lt;=n).
  * @author Gregory Morse
  */
 public class A117466 extends LambdaTriangle {

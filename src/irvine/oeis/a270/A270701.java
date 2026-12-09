@@ -6,7 +6,6 @@ import irvine.oeis.triangle.BaseTriangle;
 
 /**
  * A270701 Total sum T(n,k) of the sizes of all blocks with maximal element k in all set partitions of {1,2,...,n}; triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
- * triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows.
  * @author Gregory Morse
  */
 public class A270701 extends BaseTriangle {

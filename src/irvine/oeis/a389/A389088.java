@@ -7,7 +7,6 @@ import irvine.oeis.triangle.PrimeShiftArray;
 
 /**
  * A389088 Prime shift array for A332818: Square array read by antidiagonals: A(1,col) = 2*col, and for row &gt; 1, A(row,col) = A332818(A(row-1,col)).
- * A(row,col) = A332818(A(row-1,col)).
  * @author Gregory Morse
  */
 public class A389088 extends PrimeShiftArray {

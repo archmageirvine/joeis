@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A318328 The 10-adic integer a_1 = ...67812500001 satisfying a_1^5 + 1 = a_2, a_2^5 + 1 = a_3, ... , a_9^5 + 1 = a_0 and a_0^5 + 1 = a_1.
- * a_0 and a_0^5 + 1 = a_1.
  * @author Gregory Morse
  */
 public class A318328 extends LambdaSequence {

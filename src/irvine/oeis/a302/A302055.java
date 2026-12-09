@@ -6,7 +6,6 @@ import irvine.oeis.CachedSequence;
 
 /**
  * A302055 An arithmetic derivative analog for nonstandard factorization process based on the sieve of Eratosthenes (A083221).
- * (A083221).
  * @author Gregory Morse
  */
 public class A302055 extends CachedSequence {

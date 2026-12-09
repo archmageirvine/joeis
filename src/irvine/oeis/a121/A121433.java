@@ -6,7 +6,6 @@ import irvine.oeis.triangle.SubpartitionSequence;
 
 /**
  * A121433 Number of subpartitions of partition P=[0,0,0,0,1,1,1,1,1,2,2,2,2,2,2,3,...], where P(n) = [(sqrt(8*n+49) - 7)/2].
- * - 7)/2].
  * @author Gregory Morse
  */
 public class A121433 extends SubpartitionSequence {

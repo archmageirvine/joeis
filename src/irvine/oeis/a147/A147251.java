@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A147251 Number of n X n binary arrays symmetric about both diagonal and antidiagonal with all ones connected only in a 11100-00100-00111 pattern in any orientation.
- * in a 11100-00100-00111 pattern in any orientation.
  * @author Gregory Morse
  */
 public class A147251 extends NonTouchingPolyominoSequence {

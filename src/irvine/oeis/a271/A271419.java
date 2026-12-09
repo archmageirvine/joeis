@@ -6,7 +6,6 @@ import irvine.oeis.LudicSieve;
 
 /**
  * A271419 If n is a ludic number, a(n)=0; if n is not a ludic number, a(n) is the ludic number that rejects n from the ludic number sieve.
- * the ludic number sieve.
  * @author Gregory Morse
  */
 public class A271419 extends LambdaSequence {

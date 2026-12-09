@@ -6,8 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A326075 Difference between the number of prime divisors in a nonstandard factorization process based on the sieve of Eratosthenes vs. their number in the ordinary factorization of n (when counted with multiplicity): a(n) = A253557(n) - A001222(n).
- * of Eratosthenes vs. their number in the ordinary factorization of n (when counted with multiplicity): a(n) =
- * A253557(n) - A001222(n).
  * @author Gregory Morse
  */
 public class A326075 extends SimpleTransformSequence {

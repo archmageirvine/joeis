@@ -8,8 +8,6 @@ import irvine.oeis.Sequence0;
 
 /**
  * A377091 a(0) = 0; thereafter a(n) is the least integer (in absolute value) not yet in the sequence such that the absolute difference between a(n-1) and a(n) is a square; in case of a tie, preference is given to the positive value.
- * such that the absolute difference between a(n-1) and a(n) is a square; in case of a tie, preference
- * is given to the positive value.
  * @author Gregory Morse
  */
 public class A377091 extends Sequence0 {

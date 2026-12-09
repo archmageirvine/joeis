@@ -6,7 +6,6 @@ import irvine.oeis.ProgressionPartitionRows;
 
 /**
  * A319895 a(n) is the number of partitions of n into consecutive parts, plus the total number of parts in those partitions.
- * partitions.
  * @author Gregory Morse
  */
 public class A319895 extends LambdaSequence {

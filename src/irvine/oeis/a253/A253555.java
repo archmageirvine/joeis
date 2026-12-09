@@ -7,7 +7,6 @@ import irvine.oeis.SieveTree;
 
 /**
  * A253555 a(1) = 0, a(2n) = 1 + a(n), a(2n+1) = 1 + a(A250470(2n+1)); also binary width of terms of A252754 and A252756.
- * A252756.
  * @author Gregory Morse
  */
 public class A253555 extends CachedSequence {

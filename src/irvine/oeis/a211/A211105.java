@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A211105 1/4 the number of (n+1)X(n+1) 0..3 symmetric matrices with every 2X2 subblock having one, two or three distinct values.
- * distinct values.
  * @author Gregory Morse
  */
 public class A211105 extends LambdaSequence {

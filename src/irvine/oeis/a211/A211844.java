@@ -5,7 +5,6 @@ import irvine.oeis.RestrictedGrowthWordSequence.Rule;
 
 /**
  * A211844 Number of nonnegative integer arrays of length n+7 with new values 0 upwards introduced in order, no three adjacent elements all unequal, and containing the value 4.
- * three adjacent elements all unequal, and containing the value 4.
  * @author Gregory Morse
  */
 public class A211844 extends RestrictedGrowthWordSequence {

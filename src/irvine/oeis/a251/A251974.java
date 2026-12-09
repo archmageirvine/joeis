@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A251974 T(n,k)=Number of (n+1)X(k+1) 0..3 arrays with nondecreasing sum of every two consecutive values in every row and column.
- * row and column.
  * @author Gregory Morse
  */
 public class A251974 extends LambdaArray {

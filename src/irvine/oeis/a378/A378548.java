@@ -6,7 +6,6 @@ import irvine.oeis.a353.A353557;
 
 /**
  * A378548 Sum of divisors d of n such that n/d is odd with an even number of prime factors (counted with multiplicity).
- * multiplicity).
  * @author Gregory Morse
  */
 public class A378548 extends DirichletConvolutionSequence {

@@ -4,7 +4,6 @@ import irvine.oeis.FilterNumberSequence;
 
 /**
  * A095785 Values of n for which A095777(n) is 16 (those terms which are expressible in decimal digits for bases 2 through 17, but not for base 18).
- * through 17, but not for base 18).
  * @author Gregory Morse
  */
 public class A095785 extends FilterNumberSequence {

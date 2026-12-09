@@ -7,7 +7,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A388280 Numbers k for which the sum of k and sigma(k)-k does not generate any carries when done in the primorial base (A049345).
- * base (A049345).
  * @author Gregory Morse
  */
 public class A388280 extends FilterSequence {

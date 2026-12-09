@@ -5,7 +5,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A213177 Number T(n,k) of parts in all partitions of n with largest multiplicity k; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
- * 0&lt;=k&lt;=n, read by rows.
  * @author Gregory Morse
  */
 public class A213177 extends LambdaTriangle {

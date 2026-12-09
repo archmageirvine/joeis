@@ -7,7 +7,6 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
  * A117457 Number of parts in all partitions of n in which every integer from the smallest part to the largest part occurs as a part.
- * occurs as a part.
  * @author Gregory Morse
  */
 public class A117457 extends LambdaSequence {

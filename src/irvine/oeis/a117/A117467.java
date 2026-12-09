@@ -7,7 +7,6 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
  * A117467 The smallest part summed over all partitions of n in which every integer from the smallest part to the largest part occurs.
- * largest part occurs.
  * @author Gregory Morse
  */
 public class A117467 extends LambdaSequence {

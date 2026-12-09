@@ -5,7 +5,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A211964 Right triangle from the snowflake (or E-toothpick) structure of A161330 (see Comments lines for definition).
- * definition).
  * @author Gregory Morse
  */
 public class A211964 extends SimpleTransformSequence {

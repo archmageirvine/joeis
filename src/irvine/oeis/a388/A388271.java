@@ -7,7 +7,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A388271 Numbers k, neither squares nor twice squares, such that gcd(A276086(sigma(k)/2), A276086(k)) is equal to A276086(k), where A276086 is the primorial base exp-function, and sigma is the sum of divisors function.
- * A276086(k), where A276086 is the primorial base exp-function, and sigma is the sum of divisors function.
  * @author Gregory Morse
  */
 public class A388271 extends FilterSequence {

@@ -6,7 +6,6 @@ import irvine.oeis.ca.BinaryIntegerAutomaton;
 
 /**
  * A352528 The binary expansion of a(n) is obtained by applying the elementary cellular automaton with rule (2*n) mod 256 to the binary expansion of n.
- * mod 256 to the binary expansion of n.
  * @author Gregory Morse
  */
 public class A352528 extends LambdaSequence {

@@ -7,7 +7,6 @@ import irvine.oeis.a000.A000027;
 
 /**
  * A235039 Odd numbers which are factored to the same set of primes in Z as to the irreducible polynomials in GF(2)[X]; odd terms of A235036.
- * GF(2)[X]; odd terms of A235036.
  * @author Gregory Morse
  */
 public class A235039 extends FilterSequence {

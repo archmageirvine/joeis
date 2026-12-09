@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A275736 a(n) has base-2 representation with ones in those digit-positions where n contains ones in its factorial base representation, and zeros in all the other positions.
- * base representation, and zeros in all the other positions.
  * @author Gregory Morse
  */
 public class A275736 extends SimpleTransformSequence {

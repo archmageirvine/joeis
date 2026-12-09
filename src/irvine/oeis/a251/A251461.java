@@ -5,7 +5,6 @@ import irvine.oeis.triangle.ArraySelector;
 
 /**
  * A251461 Number of (n+1)X(2+1) 0..2 arrays with every 2X2 subblock summing to a prime and those sums nondecreasing in every row and column.
- * in every row and column.
  * @author Georg Fischer
  * @author Gregory Morse
  */

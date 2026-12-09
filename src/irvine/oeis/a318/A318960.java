@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A318960 One of the two successive approximations up to 2^n for the 2-adic integer sqrt(-7). This is the 1 (mod 4) case.
- * case.
  * @author Gregory Morse
  */
 public class A318960 extends LambdaSequence {

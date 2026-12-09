@@ -7,7 +7,6 @@ import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
  * A235774 Let b(k) = A164555(k)/A027642(k), the sequence of "original" Bernoulli numbers with -1 instead of A164555(0)=1; then a(n) = numerator of the n-th term of the binomial transform of the b(k) sequence.
- * A164555(0)=1; then a(n) = numerator of the n-th term of the binomial transform of the b(k) sequence.
  * @author Gregory Morse
  */
 public class A235774 extends LambdaSequence {

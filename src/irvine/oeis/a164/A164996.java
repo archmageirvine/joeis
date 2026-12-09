@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A164996 (Length of preperiodic part) + (length of cycle) of trajectory of n under iteration of the base-3 Kaprekar map in A164993.
- * Kaprekar map in A164993.
  * @author Gregory Morse
  */
 public class A164996 extends LambdaSequence {

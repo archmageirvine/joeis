@@ -4,7 +4,6 @@ import irvine.oeis.TriangularNeighborColorCountSequence;
 
 /**
  * A197991 Number of nXnXn 0..6 triangular arrays with each element x equal to the number its neighbors equal to 2,1,1,0,3,0,0 for x=0,1,2,3,4,5,6.
- * 2,1,1,0,3,0,0 for x=0,1,2,3,4,5,6.
  * @author Gregory Morse
  */
 public class A197991 extends TriangularNeighborColorCountSequence {

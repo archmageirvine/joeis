@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A266193 Decrement by 1 all maximal digits in factorial base representation of n and then shift it one digit right.
- * right.
  * @author Gregory Morse
  */
 public class A266193 extends SimpleTransformSequence {

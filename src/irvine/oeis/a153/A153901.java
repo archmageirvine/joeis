@@ -4,7 +4,6 @@ import irvine.oeis.TriangularSubtriangleLimit;
 
 /**
  * A153901 Number of planar n X n X n binary triangular grids symmetric both under 120-degree rotation and reflection with no more than 1 one in any 3 X 3 X 3 subtriangle.
- * reflection with no more than 1 one in any 3 X 3 X 3 subtriangle.
  * @author Gregory Morse
  */
 public class A153901 extends TriangularSubtriangleLimit {

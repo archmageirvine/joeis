@@ -7,7 +7,6 @@ import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
  * A228827 Numerators of the first bisection of the inverse binomial transform of the rational sequence with e.g.f. (x/2)*(exp(-x)+1)/(exp(x)-1).
- * (x/2)*(exp(-x)+1)/(exp(x)-1).
  * @author Gregory Morse
  */
 public class A228827 extends LambdaSequence {

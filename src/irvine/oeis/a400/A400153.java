@@ -5,8 +5,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A400153 a(0)=a(1)=1, after which a(n) = p^{the most significant digit of n' in primorial base, A049345}, where p is the corresponding radix prime of the most significant digit, and n' stands for the arithmetic derivative of n, A003415(n).
- * is the corresponding radix prime of the most significant digit, and n' stands for the arithmetic derivative of n,
- * A003415(n).
  * @author Gregory Morse
  */
 public class A400153 extends SimpleTransformSequence {

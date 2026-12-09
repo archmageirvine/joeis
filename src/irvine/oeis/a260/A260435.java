@@ -7,7 +7,6 @@ import irvine.oeis.LudicSieve;
 
 /**
  * A260435 Permutation mapping from Lucky sieve to Ludic sieve: a(1) = 1, for n &gt; 1: a(n) = A255127(A260438(n), A260439(n)).
- * A260439(n)).
  * @author Gregory Morse
  */
 public class A260435 extends LambdaSequence {

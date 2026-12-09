@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A296210 Characteristic function for A104210: a(n) = 1 if n is divisible by at least 2 consecutive primes, 0 otherwise.
- * otherwise.
  * @author Gregory Morse
  */
 public class A296210 extends SimpleTransformSequence {

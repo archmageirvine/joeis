@@ -9,7 +9,6 @@ import irvine.oeis.memory.MemorySequence;
 
 /**
  * A348777 a(n) = term in A347113 that precedes the n-th prime. Set a(n) = -1 if prime(n) does not appear in A347113.
- * A347113.
  * @author Gregory Morse
  */
 public class A348777 extends AbstractSequence {

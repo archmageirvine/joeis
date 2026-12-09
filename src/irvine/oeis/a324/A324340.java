@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A324340 a(n) = A046692(A005940(1+n)), where A005940 is the Doudna sequence and A046692 is the Dirichlet inverse of sigma function.
- * of sigma function.
  * @author Gregory Morse
  */
 public class A324340 extends SimpleTransformSequence {

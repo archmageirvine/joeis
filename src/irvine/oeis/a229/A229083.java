@@ -4,7 +4,6 @@ import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
  * A229083 Numbers k such that the distance between the k-th triangular number and the nearest square is at most 1.
- * O.g.f.: x*(1 + x + 2*x^2 + x^3 - 3*x^4 + x^5 - 2*x^6 + x^7)/((1 - x)*(1 + 2*x^2 - x^4)*(1 - 2*x^2 - x^4)).
  * @author Gregory Morse
  */
 public class A229083 extends GeneratingFunctionSequence {

@@ -6,7 +6,6 @@ import irvine.oeis.LudicSieve;
 
 /**
  * A302034 A028234 analog for a factorization process based on the Ludic sieve (A255127); Discard all instances of the (smallest) Ludic factor A272565(n) from n.
- * the (smallest) Ludic factor A272565(n) from n.
  * @author Gregory Morse
  */
 public class A302034 extends LambdaSequence {

@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A234741 a(n) is the base-2 carryless product of the prime factors of n; Encoding of the product of the polynomials over GF(2) represented by the prime factors of n (with multiplicity).
- * polynomials over GF(2) represented by the prime factors of n (with multiplicity).
  * @author Gregory Morse
  */
 public class A234741 extends SimpleTransformSequence {

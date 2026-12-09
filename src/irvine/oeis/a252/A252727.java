@@ -7,7 +7,6 @@ import irvine.oeis.transform.HyperbinomialTransformTerms;
 
 /**
  * A252727 a(n) = n-th number of the n-th iteration of the hyperbinomial transform on sequence A001858 (number of forests of trees on n labeled nodes).
- * forests of trees on n labeled nodes).
  * @author Gregory Morse
  */
 public class A252727 extends LambdaSequence {

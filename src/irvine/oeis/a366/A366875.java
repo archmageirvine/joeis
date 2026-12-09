@@ -8,7 +8,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A366875 a(n) = A349915(A163511(n)), where A349915 is the Dirichlet inverse of the arithmetic mean between the number and sum of the odd divisors of n.
- * number and sum of the odd divisors of n.
  * @author Gregory Morse
  */
 public class A366875 extends SimpleTransformSequence {

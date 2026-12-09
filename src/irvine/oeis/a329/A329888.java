@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A329888 a(n) = A329900(A329602(n)); Heinz number of the even bisection (even-indexed parts) of the integer partition with Heinz number n.
- * partition with Heinz number n.
  * @author Gregory Morse
  */
 public class A329888 extends LambdaSequence {

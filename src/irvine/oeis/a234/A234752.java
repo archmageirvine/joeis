@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A234752 Binary encodings of reducible polynomials over GF(2)that are fixed by blue code: a(n) = A091242(A234749(n)).
- * A091242(A234749(n)).
  * @author Gregory Morse
  */
 public class A234752 extends SimpleTransformSequence {

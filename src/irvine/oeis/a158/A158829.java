@@ -5,7 +5,6 @@ import irvine.oeis.triangle.RowSumSequence;
 
 /**
  * A158829 Antidiagonal sums of square array A158825, in which row n lists the coefficients of the n-th iteration of x*C(x), where C(x) is the Catalan function (A000108).
- * x*C(x), where C(x) is the Catalan function (A000108).
  * @author Gregory Morse
  */
 public class A158829 extends PrependSequence {

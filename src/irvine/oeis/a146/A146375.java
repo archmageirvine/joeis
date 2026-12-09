@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyominoSequence;
 
 /**
  * A146375 Number of n X n binary arrays symmetric under horizontal and vertical reflection with all ones connected only in a 0100-1111-0100 pattern in any orientation.
- * only in a 0100-1111-0100 pattern in any orientation.
  * @author Gregory Morse
  */
 public class A146375 extends NonTouchingPolyominoSequence {

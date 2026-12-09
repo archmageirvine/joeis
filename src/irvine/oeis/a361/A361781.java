@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaArray;
 
 /**
  * A361781 A(n,k) is the n-th term of the k-th inverse binomial transform of the Bell numbers (A000110); square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals.
- * array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals.
  * @author Gregory Morse
  */
 public class A361781 extends LambdaArray {

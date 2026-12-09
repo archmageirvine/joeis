@@ -4,7 +4,6 @@ import irvine.oeis.NonTouchingPolyhexSequence;
 
 /**
  * A155411 Number of ways to place zero or more nonadjacent 1,0 1,1 2,0 3,1 3,2 4,1 5,2 5,3 polyhexes in any orientation on a planar nXnXn triangular grid.
- * orientation on a planar nXnXn triangular grid.
  * @author Gregory Morse
  */
 public class A155411 extends NonTouchingPolyhexSequence {

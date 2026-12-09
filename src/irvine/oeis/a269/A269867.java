@@ -6,7 +6,6 @@ import irvine.oeis.EratosthenesFactorization;
 
 /**
  * A269867 Self-inverse permutation of natural numbers: a(1) = 1, for even n, a(n) = A250469(1+a(n/2)), for odd n, a(n) = 2*a(A268674(n)-1).
- * a(n) = 2*a(A268674(n)-1).
  * @author Gregory Morse
  */
 public class A269867 extends CachedSequence {

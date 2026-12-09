@@ -4,7 +4,6 @@ import irvine.oeis.BranchingToothpickSequence;
 
 /**
  * A194283 Numbers n such that at stage n of A194270 appears for first time a new distinct polygonal shape in the structure.
- * structure.
  * @author Gregory Morse
  */
 public class A194283 extends BranchingToothpickSequence {

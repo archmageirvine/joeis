@@ -5,7 +5,6 @@ import irvine.oeis.LuckySieve;
 
 /**
  * A257256 Difference between {the first unlucky number removed at the n-th stage of Lucky sieve} and {the n-th Lucky number}: a(n) = A219178(n) - A000959(n).
- * Lucky number}: a(n) = A219178(n) - A000959(n).
  * @author Gregory Morse
  */
 public class A257256 extends LambdaSequence {

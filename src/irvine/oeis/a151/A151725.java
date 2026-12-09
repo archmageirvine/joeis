@@ -6,7 +6,6 @@ import irvine.oeis.ca.MonotoneLatticeGrowthSequence;
 
 /**
  * A151725 Number of ON states after n generations of cellular automaton rule described by the rulestring B1/S012345678.
- * B1/S012345678.
  * @author Gregory Morse
  */
 public class A151725 extends MonotoneLatticeGrowthSequence {

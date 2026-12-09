@@ -5,7 +5,6 @@ import irvine.oeis.PrependSequence;
 
 /**
  * A220498 Number of E-toothpicks (or tridents) added at n-th stage to the structure of the equilateral triangle of A220478.
- * A220478.
  * @author Gregory Morse
  */
 public class A220498 extends DifferenceSequence {

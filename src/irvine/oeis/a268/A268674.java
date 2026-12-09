@@ -5,7 +5,6 @@ import irvine.oeis.EratosthenesFactorization;
 
 /**
  * A268674 a(1) = 1, after which, for odd numbers: a(n) = A078898(n)-th number k for which A055396(k) = A055396(n)-1, and for even numbers: a(n) = a(A000265(n)).
- * A055396(n)-1, and for even numbers: a(n) = a(A000265(n)).
  * @author Gregory Morse
  */
 public class A268674 extends CachedSequence {

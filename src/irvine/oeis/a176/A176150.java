@@ -7,7 +7,6 @@ import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
  * A176150 Numerators of the inverse binomial transform of a shuffled sequence of "original" Bernoulli and Bernoulli numbers.
- * numbers.
  * @author Gregory Morse
  */
 public class A176150 extends LambdaSequence {

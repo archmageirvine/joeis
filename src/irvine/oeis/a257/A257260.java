@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A257260 One-based position of the rightmost zero in the factorial base representation of n (A007623), 0 if no nonleading zeros present.
- * nonleading zeros present.
  * @author Gregory Morse
  */
 public class A257260 extends SimpleTransformSequence {

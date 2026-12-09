@@ -7,7 +7,6 @@ import irvine.oeis.PartitionGapStatistics.Weight;
 
 /**
  * A222049 Difference between sums of largest parts of all partitions of n into odd number of parts and into even number of parts.
- * number of parts.
  * @author Gregory Morse
  */
 public class A222049 extends LambdaSequence {

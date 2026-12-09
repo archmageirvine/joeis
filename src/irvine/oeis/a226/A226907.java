@@ -8,7 +8,6 @@ import irvine.oeis.gf.DilatedExponentialSequence;
 
 /**
  * A226907 G.f. satisfies: A(x) = 1 + x*exp( Sum_{n&gt;=1} A226908(n)*A(x^n)*x^n/n ), where A(x) = exp( Sum_{n&gt;=1} A226908(n)*x^n/n ).
- * Sum_{n&gt;=1} A226908(n)*x^n/n ).
  * @author Gregory Morse
  */
 public class A226907 extends DilatedExponentialSequence {

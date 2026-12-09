@@ -6,7 +6,6 @@ import irvine.oeis.LuckySieve;
 
 /**
  * A269370 a(1) = 1, after which, for odd n: a(n) = A260439(n)-th number k for which A260438(k) = A260438(n)-1, and for even n: a(n) = a(n/2).
- * for even n: a(n) = a(n/2).
  * @author Gregory Morse
  */
 public class A269370 extends LambdaSequence {

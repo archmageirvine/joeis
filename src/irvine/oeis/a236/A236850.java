@@ -7,7 +7,6 @@ import irvine.oeis.a001.A001477;
 
 /**
  * A236850 After 0 and 1, numbers n whose binary representation encodes such a polynomial over GF(2) that all its irreducible factors (their binary codes) are primes in N (terms of A091206).
- * irreducible factors (their binary codes) are primes in N (terms of A091206).
  * @author Gregory Morse
  */
 public class A236850 extends FilterSequence {

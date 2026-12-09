@@ -7,7 +7,6 @@ import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
  * A176618 The numerator of the n-th term of the inverse binomial transform of the sequence 0, 1, 0, B_2, B_3, B_4, ..., where B_i is the Bernoulli number.
- * ..., where B_i is the Bernoulli number.
  * @author Gregory Morse
  */
 public class A176618 extends LambdaSequence {

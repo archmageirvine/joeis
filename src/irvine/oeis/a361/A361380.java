@@ -7,7 +7,6 @@ import irvine.oeis.Sequence0;
 
 /**
  * A361380 Sum over the j-th term of the (n-j)-th inverse binomial transform of the Bell numbers (A000110) for all j in [n].
- * in [n].
  * @author Gregory Morse
  */
 public class A361380 extends Sequence0 {

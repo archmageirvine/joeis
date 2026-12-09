@@ -8,7 +8,6 @@ import irvine.oeis.transform.RestrictedGrowthTransformSequence;
 
 /**
  * A323081 Lexicographically earliest such sequence a that for all i, j, a(i) = a(j) =&gt; f(i) = f(j), where f(p) = -(p mod 4) for primes p, and f(n) = A252463(n) for any other numbers.
- * -(p mod 4) for primes p, and f(n) = A252463(n) for any other numbers.
  * @author Gregory Morse
  */
 public class A323081 extends RestrictedGrowthTransformSequence {

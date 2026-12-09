@@ -5,7 +5,6 @@ import irvine.oeis.triangle.Triangle;
 
 /**
  * A192722 T(n,k) = Sum of multinomial(n; n_1,n_2,...,n_k)^2, where the sum extends over all compositions (n_1,n_2,...,n_k) of n into exactly k nonnegative parts.
- * (n_1,n_2,...,n_k) of n into exactly k nonnegative parts.
  * @author Gregory Morse
  */
 public class A192722 extends Triangle {

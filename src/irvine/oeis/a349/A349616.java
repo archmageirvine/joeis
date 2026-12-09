@@ -6,7 +6,6 @@ import irvine.oeis.a323.A323411;
 
 /**
  * A349616 Dirichlet convolution of A000027 (the identity function) with the Dirichlet inverse of the inverse permutation of EKG-permutation.
- * permutation of EKG-permutation.
  * @author Gregory Morse
  */
 public class A349616 extends DirichletConvolutionSequence {

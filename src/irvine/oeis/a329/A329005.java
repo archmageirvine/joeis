@@ -5,7 +5,6 @@ import irvine.oeis.a327.A327320;
 
 /**
  * A329005 a(n) = p(0,n), where p(x,n) is the strong divisibility sequence of polynomials based on sqrt(2) as in A327320.
- * A327320.
  * @author Gregory Morse
  */
 public class A329005 extends LambdaSequence {

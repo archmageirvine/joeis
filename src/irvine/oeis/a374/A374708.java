@@ -4,7 +4,6 @@ import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
  * A374708 Triangle T read by rows: T(n,k) = (n - k)*n*(4*n^2 - 4*n*k + 2*k^2 - 1 + (-1)^k)/4, with 0 &lt;= k &lt; n.
- * n.
  * @author Gregory Morse
  */
 public class A374708 extends GeneratingFunctionTriangle {

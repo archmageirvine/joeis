@@ -5,7 +5,6 @@ import irvine.oeis.ModuloOrderedArrays;
 
 /**
  * A264710 Number of 2Xn arrays of permutations of 0..n*2-1 with rows nondecreasing modulo 3 and columns nondecreasing modulo 6.
- * nondecreasing modulo 6.
  * @author Gregory Morse
  */
 public class A264710 extends LambdaSequence {

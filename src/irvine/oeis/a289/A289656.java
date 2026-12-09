@@ -6,7 +6,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A289656 Triangle read by rows: row n gives the first n terms of the binomial transform of the n-th row of A116672.
- * A116672.
  * @author Gregory Morse
  */
 public class A289656 extends LambdaTriangle {

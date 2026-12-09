@@ -7,7 +7,6 @@ import irvine.oeis.triangle.BaseTriangle;
 
 /**
  * A330376 Irregular triangle read by rows: T(n,k) is the total number of parts in all partitions of n with Durfee square of size k (n&gt;=1; 1&lt;=k&lt;=floor(sqrt(n))).
- * square of size k (n&gt;=1; 1&lt;=k&lt;=floor(sqrt(n))).
  * @author Gregory Morse
  */
 public class A330376 extends BaseTriangle {

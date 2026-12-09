@@ -5,7 +5,6 @@ import irvine.oeis.triangle.IterationTransformTriangle;
 
 /**
  * A166890 Triangle, read by rows, that transforms diagonals in the table of coefficients of successive iterations of x*(1+x)^2 (cf. A166888).
- * of x*(1+x)^2 (cf. A166888).
  * @author Gregory Morse
  */
 public class A166890 extends IterationTransformTriangle {

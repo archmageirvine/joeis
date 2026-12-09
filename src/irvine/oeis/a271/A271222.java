@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A271222 One of the two successive approximations up to 3^n for the 3-adic integer sqrt(-2). These are the numbers congruent to 2 mod 3 (except for the initial 0).
- * congruent to 2 mod 3 (except for the initial 0).
  * @author Gregory Morse
  */
 public class A271222 extends LambdaSequence {

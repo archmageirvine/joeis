@@ -5,7 +5,6 @@ import irvine.oeis.PeriodicWordStateComplexity;
 
 /**
  * A247440 Base-n state complexity of partitioned deterministic finite automaton (PDFA) for the periodic sequence (123...18)*.
- * (123...18)*.
  * @author Gregory Morse
  */
 public class A247440 extends LambdaSequence {

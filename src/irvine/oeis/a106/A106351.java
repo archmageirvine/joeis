@@ -5,7 +5,6 @@ import irvine.oeis.CarlitzCompositionTriangle.Mode;
 
 /**
  * A106351 Triangle read by rows: T(n,k) = number of compositions of n into k parts such that no two adjacent parts are equal.
- * are equal.
  * @author Gregory Morse
  */
 public class A106351 extends CarlitzCompositionTriangle {

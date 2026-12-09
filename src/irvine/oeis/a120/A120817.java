@@ -6,7 +6,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A120817 10-adic integer x=...07839804103263499879186432 satisfying x^5 = x; also x^3 = -x = A120818; (x^2)^3 = x^2 = A091664; (x^4)^2 = x^4 = A018248.
- * x^2 = A091664; (x^4)^2 = x^4 = A018248.
  * @author Gregory Morse
  */
 public class A120817 extends LambdaSequence {

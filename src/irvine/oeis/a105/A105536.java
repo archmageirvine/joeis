@@ -4,7 +4,6 @@ import irvine.oeis.triangle.RowSumSequence;
 
 /**
  * A105536 Row sums of triangular matrix A105535, in which diagonal n equals A105535^(n+1) when flattened as read by rows.
- * rows.
  * @author Gregory Morse
  */
 public class A105536 extends RowSumSequence {

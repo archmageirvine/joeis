@@ -4,7 +4,6 @@ import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
  * A384844 Triangle read by rows: T(n,k) is the number of unordered pairs of nodes at distance k in the n-Dorogovtsev-Goltsev-Mendes graph.
- * n-Dorogovtsev-Goltsev-Mendes graph.
  * @author Gregory Morse
  */
 public class A384844 extends GeneratingFunctionTriangle {

@@ -4,7 +4,6 @@ import irvine.oeis.SymmetricSquareMatrixMarginSequence;
 
 /**
  * A156487 Number of n X n arrays of squares of integers, symmetric about both diagonal and antidiagonal, with all rows summing to 27.
- * rows summing to 27.
  * @author Gregory Morse
  */
 public class A156487 extends SymmetricSquareMatrixMarginSequence {

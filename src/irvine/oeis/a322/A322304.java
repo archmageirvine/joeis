@@ -6,7 +6,6 @@ import irvine.oeis.a321.A321878;
 
 /**
  * A322304 Total number of colors in all partitions of n into colored blocks of equal parts, such that all colors from a given set are used and the colors are introduced in increasing order.
- * from a given set are used and the colors are introduced in increasing order.
  * @author Gregory Morse
  */
 public class A322304 extends LambdaSequence {

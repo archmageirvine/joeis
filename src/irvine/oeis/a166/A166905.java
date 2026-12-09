@@ -5,7 +5,6 @@ import irvine.oeis.triangle.IterationTransformTriangle;
 
 /**
  * A166905 Triangle, read by rows, that transforms rows into diagonals in the table A158825 of coefficients in successive iterations of x*Catalan(x) (cf. A000108).
- * successive iterations of x*Catalan(x) (cf. A000108).
  * @author Gregory Morse
  */
 public class A166905 extends IterationTransformTriangle {

@@ -8,7 +8,6 @@ import irvine.oeis.triangle.LambdaTriangle;
 
 /**
  * A105632 Triangle, read by rows, where the g.f. A(x,y) satisfies the equation: A(x,y) = 1/(1-x*y) + x*A(x,y) + x^2*A(x,y)^2.
- * x^2*A(x,y)^2.
  * @author Gregory Morse
  */
 public class A105632 extends LambdaTriangle {

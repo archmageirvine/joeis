@@ -8,7 +8,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A366803 Dirichlet convolution of Liouville's lambda with A342001 applied to Doudna sequence: a(n) = A347395(A005940(1+n)).
- * A347395(A005940(1+n)).
  * @author Gregory Morse
  */
 public class A366803 extends SimpleTransformSequence {

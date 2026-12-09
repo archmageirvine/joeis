@@ -7,7 +7,6 @@ import irvine.oeis.Sequence1;
 
 /**
  * A168018 Triangle read by rows in which row n lists the number of partitions of n into parts divisible by d, where d is a divisor of n.
- * d is a divisor of n.
  * @author Gregory Morse
  */
 public class A168018 extends Sequence1 {

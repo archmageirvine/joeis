@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A235257 Number of (n+1) X (7+1) 0..7 arrays with every 2 X 2 subblock having its diagonal sum differing from its antidiagonal sum by 7, with no adjacent elements equal (constant-stress tilted 1 X 1 tilings).
- * antidiagonal sum by 7, with no adjacent elements equal (constant-stress tilted 1 X 1 tilings).
  * @author Gregory Morse
  */
 public class A235257 extends LambdaSequence {

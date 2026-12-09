@@ -7,7 +7,6 @@ import irvine.oeis.triangle.Triangle;
 
 /**
  * A143983 Triangle T(n,k), n&gt;=1, 1&lt;=k&lt;=n, read by rows, where sequence a_k of column k has a_k(0)=1, followed by (k-1)-fold 0 and a_k(n) shifts k places down under binomial transform.
- * followed by (k-1)-fold 0 and a_k(n) shifts k places down under binomial transform.
  * @author Gregory Morse
  */
 public class A143983 extends Triangle {

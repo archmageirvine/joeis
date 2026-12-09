@@ -6,7 +6,6 @@ import irvine.oeis.a252.A252463;
 
 /**
  * A292253 a(1) = 0, a(2) = 1, and for n &gt; 2, a(n) = 2*a(A252463(n)) + [n == 1 (mod 2)]*[J(3|n) == 1], where J is the Jacobi-symbol.
- * the Jacobi-symbol.
  * @author Gregory Morse
  */
 public class A292253 extends CachedSequence {

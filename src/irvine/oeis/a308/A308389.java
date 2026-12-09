@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A308389 a(n) = (1/n!) * Sum_{i_1=1..4} Sum_{i_2=1..4} ... Sum_{i_n=1..4} (-1)^(i_1 + i_2 + ... + i_n) * multinomial(i_1 + i_2 + ... + i_n; i_1, i_2, ..., i_n).
- * multinomial(i_1 + i_2 + ... + i_n; i_1, i_2, ..., i_n).
  * @author Gregory Morse
  */
 public class A308389 extends LambdaSequence {

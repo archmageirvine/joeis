@@ -5,7 +5,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A346703 Product of primes at odd positions in the weakly increasing list (with multiplicity) of prime factors of n.
- * n.
  * @author Gregory Morse
  */
 public class A346703 extends LambdaSequence {

@@ -5,7 +5,6 @@ import irvine.oeis.CatalanTreePermutation;
 
 /**
  * A123500 Signature permutation of a nonrecursive Catalan automorphism: rotate a binary tree right if possible, otherwise apply *A089859.
- * otherwise apply *A089859.
  * @author Gregory Morse
  */
 public class A123500 extends CatalanTreePermutation {

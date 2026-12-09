@@ -5,7 +5,6 @@ import irvine.oeis.SuccessionRunCounts;
 
 /**
  * A398331 One-half of the number of permutations p of [n] having exactly five runs of adjacent entries differing by 1.
- * 1.
  * @author Gregory Morse
  */
 public class A398331 extends LambdaSequence {

@@ -6,7 +6,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A351576 Factorial base expansion of n reinterpreted as a primorial base expansion, then converted back to decimal.
- * decimal.
  * @author Gregory Morse
  */
 public class A351576 extends SimpleTransformSequence {

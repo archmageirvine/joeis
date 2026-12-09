@@ -4,7 +4,6 @@ import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
  * A357849 Number of integer partitions (w,x,y) summing to n such that 2w = 3x + 4y.
- * O.g.f.: x^8*(1+x^3)/((1-x^5)*(1-x^11)).
  * @author Gregory Morse
  */
 public class A357849 extends GeneratingFunctionSequence {

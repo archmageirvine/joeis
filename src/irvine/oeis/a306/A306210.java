@@ -4,7 +4,6 @@ import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
  * A306210 T(n,k) = binomial(n + k, n) - binomial(n + floor(k/2), n) + 1, square array read by descending antidiagonals (n &gt;= 0, k &gt;= 0).
- * antidiagonals (n &gt;= 0, k &gt;= 0).
  * @author Gregory Morse
  */
 public class A306210 extends GeneratingFunctionTriangle {

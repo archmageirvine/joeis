@@ -4,7 +4,6 @@ import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
  * A399164 Number of fixed point free involutions in S_{2n} (or perfect matchings on [2n]) which avoid the patterns {123, 132, 321}.
- * O.g.f.: (1 - 3*x - 3*x^2 + 2*x^3)/(1 - 4*x - 2*x^2 + 4*x^3 - x^4).
  * @author Gregory Morse
  */
 public class A399164 extends GeneratingFunctionSequence {

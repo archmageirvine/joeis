@@ -4,7 +4,6 @@ import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
  * A376133 Triangle T read by rows: T(n, 1) = (2*n*n - 4*n + 7 + (-1)^n) / 4 and T(n, k) = T(n, k-1) + (-1)^k * 2 * (n+1-k) for k &gt;= 2.
- * (n+1-k) for k &gt;= 2.
  * @author Gregory Morse
  */
 public class A376133 extends GeneratingFunctionTriangle {

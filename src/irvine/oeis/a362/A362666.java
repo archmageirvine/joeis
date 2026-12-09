@@ -7,7 +7,6 @@ import irvine.oeis.AbstractSequence;
 
 /**
  * A362666 a(n) is the largest m such that iphi(m) = n, where iphi is the infinitary totient function A091732, or a(n) = 0 if no such m exists.
- * a(n) = 0 if no such m exists.
  * @author Gregory Morse
  */
 public class A362666 extends AbstractSequence {

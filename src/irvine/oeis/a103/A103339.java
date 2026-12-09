@@ -8,7 +8,6 @@ import irvine.oeis.Sequence1;
 
 /**
  * A103339 Numerator of the unitary harmonic mean (i.e., the harmonic mean of the unitary divisors) of the positive integer n.
- * integer n.
  * @author Gregory Morse
  */
 public class A103339 extends Sequence1 {

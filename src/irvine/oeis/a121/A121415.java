@@ -4,7 +4,6 @@ import irvine.oeis.triangle.TriangleSelector;
 
 /**
  * A121415 Column 3 of triangle A121412, in which row n of T=A121412 equals row (n-1) of T^(n+1) with an appended '1'.
- * '1'.
  * @author Gregory Morse
  */
 public class A121415 extends TriangleSelector {

@@ -5,8 +5,6 @@ import irvine.oeis.transform.FactorialBaseLeadingDigitSequence;
 
 /**
  * A099563 a(0) = 0; for n &gt; 0, a(n) = final nonzero number in the sequence n, f(n,2), f(f(n,2),3), f(f(f(n,2),3),4),..., where f(n,d) = floor(n/d); the most significant digit in the factorial base representation of n.
- * f(f(f(n,2),3),4),..., where f(n,d) = floor(n/d); the most significant digit in the factorial base representation
- * of n.
  * @author Georg Fischer
  * @author Gregory Morse
  */

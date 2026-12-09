@@ -6,7 +6,6 @@ import irvine.oeis.a160.A160124;
 
 /**
  * A147614 a(n) = number of grid points that are covered after n-th stage of A139250, assuming the toothpicks have length 2.
- * length 2.
  * @author Gregory Morse
  */
 public class A147614 extends Combiner {

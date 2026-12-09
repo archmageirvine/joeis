@@ -5,7 +5,6 @@ import irvine.oeis.triangle.ArraySelector;
 
 /**
  * A183592 1/24 of the number of (n+1) X 8 0..3 arrays with every 2 X 2 subblock containing exactly three distinct values.
- * values.
  * @author Gregory Morse
  */
 public class A183592 extends ArraySelector {

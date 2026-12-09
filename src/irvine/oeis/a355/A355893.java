@@ -10,7 +10,6 @@ import irvine.oeis.a090.A090252;
 
 /**
  * A355893 Let A090252(n) = Product_{i &gt;= 1} prime(i)^e(i); then a(n) is the concatenation, in reverse order, of e_1, e_2, ..., ending at the exponent of the largest prime factor of A090252(n); a(1)=0 by convention.
- * e_1, e_2, ..., ending at the exponent of the largest prime factor of A090252(n); a(1)=0 by convention.
  * @author Gregory Morse
  */
 public class A355893 extends AbstractSequence {

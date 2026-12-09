@@ -7,7 +7,6 @@ import irvine.oeis.LambdaSequence;
 
 /**
  * A339175 Number of compositions (ordered partitions) of n into distinct parts such that the average of the parts is an integer.
- * is an integer.
  * @author Gregory Morse
  */
 public class A339175 extends LambdaSequence {

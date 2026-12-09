@@ -5,7 +5,6 @@ import irvine.oeis.transform.BinomialTransform;
 
 /**
  * A377041 First term of the n-th differences of the squarefree numbers. Inverse zero-based binomial transform of A005117.
- * A005117.
  * @author Gregory Morse
  */
 public class A377041 extends BinomialTransform {

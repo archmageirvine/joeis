@@ -7,7 +7,6 @@ import irvine.oeis.transform.BinomialTransformTerms;
 
 /**
  * A095148 Shifts left under antidiagonal sums of the table (A095788) of iterated binomial transforms of this sequence.
- * sequence.
  * @author Gregory Morse
  */
 public class A095148 extends MemorySequence {

@@ -7,7 +7,6 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
  * A366879 a(n) = A326938(A163511(n)), where A326938 is the Dirichlet inverse of the sum of divisors d of n such that n/d is odd.
- * that n/d is odd.
  * @author Gregory Morse
  */
 public class A366879 extends SimpleTransformSequence {

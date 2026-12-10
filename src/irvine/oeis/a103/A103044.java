@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A103044 Numbers n such that 6*10^n + 8*R_n - 7 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+ * A103044 Numbers k such that 6*10^k + 8*R_k - 7 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
  * @author Georg Fischer
  */
 public class A103044 extends PrimePositionSubsequence {

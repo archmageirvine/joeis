@@ -7,7 +7,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a401.A401442;
 
 /**
- * A400060 allocated for Adrian Morgan.
+ * A400060 Number of parenthesis strings S of length n for which there exist (infinitely many) nonempty parenthesis strings Z such that the concatenation of S and Z represents a tree of the type counted by A401442.
  * @author Sean A. Irvine
  */
 public class A400060 extends CachedSequence {

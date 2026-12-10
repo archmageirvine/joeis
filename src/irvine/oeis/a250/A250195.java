@@ -4,7 +4,7 @@ package irvine.oeis.a250;
 import irvine.oeis.a055.A055494;
 
 /**
- * A250195 Numbers n such that Phi(49,n) is prime, where Phi is the cyclotomic polynomial.
+ * A250195 Numbers k such that Phi(49,k) is prime, where Phi is the cyclotomic polynomial.
  * @author Georg Fischer
  */
 public class A250195 extends A055494 {

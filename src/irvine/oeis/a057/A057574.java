@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.string.StringUtils;
 
 /**
- * A057574 Maximal numbers of codewords in mixed code with n binary coordinates and 1 ternary coordinate with Hamming distance 3.
+ * A057574 Maximum number of codewords in a mixed code with n binary coordinates and 1 ternary coordinate with Hamming distance 3.
  * @author Sean A. Irvine
  */
 public class A057574 extends Sequence0 {

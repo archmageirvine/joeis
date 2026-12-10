@@ -9,7 +9,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a071.A071904;
 
 /**
- * A402737 allocated for Sourav Dutta.
+ * A402737 Odd composite numbers k such that V_k(1) == 1 (mod k) and V_k(2) == 2 (mod k), where V_n(m) is the Lucas sequence defined by V_0(m) = 2, V_1(m) = m, and V_n(m) = m*V_{n-1}(m) + V_{n-2}(m).
  * @author Sean A. Irvine
  */
 public class A402737 extends FilterSequence {

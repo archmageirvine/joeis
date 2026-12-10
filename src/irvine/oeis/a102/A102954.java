@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A102954 Numbers n such that 2*10^n + 4*R_n + 3 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+ * A102954 Numbers k such that 2*10^k + 4*R_k + 3 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
  * @author Georg Fischer
  */
 public class A102954 extends PrimePositionSubsequence {

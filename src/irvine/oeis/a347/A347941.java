@@ -4,7 +4,7 @@ package irvine.oeis.a347;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A347941 For sets of n random points in the real plane, a(n) is an upper bound for the minimal number of nearest neighbors.
+ * A347941 For sets of n random points in the real plane, a(n) is an upper bound for the minimum number of nearest neighbors.
  * @author Georg Fischer
  */
 public class A347941 extends LinearRecurrence {

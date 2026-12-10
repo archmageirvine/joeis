@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A398180 allocated for Mats Granvik.
+ * A398180 Triangle read by rows. T(n, 1) = 1. T(n, k) = (n-1) * Sum_{i=1 .. n-1} T(n-i, k-1).
  * @author Sean A. Irvine
  */
 public class A398180 extends Sequence1 {

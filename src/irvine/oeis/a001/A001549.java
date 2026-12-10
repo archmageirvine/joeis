@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000232;
 
 /**
- * A001549 Related to Gilbreath conjecture.
+ * A001549 Numbers m such that A402424(m) &gt; A402424(m-1); equivalently, the distinct values of k + A000232(k). (Related to Gilbreath conjecture).
  * @author Sean A. Irvine
  */
 public class A001549 extends A000232 {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402970 allocated for Scott M. Foltz.
+ * A402970 Number of binary necklaces of length n with exactly floor((n+1)/3) black beads (turning over not allowed).
  * @author Sean A. Irvine
  */
 public class A402970 extends Sequence1 {

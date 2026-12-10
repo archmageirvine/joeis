@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A196007 Numbers n such that 90n + 83 is prime.
+ * A196007 Numbers k such that 90*k + 83 is prime.
  * @author Georg Fischer
  */
 public class A196007 extends PrimePositionSubsequence {

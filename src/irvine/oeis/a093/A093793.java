@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A093793 Numbers n such that 5^n+4^(n-1) is prime.
+ * A093793 Numbers k such that 5^k + 4^(k-1) is prime.
  * @author Georg Fischer
  */
 public class A093793 extends FilterNumberSequence {

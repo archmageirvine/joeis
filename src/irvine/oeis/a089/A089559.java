@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a086.A086303;
 
 /**
- * A089559 Nonnegative numbers n such that 2*n + 15 is prime.
+ * A089559 Nonnegative numbers k such that 2*k + 15 is prime.
  * @author Georg Fischer
  */
 public class A089559 extends Sequence1 {

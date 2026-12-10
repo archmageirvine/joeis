@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a059.A059214;
 
 /**
- * A216274 Square array A(n,k) = maximal number of regions into which k-space can be divided by n hyperplanes (k &gt;= 1, n &gt;= 0), read by antidiagonals.
+ * A216274 Square array A(n,k) = maximum number of regions into which k-space can be divided by n hyperplanes (k &gt;= 1, n &gt;= 0), read by antidiagonals.
  * @author Georg Fischer
  */
 public class A216274 extends AbstractSequence {

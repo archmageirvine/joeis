@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A007760 Number of solid partitions of height n in a cube of side n.
+ * A007760 Number of bounded solid partitions (x_i,j,k) with 0 &lt;= x_i,j,k &lt;= n and 0 &lt;= i,j,k &lt;= n.
  * @author Sean A. Irvine
  */
 public class A007760 extends Sequence0 {

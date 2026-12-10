@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402920 allocated for Zilong He.
+ * A402920 Square array read by descending antidiagonals: T(n,k) = (n^2 + 4*n + 4*k^2 + 4*k)/4 + n*k + ((-1)^n-1)/8.
  * @author Sean A. Irvine
  */
 public class A402920 extends Sequence0 {

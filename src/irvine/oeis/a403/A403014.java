@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.FiniteSequence;
 
 /**
- * A403014 allocated for Karan Sharma.
+ * A403014 Numbers k such that lambda_k is divisible by a - 1 + a^(-1), where Sum_{k&gt;=0} lambda_k*q^k = Product_{j&gt;=1} (1 - q^j)/((1 - a*q^j)*(1 - q^j/a)) is the crank generating function.
  * @author Sean A. Irvine
  */
 public class A403014 extends FiniteSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402870 allocated for Bernard Schott.
+ * A402870 a(n) is the number obtained when the k-digit number n is rounded to nearest tens, then the obtained number is rounded to nearest hundreds, and so on k-1 times. (Examples of rounding: 191-&gt;190-&gt;200; 135-&gt;140-&gt;100.).
  * @author Sean A. Irvine
  */
 public class A402870 extends Sequence1 {

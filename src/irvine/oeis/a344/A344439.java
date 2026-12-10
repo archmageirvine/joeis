@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A344439 a(n) = n - A206369(n).
+ * A344439 a(n) = n - rho(n), where rho = A206369.
  * @author Georg Fischer
  */
 public class A344439 extends AbstractSequence {

@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a068.A068522;
 
 /**
- * A402612 allocated for Muhammet Canan.
+ * A402612 a(n) is the smallest prime p such that iteration of A068522 starting at p yields exactly n distinct prime terms, including p itself, followed by a composite term.
  * @author Sean A. Irvine
  */
 public class A402612 extends Sequence1 {

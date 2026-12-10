@@ -4,7 +4,7 @@ package irvine.oeis.a217;
 import irvine.oeis.a055.A055494;
 
 /**
- * A217089 Numbers n such that (n^97-1)/(n-1) is prime.
+ * A217089 Numbers k such that (k^97-1)/(k-1) is prime.
  * @author Georg Fischer
  */
 public class A217089 extends A055494 {

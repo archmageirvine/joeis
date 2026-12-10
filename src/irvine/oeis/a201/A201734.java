@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A201734 Numbers n such that 90*n + 47 is prime.
+ * A201734 Numbers k such that 90*k + 47 is prime.
  * @author Georg Fischer
  */
 public class A201734 extends PrimePositionSubsequence {

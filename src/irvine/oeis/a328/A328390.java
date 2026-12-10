@@ -7,7 +7,7 @@ import irvine.oeis.a051.A051903;
 import irvine.oeis.a327.A327859;
 
 /**
- * A328390 Maximal digit value in primorial base expansion of the arithmetic derivative of n: a(n) = A328114(A003415(n)).
+ * A328390 Maximum digit value in the primorial base expansion of the arithmetic derivative of n: a(n) = A328114(A003415(n)).
  * @author Georg Fischer
  */
 public class A328390 extends LambdaSequence {

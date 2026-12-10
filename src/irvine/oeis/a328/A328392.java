@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a327.A327860;
 
 /**
- * A328392 Maximal digit value in primorial base expansion of A327860(n): a(n) = A328114(A327860(n)).
+ * A328392 Maximum digit value in the primorial base expansion of A327860(n): a(n) = A328114(A327860(n)).
  * @author Georg Fischer
  */
 public class A328392 extends LambdaSequence {

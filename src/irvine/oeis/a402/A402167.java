@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402167 allocated for Gordon Hamilton.
+ * A402167 Greedy minimal addition Venn diagram: a(n) is the least integer greater than a(n-1) such that all 2^n regions of the Venn diagram of the n questions "Do one or more elements of the multiset sum to a(k)?", 1 &lt;= k &lt;= n, can be filled by multisets of positive integers.
  * @author Sean A. Irvine
  */
 public class A402167 extends Sequence1 {

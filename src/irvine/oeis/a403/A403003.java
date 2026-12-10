@@ -5,7 +5,7 @@ import irvine.math.q.Q;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A403003 allocated for James Baker.
+ * A403003 Decimal expansion of 2/(3*(2^(1/3) - 1)).
  * @author Sean A. Irvine
  */
 public class A403003 extends DecimalExpansionSequence {

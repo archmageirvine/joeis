@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402443 allocated for Ruud H.G. van Tol.
+ * A402443 a(n) is the start x &gt; 1 with n odd steps before its first drop whose drop value T^L(x) is closest to x: the largest T^L(x)/x, L = A020914(n), T: x -&gt; x/2 (x even), (3x+1)/2 (x odd).
  * @author ChatGPT
  */
 public class A402443 extends Sequence0 {

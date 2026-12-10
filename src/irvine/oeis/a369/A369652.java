@@ -6,7 +6,7 @@ import irvine.oeis.a328.A328114;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A369652 Maximal digit in the primorial base representation of the n-th arithmetic derivative of 128.
+ * A369652 Maximum digit in the primorial base representation of the n-th arithmetic derivative of 128.
  * @author Georg Fischer
  */
 public class A369652 extends SingleTransformSequence {

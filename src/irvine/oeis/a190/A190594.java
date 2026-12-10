@@ -4,7 +4,7 @@ package irvine.oeis.a190;
 import irvine.oeis.a054.A054055;
 
 /**
- * A190594 Maximal digit in base-5 expansion of n.
+ * A190594 Maximum digit in the base-5 expansion of n.
  * @author Georg Fischer
  */
 public class A190594 extends A054055 {

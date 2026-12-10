@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402681 allocated for Bernard Schott.
+ * A402681 Number of Brazilian representations of n having at least three digits (repdigits in bases b &gt;= 2); denoted by beta"(n).
  * @author Sean A. Irvine
  */
 public class A402681 extends Sequence1 {

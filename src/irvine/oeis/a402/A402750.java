@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402750 allocated for Tanya Khovanova.
+ * A402750 Numbers that become larger when turned upside down.
  * @author Sean A. Irvine
  */
 public class A402750 extends Sequence1 {

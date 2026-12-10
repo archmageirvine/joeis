@@ -7,7 +7,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a007.A007953;
 
 /**
- * A403018 allocated for Hermann Gruber.
+ * A403018 a(n) = max_{i=0..n} S_10(i) + S_10(n-i) where S_10(x) = A007953(x) is the decimal digit sum of x.
  * @author Sean A. Irvine
  */
 public class A403018 extends Sequence0 {

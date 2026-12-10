@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400079 allocated for Togrul Has\u0131mzade.
+ * A400079 a(1) = 1; for n &gt;= 1, a(n+1) = 2*a(n) if the product of prime terms among {a(1), ..., a(n)} is greater than a(n), otherwise a(n+1) = a(n) + 1.
  * @author Sean A. Irvine
  */
 public class A400079 extends Sequence1 {

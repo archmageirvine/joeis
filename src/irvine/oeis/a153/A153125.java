@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A153125 Triangle read by rows: T(n,k) = maximal number of squares that can be covered by a queen on an n X k chessboard, 1&lt;=k&lt;=n.
+ * A153125 Triangle read by rows: T(n,k) = maximum number of squares that can be covered by a queen on an n X k chessboard, 1&lt;=k&lt;=n.
  * @author Georg Fischer
  */
 public class A153125 extends LambdaTriangle {

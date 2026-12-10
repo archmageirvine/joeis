@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A402262 allocated for Rakesh Khanna A.
+ * A402262 Integers whose binary expansions, when prefixed by 0, have nondecreasing lengths of maximal alternating-bit runs.
  * @author Sean A. Irvine
  */
 public class A402262 extends FilterNumberSequence {

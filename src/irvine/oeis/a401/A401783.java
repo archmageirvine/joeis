@@ -1,27 +1,15 @@
 package irvine.oeis.a401;
 
-import irvine.math.function.Functions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.FiniteSequence;
 
 /**
  * A401783 Numbers k such that psi(k) = phi(k) + Omega(k)^6.
  * @author Sean A. Irvine
  */
-public class A401783 extends Sequence1 {
+public class A401783 extends FiniteSequence {
 
-  private long mN = 0;
-
-  private boolean is(final long n) {
-    return Functions.DEDEKIND_PSI.z(n).equals(Functions.PHI.z(n).add(Functions.BIG_OMEGA.z(n).pow(6)));
-  }
-
-  @Override
-  public Z next() {
-    while (true) {
-      if (is(++mN)) {
-        return Z.valueOf(mN);
-      }
-    }
+  /** Construct the sequence. */
+  public A401783() {
+    super(1, FINITE, 1, 87, 247, 18060, 21720, 25752, 33592, 41648, 1155840, 1388016, 1390080, 1648128, 2149888, 2665472);
   }
 }

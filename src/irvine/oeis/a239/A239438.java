@@ -4,7 +4,7 @@ package irvine.oeis.a239;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A239438 Maximal number of points that can be placed on a triangular grid of side n so that there is no pair of adjacent points.
+ * A239438 Maximum number of points that can be placed on a triangular grid of side n so that there is no pair of adjacent points.
  * @author Georg Fischer
  */
 public class A239438 extends GeneratingFunctionSequence {

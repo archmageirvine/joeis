@@ -8,7 +8,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 
 
 /**
- * A076185 Numbers n such that n!! + 2 is prime.
+ * A076185 Numbers k such that k!! + 2 is prime.
  * @author Georg Fischer
  */
 public class A076185 extends PrimePositionSubsequence {

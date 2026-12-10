@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A402939 allocated for Tanner Benjamin.
+ * A402939 Numbers k such that reversing the binary digits of 3k+1 gives k.
  * @author Sean A. Irvine
  */
 public class A402939 extends FilterNumberSequence {

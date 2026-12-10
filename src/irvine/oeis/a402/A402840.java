@@ -5,7 +5,7 @@ import irvine.oeis.a107.A107286;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402840 allocated for Charles Kusniec.
+ * A402840 a(n) = n/A107286(n) - A107286(n) = abs(n/A020639(n) - A020639(n)).
  * @author Sean A. Irvine
  */
 public class A402840 extends SimpleTransformSequence {

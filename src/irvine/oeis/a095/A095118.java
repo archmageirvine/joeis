@@ -11,6 +11,6 @@ public class A095118 extends GfSequence {
 
   /** Construct the sequence. */
   public A095118() {
-    super(1, Series.createSum("(k^2)*x^(k^2)/(1-x^k)", 0));
+    super(1, Series.createSum("(k^2)*x^(k^2)/(1-x^k)", 1));
   }
 }

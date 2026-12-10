@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A082103 Numbers n such that 3^n + 2^(n-1) is prime.
+ * A082103 Numbers k such that 3^k + 2^(k-1) is prime.
  * @author Sean A. Irvine
  */
 public class A082103 extends Sequence1 {

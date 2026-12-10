@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A103028 Numbers n such that 6*10^n + R_n + 6 is prime, where R_n = 11...1 is the repunit (A002275) of length n.
+ * A103028 Numbers k such that 6*10^k + R_k + 6 is prime, where R_k = 11...1 is the repunit (A002275) of length k.
  * @author Georg Fischer
  */
 public class A103028 extends PrimePositionSubsequence {

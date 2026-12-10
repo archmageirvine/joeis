@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402881 allocated for Janaka Rodrigo.
+ * A402881 a(n) is the number of grid points in an n X n X n cube that cannot be directly connected by straight lines to all 8 corners of the cube.
  * @author Sean A. Irvine
  */
 public class A402881 extends Sequence1 {

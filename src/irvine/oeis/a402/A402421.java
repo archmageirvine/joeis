@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A402421 allocated for Gerhard Kirchner.
+ * A402421 Variation of A400000: a(n) is the height of a house such that a(n)-1 preceding houses are visible.
  * @author Sean A. Irvine
  */
 public class A402421 extends CachedSequence {

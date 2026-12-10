@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402903 allocated for Jamar Johnson.
+ * A402903 Reduced abelian complexity of the Thue-Morse word A010060: number of classes of factors of length n, where two factors are equivalent if the words obtained by collapsing each maximal run of equal letters to a single letter are permutations of each other.
  * @author Sean A. Irvine
  */
 public class A402903 extends Sequence1 {

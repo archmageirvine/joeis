@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.BriefSequence;
 
 /**
- * A257479 Maximal kissing number in n dimensions: maximal number of unit spheres that can touch another unit sphere.
+ * A257479 Maximum kissing number in n dimensions: maximum number of unit spheres that can touch another unit sphere.
  *
  * @author Georg Fischer
  */

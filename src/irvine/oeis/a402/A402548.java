@@ -8,7 +8,7 @@ import irvine.oeis.ParallelGenerateGraphsSequence;
 import irvine.oeis.Sequence2;
 
 /**
- * A402548 allocated for Firdous Ahmad Mala.
+ * A402548 Triangle read by rows: T(n, k) is the number of unlabeled connected cubic simple graphs on 2*n vertices with burning number k, for n &gt;= 2 and k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A402548 extends Sequence2 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A093794 Numbers n such that 8^n+7^(n-1) is prime.
+ * A093794 Numbers k such that 8^k + 7^(k-1) is prime.
  * @author Georg Fischer
  */
 public class A093794 extends FilterNumberSequence {

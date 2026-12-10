@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A402938 allocated for Igor Zhuk.
+ * A402938 Primes p &gt;= 5 for which the iteration of K_1(u) = (u^3 - 3*u)/2 on GF(p) collapses every element into {-1, 0, 1}.
  * @author Sean A. Irvine
  */
 public class A402938 extends Sequence1 {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402953 allocated for Charles Kusniec.
+ * A402953 a(n) = n * k, where k is the least positive integer such that A033677(n * k) = n.
  * @author Sean A. Irvine
  */
 public class A402953 extends Sequence1 {

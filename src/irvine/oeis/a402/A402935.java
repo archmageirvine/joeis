@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000040;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A402935 allocated for Igor Zhuk.
+ * A402935 Primes p such that every trajectory of T(x) = (x^2*(x^2 - 3)^2 - 2)^2 in GF(p) eventually reaches the critical boundary value 4.
  * @author Sean A. Irvine
  */
 public class A402935 extends A000040 {

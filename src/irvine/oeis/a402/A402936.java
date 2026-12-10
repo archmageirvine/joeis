@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000040;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A402936 allocated for Igor Zhuk.
+ * A402936 Primes p such that every trajectory of D(x) = x^2*(x - 2)^2 in GF(p) eventually reaches a fixed point (i.e., D has no periodic cycles of length &gt;= 2 in GF(p)).
  * @author Sean A. Irvine
  */
 public class A402936 extends A000040 {

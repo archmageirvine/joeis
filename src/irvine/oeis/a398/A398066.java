@@ -10,6 +10,6 @@ public class A398066 extends EgfSequence {
 
   /** Construct the sequence. */
   public A398066() {
-    super(0, "exp((2*x/(1 - x)) + (((-x) + (1/2)*x^2) -log(1 - x))/2))");
+    super(0, "exp(2*x/(1 - x) + (-x + (1/2)*x^2 -log(1 - x))/2)");
   }
 }

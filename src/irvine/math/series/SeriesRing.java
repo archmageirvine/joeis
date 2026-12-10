@@ -643,6 +643,13 @@ public class SeriesRing<E> extends AbstractField<Series<E>> {
     throw new RuntimeException("Could not determine is series is 0");
   }
 
+  /**
+   * Raise a series to another series.
+   * Only works for rationals.
+   * @param base base series
+   * @param exponent exponent series
+   * @return <code>base^exponent</code>
+   */
   @SuppressWarnings("unchecked")
   public Series<E> pow(final Series<E> base, final Series<E> exponent) {
     if (mElementField != Rationals.SINGLETON) {

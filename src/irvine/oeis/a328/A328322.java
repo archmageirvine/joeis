@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A328322 Maximal digit value used when A328316(n) is written in primorial base; maximal prime exponent in A328316(1+n).
+ * A328322 Maximum digit value used when A328316(n) is written in primorial base; maximum prime exponent in A328316(1+n).
  * @author Georg Fischer
  */
 public class A328322 extends MultiTransformSequence {

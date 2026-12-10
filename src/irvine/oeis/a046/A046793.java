@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a005.A005279;
 
 /**
- * A046793 Numbers n such that arithmetic and harmonic means of a(n) and A005279(n) both integers.
+ * A046793 a(n) is the least positive integer k such that the arithmetic and harmonic means of k and A005279(n) are both integers.
  * @author Sean A. Irvine
  */
 public class A046793 extends A005279 {

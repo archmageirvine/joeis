@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A206969 Number of n X 3 0..3 arrays avoiding the pattern z-1 z-1 z in any row, column, nw-to-se diagonal or ne- to-sw antidiagonal.
+ * A206969 Number of n X 3 0..3 arrays avoiding the pattern z-1 z-1 z in any row, column, nw-to-se diagonal or ne-to-sw antidiagonal.
  * @author Gregory Morse
  */
 public class A206969 extends ArraySelector {

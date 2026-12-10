@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002110;
 
 /**
- * A139439 Numbers n such that primorial(n)/2 + 4 is prime.
+ * A139439 Numbers k such that primorial(k)/2 + 4 is prime.
  * @author Georg Fischer
  */
 public class A139439 extends A002110 {

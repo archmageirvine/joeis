@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402571 allocated for Miquel Cerda.
+ * A402571 Number of distinct words A400826(m), A400826(C(m)), ..., A400826(C^(n-1)(m)) over the numbers m that reach 1 in exactly n steps of the Collatz map C (m -&gt; m/2 if m even, m -&gt; 3m+1 if m odd).
  * @author Sean A. Irvine
  */
 public class A402571 extends Sequence0 {

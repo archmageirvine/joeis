@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401647 allocated for Amit Shukla.
+ * A401647 allocated for Samuel Riverard.
  * @author Sean A. Irvine
  */
 public class A401647 extends Sequence1 {

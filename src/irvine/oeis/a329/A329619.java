@@ -5,7 +5,7 @@ import irvine.oeis.a001.A001222;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A329619 Difference between the maximal digit value used when A108951(n) is written in primorial base and its 2-adic valuation.
+ * A329619 Difference between the maximum digit value used when A108951(n) is written in primorial base and its 2-adic valuation.
  * @author Georg Fischer
  */
 public class A329619 extends MultiTransformSequence {

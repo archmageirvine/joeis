@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400036 allocated for Sebastian Oertel.
+ * A400036 Numerators of the partial numerators in the Stieltjes continued fraction expansion of 2F1(-1/2, -1/2; 1; x) - 1.
  * @author Sean A. Irvine
  */
 public class A400036 extends Sequence1 {

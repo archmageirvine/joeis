@@ -4,7 +4,7 @@ package irvine.oeis.a397;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A397439 Growth function of the reflection group of a three-dimensional orthoscheme with distinct edge lengths.
+ * A397439 Number of elements of word-length n in the reflection group of a 3-dimensional orthoscheme with generic edge lengths.
  * @author Georg Fischer
  */
 public class A397439 extends HolonomicRecurrence {

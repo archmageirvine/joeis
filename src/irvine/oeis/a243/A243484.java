@@ -7,7 +7,7 @@ import irvine.oeis.a242.A242352;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A243484 Number of isoscent sequences of length n with maximal number of descents.
+ * A243484 Number of isoscent sequences of length n with the maximum number of descents.
  * @author Georg Fischer
  */
 public class A243484 extends LambdaSequence {

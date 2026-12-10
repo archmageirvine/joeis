@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402705 allocated for Geoffrey Critzer.
+ * A402705 Number of properly colored labeled graphs on [n] (as in A240936) such that the set of smallest vertices in each color class forms an independent set.
  * @author Sean A. Irvine
  */
 public class A402705 extends Sequence0 {

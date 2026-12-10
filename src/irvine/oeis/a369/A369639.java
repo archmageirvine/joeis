@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A369639 Numbers k, not squarefree, such that the maximal digit in the primorial base representation of k' is &lt;= 3, where k' stands for the arithmetic derivative of k, A003415.
+ * A369639 Numbers k, not squarefree, such that the maximum digit in the primorial base representation of k' is &lt;= 3, where k' stands for the arithmetic derivative of k, A003415.
  * @author Gregory Morse
  */
 public class A369639 extends Sequence1 {

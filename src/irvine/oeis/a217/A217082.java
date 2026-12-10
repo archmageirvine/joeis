@@ -4,7 +4,7 @@ package irvine.oeis.a217;
 import irvine.oeis.a055.A055494;
 
 /**
- * A217082 Numbers n such that (n^61-1)/(n-1) is prime.
+ * A217082 Numbers k such that (k^61-1)/(k-1) is prime.
  * @author Georg Fischer
  */
 public class A217082 extends A055494 {

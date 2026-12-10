@@ -6,7 +6,7 @@ import irvine.math.cr.ComputableReals;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A195696 Decimal expansion of arccos(sqrt(1/3)) and of arcsin(sqrt(2/3)) and arctan(sqrt(2)).
+ * A195696 Decimal expansion of magic angle constant, arccos(sqrt(1/3)) and of arcsin(sqrt(2/3)) and arctan(sqrt(2)).
  * @author Georg Fischer
  */
 public class A195696 extends DecimalExpansionSequence {

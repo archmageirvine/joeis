@@ -10,7 +10,7 @@ public class A402063 extends GfSequence {
 
   /** Construct the sequence. */
   public A402063() {
-    super(0, "((sqrt(1 - 14*x^3 + 161*x^6)) - 7*x^3 + 14*x^2 - 1)/(14*x^2*(1-2x-x^2))");
+    super(0, "(sqrt(1 - 14*x^3 + 161*x^6) - 7*x^3 + 14*x^2 - 1)/(14*x^2*(1-2*x-x^2))");
   }
 }
 

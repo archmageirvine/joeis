@@ -8,7 +8,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.DirectSequence;
 
 /**
- * A328114 Maximal digit value used when n is written in primorial base (cf. A049345).
+ * A328114 Maximum digit value used when n is written in primorial base (cf. A049345).
  * @author Georg Fischer
  */
 public class A328114 extends AbstractSequence implements DirectSequence {

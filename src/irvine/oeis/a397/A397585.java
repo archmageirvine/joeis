@@ -8,7 +8,7 @@ import irvine.oeis.a002.A002808;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A397585 allocated for Pierre Colmant.
+ * A397585 Decimal expansion of sqrt(4*sqrt(6*sqrt(8*sqrt(9*sqrt(10*...))))), the multiplicative nested radical of the composite numbers.
  * @author Sean A. Irvine
  */
 public class A397585 extends DecimalExpansionSequence {

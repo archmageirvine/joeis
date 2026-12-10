@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A087672 n = k^2 - (reversal of k)^2 for two different values of k.
+ * A087672 Numbers m representable as m = k^2 - (reversal of k)^2 for at least two different values of k.
  * @author Sean A. Irvine
  */
 public class A087672 extends Sequence1 {

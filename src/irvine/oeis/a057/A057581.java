@@ -3,7 +3,7 @@ package irvine.oeis.a057;
 import irvine.math.z.Z;
 
 /**
- * A057581 Maximal numbers of codewords in mixed code with 3 binary coordinates and n ternary coordinates with Hamming distance 3.
+ * A057581 Maximum number of codewords in a mixed code with 3 binary coordinates and n ternary coordinates with Hamming distance 3.
  * @author Sean A. Irvine
  */
 public class A057581 extends A057574 {

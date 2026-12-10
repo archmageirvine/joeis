@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.DirectSequence;
 
 /**
- * A054055 Largest digit of n.
+ * A054055 Maximum digit in the decimal expansion of n.
  * @author Sean A. Irvine
  */
 public class A054055 extends AbstractSequence implements DirectSequence {

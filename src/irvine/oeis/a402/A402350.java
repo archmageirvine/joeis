@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A402350 allocated for Nicolay Avilov.
+ * A402350 The minimum number of trapezoids into which a regular n-gon can be divided.
  * @author Sean A. Irvine
  */
 public class A402350 extends Sequence3 {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400513 allocated for Rustem Galyavin.
+ * A400513 Number of cycles (including fixed points) of the 4-digit Kaprekar map in base n.
  * @author Sean A. Irvine
  */
 public class A400513 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.a006.A006094;
 import irvine.oeis.transform.GilbreathTransformSequence;
 
 /**
- * A402904 allocated for Vaso Pavli\u010di\u0107.
+ * A402904 Gilbreath transform of A006094.
  * @author Sean A. Irvine
  */
 public class A402904 extends GilbreathTransformSequence {

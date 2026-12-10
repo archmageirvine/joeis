@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A062788 Squares of the form 5n*(n-1)+1.
+ * A062788 Squares of the form 5k*(k-1)+1.
  * @author Sean A. Irvine
  */
 public class A062788 extends Sequence1 {

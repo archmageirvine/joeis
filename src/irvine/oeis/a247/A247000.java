@@ -5,7 +5,7 @@ import irvine.oeis.Conjectural;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A247000 Maximal number of palindromes in a circular binary word of length n.
+ * A247000 Maximum number of palindromes in a circular binary word of length n.
  * @author Georg Fischer
  */
 public class A247000 extends GeneratingFunctionSequence implements Conjectural {

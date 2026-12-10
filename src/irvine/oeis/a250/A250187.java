@@ -4,7 +4,7 @@ package irvine.oeis.a250;
 import irvine.oeis.a055.A055494;
 
 /**
- * A250187 Numbers n such that Phi(38,n) is prime, where Phi is the cyclotomic polynomial.
+ * A250187 Numbers k such that Phi(38,k) is prime, where Phi is the cyclotomic polynomial.
  * @author Georg Fischer
  */
 public class A250187 extends A055494 {

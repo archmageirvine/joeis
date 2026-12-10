@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A399179 allocated for Dmytro Dmytryshyn.
+ * A399179 Array read by falling antidiagonals: T(n,k) is the coefficient of x^n in the series expansion at x=0 of (1 - sqrt((1 - (k + 3)*x)/(1 - (k - 1)*x)))/(2*x) for n &gt;= 0, k &gt;= 0.
  * @author Sean A. Irvine
  */
 public class A399179 extends Sequence0 {

@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a002.A002145;
 
 /**
- * A402930 allocated for Alper Ferudun.
+ * A402930 Greatest common divisor of the counts of histories ending with each possible number of black balls after n moves from one white ball, where choosing one particular white ball turns it black and choosing one particular black ball replaces it with three distinct white balls.
  * @author Sean A. Irvine
  */
 public class A402930 extends Sequence0 {

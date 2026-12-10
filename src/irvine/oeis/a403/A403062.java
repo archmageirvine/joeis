@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A403062 allocated for Enrique Kalid Pareja Ord\u00f3\u00f1ez.
+ * A403062 Lesser of consecutive primes whose sum is of the form k^2 + 1.
  * @author Sean A. Irvine
  */
 public class A403062 extends A000040 {

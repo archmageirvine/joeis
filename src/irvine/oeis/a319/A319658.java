@@ -4,7 +4,7 @@ package irvine.oeis.a319;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A319658 a(n) is the minimal number of successive ON cells that appears in n-th generation of rule-30 1D cellular automaton started from a single ON cell.
+ * A319658 a(n) is the minimum number of successive ON cells that appears in n-th generation of rule-30 1D cellular automaton started from a single ON cell.
  * @author Georg Fischer
  */
 public class A319658 extends HolonomicRecurrence {

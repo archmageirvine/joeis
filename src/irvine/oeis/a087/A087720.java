@@ -14,9 +14,19 @@ import irvine.oeis.a005.A005185;
 public class A087720 extends Sequence1 {
 
   private final TreeSet<Z> mRes = new TreeSet<>();
-  private final Sequence mS = new A005185();
-  private Z mA = mS.next();
+  private final Sequence mS;
+  private Z mA;
   private Z mPrev = Z.ZERO;
+
+  protected A087720(final Sequence s) {
+    mS = s;
+    mA = mS.next();
+  }
+
+  /** Construct the sequence. */
+  public A087720() {
+    this(new A005185());
+  }
 
   @Override
   public Z next() {

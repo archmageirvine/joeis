@@ -19,12 +19,6 @@ public class A087221 extends AbstractSequence implements DirectSequence {
     mN = -1;
   }
 
-  /* Maple:
-     a:= proc(n) option remember;
-       `if`(n=0, 1, add(a(n-4^i), i=0..ilog[4](n)))
-     end:
-     seq(a(n), n=0..50);
-  */
   private final MemoryFunction1<Z> mF = new MemoryFunction1<>() {
     @Override
     protected Z compute(final int n) {

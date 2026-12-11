@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A193740 Triangular array: the fusion of polynomial sequences P and Q given by p(n,x)=q(n,x) in A193738.
+ * A193740 Triangular array:  the fusion of polynomial sequences P and Q given by p(n,x)=q(n,x) in A193738.
  * @author Gregory Morse
  */
 public class A193740 extends LambdaTriangle {

@@ -372,6 +372,16 @@ public class TriangularSubtriangleLimit extends Sequence0 {
     }
     final List<int[]> windows = windows(n, side, orbits);
     removeForcedOrbits(points, windows);
-    return new Counter(points.size(), windows, order(points, windows), mLimit).count(0);
+    if (windows.isEmpty()) {
+      return Z.ONE.shiftLeft(points.size());
+    }
+    final int[] variableOrder = order(points, windows);
+    if (mUprightOnly && mSymmetry == Symmetry.NONE && side * (side + 1) / 2 - mLimit <= 3) {
+      final Z fast = SubtriangleDeficitCounter.count(points.size(), windows, variableOrder, mLimit);
+      if (fast != null) {
+        return fast;
+      }
+    }
+    return new Counter(points.size(), windows, variableOrder, mLimit).count(0);
   }
 }

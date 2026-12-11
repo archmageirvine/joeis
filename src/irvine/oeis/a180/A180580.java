@@ -1,0 +1,20 @@
+package irvine.oeis.a180;
+
+import java.util.Arrays;
+
+import irvine.math.z.Z;
+import irvine.math.z.ZUtils;
+import irvine.oeis.a000.A000045;
+import irvine.oeis.transform.SimpleTransformSequence;
+
+/**
+ * A180580 Number of occurrences of most frequent decimal digit(s) in Fibonacci(n).
+ * @author Gregory Morse
+ */
+public class A180580 extends SimpleTransformSequence {
+
+  /** Construct the sequence. */
+  public A180580() {
+    super(1, new A000045().skip(), k -> Z.valueOf(Arrays.stream(ZUtils.digitCounts(k)).max().orElse(0)));
+  }
+}

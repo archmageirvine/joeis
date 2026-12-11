@@ -9,7 +9,6 @@ import java.util.Map;
 import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.UpperLeftTriangle;
-import irvine.util.array.DynamicIntArray;
 
 /**
  * Counts grids whose adjacent 2 by 2 blocks all have the same positive permanent.
@@ -49,13 +48,16 @@ public class ConstantPermanentArray extends UpperLeftTriangle {
 
   private final class Transfer {
     private final long[] mNext;
-    private final DynamicIntArray mFrom = new DynamicIntArray();
-    private final DynamicIntArray mTo = new DynamicIntArray();
+    private final int[] mFrom;
+    private final int[] mTo;
     private int mEdges = 0;
     private Z[] mCounts;
 
     private Transfer(final int width, final long[] next) {
       mNext = next;
+      final int edges = edgeCount(width);
+      mFrom = new int[edges];
+      mTo = new int[edges];
       final Map<Long, Integer> rows = new HashMap<>();
       for (int u = 0; u < next.length; ++u) {
         if (next[u] != 0) {
@@ -66,11 +68,32 @@ public class ConstantPermanentArray extends UpperLeftTriangle {
       Arrays.fill(mCounts, Z.ONE);
     }
 
+    private int edgeCount(final int width) {
+      // Size the arrays by counting the same walks before listing them.
+      int[] counts = new int[mNext.length];
+      Arrays.fill(counts, 1);
+      for (int i = 1; i < width; ++i) {
+        final int[] next = new int[counts.length];
+        for (int j = 0; j < counts.length; ++j) {
+          for (long f = mNext[j]; f != 0; f &= f - 1) {
+            final int v = Long.numberOfTrailingZeros(f);
+            next[v] = Math.addExact(next[v], counts[j]);
+          }
+        }
+        counts = next;
+      }
+      int edges = 0;
+      for (final int count : counts) {
+        edges = Math.addExact(edges, count);
+      }
+      return edges;
+    }
+
     private void extend(final Map<Long, Integer> rows, final int remaining, final int u,
                         final long top, final long bottom) {
       if (remaining == 0) {
-        mFrom.set(mEdges, rows.computeIfAbsent(top, r -> rows.size()));
-        mTo.set(mEdges++, rows.computeIfAbsent(bottom, r -> rows.size()));
+        mFrom[mEdges] = rows.computeIfAbsent(top, r -> rows.size());
+        mTo[mEdges++] = rows.computeIfAbsent(bottom, r -> rows.size());
       } else {
         // A pair of adjacent rows is a walk of vertical digit pairs.
         final long a = Math.multiplyExact(top, mAlphabet);
@@ -85,9 +108,9 @@ public class ConstantPermanentArray extends UpperLeftTriangle {
     private Z advance() {
       final Z[] next = new Z[mCounts.length];
       for (int edge = 0; edge < mEdges; ++edge) {
-        final Z value = mCounts[mFrom.get(edge)];
+        final Z value = mCounts[mFrom[edge]];
         if (value != null) {
-          final int k = mTo.get(edge);
+          final int k = mTo[edge];
           next[k] = next[k] == null ? value : next[k].add(value);
         }
       }

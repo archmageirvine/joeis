@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.math.z.Z;
 
 /**
- * Counts distinct-part partitions with prescribed parity or monotonicity of the gaps.
+ * Counts partitions subject to local conditions on consecutive gaps.
  * @author Gregory Morse
  */
 public class PartitionGapSequence extends Sequence0 {
@@ -31,7 +31,23 @@ public class PartitionGapSequence extends Sequence0 {
     DECREASING_AT_MOST_FIRST
   }
 
+  /** Order of the nonnegative differences, from largest part to smallest. */
+  public enum Order {
+    /** Equal successive differences are forbidden. */
+    UNEQUAL,
+    /** Weakly increasing differences. */
+    NONDECREASING,
+    /** Strictly increasing differences. */
+    INCREASING,
+    /** Weakly decreasing differences. */
+    NONINCREASING,
+    /** Strictly decreasing differences. */
+    DECREASING
+  }
+
   private final Gaps mGaps;
+  private final Order mOrder;
+  private final boolean mTerminal;
   private Z[] mTerms = new Z[0];
   private int mN = -1;
 
@@ -41,6 +57,23 @@ public class PartitionGapSequence extends Sequence0 {
    */
   public PartitionGapSequence(final Gaps gaps) {
     mGaps = gaps;
+    mOrder = null;
+    mTerminal = false;
+  }
+
+  /**
+   * Construct the sequence.
+   * @param order order of successive differences
+   * @param terminal include the smallest part in the increasing comparison,
+   *                 or the smallest part minus one in the decreasing comparison
+   */
+  public PartitionGapSequence(final Order order, final boolean terminal) {
+    if (terminal && (order == Order.UNEQUAL || order == Order.DECREASING)) {
+      throw new IllegalArgumentException();
+    }
+    mGaps = null;
+    mOrder = order;
+    mTerminal = terminal;
   }
 
   private static long triangular(final long n) {
@@ -96,8 +129,92 @@ public class PartitionGapSequence extends Sequence0 {
     }
   }
 
+  private static Z[] zeros(final int size) {
+    final Z[] counts = new Z[size];
+    Arrays.fill(counts, Z.ZERO);
+    return counts;
+  }
+
+  private Z[] monotone(final int limit) {
+    final Z[] result = zeros(limit + 1);
+    result[0] = Z.ONE;
+    final boolean increasing = mOrder == Order.INCREASING || mOrder == Order.NONDECREASING;
+    final boolean strict = mOrder == Order.INCREASING || mOrder == Order.DECREASING;
+    for (int length = 1; length <= limit; ++length) {
+      final long t = mTerminal ? length : length - 1;
+      long shift = increasing && mTerminal ? 0 : length;
+      if (strict) {
+        shift += t * (t + 1) * (t - 1) / (increasing ? 3 : 6);
+      }
+      if (shift > limit) {
+        break;
+      }
+      final Z[] counts = zeros(limit - (int) shift + 1);
+      counts[0] = Z.ONE;
+      if (!mTerminal) {
+        addPart(counts, length, counts.length);
+      }
+      // Express ordered differences by their independent unit increments.
+      // Each increment raises a suffix or a prefix of the differences.
+      for (long j = 1; j <= t; ++j) {
+        final long cost = increasing ? j * (2 * t - j + 1) / 2 : j * (j + 1) / 2;
+        if (cost >= counts.length) {
+          break;
+        }
+        addPart(counts, (int) cost, counts.length);
+      }
+      // An increasing string ending in zero is identically zero, so
+      // discard weight zero instead of counting further empty partitions.
+      for (int j = Math.max(1, (int) shift); j <= limit; ++j) {
+        result[j] = result[j].add(counts[j - (int) shift]);
+      }
+    }
+    return result;
+  }
+
+  private static Z[] antiRuns(final int limit) {
+    final Z[] result = zeros(limit + 1);
+    result[0] = Z.ONE;
+    Z[] total = result.clone();
+    Z[][] previous = new Z[0][];
+    for (int k = 1; k <= limit; ++k) {
+      // The final (positive) gap is the smallest part and is not compared.
+      final Z[] end = zeros(limit + 1);
+      for (int j = k; j <= limit; ++j) {
+        end[j] = end[j - k].add(total[j - k]);
+        result[j] = result[j].add(end[j]);
+      }
+      final Z[][] next = new Z[limit / k + 1][];
+      final Z[] nextTotal = zeros(limit + 1);
+      boolean nonzero = false;
+      for (int gap = 0; gap < next.length; ++gap) {
+        final int shift = gap * k;
+        final int lastShift = shift - gap;
+        final Z[] forbidden = gap < previous.length ? previous[gap] : null;
+        final Z[] row = new Z[limit + 1 - shift];
+        for (int j = 0; j < row.length; ++j) {
+          final int u = j - lastShift;
+          row[j] = forbidden != null && u >= 0 && u < forbidden.length ? total[j].subtract(forbidden[u]) : total[j];
+          nextTotal[j + shift] = nextTotal[j + shift].add(row[j]);
+          nonzero |= !row[j].isZero();
+        }
+        next[gap] = row;
+      }
+      if (!nonzero) {
+        break;
+      }
+      previous = next;
+      total = nextTotal;
+    }
+    return result;
+  }
+
   private void extend() {
     final int size = Math.max(16, Math.multiplyExact(2, mTerms.length));
+    if (mOrder != null) {
+      mTerms = mOrder == Order.UNEQUAL ? antiRuns(size - 1) : monotone(size - 1);
+      return;
+    }
     final Z[] counts = new Z[size];
     final Z[] row = new Z[size];
     final Z[] prefix = new Z[size];

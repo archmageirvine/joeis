@@ -22,6 +22,7 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
   private final int mKinds;
   private final int[][] mPair;
   private final int[][] mCompatible;
+  private final boolean mUnrestrictedRows;
   private final boolean mTernary;
   private final boolean[] mDiagonal;
   private final Map<Integer, Strip> mStrips = new LinkedHashMap<>(16, 0.75f, true);
@@ -47,12 +48,20 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
     final int[] classes = new int[2 * mQ - 1];
     final Map<Long, Integer> index = new LinkedHashMap<>();
     final List<Integer> reps = new ArrayList<>();
+    boolean unrestricted = true;
     for (int a = 0; a < classes.length; ++a) {
       long mask = 0;
       for (int b = 0; b < classes.length; ++b) {
         if (allowed[a + b]) {
           mask |= 1L << b;
         }
+      }
+      if (mask == 0) {
+        // A pair with no compatible partner cannot occur in any strip
+        // of height at least two. Do not allocate a profile axis for it.
+        classes[a] = -1;
+        unrestricted = false;
+        continue;
       }
       final Integer prior = index.get(mask);
       if (prior == null) {
@@ -64,6 +73,7 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
       }
     }
     mKinds = reps.size();
+    mUnrestrictedRows = unrestricted;
     mCompatible = new int[mKinds][];
     for (int a = 0; a < mKinds; ++a) {
       final int u = reps.get(a);
@@ -156,6 +166,10 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
     }
 
     private void distribute(final long[] weights, final int limbs) {
+      if (mKinds == 2 && mCompatible[0].length == 2 && mCompatible[1].length == 1 && mCompatible[1][0] == 0) {
+        distributeBinary(weights, limbs);
+        return;
+      }
       if (mTernary) {
         distributeTernary(weights, limbs);
         return;
@@ -184,6 +198,25 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
           }
         }
         step *= mKinds;
+      }
+    }
+
+    private void distributeBinary(final long[] weights, final int limbs) {
+      int step = limbs;
+      for (int k = 1; k < mWidth; ++k) {
+        for (int outer = 0; outer < weights.length; outer += 2 * step) {
+          for (int p = outer; p < outer + step; p += limbs) {
+            long carry = 0;
+            for (int j = p; j < p + limbs; ++j) {
+              final long low = weights[j];
+              carry += low + weights[j + step];
+              weights[j] = carry & mMask;
+              weights[j + step] = low;
+              carry >>>= mLimbBits;
+            }
+          }
+        }
+        step *= 2;
       }
     }
 
@@ -287,8 +320,11 @@ public class BlockSumProfileArray extends UpperLeftTriangle {
     if (width < 2) {
       return Z.valueOf(mQ).pow((long) rows * cols);
     }
-    if (mKinds == 1) {
-      return mCompatible[0].length == 0 ? Z.ZERO : Z.valueOf(mQ).pow((long) rows * cols);
+    if (mKinds == 0) {
+      return Z.ZERO;
+    }
+    if (mKinds == 1 && mUnrestrictedRows) {
+      return Z.valueOf(mQ).pow((long) rows * cols);
     }
     final List<Z> counts = mCounts.computeIfAbsent(width, k -> new ArrayList<>());
     if (counts.size() <= height - 2) {

@@ -22,11 +22,14 @@ public class SymmetricSquareMatrixMarginSequence extends AbstractSequence {
     /** Reflection in both diagonals. */
     BOTH_DIAGONALS,
     /** Rotation through 90 degrees. */
-    QUARTER_TURN
+    QUARTER_TURN,
+    /** Reflection in the main diagonal and rotation through 90 degrees. */
+    DIHEDRAL
   }
 
   private final int mMargin;
   private final boolean mPaired;
+  private final boolean mDihedral;
   private final int[] mSquareWeights;
   private final int[] mWeights;
   private final int[] mLoopWeights;
@@ -48,6 +51,7 @@ public class SymmetricSquareMatrixMarginSequence extends AbstractSequence {
     mN = offset - 1;
     mMargin = margin;
     mPaired = symmetry != Symmetry.MAIN_DIAGONAL;
+    mDihedral = symmetry == Symmetry.DIHEDRAL;
     mSquareWeights = new int[margin + 1];
     mSquareWeights[0] = 1;
     for (int k = 1; k <= margin / k; ++k) {
@@ -57,10 +61,18 @@ public class SymmetricSquareMatrixMarginSequence extends AbstractSequence {
     if (mPaired) {
       // Reversed pairs of rows have a block of the form (a,b;b,a).
       mWeights = new int[margin + 1];
-      for (int i = 0; i <= margin; ++i) {
-        if (mSquareWeights[i] != 0) {
-          for (int j = 0; j <= margin - i; ++j) {
-            mWeights[i + j] += mSquareWeights[j];
+      if (mDihedral) {
+        // Transposition and a quarter turn also give a horizontal reflection.
+        // Both entries incident to a reversed pair now equal the same square.
+        for (int k = 0; k <= margin / 2; ++k) {
+          mWeights[2 * k] = mSquareWeights[k];
+        }
+      } else {
+        for (int i = 0; i <= margin; ++i) {
+          if (mSquareWeights[i] != 0) {
+            for (int j = 0; j <= margin - i; ++j) {
+              mWeights[i + j] += mSquareWeights[j];
+            }
           }
         }
       }
@@ -163,6 +175,13 @@ public class SymmetricSquareMatrixMarginSequence extends AbstractSequence {
   }
 
   private Z count(final int[] remaining) {
+    if (mDihedral) {
+      for (int c = 1; c <= mMargin; c += 2) {
+        if (remaining[c] != 0) {
+          return Z.ZERO;
+        }
+      }
+    }
     int row = 1;
     while (row <= mMargin && remaining[row] == 0) {
       ++row;

@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050584 Numbers n such that 117*2^n-1 is prime.
+ * A050584 Numbers k such that 117*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050584 extends PowerFactorPrimeSequence {

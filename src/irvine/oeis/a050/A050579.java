@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050579 Numbers n such that 107*2^n-1 is prime.
+ * A050579 Numbers k such that 107*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050579 extends PowerFactorPrimeSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a209.A209675;
 
 /**
- * A053381 Maximal number of linearly independent smooth nowhere-zero vector fields on a (2n+1)-sphere.
+ * A053381 Maximum number of linearly independent smooth nowhere-zero vector fields on a (2n+1)-sphere.
  * @author Sean A. Irvine
  */
 public class A053381 extends AbstractSequence {

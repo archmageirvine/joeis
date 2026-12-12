@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A318754 Number T(n,k) of rooted trees with n nodes such that k equals the maximal number of subtrees extending from the same node and having the same number of nodes; triangle T(n,k), n&gt;=1, 0&lt;=k&lt;=n-1, read by rows.
+ * A318754 Number T(n,k) of rooted trees with n nodes such that k equals the maximum number of subtrees extending from the same node and having the same number of nodes; triangle T(n,k), n&gt;=1, 0&lt;=k&lt;=n-1, read by rows.
  * @author Georg Fischer
  */
 public class A318754 extends Triangle {

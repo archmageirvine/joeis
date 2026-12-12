@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.IndexedExpressionSequence;
 
 /**
- * A378597 Möbius transform of A378450, where A378450 is the number of positive numbers k &lt;= sigma(n) that are not a sum of any subset of distinct divisors of n.
+ * A378597 M\u00f6bius transform of A378450, where A378450 is the number of positive numbers k &lt;= sigma(n) that are not a sum of any subset of distinct divisors of n.
  * @author Gregory Morse
  */
 public class A378597 extends IndexedExpressionSequence {

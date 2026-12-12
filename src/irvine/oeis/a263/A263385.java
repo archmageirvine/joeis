@@ -5,7 +5,7 @@ import irvine.oeis.Conjectural;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A263385 Number of (n+1)X(1+1) arrays of permutations of 0..n*1-1 with each element moved a city block distance of exactly 2.
+ * A263385 Number of (n+1) X 2 arrays of permutations of 0..2*n+1 with each element moved a city block distance of exactly 2.
  * @author Georg Fischer
  */
 public class A263385 extends HolonomicRecurrence implements Conjectural {

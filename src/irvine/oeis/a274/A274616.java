@@ -4,7 +4,7 @@ package irvine.oeis.a274;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A274616 Maximal number of non-attacking queens on a right triangular board with n cells on each side.
+ * A274616 Maximum number of non-attacking queens on a right triangular board with n cells on each side.
  * @author Georg Fischer
  */
 public class A274616 extends GeneratingFunctionSequence {

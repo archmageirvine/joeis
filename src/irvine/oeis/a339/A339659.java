@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A339659 Irregular triangle read by rows where T(n,k) is the number of graphical partitions of 2n into k parts, 0 <= k <= 2n.
+ * A339659 Irregular triangle read by rows where T(n,k) is the number of graphical partitions of 2n into k parts, 0 &lt;= k &lt;= 2n.
  * @author Gregory Morse
  */
 public class A339659 extends BaseTriangle {

@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050575 Numbers n such that 99*2^n-1 is prime.
+ * A050575 Numbers k such that 99*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050575 extends PowerFactorPrimeSequence {

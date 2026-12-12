@@ -4,7 +4,7 @@ import irvine.oeis.RecordPositionSequence;
 import irvine.oeis.a398.A398608;
 
 /**
- * A402773 allocated for Robert Robbins.
+ * A402773 The record positions of A398608.
  * @author Sean A. Irvine
  */
 public class A402773 extends RecordPositionSequence {

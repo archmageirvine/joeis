@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402575 allocated for Roman Khrabrov.
+ * A402575 Maximum cycle length of a XOR-of-self-and-edge-neighbors cellular automaton on a triangular grid of n^2 triangular cells, starting from a single activated cell.
   * @author Sean A. Irvine
  */
 public class A402575 extends Sequence1 {

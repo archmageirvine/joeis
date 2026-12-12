@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.UnionSequence;
 
 /**
- * A400718 allocated for Paul Nord.
+ * A400718 Numbers of the form m*t^5, where m is 8, 9, or 42 and t is a positive integer not divisible by 5.
  * @author Sean A. Irvine
  */
 public class A400718 extends UnionSequence {

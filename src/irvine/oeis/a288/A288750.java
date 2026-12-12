@@ -6,7 +6,7 @@ import irvine.oeis.a287.A287822;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A288750 Number of Dyck paths of semilength n such that the maximal number of peaks per level equals nine.
+ * A288750 Number of Dyck paths of semilength n such that the maximum number of peaks per level equals nine.
  * @author Georg Fischer
  */
 public class A288750 extends LambdaSequence {

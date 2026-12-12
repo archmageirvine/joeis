@@ -5,7 +5,7 @@ import irvine.oeis.PrependSequence;
 import irvine.oeis.a103.A103517;
 
 /**
- * A272651 The no-3-in-line problem: maximal number of points from an n X n square grid so that no three lie on a line.
+ * A272651 The no-3-in-line problem: maximum number of points from an n X n square grid so that no three lie on a line.
  * @author Georg Fischer
  */
 public class A272651 extends PrependSequence {

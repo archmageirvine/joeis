@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050540 Numbers n such that 29*2^n-1 is prime.
+ * A050540 Numbers k such that 29*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050540 extends PowerFactorPrimeSequence {

@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050592 Numbers n such that 133*2^n-1 is prime.
+ * A050592 Numbers k such that 133*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050592 extends PowerFactorPrimeSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402759 allocated for JingBo Sheng.
+ * A402759 Number of maximal runs of consecutive nonzero entries in row n of Pascal's triangle read modulo 3.
  * @author Sean A. Irvine
  */
 public class A402759 extends Sequence0 {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A087715 Table read by rows where i-th row consists of primes P of the form P=j*P(i)# -1 or P=j*P(i)# +1 with 0 &lt; j &lt; P(i+1). Here P(r)# = A002110.
+ * A087715 Triangle read by rows where n-th row consists of primes P of the form P=j*P(n)#-1 or P=j*P(n)#+1 with 0 &lt; j &lt; P(n+1). Here P(r)# = A002110.
  * @author Sean A. Irvine
  */
 public class A087715 extends Sequence0 {

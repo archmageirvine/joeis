@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A318821 Number of rooted trees with n nodes such that six equals the maximal number of subtrees of the same size extending from the same node.
+ * A318821 Number of rooted trees with n nodes such that six equals the maximum number of subtrees of the same size extending from the same node.
  * @author Georg Fischer
  */
 public class A318821 extends AbstractSequence {

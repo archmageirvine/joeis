@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A007818 Maximal number of bonds joining n nodes in simple cubic lattice.
+ * A007818 Maximum number of bonds joining n nodes in simple cubic lattice.
  * @author Sean A. Irvine
  */
 public class A007818 extends Sequence1 {

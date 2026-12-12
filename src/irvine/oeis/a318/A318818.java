@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A318818 Number of rooted trees with n nodes such that three equals the maximal number of subtrees of the same size extending from the same node.
+ * A318818 Number of rooted trees with n nodes such that three equals the maximum number of subtrees of the same size extending from the same node.
  * @author Georg Fischer
  */
 public class A318818 extends AbstractSequence {

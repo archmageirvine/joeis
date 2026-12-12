@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050847 Numbers n such that 191*2^n-1 is prime.
+ * A050847 Numbers k such that 191*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050847 extends PowerFactorPrimeSequence {

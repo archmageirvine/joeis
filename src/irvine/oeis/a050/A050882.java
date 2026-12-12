@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050882 Numbers n such that 247*2^n-1 is prime.
+ * A050882 Numbers k such that 247*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050882 extends PowerFactorPrimeSequence {

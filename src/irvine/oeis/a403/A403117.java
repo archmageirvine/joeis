@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.a033.A033833;
 
 /**
- * A403117 allocated for Zhicheng Wei.
+ * A403117 a(n) is the smallest highly factorable number (A033833) which is divisible by prime(n).
  * @author Sean A. Irvine
  */
 public class A403117 extends A000040 {

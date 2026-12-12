@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403138 allocated for Dmytro Dmytryshyn.
+ * A403138 Array read by falling antidiagonals: T(n, k) is the coefficient of z^n in the series expansion at z=0 of ((1 - k^2*z)^2 - 4*k^2*z)^(-1/(2*k)) for n &gt;= 0, k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403138 extends Sequence0 {

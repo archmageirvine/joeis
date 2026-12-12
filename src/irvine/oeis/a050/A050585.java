@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050585 Numbers n such that 119*2^n-1 is prime.
+ * A050585 Numbers k such that 119*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050585 extends PowerFactorPrimeSequence {

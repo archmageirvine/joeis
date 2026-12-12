@@ -8,7 +8,7 @@ import irvine.oeis.transform.EgfExponentialTransform;
 import irvine.oeis.triangle.ExponentialSeriesArray;
 
 /**
- * A294289
+ * A294289 Square array A(n,k), n &gt;= 0, k &gt;= 0, read by antidiagonals, where column k is the expansion of e.g.f.: exp(Product_{j=1..n} 1/(1+x^j) - 1).
  * @author Gregory Morse
  */
 public class A294289 extends ExponentialSeriesArray {

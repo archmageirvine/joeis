@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A318822 Number of rooted trees with n nodes such that seven equals the maximal number of subtrees of the same size extending from the same node.
+ * A318822 Number of rooted trees with n nodes such that seven equals the maximum number of subtrees of the same size extending from the same node.
  * @author Georg Fischer
  */
 public class A318822 extends AbstractSequence {

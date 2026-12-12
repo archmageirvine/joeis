@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050850 Numbers n such that 197*2^n-1 is prime.
+ * A050850 Numbers k such that 197*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050850 extends PowerFactorPrimeSequence {

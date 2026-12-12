@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A318823 Number of rooted trees with n nodes such that eight equals the maximal number of subtrees of the same size extending from the same node.
+ * A318823 Number of rooted trees with n nodes such that eight equals the maximum number of subtrees of the same size extending from the same node.
  * @author Georg Fischer
  */
 public class A318823 extends AbstractSequence {

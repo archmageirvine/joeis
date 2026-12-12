@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050831 Numbers n such that 159*2^n-1 is prime.
+ * A050831 Numbers k such that 159*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050831 extends PowerFactorPrimeSequence {

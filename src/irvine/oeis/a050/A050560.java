@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050560 Numbers n such that 69*2^n-1 is prime.
+ * A050560 Numbers k such that 69*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050560 extends PowerFactorPrimeSequence {

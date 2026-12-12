@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a402.A402832;
 
 /**
- * A403098 allocated for \u017diga Pirc.
+ * A403098 Nonprime numbers k such that PrimePi(k) divides Sum_{d|k} PrimePi(d), where PrimePi = A000720.
  * @author Sean A. Irvine
  */
 public class A403098 extends FilterSequence {

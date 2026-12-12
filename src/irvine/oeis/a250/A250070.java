@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A250070 Smallest number k such that the symmetric representation of sigma(k) has at least one part of width n.
+ * A250070 a(n) is the smallest number k such that the maximum width of the symmetric representation of sigma(k) equals n.
  * @author Sean A. Irvine
  */
 public class A250070 extends Sequence1 {

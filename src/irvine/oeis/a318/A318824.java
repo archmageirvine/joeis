@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A318824 Number of rooted trees with n nodes such that nine equals the maximal number of subtrees of the same size extending from the same node.
+ * A318824 Number of rooted trees with n nodes such that nine equals the maximum number of subtrees of the same size extending from the same node.
  * @author Georg Fischer
  */
 public class A318824 extends AbstractSequence {

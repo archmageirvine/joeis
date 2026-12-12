@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050596 Numbers n such that 141*2^n-1 is prime.
+ * A050596 Numbers k such that 141*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050596 extends PowerFactorPrimeSequence {

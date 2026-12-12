@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050844 Numbers n such that 185*2^n-1 is prime.
+ * A050844 Numbers k such that 185*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050844 extends PowerFactorPrimeSequence {

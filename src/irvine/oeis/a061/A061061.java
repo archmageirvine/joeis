@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A061061 Maximal number of 132 patterns in a permutation of 1,2,...,n.
+ * A061061 Maximum number of 132 patterns in a permutation of 1,2,...,n.
  * @author Sean A. Irvine
  */
 public class A061061 extends MemorySequence {

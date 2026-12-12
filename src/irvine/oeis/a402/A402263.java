@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402263 allocated for Vasileios Iliopoulos.
+ * A402263 Number of key comparisons to sort all n! permutations of n distinct elements by dual pivot quicksort algorithm of Sedgewick and Wayne.
  * @author Sean A. Irvine
  */
 public class A402263 extends Sequence0 {

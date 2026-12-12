@@ -12,7 +12,7 @@ import irvine.util.bumper.Bumper;
 import irvine.util.bumper.BumperFactory;
 
 /**
- * A061034 Maximal number of subgroups in an Abelian group with n elements.
+ * A061034 Maximum number of subgroups in an Abelian group with n elements.
  * @author Sean A. Irvine
  */
 public class A061034 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050545 Numbers n such that 39*2^n-1 is a prime.
+ * A050545 Numbers k such that 39*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050545 extends PowerFactorPrimeSequence {

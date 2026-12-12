@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050546 Numbers n such that 41*2^n-1 is prime.
+ * A050546 Numbers k such that 41*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050546 extends PowerFactorPrimeSequence {

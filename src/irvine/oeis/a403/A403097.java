@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a008.A008846;
 
 /**
- * A403097 allocated for Robert Israel.
+ * A403097 a(n) is the first hypotenuse k of a primitive Pythagorean triangle such that the sum of the 4*n-3 consecutive such hypotenuses starting with k is the square of a prime.
  * @author Sean A. Irvine
  */
 public class A403097 extends Sequence1 {

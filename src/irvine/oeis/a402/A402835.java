@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a001.A001223;
 
 /**
- * A402835 allocated for Charles L. Hohn.
+ * A402835 Smallest k such that prime gap A001223(k) is a record, considering only k for which A402228(k) = 1.
  * @author Sean A. Irvine
  */
 public class A402835 extends Sequence0 {

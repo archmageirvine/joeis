@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403077 allocated for Silviya Ivanova.
+ * A403077 Maximum number of divisors of k for n^2 &lt;= k &lt; (n+1)^2.
  * @author Sean A. Irvine
  */
 public class A403077 extends Sequence1 {

@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A185646
+ * A185646 Square array A(n,m), n&gt;=0, m&gt;=0, read by antidiagonals, where column m is the expansion of g.f. 1/ (1-x^1*(1-x^(m+1))/ (1-x^2*(1-x^(m+2))/ (1- ... ))).
  * @author Gregory Morse
  */
 public class A185646 extends UpperLeftTriangle {

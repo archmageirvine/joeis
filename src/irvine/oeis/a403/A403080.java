@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403080 allocated for Dawid Ry\u0142ko.
+ * A403080 Triangle read by rows: T(n,k) is the number of perfect matchings in the 2n X 2n grid graph with the diagonal edges from (i,j) to (i+1,j+1) added that use exactly 2k diagonal edges, 0 &lt;= k &lt;= n*(n-1).
  * @author Sean A. Irvine
  */
 public class A403080 extends Sequence0 {

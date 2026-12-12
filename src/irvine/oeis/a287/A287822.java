@@ -11,7 +11,7 @@ import irvine.oeis.triangle.BaseTriangle;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A287822 Number T(n,k) of Dyck paths of semilength n such that the maximal number of peaks per level equals k; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
+ * A287822 Number T(n,k) of Dyck paths of semilength n such that the maximum number of peaks per level equals k; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
  * @author Georg Fischer
  */
 public class A287822 extends BaseTriangle implements DirectArray {

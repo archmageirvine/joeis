@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050568 Numbers n such that 85*2^n-1 is prime.
+ * A050568 Numbers k such that 85*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050568 extends PowerFactorPrimeSequence {

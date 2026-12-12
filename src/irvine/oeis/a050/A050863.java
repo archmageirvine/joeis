@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050863 Numbers n such that 223*2^n-1 is a prime.
+ * A050863 Numbers k such that 223*2^k-1 is a prime.
  * @author Georg Fischer
  */
 public class A050863 extends PowerFactorPrimeSequence {

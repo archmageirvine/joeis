@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050538 Numbers n such that 25*2^n-1 is prime.
+ * A050538 Numbers k such that 25*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050538 extends PowerFactorPrimeSequence {

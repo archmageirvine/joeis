@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050578 Numbers n such that 105*2^n-1 is prime.
+ * A050578 Numbers k such that 105*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050578 extends PowerFactorPrimeSequence {

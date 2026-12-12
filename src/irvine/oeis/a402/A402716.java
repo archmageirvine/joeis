@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.ParallelGenerateGraphsSequence;
 
 /**
- * A402716 allocated for Pawe\u0142 Kwaczy\u0144ski.
+ * A402716 Minimum, over all connected graphs G on n vertices, of the number of nonzero terms in 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of G.
  * @author Sean A. Irvine
  */
 public class A402716 extends ParallelGenerateGraphsSequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A006856 Maximal number of edges in n-node graph of girth at least 5.
+ * A006856 Maximum number of edges in n-node graph of girth at least 5.
  * @author Sean A. Irvine
  */
 public class A006856 extends Sequence1 implements GraphProcessor {

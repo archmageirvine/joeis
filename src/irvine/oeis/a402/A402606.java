@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A402606 allocated for Jacek Szymkowiak.
+ * A402606 Smallest prime p such that p, p+d, p+2d, ..., p+(n-1)*d are all prime, where d is the even number with p + d &lt; d^2 &lt; p + 2d.
  * @author Sean A. Irvine
  */
 public class A402606 extends AbstractSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401318 allocated for Md Mahfooz.
+ * A401318 Odd integers b &gt;= 5 coprime to 6 such that the odd-greedy Egyptian fraction expansion of 6/b has a record number of terms.
   * @author Sean A. Irvine
  */
 public class A401318 extends Sequence1 {

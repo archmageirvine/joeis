@@ -1,10 +1,7 @@
-package irvine.oeis.a240;
+package irvine.oeis.a286;
 
 import irvine.math.z.Z;
-import irvine.oeis.a286.A286003;
-import irvine.oeis.a286.A286004;
-import irvine.oeis.a286.A286005;
-import irvine.oeis.a286.A286006;
+import irvine.oeis.a240.A240751;
 import junit.framework.TestCase;
 
 /**

@@ -1,8 +1,7 @@
-package irvine.oeis.a351;
+package irvine.factor.util;
 
 import irvine.factor.factor.Jaguar;
 import irvine.factor.prime.Fast;
-import irvine.factor.util.FactorSequence;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
 

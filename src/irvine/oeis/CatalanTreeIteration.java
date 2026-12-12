@@ -1,8 +1,6 @@
-package irvine.oeis.a082;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.AbstractSequence;
-import irvine.oeis.CatalanTreeRanks;
 import irvine.oeis.a057.A057117;
 
 /**

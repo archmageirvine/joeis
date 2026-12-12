@@ -1,11 +1,10 @@
-package irvine.oeis.a396;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 
 import irvine.math.HexSpiral;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
 
 /**
  * Greedy placement of Glinski queens on a hexagonal spiral.
@@ -40,7 +39,12 @@ public class GlinskiQueenSpiral extends Sequence0 {
     }
   }
 
-  static int[] lines(final long point) {
+  /**
+   * Return the six queen-line coordinates through this hexagonal cell.
+   * @param point encoded hexagonal cell
+   * @return line coordinates
+   */
+  public static int[] lines(final long point) {
     final int q = HexSpiral.q(point);
     final int r = HexSpiral.r(point);
     return new int[] {q, r, q + r, q - r, 2 * q + r, q + 2 * r};

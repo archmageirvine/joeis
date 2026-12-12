@@ -1,5 +1,7 @@
 package irvine.oeis.a396;
 
+import irvine.oeis.GlinskiQueenSpiral;
+
 /**
  * A396525 Walk along the hexagonal spiral, with its cells numbered starting at 0, as in A395362. Place a (Glinski) queen at each unoccupied cell not attacked by an existing queen. Sequence lists cells occupied by queens.
  * @author Gregory Morse

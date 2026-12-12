@@ -2,6 +2,7 @@ package irvine.oeis.a396;
 
 import irvine.math.HexSpiral;
 import irvine.math.z.Z;
+import irvine.oeis.GlinskiQueenSpiral;
 import irvine.oeis.Sequence1;
 
 /**

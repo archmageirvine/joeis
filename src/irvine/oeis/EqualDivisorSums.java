@@ -1,8 +1,6 @@
-package irvine.oeis.a333;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.DivisorCountCache;
-import irvine.oeis.Sequence1;
 
 /**
  * Count representations as a sum of two equal-divisor-count parts.

@@ -1,5 +1,6 @@
 package irvine.oeis;
 
+import irvine.factor.util.EulerianDivisorSums;
 import irvine.math.z.Z;
 import irvine.oeis.a027.A027052;
 import irvine.oeis.a160.A160999;
@@ -9,7 +10,6 @@ import irvine.oeis.a277.A277821;
 import irvine.oeis.a325.A325814;
 import irvine.oeis.a325.A325977;
 import irvine.oeis.a325.A325978;
-import irvine.oeis.a325.EulerianDivisorSums;
 import junit.framework.TestCase;
 
 /**

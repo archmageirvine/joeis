@@ -2,12 +2,12 @@ package irvine.oeis;
 
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
+import irvine.factor.util.PrimeShiftDivisors;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.a003.A003961;
 import irvine.oeis.a062.A062401;
 import irvine.oeis.a062.A062402;
-import irvine.oeis.a351.PrimeShiftDivisors;
 import junit.framework.TestCase;
 
 /**

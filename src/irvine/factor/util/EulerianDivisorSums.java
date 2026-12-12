@@ -1,7 +1,6 @@
-package irvine.oeis.a325;
+package irvine.factor.util;
 
 import irvine.factor.factor.Jaguar;
-import irvine.factor.util.FactorSequence;
 import irvine.math.z.Z;
 
 /**

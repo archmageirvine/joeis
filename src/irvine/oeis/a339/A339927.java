@@ -1,6 +1,6 @@
 package irvine.oeis.a339;
 
-import irvine.oeis.a333.EqualDivisorSums;
+import irvine.oeis.EqualDivisorSums;
 
 /**
  * A339927 Number of partitions of n into two composite parts with the same number of divisors.

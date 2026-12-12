@@ -1,5 +1,6 @@
 package irvine.oeis.a351;
 
+import irvine.factor.util.PrimeShiftDivisors;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 

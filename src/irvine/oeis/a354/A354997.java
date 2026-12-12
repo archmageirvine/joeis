@@ -1,8 +1,8 @@
 package irvine.oeis.a354;
 
+import irvine.factor.util.PrimeShiftDivisors;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
-import irvine.oeis.a351.PrimeShiftDivisors;
 
 /**
  * A354997

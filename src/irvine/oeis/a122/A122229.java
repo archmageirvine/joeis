@@ -1,6 +1,6 @@
 package irvine.oeis.a122;
 
-import irvine.oeis.a082.CatalanTreeIteration;
+import irvine.oeis.CatalanTreeIteration;
 
 /**
  * A122229 a(n) = A014486(A122228(n)).

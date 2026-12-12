@@ -1,8 +1,8 @@
 package irvine.oeis.a388;
 
+import irvine.factor.util.EulerianDivisorSums;
 import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
-import irvine.oeis.a325.EulerianDivisorSums;
 
 /**
  * A388986

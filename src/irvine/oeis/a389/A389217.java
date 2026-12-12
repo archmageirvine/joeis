@@ -1,7 +1,7 @@
 package irvine.oeis.a389;
 
+import irvine.factor.util.EulerianDivisorSums;
 import irvine.oeis.a228.A228058;
-import irvine.oeis.a325.EulerianDivisorSums;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**

@@ -1,20 +1,20 @@
-package irvine.oeis.a332;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.a332.A332572;
 
 /**
  * Find starts of consecutive runs of Gaussian norm-deficient integers.
  * @author Gregory Morse
  */
-class GaussianDeficientRun extends Sequence1 {
+public class GaussianDeficientRun extends Sequence1 {
 
   private final A332572 mDeficient = new A332572();
   private final int mLength;
   private Z mPrevious = Z.NEG_ONE;
   private int mRun = 0;
 
-  GaussianDeficientRun(final int length) {
+  protected GaussianDeficientRun(final int length) {
     mLength = length;
   }
 

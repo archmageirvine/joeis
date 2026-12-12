@@ -1,20 +1,18 @@
-package irvine.oeis.a113;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.DivisorCountCache;
-import irvine.oeis.Sequence1;
 
 /**
  * Least starts of equal-divisor-count progressions with increasing step.
  * @author Gregory Morse
  */
-class EquidivisorProgression extends Sequence1 {
+public class EquidivisorProgression extends Sequence1 {
 
   private final DivisorCountCache mTau = new DivisorCountCache();
   private final int mLength;
   private int mStep = 0;
 
-  EquidivisorProgression(final int length) {
+  protected EquidivisorProgression(final int length) {
     mLength = length;
   }
 

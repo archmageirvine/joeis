@@ -1,5 +1,6 @@
 package irvine.oeis.a388;
 
+import irvine.oeis.EulerCandidateRank;
 import irvine.oeis.a386.A386428;
 import irvine.oeis.transform.SimpleTransformSequence;
 

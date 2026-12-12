@@ -1,5 +1,6 @@
 package irvine.oeis.a081;
 
+import irvine.oeis.CatalanFixedCycles;
 import irvine.oeis.LambdaSequence;
 
 /**

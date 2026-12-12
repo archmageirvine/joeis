@@ -1,5 +1,6 @@
 package irvine.oeis.a204;
 
+import irvine.oeis.DiagonalColorArray;
 import irvine.oeis.LambdaSequence;
 
 /**

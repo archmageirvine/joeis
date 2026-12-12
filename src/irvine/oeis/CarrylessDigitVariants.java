@@ -1,4 +1,4 @@
-package irvine.oeis.a169;
+package irvine.oeis;
 
 import java.util.function.IntBinaryOperator;
 import java.util.function.IntUnaryOperator;
@@ -9,16 +9,22 @@ import irvine.math.z.Z;
  * Decimal digit operations with a nonstandard product or sum.
  * @author Gregory Morse
  */
-final class CarrylessDigitVariants {
+public final class CarrylessDigitVariants {
 
   private CarrylessDigitVariants() {
   }
 
-  static int root(final int n) {
+  /**
+   * Return the least admissible digit root.
+   */
+  public static int root(final int n) {
     return n == 0 ? 0 : 1 + (n - 1) % 9;
   }
 
-  static Z doubled(long n, final IntUnaryOperator digit) {
+  /**
+   * Evaluate the doubled carryless digit expression.
+   */
+  public static Z doubled(long n, final IntUnaryOperator digit) {
     final StringBuilder sb = new StringBuilder();
     do {
       sb.append(digit.applyAsInt(2 * (int) (n % 10)));
@@ -27,7 +33,10 @@ final class CarrylessDigitVariants {
     return new Z(sb.reverse());
   }
 
-  static Z square(final long n, final IntBinaryOperator times, final IntBinaryOperator plus) {
+  /**
+   * Evaluate the square for the supplied digit operations.
+   */
+  public static Z square(final long n, final IntBinaryOperator times, final IntBinaryOperator plus) {
     final String s = Long.toString(n);
     final int last = s.length() - 1;
     final StringBuilder sb = new StringBuilder(2 * last + 1);

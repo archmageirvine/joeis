@@ -1,5 +1,7 @@
 package irvine.oeis.a054;
 
+import irvine.oeis.SternBrocotCanonicalRank;
+
 /**
  * A054426 Inverse permutation to A054424.
  * @author Sean A. Irvine

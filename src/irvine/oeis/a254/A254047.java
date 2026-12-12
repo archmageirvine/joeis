@@ -1,5 +1,7 @@
 package irvine.oeis.a254;
 
+import irvine.oeis.ThreeDispersionInverse;
+
 /**
  * A254047 Inverse permutation to A191450.
  * @author Gregory Morse

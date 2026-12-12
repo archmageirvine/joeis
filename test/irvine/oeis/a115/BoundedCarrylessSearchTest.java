@@ -2,6 +2,7 @@ package irvine.oeis.a115;
 
 import irvine.math.polynomial.BinaryPolynomial;
 import irvine.math.z.Z;
+import irvine.oeis.BoundedCarrylessSearch;
 import irvine.oeis.a065.A065621;
 import junit.framework.TestCase;
 

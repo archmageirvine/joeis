@@ -1,5 +1,7 @@
 package irvine.oeis.a286;
 
+import irvine.oeis.FactorialExponentPositions;
+
 /**
  * A286005 Numbers n such that 7^n is the highest power of 7 dividing A240751(n)!.
  * @author Gregory Morse

@@ -1,20 +1,18 @@
-package irvine.oeis.a107;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.GaussianPrimeIterator;
-import irvine.oeis.Sequence1;
 
 /**
  * Find Gaussian-prime indices within one half of a multiple of the modulus.
  * @author Gregory Morse
  */
-class GaussianPrimeNearIndex extends Sequence1 {
+public class GaussianPrimeNearIndex extends Sequence1 {
 
   private final GaussianPrimeIterator mPrimes = new GaussianPrimeIterator(GaussianPrimeIterator.Sector.OPEN_IMAGINARY_AXIS);
   private final boolean mNorm;
   private Z mIndex = Z.ZERO;
 
-  GaussianPrimeNearIndex(final boolean norm) {
+  protected GaussianPrimeNearIndex(final boolean norm) {
     mNorm = norm;
   }
 

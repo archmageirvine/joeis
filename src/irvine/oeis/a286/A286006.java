@@ -1,5 +1,7 @@
 package irvine.oeis.a286;
 
+import irvine.oeis.FactorialExponentPositions;
+
 /**
  * A286006 Numbers n such that 11^n is the highest power of 11 dividing A240751(n)!.
  * @author Gregory Morse

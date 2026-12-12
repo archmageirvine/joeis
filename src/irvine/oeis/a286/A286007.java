@@ -1,5 +1,7 @@
 package irvine.oeis.a286;
 
+import irvine.oeis.FactorialExponentPositions;
+
 /**
  * A286007 Numbers n such that 13^n is the highest power of 13 dividing A240751(n)!.
  * @author Gregory Morse

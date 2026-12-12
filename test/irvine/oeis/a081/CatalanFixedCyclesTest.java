@@ -2,6 +2,7 @@ package irvine.oeis.a081;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
+import irvine.oeis.CatalanFixedCycles;
 import irvine.oeis.a057.A057163;
 import irvine.oeis.a057.A057164;
 import junit.framework.TestCase;

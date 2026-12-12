@@ -1,5 +1,7 @@
 package irvine.oeis.a344;
 
+import irvine.oeis.PrimorialInflationRatios;
+
 /**
  * A344698 a(n) = A344696(A108951(n)).
  * @author Gregory Morse

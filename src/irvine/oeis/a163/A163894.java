@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.z.Z;
+import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence0;
 
 /**

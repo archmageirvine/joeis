@@ -1,6 +1,8 @@
 package irvine.oeis.a350;
 
 import irvine.math.z.Z;
+import irvine.oeis.FibbinaryMotifs;
+import irvine.oeis.ZippingPerimeter;
 import junit.framework.TestCase;
 
 /**

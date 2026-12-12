@@ -3,6 +3,7 @@ package irvine.oeis.a179;
 import irvine.lisp.SExpression;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
+import irvine.oeis.CatalanTreeHeight;
 import irvine.oeis.CatalanTreeIteration;
 import irvine.oeis.CatalanTreeRanks;
 import irvine.oeis.Sequence;

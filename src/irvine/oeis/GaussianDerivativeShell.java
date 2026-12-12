@@ -1,21 +1,20 @@
-package irvine.oeis.a218;
+package irvine.oeis;
 
 import irvine.math.z.Z;
 import irvine.math.zi.GaussianFactorization;
 import irvine.math.zi.Zi;
-import irvine.oeis.Sequence0;
 
 /**
  * The arithmetic derivative along consecutive shells of constant Manhattan distance.
  * @author Gregory Morse
  */
-class GaussianDerivativeShell extends Sequence0 {
+public class GaussianDerivativeShell extends Sequence0 {
 
   private final boolean mImaginary;
   private long mRadius = 0;
   private long mPosition = 0;
 
-  GaussianDerivativeShell(final boolean imaginary) {
+  protected GaussianDerivativeShell(final boolean imaginary) {
     mImaginary = imaginary;
   }
 

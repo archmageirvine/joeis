@@ -1,4 +1,4 @@
-package irvine.oeis.a319;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,7 +13,7 @@ import irvine.math.z.Z;
  * Cyclic factors of the Eisenstein residue unit groups.
  * @author Gregory Morse
  */
-final class EisensteinResidueUnits {
+public final class EisensteinResidueUnits {
 
   private EisensteinResidueUnits() { }
 
@@ -47,7 +47,10 @@ final class EisensteinResidueUnits {
     return orders;
   }
 
-  static Z exponent(final long n) {
+  /**
+   * Return the exponent of the residue unit group.
+   */
+  public static Z exponent(final long n) {
     Z exponent = Z.ONE;
     for (final Z order : orders(n)) {
       exponent = exponent.lcm(order);
@@ -55,7 +58,10 @@ final class EisensteinResidueUnits {
     return exponent;
   }
 
-  static Z rank(final long n) {
+  /**
+   * Return the rank of the residue unit group.
+   */
+  public static Z rank(final long n) {
     final Map<Z, Integer> ranks = new HashMap<>();
     int max = 0;
     for (final Z order : orders(n)) {

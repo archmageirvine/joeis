@@ -1,4 +1,4 @@
-package irvine.oeis.a115;
+package irvine.oeis;
 
 import irvine.math.polynomial.BinaryPolynomial;
 import irvine.math.z.Z;
@@ -7,7 +7,7 @@ import irvine.math.z.Z;
  * Find the least odd multiplier giving a bounded cross-domain congruence.
  * @author Gregory Morse
  */
-final class BoundedCarrylessSearch {
+public final class BoundedCarrylessSearch {
 
   private final long mOrdinary;
   private final long mTaps;
@@ -65,7 +65,10 @@ final class BoundedCarrylessSearch {
     return mBest <= limit ? mBest : 0;
   }
 
-  static Z leastOdd(final Z ordinary, final Z polynomial, final Z limit) {
+  /**
+   * Find the least admissible odd carryless candidate.
+   */
+  public static Z leastOdd(final Z ordinary, final Z polynomial, final Z limit) {
     final int shift = ordinary.getLowestSetBit();
     if (shift != polynomial.getLowestSetBit() || limit.signum() <= 0) {
       return Z.ZERO;

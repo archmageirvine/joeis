@@ -1,4 +1,4 @@
-package irvine.oeis.a391;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +10,7 @@ import irvine.math.z.Z;
  * Search for congruent products in the integers and binary polynomials.
  * @author Gregory Morse
  */
-final class CarrylessQuotients {
+public final class CarrylessQuotients {
 
   private CarrylessQuotients() {
   }
@@ -46,20 +46,29 @@ final class CarrylessQuotients {
     return qr[1].isZero() ? qr[0] : Z.ZERO;
   }
 
-  static final class Row {
+  /**
+   * Construct a row of exact carryless quotients.
+   */
+  public static final class Row {
     private final Z mN;
     private final int mStep;
     private final boolean mPolynomialDivision;
     private final List<Z[]> mTerms = new ArrayList<>();
     private Z mK = Z.ONE;
 
-    Row(final Z n, final int step, final boolean polynomialDivision) {
+    /**
+     * Construct a row of exact carryless quotients.
+     */
+    public Row(final Z n, final int step, final boolean polynomialDivision) {
       mN = n;
       mStep = step;
       mPolynomialDivision = polynomialDivision;
     }
 
-    Z term(final int rank, final boolean returnQuotient) {
+    /**
+     * Return the indexed carryless quotient or its multiplier.
+     */
+    public Z term(final int rank, final boolean returnQuotient) {
       // For d >= bitlength(n), k = 2^d+1 gives the same product in
       // the integers and binary polynomials, so every rank exists.
       while (mTerms.size() < rank) {
@@ -73,7 +82,10 @@ final class CarrylessQuotients {
     }
   }
 
-  static Z term(final Z n, final int rank, final int step, final boolean polynomialDivision, final boolean quotient) {
+  /**
+   * Return the indexed carryless quotient or its multiplier.
+   */
+  public static Z term(final Z n, final int rank, final int step, final boolean polynomialDivision, final boolean quotient) {
     return new Row(n, step, polynomialDivision).term(rank, quotient);
   }
 }

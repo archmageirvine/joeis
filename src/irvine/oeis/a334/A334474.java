@@ -1,6 +1,7 @@
 package irvine.oeis.a334;
 
 import irvine.math.z.Z;
+import irvine.oeis.TriangularCurve;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**

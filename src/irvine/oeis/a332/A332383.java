@@ -1,5 +1,6 @@
 package irvine.oeis.a332;
 
+import irvine.oeis.GridCurve;
 import irvine.oeis.Sequence;
 import irvine.oeis.a014.A014577;
 
@@ -26,7 +27,7 @@ public class A332383 extends GridCurve {
   private int mDirection = 0;
 
   @Override
-  int direction(final long n) {
+  protected int direction(final long n) {
     final int res = mDirection;
     mDirection = (mDirection + (mFolds.next().isOne() ? 1 : 3)) & 3;
     return res;

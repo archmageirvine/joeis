@@ -1,4 +1,4 @@
-package irvine.oeis.a307;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -7,20 +7,19 @@ import java.util.function.ToLongFunction;
 import irvine.math.lattice.EisensteinSpiral;
 import irvine.math.lattice.EisensteinSpiral.Point;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
 
 /**
  * Enumerate lattice points by distance from the origin, then by polar angle.
  * @author Gregory Morse
  */
-class RadialEisensteinSequence extends Sequence0 {
+public class RadialEisensteinSequence extends Sequence0 {
 
   private final ToLongFunction<Point> mCoordinate;
   private final List<Point> mPoints = new ArrayList<>();
   private int mPosition = 0;
   private long mRadius = 0;
 
-  RadialEisensteinSequence(final ToLongFunction<Point> coordinate) {
+  protected RadialEisensteinSequence(final ToLongFunction<Point> coordinate) {
     mCoordinate = coordinate;
   }
 

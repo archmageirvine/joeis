@@ -1,5 +1,6 @@
 package irvine.oeis.a350;
 
+import irvine.oeis.FibbinaryMotifs;
 import irvine.oeis.LambdaSequence;
 
 /**

@@ -1,13 +1,12 @@
-package irvine.oeis.a332;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
 
 /**
  * Coordinates of a walk specified by its cardinal directions.
  * @author Gregory Morse
  */
-abstract class GridCurve extends Sequence0 {
+public abstract class GridCurve extends Sequence0 {
 
   private static final int[] DX = {1, 0, -1, 0};
   private static final int[] DY = {0, 1, 0, -1};
@@ -16,11 +15,11 @@ abstract class GridCurve extends Sequence0 {
   private long mY = 0;
   private long mN = 0;
 
-  GridCurve(final boolean y) {
+  protected GridCurve(final boolean y) {
     mYCoordinate = y;
   }
 
-  abstract int direction(long n);
+  protected abstract int direction(long n);
 
   @Override
   public Z next() {

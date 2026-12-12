@@ -1,5 +1,7 @@
 package irvine.oeis.a107;
 
+import irvine.oeis.GaussianPrimeNearIndex;
+
 /**
  * A107630 Squares of the norms of Gaussian primes from A107629.
  * @author Gregory Morse

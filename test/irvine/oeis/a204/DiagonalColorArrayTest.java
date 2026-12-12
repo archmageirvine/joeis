@@ -1,6 +1,7 @@
 package irvine.oeis.a204;
 
 import irvine.math.z.Z;
+import irvine.oeis.DiagonalColorArray;
 import junit.framework.TestCase;
 
 /**

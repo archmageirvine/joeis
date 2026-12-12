@@ -1,14 +1,13 @@
-package irvine.oeis.a332;
+package irvine.oeis;
 
 import irvine.factor.util.SegmentedMultiplicativeSieve;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Runs of equal Eisenstein divisor counts.
  * @author Gregory Morse
  */
-class EisensteinDivisorRuns extends Sequence1 {
+public class EisensteinDivisorRuns extends Sequence1 {
 
   private static final int BLOCK_SIZE = 1 << 16;
   private final SegmentedMultiplicativeSieve mSieve = SegmentedMultiplicativeSieve.eisensteinDivisors(BLOCK_SIZE, 1);
@@ -18,7 +17,7 @@ class EisensteinDivisorRuns extends Sequence1 {
   private long mPrevious = -1;
   private int mRun = 0;
 
-  EisensteinDivisorRuns(final int length) {
+  protected EisensteinDivisorRuns(final int length) {
     mLength = length;
   }
 

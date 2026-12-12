@@ -1,4 +1,4 @@
-package irvine.oeis.a239;
+package irvine.oeis;
 
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
@@ -8,11 +8,14 @@ import irvine.math.z.Z;
  * Count first-quadrant Gaussian prime factors together with a nontrivial unit.
  * @author Gregory Morse
  */
-final class GaussianPrimeFactorCount {
+public final class GaussianPrimeFactorCount {
 
   private GaussianPrimeFactorCount() { }
 
-  static Z count(final long n, final boolean distinct) {
+  /**
+   * Return the exact count.
+   */
+  public static Z count(final long n, final boolean distinct) {
     if (n == 1) {
       return Z.ONE;
     }

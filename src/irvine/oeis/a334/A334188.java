@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import irvine.math.z.Z;
+import irvine.oeis.UCurve;
 import irvine.oeis.triangle.UpperLeftTriangle;
 import irvine.util.Pair;
 

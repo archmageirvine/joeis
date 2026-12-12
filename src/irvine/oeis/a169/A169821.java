@@ -1,5 +1,6 @@
 package irvine.oeis.a169;
 
+import irvine.oeis.CarrylessDigitVariants;
 import irvine.oeis.LambdaSequence;
 
 /**

@@ -1,5 +1,7 @@
 package irvine.oeis.a277;
 
+import irvine.oeis.EvilDispersionInverse;
+
 /**
  * A277883 Inverse permutation to A277882.
  * @author Gregory Morse

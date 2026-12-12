@@ -1,5 +1,6 @@
 package irvine.oeis.a239;
 
+import irvine.oeis.GaussianPrimeFactorCount;
 import irvine.oeis.LambdaSequence;
 
 /**

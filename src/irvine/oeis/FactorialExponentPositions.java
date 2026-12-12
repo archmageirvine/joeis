@@ -1,4 +1,4 @@
-package irvine.oeis.a286;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.BitSet;
@@ -6,13 +6,12 @@ import java.util.List;
 
 import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Exponents first attained at a specified prime in the factorial valuations defining A240751.
  * @author Gregory Morse
  */
-class FactorialExponentPositions extends Sequence1 {
+public class FactorialExponentPositions extends Sequence1 {
 
   private static final int BLOCK_SIZE = 1 << 20;
 

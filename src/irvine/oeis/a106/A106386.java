@@ -1,5 +1,7 @@
 package irvine.oeis.a106;
 
+import irvine.oeis.GaussianPrimeSumDivisor;
+
 /**
  * A106386 Imaginary parts of numbers defined in A106385.
  * @author Gregory Morse

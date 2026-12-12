@@ -7,6 +7,7 @@ import irvine.factor.factor.Jaguar;
 import irvine.factor.util.SegmentedMultiplicativeSieve;
 import irvine.math.lattice.EisensteinSpiral;
 import irvine.math.z.Z;
+import irvine.oeis.EisensteinResidueUnits;
 import irvine.oeis.a351.A351854;
 
 import junit.framework.TestCase;

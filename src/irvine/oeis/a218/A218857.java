@@ -1,5 +1,7 @@
 package irvine.oeis.a218;
 
+import irvine.oeis.GaussianDerivativeShell;
+
 /**
  * A218857 Imaginary part of the arithmetic derivative for the triangle of Gaussian integers z = r + i*I.
  * @author Gregory Morse

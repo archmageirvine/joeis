@@ -3,6 +3,7 @@ package irvine.oeis.a388;
 import irvine.factor.prime.Fast;
 import irvine.factor.prime.PrimeOneModFourCount;
 import irvine.math.z.Z;
+import irvine.oeis.EulerCandidateRank;
 import irvine.oeis.Sequence;
 import irvine.oeis.a228.A228058;
 import irvine.oeis.a386.A386428;

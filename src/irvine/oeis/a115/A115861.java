@@ -1,6 +1,7 @@
 package irvine.oeis.a115;
 
 import irvine.math.z.Z;
+import irvine.oeis.BoundedCarrylessSearch;
 import irvine.oeis.LambdaSequence;
 
 /**

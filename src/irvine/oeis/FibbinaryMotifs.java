@@ -1,4 +1,4 @@
-package irvine.oeis.a350;
+package irvine.oeis;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -11,7 +11,7 @@ import irvine.math.z.Z;
  * Frontier enumeration of McKenna's zipping motifs (A350148), using his perimeter theorem.
  * @author Gregory Morse
  */
-final class FibbinaryMotifs {
+public final class FibbinaryMotifs {
 
   private static final int EMPTY = 0;
   private static final int OPEN = 1;
@@ -135,7 +135,10 @@ final class FibbinaryMotifs {
     }
   }
 
-  static int[] boundary(final int width, final long mode) {
+  /**
+   * Return the reduced boundary for this width and mode.
+   */
+  public static int[] boundary(final int width, final long mode) {
     return ZippingPerimeter.verifiedChoices(width, mode);
   }
 
@@ -235,11 +238,17 @@ final class FibbinaryMotifs {
     }
   }
 
-  static Z oneMode(final int width, final long mode) {
+  /**
+   * Count the contributions of this boundary mode.
+   */
+  public static Z oneMode(final int width, final long mode) {
     return oneMode(width, mode, false);
   }
 
-  static Z oneMode(final int width, final long mode, final boolean verbose) {
+  /**
+   * Count the contributions of this boundary mode.
+   */
+  public static Z oneMode(final int width, final long mode, final boolean verbose) {
     if (width > 29) {
       throw new UnsupportedOperationException("Frontier does not fit in one word");
     }
@@ -267,7 +276,10 @@ final class FibbinaryMotifs {
     return current.total();
   }
 
-  static long[] modeWords(final int n) {
+  /**
+   * Return the possible boundary mode encodings.
+   */
+  public static long[] modeWords(final int n) {
     if (n < 2 || n > 14) {
       throw new UnsupportedOperationException("No packed frontier for this order");
     }
@@ -279,7 +291,10 @@ final class FibbinaryMotifs {
       .toArray();
   }
 
-  static Z count(final int n) {
+  /**
+   * Return the exact count.
+   */
+  public static Z count(final int n) {
     if (n <= 1) {
       // The order-one identity is admitted; order three has no zipping mode.
       return n == 0 ? Z.ONE : Z.ZERO;

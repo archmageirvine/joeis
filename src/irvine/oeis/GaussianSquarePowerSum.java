@@ -1,23 +1,22 @@
-package irvine.oeis.a232;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Component of the sum of n-th powers over the square [1,n]+i[1,n].
  * @author Gregory Morse
  */
-class GaussianSquarePowerSum extends Sequence1 {
+public class GaussianSquarePowerSum extends Sequence1 {
 
   private final boolean mImaginary;
   private final List<Z> mSums = new ArrayList<>();
   private int mN = 0;
 
-  GaussianSquarePowerSum(final boolean imaginary) {
+  protected GaussianSquarePowerSum(final boolean imaginary) {
     mImaginary = imaginary;
     mSums.add(Z.ZERO);
   }

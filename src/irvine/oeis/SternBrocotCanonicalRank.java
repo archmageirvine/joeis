@@ -1,19 +1,18 @@
-package irvine.oeis.a054;
+package irvine.oeis;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Ranks Stern-Brocot fractions in canonical order by sum or denominator.
  * @author Gregory Morse
  */
-class SternBrocotCanonicalRank extends Sequence1 {
+public class SternBrocotCanonicalRank extends Sequence1 {
 
   private final boolean mRight;
   private Z mN = Z.ZERO;
 
-  SternBrocotCanonicalRank(final boolean right) {
+  protected SternBrocotCanonicalRank(final boolean right) {
     mRight = right;
   }
 

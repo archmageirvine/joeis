@@ -1,5 +1,6 @@
 package irvine.oeis.a319;
 
+import irvine.oeis.EisensteinResidueUnits;
 import irvine.oeis.LambdaSequence;
 
 /**

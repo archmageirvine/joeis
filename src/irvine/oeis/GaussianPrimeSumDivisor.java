@@ -1,21 +1,19 @@
-package irvine.oeis.a106;
+package irvine.oeis;
 
 import irvine.math.z.Z;
 import irvine.math.zi.Zi;
-import irvine.oeis.GaussianPrimeIterator;
-import irvine.oeis.Sequence1;
 
 /**
  * Select Gaussian primes that divide the sum through that prime.
  * @author Gregory Morse
  */
-class GaussianPrimeSumDivisor extends Sequence1 {
+public class GaussianPrimeSumDivisor extends Sequence1 {
 
   private final GaussianPrimeIterator mPrimes = new GaussianPrimeIterator(GaussianPrimeIterator.Sector.OPEN_IMAGINARY_AXIS);
   private final boolean mImaginary;
   private Zi mSum = Zi.ZERO;
 
-  GaussianPrimeSumDivisor(final boolean imaginary) {
+  protected GaussianPrimeSumDivisor(final boolean imaginary) {
     mImaginary = imaginary;
   }
 

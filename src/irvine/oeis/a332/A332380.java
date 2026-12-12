@@ -1,5 +1,7 @@
 package irvine.oeis.a332;
 
+import irvine.oeis.GridCurve;
+
 /**
  * A332380
  * @author Gregory Morse
@@ -22,7 +24,7 @@ public class A332380 extends GridCurve {
   private static final int[] ROTATIONS = {0, 1, 0, 3, 2, 3, 0, 1, 0};
 
   @Override
-  int direction(final long n) {
+  protected int direction(final long n) {
     int direction = 0;
     for (long k = n; k != 0; k /= ROTATIONS.length) {
       direction += ROTATIONS[(int) (k % ROTATIONS.length)];

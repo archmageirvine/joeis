@@ -1,6 +1,7 @@
 package irvine.oeis.a163;
 
 import irvine.math.z.Z;
+import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence0;
 
 /**

@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import irvine.math.z.Z;
+import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence0;
 import irvine.util.array.LongDynamicBooleanArray;
 

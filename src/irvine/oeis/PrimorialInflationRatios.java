@@ -1,4 +1,4 @@
-package irvine.oeis.a344;
+package irvine.oeis;
 
 import java.util.Arrays;
 
@@ -6,7 +6,6 @@ import irvine.factor.factor.Jaguar;
 import irvine.factor.prime.Fast;
 import irvine.factor.util.FactorSequence;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Reduced divisor-sum and Dedekind-psi ratios after primorial inflation.

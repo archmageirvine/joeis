@@ -1,18 +1,17 @@
-package irvine.oeis.a355;
+package irvine.oeis;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000005;
 
 /**
  * Select the least unused positive integer with a prescribed divisor count.
  * @author Gregory Morse
  */
-class GreedyDivisorSums extends Sequence1 {
+public class GreedyDivisorSums extends Sequence1 {
 
   private final Map<Z, TreeSet<Z>> mWaiting = new HashMap<>();
   private final A000005 mTau = new A000005();
@@ -22,7 +21,7 @@ class GreedyDivisorSums extends Sequence1 {
   private Z mBefore = Z.ONE;
   private Z mPrevious;
 
-  GreedyDivisorSums(final int second, final boolean excludeSum) {
+  protected GreedyDivisorSums(final int second, final boolean excludeSum) {
     mExcludeSum = excludeSum;
     mPrevious = Z.valueOf(second);
     mLastScanned = mPrevious;

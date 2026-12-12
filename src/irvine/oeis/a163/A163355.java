@@ -14,22 +14,34 @@ public class A163355 extends Sequence0 implements DirectSequence {
   private static final int[][] SUFFIX = {{0, 1, 2, 1}, {0, 2, 1, 1}};
   private long mN = -1;
 
-  static int inputDigit(final int state, final int digit) {
+  /**
+   * Apply the Hilbert input-digit transformation.
+   */
+  public static int inputDigit(final int state, final int digit) {
     final int d = (state & 2) == 0 ? digit : digit ^ 3;
     return (state & 1) == 0 ? d : ((d & 1) << 1) | (d >>> 1);
   }
 
-  static int outputDigit(final int parity, final int digit) {
+  /**
+   * Apply the Hilbert output-digit transformation.
+   */
+  public static int outputDigit(final int parity, final int digit) {
     return DIGITS[parity][digit];
   }
 
-  static int suffixTransform(final int parity, final int digit) {
+  /**
+   * Return the Hilbert transformation of the suffix state.
+   */
+  public static int suffixTransform(final int parity, final int digit) {
     return SUFFIX[parity][digit];
   }
 
   // Read high to low, carrying the two commuting suffix involutions:
   // swap the two bits of each digit, and complement both bits.
-  static long hilbertIndex(final long n) {
+  /**
+   * Apply the Hilbert permutation to a nonnegative index.
+   */
+  public static long hilbertIndex(final long n) {
     long res = 0;
     int state = 0;
     final int highest = (63 - Long.numberOfLeadingZeros(n)) & ~1;

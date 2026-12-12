@@ -1,4 +1,4 @@
-package irvine.oeis.a388;
+package irvine.oeis;
 
 import irvine.factor.prime.Fast;
 import irvine.factor.prime.PrimeOneModFourCount;
@@ -9,7 +9,7 @@ import irvine.math.z.Z;
  * Counts the integers in Euler's necessary-condition sequence up to a bound.
  * @author Gregory Morse
  */
-final class EulerCandidateRank {
+public final class EulerCandidateRank {
 
   private final PrimeOneModFourCount mPrimeCount = new PrimeOneModFourCount();
   private final Fast mPrimes = new Fast();
@@ -41,7 +41,10 @@ final class EulerCandidateRank {
     return count;
   }
 
-  Z count(final Z n) {
+  /**
+   * Return the exact count.
+   */
+  public Z count(final Z n) {
     Z result = firstPowers(n);
     for (Z p = Z.FIVE; p.pow(3).compareTo(n) <= 0; p = mPrimes.nextPrime(p)) {
       if (p.mod(4) == 1) {

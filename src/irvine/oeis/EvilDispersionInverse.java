@@ -1,7 +1,6 @@
-package irvine.oeis.a277;
+package irvine.oeis;
 
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 
 /**
  * Inverse antidiagonal positions in the two dispersions of the evil numbers.

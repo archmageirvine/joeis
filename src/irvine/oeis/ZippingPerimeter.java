@@ -1,4 +1,4 @@
-package irvine.oeis.a350;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -8,7 +8,7 @@ import java.util.List;
  * Fibbinary boundary conditions and local gluing checks for McKenna's motifs.
  * @author Gregory Morse
  */
-final class ZippingPerimeter {
+public final class ZippingPerimeter {
 
   private static final int BOTTOM = 0;
   private static final int RIGHT = 1;
@@ -118,7 +118,10 @@ final class ZippingPerimeter {
     return patches.toArray(new int[0][]);
   }
 
-  static int patchCount() {
+  /**
+   * Return the number of local perimeter patterns.
+   */
+  public static int patchCount() {
     return PATCHES.length;
   }
 
@@ -154,7 +157,10 @@ final class ZippingPerimeter {
     return true;
   }
 
-  static int[] verifiedChoices(final int width, final long mode) {
+  /**
+   * Return the compatible boundary choices.
+   */
+  public static int[] verifiedChoices(final int width, final long mode) {
     final int[] perimeter = orientedBoundary(width, mode);
     // Contacts between substituted copies lie among four neighboring
     // perimeters. A valid 2 X 2 tile patch has unique directed edges and

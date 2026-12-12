@@ -1,5 +1,6 @@
 package irvine.oeis.a163;
 
+import irvine.oeis.HilbertCycles;
 import irvine.oeis.LambdaSequence;
 
 /**

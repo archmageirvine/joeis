@@ -1,6 +1,7 @@
 package irvine.oeis.a286;
 
 import irvine.math.z.Z;
+import irvine.oeis.FactorialExponentPositions;
 import irvine.oeis.a240.A240751;
 import junit.framework.TestCase;
 

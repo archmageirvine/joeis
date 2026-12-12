@@ -1,6 +1,7 @@
 package irvine.oeis.a190;
 
 import irvine.math.z.Z;
+import irvine.oeis.QuotientWalks;
 
 import junit.framework.TestCase;
 

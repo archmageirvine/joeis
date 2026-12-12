@@ -1,4 +1,4 @@
-package irvine.oeis.a081;
+package irvine.oeis;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Binomial;
@@ -9,7 +9,7 @@ import irvine.oeis.a057.A057162;
  * Count Donaghey cycles containing fixed points of the two reflections.
  * @author Gregory Morse
  */
-final class CatalanFixedCycles {
+public final class CatalanFixedCycles {
 
   private static final int[] SMALL = makeSmall();
 
@@ -114,7 +114,10 @@ final class CatalanFixedCycles {
     return res;
   }
 
-  static Z mixed(final int n) {
+  /**
+   * Return the mixed fixed-cycle count.
+   */
+  public static Z mixed(final int n) {
     if (n == 0) {
       return Z.ONE;
     }
@@ -129,12 +132,18 @@ final class CatalanFixedCycles {
       : enumerateWide(half, 0, 0, Z.ZERO, Z.ONE.shiftLeft(Math.multiplyExact(2, n)).subtract(1));
   }
 
-  static Z planePair(final int n) {
+  /**
+   * Return the plane-pair fixed-cycle count.
+   */
+  public static Z planePair(final int n) {
     // A reverse-complement invariant Dyck word is set by its nonnegative first half.
     return Binomial.binomial(n, n / 2).subtract(mixed(n)).divide2();
   }
 
-  static Z binaryPair(final int n) {
+  /**
+   * Return the binary-pair fixed-cycle count.
+   */
+  public static Z binaryPair(final int n) {
     final Z fixed = n == 0 ? Z.ONE : (n & 1) == 0 ? Z.ZERO : Functions.CATALAN.z(n / 2);
     return fixed.subtract(mixed(n)).divide2();
   }

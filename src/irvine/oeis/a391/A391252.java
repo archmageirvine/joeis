@@ -1,5 +1,7 @@
 package irvine.oeis.a391;
 
+import irvine.oeis.CarrylessDivisorProductSequence;
+
 /**
  * A391252
  * @author Gregory Morse

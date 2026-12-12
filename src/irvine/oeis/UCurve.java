@@ -1,4 +1,4 @@
-package irvine.oeis.a334;
+package irvine.oeis;
 
 import irvine.util.Pair;
 
@@ -6,7 +6,7 @@ import irvine.util.Pair;
  * The bidirectional square-lattice curve U of A334188.
  * @author Gregory Morse
  */
-final class UCurve {
+public final class UCurve {
 
   private static final int E = 0;
   private static final int N = 1;
@@ -28,11 +28,17 @@ final class UCurve {
   private final boolean mBackward;
   private Pair<Long, Long> mPoint = new Pair<>(0L, 0L);
 
-  UCurve(final boolean backward) {
+  /**
+   * Construct a traversal in the chosen direction.
+   */
+  public UCurve(final boolean backward) {
     mBackward = backward;
   }
 
-  Pair<Long, Long> point() {
+  /**
+   * Return the curve coordinates.
+   */
+  public Pair<Long, Long> point() {
     return mPoint;
   }
 
@@ -53,7 +59,10 @@ final class UCurve {
     return (mBackward ? BACKWARD_SQUARE : FORWARD_SQUARE)[(int) ((x & 1) + 2 * (y & 1))];
   }
 
-  Pair<Long, Long> move() {
+  /**
+   * Advance the traversal and return the new coordinates.
+   */
+  public Pair<Long, Long> move() {
     final long x = mPoint.left();
     final long y = mPoint.right();
     final int d = direction(x, y);

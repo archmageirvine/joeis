@@ -1,5 +1,7 @@
 package irvine.oeis.a332;
 
+import irvine.oeis.EisensteinDivisorRuns;
+
 /**
  * A332386 Numbers k such that k and k + 1 have the same number of divisors in Eisenstein integers.
  * @author Gregory Morse

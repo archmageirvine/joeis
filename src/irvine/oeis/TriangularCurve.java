@@ -1,4 +1,4 @@
-package irvine.oeis.a334;
+package irvine.oeis;
 
 import irvine.math.z.Z;
 import irvine.util.Pair;
@@ -7,7 +7,7 @@ import irvine.util.Pair;
  * Coordinate and inverse maps for the triangular lattice curve T of A334474.
  * @author Gregory Morse
  */
-final class TriangularCurve {
+public final class TriangularCurve {
 
   private TriangularCurve() {
   }
@@ -16,7 +16,10 @@ final class TriangularCurve {
     return (side & 1) == 0 ? (side / 2) * (side + 1) : side * ((side + 1) / 2);
   }
 
-  static Pair<Long, Long> point(final long index) {
+  /**
+   * Return the curve coordinates.
+   */
+  public static Pair<Long, Long> point(final long index) {
     long side = 1;
     final Z n = Z.valueOf(index);
     while (Z.valueOf(side).multiply(side + 1).divide2().compareTo(n) <= 0) {
@@ -49,7 +52,10 @@ final class TriangularCurve {
     return new Pair<>(u + odd + p.left(), u - 1 - p.left() - p.right());
   }
 
-  static long position(final long x, final long y) {
+  /**
+   * Return the curve index of these coordinates.
+   */
+  public static long position(final long x, final long y) {
     long side = 1;
     while (side <= x + y) {
       side *= 2;

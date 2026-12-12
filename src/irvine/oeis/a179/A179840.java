@@ -1,5 +1,6 @@
 package irvine.oeis.a179;
 
+import irvine.oeis.CatalanTreeHeight;
 import irvine.oeis.a080.A080069;
 import irvine.oeis.transform.SimpleTransformSequence;
 

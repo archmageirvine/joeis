@@ -2,6 +2,7 @@ package irvine.oeis.a334;
 
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.UCurve;
 import irvine.util.Pair;
 
 /**

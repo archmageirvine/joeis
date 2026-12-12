@@ -1,4 +1,4 @@
-package irvine.oeis.a179;
+package irvine.oeis;
 
 import irvine.math.z.Z;
 
@@ -6,11 +6,14 @@ import irvine.math.z.Z;
  * Heights of binary and ordered trees in Dyck encoding.
  * @author Gregory Morse
  */
-final class CatalanTreeHeight {
+public final class CatalanTreeHeight {
 
   private CatalanTreeHeight() { }
 
-  static Z binary(final Z tree) {
+  /**
+   * Return the height of the binary tree.
+   */
+  public static Z binary(final Z tree) {
     final int[] pending = new int[tree.bitLength() / 2];
     int size = 0;
     int depth = 0;
@@ -26,7 +29,10 @@ final class CatalanTreeHeight {
     return Z.valueOf(height);
   }
 
-  static Z ordered(final Z tree) {
+  /**
+   * Return the height of the ordered tree.
+   */
+  public static Z ordered(final Z tree) {
     int height = 0;
     int depth = 0;
     for (int j = tree.bitLength() - 1; j >= 0; --j) {

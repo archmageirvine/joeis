@@ -1,4 +1,4 @@
-package irvine.oeis.a204;
+package irvine.oeis;
 
 import java.util.Arrays;
 
@@ -8,7 +8,7 @@ import irvine.math.z.Z;
  * Three-colorings of a rectangle with different colors across each block diagonal.
  * @author Gregory Morse
  */
-final class DiagonalColorArray {
+public final class DiagonalColorArray {
 
   private static void extend(final Z[] next, final int[][] colors, final int[] allowed,
                              final int k, final int code, final Z count) {
@@ -75,7 +75,10 @@ final class DiagonalColorArray {
     return total;
   }
 
-  Z get(final int rows, final int columns) {
+  /**
+   * Count colorings for the given dimensions.
+   */
+  public Z get(final int rows, final int columns) {
     final int width = Math.min(rows, columns);
     final int height = Math.max(rows, columns);
     // Edges across block diagonals preserve checkerboard parity.

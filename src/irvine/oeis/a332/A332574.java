@@ -1,5 +1,7 @@
 package irvine.oeis.a332;
 
+import irvine.oeis.GaussianDeficientRun;
+
 /**
  * A332574 Numbers k such that k, k + 1 and k + 2 are all norm-deficient in Gaussian integers (A332572).
  * @author Gregory Morse

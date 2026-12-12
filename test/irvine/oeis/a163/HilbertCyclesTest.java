@@ -2,6 +2,7 @@ package irvine.oeis.a163;
 
 import irvine.math.z.Z;
 import irvine.oeis.DirectSequence;
+import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence;
 import irvine.oeis.a302.A302782;
 import junit.framework.TestCase;

@@ -1,4 +1,4 @@
-package irvine.oeis.a391;
+package irvine.oeis;
 
 import java.util.TreeSet;
 
@@ -6,7 +6,6 @@ import irvine.factor.factor.Jaguar;
 import irvine.factor.prime.Fast;
 import irvine.factor.util.FactorSequence;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
 import irvine.oeis.a065.A065621;
 import irvine.oeis.a325.A325565;
 
@@ -14,7 +13,7 @@ import irvine.oeis.a325.A325565;
  * Enumerate odd composites whose smaller divisors satisfy the cross-product condition.
  * @author Gregory Morse
  */
-class CarrylessDivisorProductSequence extends Sequence1 {
+public class CarrylessDivisorProductSequence extends Sequence1 {
 
   private static final long LONG_LIMIT = 1L << 62;
   private final Fast mPrimes = new Fast();
@@ -24,7 +23,7 @@ class CarrylessDivisorProductSequence extends Sequence1 {
   private long mLimit = 0;
   private Z mLarge = Z.valueOf(LONG_LIMIT).subtract(1);
 
-  CarrylessDivisorProductSequence(final int minFactors) {
+  protected CarrylessDivisorProductSequence(final int minFactors) {
     mMinFactors = minFactors;
   }
 

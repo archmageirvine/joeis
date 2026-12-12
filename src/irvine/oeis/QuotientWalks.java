@@ -1,4 +1,4 @@
-package irvine.oeis.a190;
+package irvine.oeis;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,7 +10,7 @@ import irvine.math.z.Z;
  * Count words with zero sum of consecutive Euclidean quotients.
  * @author Gregory Morse
  */
-final class QuotientWalks {
+public final class QuotientWalks {
 
   private static final class Run {
     private final int mFirst;
@@ -29,7 +29,10 @@ final class QuotientWalks {
   private final List<Z> mCounts = new ArrayList<>();
   private Z[][] mBySum;
 
-  QuotientWalks(final int bound) {
+  /**
+   * Construct the walk counter for the given bound.
+   */
+  public QuotientWalks(final int bound) {
     mBound = bound;
     final int size = 2 * bound + 1;
     mBySum = new Z[size][1];
@@ -91,7 +94,10 @@ final class QuotientWalks {
     mBySum = next;
   }
 
-  Z count(final long steps) {
+  /**
+   * Return the exact count.
+   */
+  public Z count(final long steps) {
     while (mCounts.size() <= steps) {
       advance();
     }

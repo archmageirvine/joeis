@@ -1,20 +1,24 @@
-package irvine.oeis.a163;
+package irvine.oeis;
 
 import java.util.Arrays;
 
 import irvine.math.z.Z;
+import irvine.oeis.a163.A163355;
 import irvine.util.array.LongDynamicBooleanArray;
 
 /**
  * Cycle statistics of the Hilbert permutation A163355.
  * @author Gregory Morse
  */
-final class HilbertCycles {
+public final class HilbertCycles {
 
   private HilbertCycles() {
   }
 
-  static long length(final long n) {
+  /**
+   * Return the length of the permutation orbit.
+   */
+  public static long length(final long n) {
     if (n >= 1L << 62) {
       final A163355 permutation = new A163355();
       final Z first = Z.valueOf(n);
@@ -35,7 +39,10 @@ final class HilbertCycles {
     return length;
   }
 
-  static boolean hasLength(final long n, final long length) {
+  /**
+   * Test whether the permutation orbit has the requested length.
+   */
+  public static boolean hasLength(final long n, final long length) {
     if (n >= 1L << 62) {
       return length(n) == length;
     }
@@ -49,7 +56,10 @@ final class HilbertCycles {
     return false;
   }
 
-  static long markOrbit(final long first, final long lo, final LongDynamicBooleanArray visited) {
+  /**
+   * Mark the points in the orbit and return its length.
+   */
+  public static long markOrbit(final long first, final long lo, final LongDynamicBooleanArray visited) {
     long v = first;
     long length = 0;
     do {
@@ -60,7 +70,10 @@ final class HilbertCycles {
     return length;
   }
 
-  static final class Forest {
+  /**
+   * Cycle statistics for one base-four length.
+   */
+  public static final class Forest {
 
     private final long mCount;
     private final long mMaximum;
@@ -72,20 +85,32 @@ final class HilbertCycles {
       mOrder = order;
     }
 
-    long count() {
+    /**
+     * Return the exact count.
+     */
+    public long count() {
       return mCount;
     }
 
-    long maximum() {
+    /**
+     * Return the largest orbit size.
+     */
+    public long maximum() {
       return mMaximum;
     }
 
-    Z order() {
+    /**
+     * Return the order of the permutation.
+     */
+    public Z order() {
       return mOrder;
     }
   }
 
-  static Forest forest(final int digits) {
+  /**
+   * Return the cycle statistics for this base-four length.
+   */
+  public static Forest forest(final int digits) {
     if (digits == 0) {
       return new Forest(1, 1, Z.ONE);
     }
@@ -141,7 +166,10 @@ final class HilbertCycles {
     return total;
   }
 
-  static Z threes(final int digits) {
+  /**
+   * Count the three-cycles of this base-four length.
+   */
+  public static Z threes(final int digits) {
     return fixedPoints(digits, 3).subtract(fixedPoints(digits, 1)).divide(3);
   }
 }

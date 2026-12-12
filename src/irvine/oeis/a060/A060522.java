@@ -42,7 +42,7 @@ public class A060522 extends Sequence1 {
           final int c = (a << 4) + b;
           if (!mCounts[c].isZero()) {
             for (final int d : PERMITTED) {
-              // Check horizontal compatability
+              // Check horizontal compatibility
               boolean ok = true;
               for (int bit = 0; bit < 4; ++bit) {
                 final int h = ((d >> bit) & 1) + ((c >> bit) & 1) + ((c >> (4 + bit)) & 1);

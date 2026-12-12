@@ -1,43 +1,32 @@
 package irvine.oeis.a022;
 
-import irvine.math.function.Functions;
 import irvine.math.z.Z;
+import irvine.math.z.Zeckendorf;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
  * A022290 Replace 2^k in binary expansion of n with Fibonacci(k+2).
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
 public class A022290 extends Sequence0 implements DirectSequence {
 
-  private static final Z[] FIBONACCI = new Z[Long.SIZE];
-  static {
-    for (int k = 0; k < FIBONACCI.length; ++k) {
-      FIBONACCI[k] = Functions.FIBONACCI.z(k + 2);
-    }
-  }
-
   /**
-   * Return the Zeckendorf representation of a number.
-   * @param m number
-   * @return Zeckendorf representation.
+   * Return the sum of Fibonacci numbers indicated by the mask.
+   * @param m binary mask, with bit k representing Fibonacci(k+2)
+   * @return the sum
    */
   public static Z zeckendorf(final Z m) {
-    Z sum = Z.ZERO;
-    for (int k = 0; k <= m.bitLength(); ++k) {
-      if (m.testBit(k)) {
-        sum = sum.add(FIBONACCI[k]);
-      }
-    }
-    return sum;
+    return Zeckendorf.decode(m);
   }
 
-  private long mN = -1;
+  private Z mN = Z.NEG_ONE;
 
   @Override
   public Z next() {
-    return zeckendorf(Z.valueOf(++mN));
+    mN = mN.add(1);
+    return zeckendorf(mN);
   }
 
   @Override
@@ -49,5 +38,4 @@ public class A022290 extends Sequence0 implements DirectSequence {
   public Z a(final long n) {
     return zeckendorf(Z.valueOf(n));
   }
-
 }

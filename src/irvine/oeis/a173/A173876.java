@@ -1,0 +1,20 @@
+package irvine.oeis.a173;
+
+import irvine.oeis.ExactPrimePredicate;
+import irvine.oeis.FilterSequence;
+import irvine.oeis.a000.A000027;
+
+/**
+ * A173876
+ * @author Gregory Morse
+ */
+public class A173876 extends FilterSequence {
+
+  /** Construct the sequence. */
+  public A173876() {
+    super(1, new A000027(), k -> ExactPrimePredicate.is(k)
+      && ExactPrimePredicate.is(k.multiply(3).add(2))
+      && ExactPrimePredicate.is(k.multiply(5).add(4))
+      && ExactPrimePredicate.is(k.multiply(7).add(6)));
+  }
+}

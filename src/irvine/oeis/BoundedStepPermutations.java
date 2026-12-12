@@ -121,13 +121,19 @@ public class BoundedStepPermutations extends Sequence0 {
     private final int mWidth;
     private final int mCopies;
     private final int mStep;
+    private final int mStepMask;
     private int mVertex;
     private Map<Long, Z> mStates = new HashMap<>();
 
     private BandForest(final int copies, final int step) {
+      this(copies, step, -1);
+    }
+
+    private BandForest(final int copies, final int step, final int stepMask) {
       mWidth = (step + 1) * copies;
       mCopies = copies;
       mStep = step;
+      mStepMask = stepMask;
       mStates.put(1L, Z.ONE); // The universal vertex is in slot zero.
     }
 
@@ -189,7 +195,9 @@ public class BoundedStepPermutations extends Sequence0 {
       final int oldest = Math.max(0, i / mCopies - mStep) * mCopies;
       int neighbors = 1;
       for (int j = oldest; j < i; ++j) {
-        neighbors |= 1 << (1 + j % mWidth);
+        if (mStepMask == -1 || (mStepMask & (1 << (i / mCopies - j / mCopies))) != 0) {
+          neighbors |= 1 << (1 + j % mWidth);
+        }
       }
       long retiring = 0;
       if (i % mCopies == mCopies - 1 && i / mCopies >= mStep) {
@@ -229,6 +237,40 @@ public class BoundedStepPermutations extends Sequence0 {
       mStates = out;
       return cycles;
     }
+  }
+
+  /**
+   * Count permutations with adjacent absolute differences in the given set.
+   * @param offset first size, either zero or one
+   * @param steps allowed positive differences, each at most 13
+   * @return the successive exact path counts
+   */
+  public static Sequence withAllowedSteps(final int offset, final int... steps) {
+    if (offset < 0 || offset > 1 || steps.length == 0) {
+      throw new IllegalArgumentException();
+    }
+    int stepMask = 0;
+    int maximum = 0;
+    for (final int d : steps) {
+      if (d <= 0 || d > 13) {
+        throw new IllegalArgumentException("Invalid step: " + d);
+      }
+      stepMask |= 1 << d;
+      maximum = Math.max(maximum, d);
+    }
+    final BandForest forest = new BandForest(1, maximum, stepMask);
+    return new AbstractSequence(offset) {
+      private int mN = offset;
+
+      @Override
+      public Z next() {
+        if (mN++ == 0) {
+          return Z.ONE;
+        }
+        final Z cycles = forest.append(true);
+        return mN == 2 ? Z.ONE : cycles.multiply2();
+      }
+    };
   }
 
   static Z labelledPaths(final int letters, final int copies, final int step) {

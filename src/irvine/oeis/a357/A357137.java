@@ -1,0 +1,19 @@
+package irvine.oeis.a357;
+
+import java.util.Arrays;
+
+import irvine.math.z.Z;
+import irvine.oeis.CompositionPartSequence;
+import irvine.oeis.CompositionParts;
+
+/**
+ * A357137
+ * @author Gregory Morse
+ */
+public class A357137 extends CompositionPartSequence {
+
+  /** Construct the sequence. */
+  public A357137() {
+    super(0, 0, p -> Z.valueOf(Arrays.stream(CompositionParts.runLengths(p)).max().orElse(0)));
+  }
+}

@@ -23,15 +23,27 @@ public class A210252 extends Sequence1 {
     if (m <= (n + 2) / 2) {
       return Z.ZERO;
     }
+    // Sum over one index by first extracting y from (1+x+y)^(-3).
+    // The remaining x coefficient is a binomial coefficient.
+    final long twiceM = 2L * m;
+    long xTop = 2L * n - 3;
+    Z y = Binomial.binomial(twiceM, n - 1);
+    Z x = Binomial.binomial(xTop, m - 1);
+    Z xLower = Binomial.binomial(xTop, m - 2);
     Z sum = Z.ZERO;
-    for (int k = 0; k < m; ++k) {
-      final Z b1 = Binomial.binomial(2L * n, m - k - 1);
-      final Z b2 = Binomial.binomial(2L * n - 1, m - k - 2).shiftLeft(2);
-      for (int j = 0; j < n; ++j) {
-        final Z c1 = b1.multiply(Binomial.binomial(2L * m, n - j - 1));
-        final Z c2 = b2.multiply(Binomial.binomial(2L * m - 1, n - j - 2));
-        final Z t = c1.subtract(c2).multiply(Binomial.multinomial(k + j + 2, k, j, 2));
-        sum = sum.signedAdd(((k + j) & 1) == 1, t);
+    for (long j = 0; j < n; ++j) {
+      final long l = n - 1L - j;
+      Z term = x.multiply(y).multiply((j + 1) * (j + 2) / 2);
+      if (j != 0) {
+        final Z yLower = y.multiply(twiceM - l).divide(twiceM);
+        term = term.add(xLower.multiply(yLower).multiply(2 * j * (j + 1)));
+      }
+      sum = sum.signedAdd((j & 1) == 1, term);
+      if (l > 0) {
+        y = y.multiply(l).divide(twiceM - l + 1);
+        x = x.multiply(xTop - m + 1).divide(xTop);
+        xLower = xLower.multiply(xTop - m + 2).divide(xTop);
+        --xTop;
       }
     }
     return sum;

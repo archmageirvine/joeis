@@ -1,65 +1,46 @@
 package irvine.oeis.a046;
 
+import irvine.math.group.SymmetricGroup;
+import irvine.math.polynomial.CycleIndex;
+import irvine.math.polynomial.HararyMultiply;
+import irvine.math.polynomial.MultivariateMonomial;
+import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
-import irvine.oeis.UnimplementedSequence;
+import irvine.oeis.triangle.BaseTriangle;
 
 /**
- * A046858 Irregular triangle read by rows: T(n,k) = number of directed graphs-with-loops with n nodes and k arcs (n &gt;= 0, 0 &lt;= k &lt;= n^2).
+ * A046858
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A046858 extends Sequence0 implements UnimplementedSequence {
+public class A046858 extends BaseTriangle {
 
-  // Following matches Harary, "Linear, Directed, Rooted, and Connected Graphs", see pp. 452-453
-//  private static CycleIndex orderedPairSymmetricCycleIndex(final int p) {
-//    final CycleIndex ci = new CycleIndex("Z2(S_" + p + ")");
-//    final IntegerPartition ip = new IntegerPartition(p);
-//    final int[] a = new int[p + 1];
-//    int[] part;
-//    while ((part = ip.nextQ()) != null) {
-//      IntegerPartition.toCountForm(part, a);
-//      final MultivariateMonomial mm = new MultivariateMonomial();
-//      for (int k = 1; k < a.length; ++k) {
-//        if (a[k] > 0) {
-//          mm.add(k, 2 * k * a[k] * (a[k] - 1) / 2);
-//          if (k > 1) {
-//            mm.add(k, (k - 1) * a[k]);
-//          }
-//        }
-//      }
-//      for (int q = 1; q < a.length; ++q) {
-//        if (a[q] > 0) {
-//          for (int r = q + 1; r < a.length; ++r) {
-//            if (a[r] > 0) {
-//              mm.add(IntegerUtils.lcm(q, r), 2 * a[q] * a[r] * IntegerUtils.gcd(q, r));
-//            }
-//          }
-//        }
-//      }
-//      mm.setCoefficient(new Q(Z.ONE, SymmetricGroup.per(a)));
-//      ci.add(mm);
-//    }
-//    return ci;
-//  }
-//
-//  // original in German, hard to understand
-//
-//  //private static final CycleIndex Z2 = SymmetricGroup.create(2).cycleIndex();
-//  private int mN = 0;
+  private int mN = -1;
+  private Polynomial<Q> mArcs;
+
+  /** Construct the sequence. */
+  public A046858() {
+    super(0, 0, 0, n -> n * n + 1);
+  }
 
   @Override
-  public Z next() {
-//    ++mN;
-//    System.out.println(orderedPairSymmetricCycleIndex(mN));
-//    System.out.println(orderedPairSymmetricCycleIndex(mN).applyOnePlusXToTheN());
-   // final CycleIndex ci = SymmetricGroup.create(mN).cycleIndex();
-//    System.out.println(ci.apply(RING.series(RING.x(), RING.onePlusXToTheN(1), 2 * mN), 2 * mN));
-   // final CycleIndex ci2 = ci.op(PairMultiply.OP, Z2);
-//    final CycleIndex ci2 = ci.wreath(Z2);
-    //final CycleIndex ci2 = ci.op(HararyMultiply.OP, DihedralGroup.cycleIndex(mN));
-   // System.out.println(ci2);
-   // System.out.println(znp.applyOnePlusXToTheN());
-    // return Z.ZERO;
-    return null;
+  public Z triangleElement(final int n, final int k) {
+    if (n == 0) {
+      return Z.ONE;
+    }
+    if (mN != n) {
+      final CycleIndex arcs = new CycleIndex();
+      for (final MultivariateMonomial m : SymmetricGroup.create(n).cycleIndex().values()) {
+        final MultivariateMonomial pairs = HararyMultiply.OP.op(m, m);
+        // The same vertex permutation acts on both endpoints, so its
+        // conjugacy-class weight is used once rather than squared.
+        pairs.setCoefficient(m.getCoefficient());
+        arcs.add(pairs);
+      }
+      mArcs = arcs.applyOnePlusXToTheN();
+      mN = n;
+    }
+    return mArcs.coeff(k).toZ();
   }
 }

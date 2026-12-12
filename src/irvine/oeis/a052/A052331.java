@@ -1,15 +1,20 @@
 package irvine.oeis.a052;
 
-import irvine.oeis.InverseSequence;
+import irvine.factor.factor.FermiDirac;
+import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 
 /**
  * A052331 Inverse of A052330; A binary encoding of Fermi-Dirac factorization of n, shown in decimal.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A052331 extends InverseSequence {
+public class A052331 extends Sequence1 {
 
-  /** Construct the sequence. */
-  public A052331() {
-    super(new A052330(), 1, 0);
+  private long mN = 0;
+
+  @Override
+  public Z next() {
+    return FermiDirac.encode(Z.valueOf(++mN));
   }
 }

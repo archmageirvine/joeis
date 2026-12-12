@@ -27,7 +27,9 @@ public class KingNeighborArray extends Sequence1 {
     /** Horizontal and antidiagonal directions. */
     HORIZONTAL_ANTIDIAGONAL,
     /** Vertical and antidiagonal directions. */
-    VERTICAL_ONLY_ANTIDIAGONAL;
+    VERTICAL_ONLY_ANTIDIAGONAL,
+    /** Both diagonal directions; no horizontal or vertical edges. */
+    BOTH_DIAGONALS;
 
     Directions transpose() {
       switch (this) {
@@ -45,6 +47,9 @@ public class KingNeighborArray extends Sequence1 {
     }
 
     boolean includes(final int dr, final int dc) {
+      if (this == BOTH_DIAGONALS) {
+        return dr != 0 && dc != 0;
+      }
       if (dr == 0) {
         return dc != 0 && this != VERTICAL_BOTH_DIAGONALS && this != VERTICAL_ONLY_ANTIDIAGONAL;
       }

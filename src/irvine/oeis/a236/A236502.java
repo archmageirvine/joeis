@@ -1,0 +1,16 @@
+package irvine.oeis.a236;
+
+import irvine.oeis.RankedBlockColorArray;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A236502
+ * @author Gregory Morse
+ */
+public class A236502 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A236502() {
+    super(1, new RankedBlockColorArray(4, 1, -1, 0, 1), 1, 1, n -> new int[] {n, 2}, true);
+  }
+}

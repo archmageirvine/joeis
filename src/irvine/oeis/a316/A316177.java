@@ -1,0 +1,17 @@
+package irvine.oeis.a316;
+
+import irvine.oeis.KingNeighborArray.Directions;
+import irvine.oeis.SparseKingNeighborTable;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A316177
+ * @author Gregory Morse
+ */
+public class A316177 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A316177() {
+    super(1, new SparseKingNeighborTable(Directions.KING, false, 0, 1, 2, 3, 4, 8), 1, n -> new int[] {n, n});
+  }
+}

@@ -1,0 +1,16 @@
+package irvine.oeis.a213;
+
+import irvine.math.partition.PrefixCountWords;
+import irvine.oeis.triangle.LambdaArray;
+
+/**
+ * A213276 Number A(n,k) of n-length words w over a k-ary alphabet such that for every prefix z of w we have #(z,a_i) = 0 or #(z,a_i) &gt;= #(z,a_j) for all j&gt;i and #(z,a_i) counts the occurrences of the i-th letter in z; square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals.
+ * @author Gregory Morse
+ */
+public class A213276 extends LambdaArray {
+
+  /** Construct the sequence. */
+  public A213276() {
+    super(0, PrefixCountWords::unrestricted);
+  }
+}

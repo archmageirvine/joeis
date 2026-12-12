@@ -1,0 +1,15 @@
+package irvine.oeis.a224;
+
+import irvine.oeis.FixedStepDiagonalWalk;
+
+/**
+ * A224769 Number of lattice paths from (0,0) to (n,n) that do not go below the x-axis or above the diagonal x=y and consist of steps U=(1,1), D=(1,-1) and S=(0,1).
+ * @author Gregory Morse
+ */
+public class A224769 extends FixedStepDiagonalWalk {
+
+  /** Construct the sequence. */
+  public A224769() {
+    super(true, false, new int[] {1, 1}, new int[] {1, -1}, new int[] {0, 1});
+  }
+}

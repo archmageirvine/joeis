@@ -54,6 +54,37 @@ public class BlockConstraintArray extends UpperLeftTriangle {
     DISTINCT_EDGE_SUMS
   }
 
+  /** Statistics of either diagonal of a 2 by 2 block. */
+  public enum DiagonalStatistic {
+    /** The smaller of the two ends. */
+    MINIMUM,
+    /** The larger of the two ends. */
+    MAXIMUM,
+    /** Sum of the two ends. */
+    SUM,
+    /** Absolute difference of the two ends. */
+    ABSOLUTE_DIFFERENCE;
+
+    private int value(final int a, final int b) {
+      switch (this) {
+        case MINIMUM:
+          return Math.min(a, b);
+        case MAXIMUM:
+          return Math.max(a, b);
+        case SUM:
+          return a + b;
+        case ABSOLUTE_DIFFERENCE:
+        default:
+          return Math.abs(a - b);
+      }
+    }
+  }
+
+  @FunctionalInterface
+  private interface BlockPredicate {
+    boolean accepts(int a, int b, int c, int d);
+  }
+
   private final int mQ;
   private final int[] mChoices;
   private final boolean mUnequal;
@@ -63,6 +94,8 @@ public class BlockConstraintArray extends UpperLeftTriangle {
   private final boolean mAny;
   private final boolean mAll;
   private final Map<Integer, Strip> mStrips = new HashMap<>();
+  private final Map<Integer, PackedStrip> mPackedStrips = new HashMap<>();
+  private final int[] mPreviousChoices;
 
   /**
    * Construct the array of rectangle counts read by antidiagonals.
@@ -76,6 +109,45 @@ public class BlockConstraintArray extends UpperLeftTriangle {
    */
   public BlockConstraintArray(final int offset, final int row, final int col,
                               final int alphabet, final Rule rule, final boolean unequal, final int... parameters) {
+    this(offset, row, col, alphabet, rule, unequal, false, parameters);
+  }
+
+  /**
+   * Choose the cell-by-cell transfer when the line compatibility graph is dense.
+   * @param offset sequence offset
+   * @param row first row dimension
+   * @param col first column dimension
+   * @param alphabet number of values starting with zero
+   * @param rule local rule
+   * @param unequal additionally require adjacent cells to differ
+   * @param packed use the cell-by-cell transfer
+   * @param parameters allowed values of the statistic, or the parameter of a comparison rule
+   */
+  public BlockConstraintArray(final int offset, final int row, final int col, final int alphabet,
+                              final Rule rule, final boolean unequal, final boolean packed, final int... parameters) {
+    this(offset, row, col, alphabet, unequal, packed, (a, b, c, d) -> accepts(rule, parameters, a, b, c, d));
+  }
+
+  /**
+   * Compare the two diagonal statistics in every local block.
+   * @param offset sequence offset
+   * @param row first row dimension
+   * @param col first column dimension
+   * @param alphabet number of values starting with zero
+   * @param main statistic of the northwest-to-southeast diagonal
+   * @param anti statistic of the northeast-to-southwest diagonal
+   * @param atLeast whether the main statistic is at least, rather than at most, the other
+   * @param packed use the cell-by-cell transfer
+   */
+  public BlockConstraintArray(final int offset, final int row, final int col, final int alphabet,
+                              final DiagonalStatistic main, final DiagonalStatistic anti,
+                              final boolean atLeast, final boolean packed) {
+    this(offset, row, col, alphabet, false, packed,
+      (a, b, c, d) -> atLeast ? main.value(a, d) >= anti.value(b, c) : main.value(a, d) <= anti.value(b, c));
+  }
+
+  private BlockConstraintArray(final int offset, final int row, final int col, final int alphabet,
+                               final boolean unequal, final boolean packed, final BlockPredicate predicate) {
     super(offset, row, col, -1);
     if (alphabet < 1 || alphabet >= Integer.SIZE) {
       throw new IllegalArgumentException("Invalid alphabet size: " + alphabet);
@@ -89,7 +161,7 @@ public class BlockConstraintArray extends UpperLeftTriangle {
       for (int b = 0; b < mQ; ++b) {
         for (int c = 0; c < mQ; ++c) {
           for (int d = 0; d < mQ; ++d) {
-            if ((!unequal || a != b && a != c && b != d && c != d) && accepts(rule, parameters, a, b, c, d)) {
+            if ((!unequal || a != b && a != c && b != d && c != d) && predicate.accepts(a, b, c, d)) {
               mChoices[index(a, b, c)] |= 1 << d;
               any = true;
             } else {
@@ -119,7 +191,27 @@ public class BlockConstraintArray extends UpperLeftTriangle {
     mMirror = mirror;
     mInvert = invert;
     mTranspose = transpose;
+    mPreviousChoices = packed ? previousChoices() : null;
     hasRAM(true);
+  }
+
+  private int[] previousChoices() {
+    final int[] previous = new int[mChoices.length];
+    final int all = (1 << mQ) - 1;
+    for (int b = 0; b < mQ; ++b) {
+      for (int c = 0; c < mQ; ++c) {
+        for (int d = 0; d < mQ; ++d) {
+          int mask = 0;
+          for (int a = 0; a < mQ; ++a) {
+            if (ok(a, b, c, d)) {
+              mask |= 1 << a;
+            }
+          }
+          previous[index(b, c, d)] = 2 * Integer.bitCount(mask) > mQ ? Integer.MIN_VALUE | (all ^ mask) : mask;
+        }
+      }
+    }
+    return previous;
   }
 
   private int index(final int a, final int b, final int c) {
@@ -201,6 +293,110 @@ public class BlockConstraintArray extends UpperLeftTriangle {
 
   private static void addWeight(final Z[] vector, final int index, final Z count) {
     vector[index] = vector[index] == null ? count : vector[index].add(count);
+  }
+
+  private final class PackedStrip extends MemorySequence {
+    private final int mWidth;
+    private final int mSize;
+    private Z[] mRows;
+
+    private PackedStrip(final int width) {
+      super(1);
+      mWidth = width;
+      mSize = Z.valueOf(mQ).pow(width).intValueExact();
+    }
+
+    private Z[] initial() {
+      final Z[] counts = new Z[mSize];
+      outer:
+      for (int word = 0; word < mSize; ++word) {
+        if (mUnequal) {
+          int x = word;
+          for (int j = 1; j < mWidth; ++j, x /= mQ) {
+            if (x % mQ == x / mQ % mQ) {
+              continue outer;
+            }
+          }
+        }
+        counts[word] = Z.ONE;
+      }
+      return counts;
+    }
+
+    private Z select(final Z[] column, final int base, int mask) {
+      Z total = null;
+      while (mask != 0) {
+        final Z value = column[base + Integer.numberOfTrailingZeros(mask)];
+        if (value != null) {
+          total = total == null ? value : total.add(value);
+        }
+        mask &= mask - 1;
+      }
+      return total;
+    }
+
+    private Z[] advance() {
+      // The line encodes a new prefix followed by an old suffix. The
+      // extra digit is the last removed symbol of the old line.
+      final Z[] states = new Z[Math.multiplyExact(mSize, mQ)];
+      for (int word = 0; word < mSize; ++word) {
+        final int old = word % mQ;
+        for (int digit = 0; digit < mQ; ++digit) {
+          if (!mUnequal || old != digit) {
+            states[(word - old + digit) * mQ + old] = mRows[word];
+          }
+        }
+      }
+      final int all = (1 << mQ) - 1;
+      final Z[] copy = new Z[mQ * mQ];
+      int stride = mQ;
+      for (int i = 1; i < mWidth; ++i, stride *= mQ) {
+        final int block = stride * mQ;
+        for (int upper = 0; upper < mSize; upper += block) {
+          for (int lower = 0; lower < stride; ++lower) {
+            final int c = lower / (stride / mQ);
+            final int start = upper + lower;
+            for (int b = 0; b < mQ; ++b) {
+              System.arraycopy(states, (start + b * stride) * mQ, copy, b * mQ, mQ);
+            }
+            for (int b = 0; b < mQ; ++b) {
+              final int base = b * mQ;
+              final Z total = select(copy, base, all);
+              for (int d = 0; d < mQ; ++d) {
+                final int choice = mPreviousChoices[index(b, c, d)];
+                final Z allowed;
+                if (total == null) {
+                  allowed = null;
+                } else if (choice >= 0) {
+                  allowed = choice == all ? total : select(copy, base, choice);
+                } else {
+                  final Z removed = select(copy, base, choice & Integer.MAX_VALUE);
+                  allowed = removed == null ? total : total.subtract(removed);
+                }
+                states[(start + d * stride) * mQ + b] = allowed == null || allowed.isZero() ? null : allowed;
+              }
+            }
+          }
+        }
+      }
+      final Z[] next = new Z[mSize];
+      for (int word = 0; word < mSize; ++word) {
+        next[word] = select(states, word * mQ, all);
+      }
+      return next;
+    }
+
+    @Override
+    protected Z computeNext() {
+      mRows = mRows == null ? initial() : advance();
+      Z total = Z.ZERO;
+      for (final Z value : mRows) {
+        if (value != null) {
+          total = total.add(value);
+        }
+      }
+      return total;
+    }
   }
 
   private final class Strip extends MemorySequence {
@@ -319,6 +515,7 @@ public class BlockConstraintArray extends UpperLeftTriangle {
     }
     final int width = mTranspose ? Math.min(n, k) : k;
     final int height = mTranspose ? Math.max(n, k) : n;
-    return mStrips.computeIfAbsent(width, Strip::new).a(height);
+    return mPreviousChoices == null ? mStrips.computeIfAbsent(width, Strip::new).a(height)
+      : mPackedStrips.computeIfAbsent(width, PackedStrip::new).a(height);
   }
 }

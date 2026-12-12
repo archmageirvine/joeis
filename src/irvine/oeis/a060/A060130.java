@@ -1,6 +1,7 @@
 package irvine.oeis.a060;
 
 import irvine.math.z.Z;
+import irvine.math.z.ZUtils;
 import irvine.oeis.a007.A007623;
 
 /**
@@ -10,16 +11,18 @@ import irvine.oeis.a007.A007623;
 public class A060130 extends A007623 {
 
   @Override
-  public Z next() {
-    int cnt = 0;
-    Z t = super.next();
-    while (!t.isZero()) {
-      final Z[] qr = t.divideAndRemainder(Z.TEN);
-      if (!qr[1].isZero()) {
-        ++cnt;
+  public Z a(final Z n) {
+    long count = 0;
+    for (final Z digit : ZUtils.factorialBaseList(n)) {
+      if (!digit.isZero()) {
+        ++count;
       }
-      t = qr[0];
     }
-    return Z.valueOf(cnt);
+    return Z.valueOf(count);
+  }
+
+  @Override
+  public Z a(final long n) {
+    return a(Z.valueOf(n));
   }
 }

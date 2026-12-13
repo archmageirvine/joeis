@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A233314
+ * A233314 Primes p such that p+6 and p+12 are composite.
  * @author Gregory Morse
  */
 public class A233314 extends FilterSequence {

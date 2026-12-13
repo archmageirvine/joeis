@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A391588
+ * A391588 a(n) = A003817(n) XOR (A003817(n)*n).
  * @author Gregory Morse
  */
 public class A391588 extends LambdaSequence {

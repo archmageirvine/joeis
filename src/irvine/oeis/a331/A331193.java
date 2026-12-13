@@ -3,7 +3,7 @@ package irvine.oeis.a331;
 import irvine.oeis.FibonacciSymmetricSequence;
 
 /**
- * A331193
+ * A331193 Numbers whose binary and dual Zeckendorf representations are both palindromic.
  * @author Gregory Morse
  */
 public class A331193 extends FibonacciSymmetricSequence {

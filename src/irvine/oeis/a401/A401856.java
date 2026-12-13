@@ -9,7 +9,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.transform.EulerTransform;
 
 /**
- * A401856
+ * A401856 allocated for Vladeta Jovovic.
  * @author Gregory Morse
  */
 public class A401856 extends Sequence0 {

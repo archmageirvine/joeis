@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A180110
+ * A180110 Numbers m such that A180076(m-2) &lt; A180076(m-1) &lt; A180076(m).
  * @author Gregory Morse
  */
 public class A180110 extends Sequence1 {

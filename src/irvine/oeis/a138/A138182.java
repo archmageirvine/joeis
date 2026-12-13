@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A138182
+ * A138182 Smallest summand in the Zeckendorf representation of the n-th prime.
  * @author Gregory Morse
  */
 public class A138182 extends SimpleTransformSequence {

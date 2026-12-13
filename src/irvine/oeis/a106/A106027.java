@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A106027
+ * A106027 Smallest m &gt; n such that the Zeckendorf partition of m contains that of n.
  * @author Gregory Morse
  */
 public class A106027 extends LambdaSequence {

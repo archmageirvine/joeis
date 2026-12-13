@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A160999
+ * A160999 Row sums of A027052.
  * @author Gregory Morse
  */
 public class A160999 extends Sequence0 {

@@ -6,7 +6,7 @@ import irvine.oeis.UCurve;
 import irvine.util.Pair;
 
 /**
- * A334220
+ * A334220 a(n) is the X-coordinate of the point at n steps forward from the origin along the space filling curve U defined in A334188; sequence A334221 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A334220 extends Sequence0 {

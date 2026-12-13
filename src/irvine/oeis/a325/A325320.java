@@ -7,7 +7,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A325320
+ * A325320 Sum of proper divisors of A228058(n) that are not squarefree; a(n) = -A325314(A228058(n)).
  * @author Gregory Morse
  */
 public class A325320 extends SimpleTransformSequence {

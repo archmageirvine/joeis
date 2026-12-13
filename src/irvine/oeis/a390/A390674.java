@@ -10,7 +10,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A390674
+ * A390674 Numbers k &gt; 0 such that the k-th composition in standard order has all equal first sums.
  * @author Gregory Morse
  */
 public class A390674 extends AbstractSequence {

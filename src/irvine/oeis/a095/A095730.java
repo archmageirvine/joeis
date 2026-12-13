@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a094.A094202;
 
 /**
- * A095730
+ * A095730 Primes p whose Zeckendorf-expansion A014417(p) is palindromic.
  * @author Gregory Morse
  */
 public class A095730 extends FilterSequence {

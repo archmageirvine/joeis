@@ -4,7 +4,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A102570
+ * A102570 a(n) = A102568(A102568(n)).
  * @author Gregory Morse
  */
 public class A102570 extends SimpleTransformSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.Combiner;
 import irvine.oeis.a307.A307720;
 
 /**
- * A348459
+ * A348459 a(n) = max(A307720(n), A307720(n+1)).
  * @author Gregory Morse
  */
 public class A348459 extends Combiner {

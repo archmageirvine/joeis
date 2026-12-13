@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A230225
+ * A230225 Primes p such that 2*p+1 and 2*p+3 are not prime.
  * @author Gregory Morse
  */
 public class A230225 extends FilterSequence {

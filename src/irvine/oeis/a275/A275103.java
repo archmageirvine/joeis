@@ -8,7 +8,7 @@ import irvine.oeis.a059.A059252;
 import irvine.oeis.a059.A059253;
 
 /**
- * A275103
+ * A275103 Hilbert curve constructed by greedy algorithm, such that each element is the smallest positive integer possible and that all rows, columns, and diagonals contain distinct numbers.
  * @author Gregory Morse
  */
 public class A275103 extends Sequence0 {

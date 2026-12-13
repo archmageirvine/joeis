@@ -4,7 +4,7 @@ import irvine.oeis.PaletteBlockColorArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A236122
+ * A236122 Number of (n+1)X(3+1) 0..3 arrays colored with the sets of distinct values in every 2X2 subblock.
  * @author Gregory Morse
  */
 public class A236122 extends ArraySelector {

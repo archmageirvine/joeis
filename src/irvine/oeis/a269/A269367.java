@@ -4,7 +4,7 @@ import irvine.oeis.a005.A005811;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A269367
+ * A269367 Suspected permutation of natural numbers: a(n) = A255070(A269363(n)).
  * @author Gregory Morse
  */
 public class A269367 extends SimpleTransformSequence {

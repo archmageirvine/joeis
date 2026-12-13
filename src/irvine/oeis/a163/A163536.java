@@ -6,7 +6,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A163536
+ * A163536 The relative direction (0=straight ahead, 1=turn right, 2=turn left) of the Peano curve A163334 at point n.
  * @author Gregory Morse
  */
 public class A163536 extends SimpleTransformSequence {

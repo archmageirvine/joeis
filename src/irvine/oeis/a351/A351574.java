@@ -5,7 +5,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.a347.A347874;
 
 /**
- * A351574
+ * A351574 Terms of A228058 missing from A347874.
  * @author Gregory Morse
  */
 public class A351574 extends FilterSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a268.A268671;
 
 /**
- * A277821
+ * A277821 Inverse permutation to A277820.
  * @author Gregory Morse
  */
 public class A277821 extends Sequence1 {

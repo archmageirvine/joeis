@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a163.A163355;
 
 /**
- * A302845
+ * A302845 Permutation of nonnegative integers: a(n) = A163355(A064707(n)).
  * @author Gregory Morse
  */
 public class A302845 extends A163355 {

@@ -4,7 +4,7 @@ import irvine.math.lattice.ManhattanCubicLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A354961
+ * A354961 Coordination sequence for the Manhattan cubic lattice.
  * @author Gregory Morse
  */
 public class A354961 extends CoordinationShellSequence {

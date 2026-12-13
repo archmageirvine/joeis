@@ -5,7 +5,7 @@ import irvine.oeis.HilbertCycles;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A163890
+ * A163890 Orbit size of n in permutation A163355.
  * @author Gregory Morse
  */
 public class A163890 extends LambdaSequence {

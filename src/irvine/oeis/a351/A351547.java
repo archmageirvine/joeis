@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A351547
+ * A351547 a(n) = sigma(n) / A351545(n).
  * @author Gregory Morse
  */
 public class A351547 extends LambdaSequence {

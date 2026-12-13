@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A354344
+ * A354344 a(n) = 1 if n is x * A005383(i), where x is either 2, 3, 8, 9 or 15 and i &gt; 2 [i.e., A005383(i) &gt; 5], otherwise 0.
  * @author Gregory Morse
  */
 public class A354344 extends LambdaSequence {

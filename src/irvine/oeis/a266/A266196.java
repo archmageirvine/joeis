@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.PermutationInverseSequence;
 
 /**
- * A266196
+ * A266196 Inverse permutation to A266195.
  * @author Gregory Morse
  */
 public class A266196 extends PermutationInverseSequence {

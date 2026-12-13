@@ -4,7 +4,7 @@ import irvine.oeis.FibonacciResidueCycle.Row;
 import irvine.oeis.FibonacciResidueCycle.Table;
 
 /**
- * A161553
+ * A161553 Table which contains in row n the fundamental Pisano period of the Fibonacci sequence (mod n).
  * @author Gregory Morse
  */
 public class A161553 extends Table {

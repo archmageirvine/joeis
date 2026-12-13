@@ -4,7 +4,7 @@ import irvine.oeis.CarrylessDigitVariants;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A169910
+ * A169910 a(n) = n+n in carryless digital root arithmetic in base 10.
  * @author Gregory Morse
  */
 public class A169910 extends LambdaSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a114.A114183;
 
 /**
- * A221715
+ * A221715 Start of n-th doubling run in A114183.
  * @author Gregory Morse
  */
 public class A221715 extends Sequence1 {

@@ -3,7 +3,7 @@ package irvine.oeis.a375;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A375757
+ * A375757 Lexicographically earliest sequence of distinct positive integers such that for any n &gt; 0, n and a(n) have different initial digits.
  * @author Gregory Morse
  */
 public class A375757 extends GreedyLeadingDigitSequence {

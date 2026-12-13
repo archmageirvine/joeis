@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.LudicSieve;
 
 /**
- * A256482
+ * A256482 a(n) = A254100(n) - A003309(n+1).
  * @author Gregory Morse
  */
 public class A256482 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183537
+ * A183537 Number of nX3 0..3 arrays with each element equal to either the sum mod 4 of its horizontal and vertical neighbors or the sum mod 4 of its diagonal and antidiagonal neighbors.
  * @author Gregory Morse
  */
 public class A183537 extends ArraySelector {

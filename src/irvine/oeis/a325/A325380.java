@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.EulerSquareFormSequence;
 
 /**
- * A325380
+ * A325380 Numbers k in A228058 such that also A001065(k) is in A228058.
  * @author Gregory Morse
  */
 public class A325380 extends EulerSquareFormSequence {

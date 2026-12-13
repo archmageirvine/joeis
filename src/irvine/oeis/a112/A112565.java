@@ -3,7 +3,7 @@ package irvine.oeis.a112;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A112565
+ * A112565 Main diagonal of square table A112564 of generalized Flavius Josephus sieves.
  * @author Gregory Morse
  */
 public class A112565 extends TriangleSelector {

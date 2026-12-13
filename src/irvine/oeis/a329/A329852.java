@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A329852
+ * A329852 Numbers having twice as many 1's in their binary expansion as terms in their Zeckendorf expansion.
  * @author Gregory Morse
  */
 public class A329852 extends FilterSequence {

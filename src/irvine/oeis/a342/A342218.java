@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.util.string.StringUtils;
 
 /**
- * A342218
+ * A342218 The n-th and a(n)-th points of the Peano curve (A163528, A163529) are symmetrical with respect to the line X=Y.
  * @author Gregory Morse
  */
 public class A342218 extends LambdaSequence {

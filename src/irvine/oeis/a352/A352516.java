@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A352516
+ * A352516 Number of excedances (parts above the diagonal) of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A352516 extends CompositionPartSequence {

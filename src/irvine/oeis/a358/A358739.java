@@ -10,7 +10,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a001.A001037;
 
 /**
- * A358739
+ * A358739 Triangular array read by rows.  T(n,k) is the number of n X n matrices A over F_2 such that Sum_{phi} nullity(phi(A)) = k where the sum is over all monic irreducible polynomials in F_2[x] that divide the characteristic polynomial of A, n &gt;= 1, 1 &lt;= k &lt;= n.
  * @author Gregory Morse
  */
 public class A358739 extends Sequence1 {

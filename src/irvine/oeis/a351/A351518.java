@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A351518
+ * A351518 a(n) = Product_{p|n, p prime} p^((pi(p)+1) mod 2).
  * @author Gregory Morse
  */
 public class A351518 extends LambdaSequence {

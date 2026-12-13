@@ -3,7 +3,7 @@ package irvine.oeis.a219;
 import irvine.oeis.DifferenceSequence;
 
 /**
- * A219644
+ * A219644 Run lengths in A219642.
  * @author Gregory Morse
  */
 public class A219644 extends DifferenceSequence {

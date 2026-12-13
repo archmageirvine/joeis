@@ -4,7 +4,7 @@ import irvine.oeis.LocalLineSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A251647
+ * A251647 Number of (n+2)X(3+2) 0..3 arrays with no row, column, diagonal or antidiagonal in any 3X3 subblock summing to 0 2 4 5 7 or 9.
  * @author Gregory Morse
  */
 public class A251647 extends ArraySelector {

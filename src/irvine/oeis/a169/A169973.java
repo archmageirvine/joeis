@@ -8,7 +8,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169973
+ * A169973 a(n) = number of ways to write n as a sum of distinct numbers &lt;= n, where the addition is carryless mod 10.
  * @author Gregory Morse
  */
 public class A169973 extends Sequence0 {

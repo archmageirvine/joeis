@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A357622
+ * A357622 Half-alternating sum of the reversed n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A357622 extends CompositionPartSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.CoordinationTorus;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A322041
+ * A322041 Triangle read by rows: let E denote the standard triangular 6-valent grid in the plane, regarded as a graph with the Eisenstein integers as vertices; row n gives the coordination sequence of the quotient graph E/nE.
  * @author Gregory Morse
  */
 public class A322041 extends Triangle {

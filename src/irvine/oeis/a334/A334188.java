@@ -9,7 +9,7 @@ import irvine.oeis.triangle.UpperLeftTriangle;
 import irvine.util.Pair;
 
 /**
- * A334188
+ * A334188 T(n, k) is the number of steps from the point (0, 0) to the point (k, n) along the space filling curve U described in Comments section; a negative value corresponds to moving backwards; square array T(n, k), n, k &gt;= 0 read by antidiagonals downwards.
  * @author Gregory Morse
  */
 public class A334188 extends UpperLeftTriangle {

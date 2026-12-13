@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A362611
+ * A362611 Number of modes in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A362611 extends Sequence1 {

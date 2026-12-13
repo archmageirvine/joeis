@@ -5,7 +5,7 @@ import irvine.oeis.NonzeroDifferenceWords.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200197
+ * A200197 Number of -1..1 arrays x(0..n+2) of n+3 elements with zero sum and nonzero second and third differences.
  * @author Gregory Morse
  */
 public class A200197 extends ArraySelector {

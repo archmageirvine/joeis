@@ -5,7 +5,7 @@ import irvine.oeis.a006.A006872;
 import irvine.oeis.a354.A354344;
 
 /**
- * A260021
+ * A260021 Solutions to phi(n) = phi(sigma(n)) that are not given by Theorem 3 of Golomb's manuscript.
  * @author Gregory Morse
  */
 public class A260021 extends FilterSequence {

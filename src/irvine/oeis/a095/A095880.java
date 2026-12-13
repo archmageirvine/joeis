@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A095880
+ * A095880 Numbers whose lazy Fibonacci representation has an even number of summands.
  * @author Gregory Morse
  */
 public class A095880 extends FilterSequence {

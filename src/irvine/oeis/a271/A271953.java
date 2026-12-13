@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A271953
+ * A271953 a(n) is the period of A000930 modulo n.
  * @author Gregory Morse
  */
 public class A271953 extends LambdaSequence {

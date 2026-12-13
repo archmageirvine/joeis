@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A305876
+ * A305876 a(n) = Fibbinary(2^n).
  * @author Gregory Morse
  */
 public class A305876 extends LambdaSequence {

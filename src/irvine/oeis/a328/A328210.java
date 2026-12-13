@@ -3,7 +3,7 @@ package irvine.oeis.a328;
 import irvine.oeis.FibonacciNivenSequence;
 
 /**
- * A328210
+ * A328210 Starts of runs of 3 consecutive Zeckendorf-Niven numbers (A328208).
  * @author Gregory Morse
  */
 public class A328210 extends FibonacciNivenSequence {

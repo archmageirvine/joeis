@@ -4,7 +4,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionPartArray;
 
 /**
- * A390432
+ * A390432 First sums of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A390432 extends CompositionPartArray {

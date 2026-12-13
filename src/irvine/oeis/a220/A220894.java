@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A220894
+ * A220894 Number of closed lambda-terms of size n with size 0 for the variables.
  * @author Gregory Morse
  */
 public class A220894 extends Sequence0 {

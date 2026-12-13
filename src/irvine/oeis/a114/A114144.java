@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A114144
+ * A114144 A variant of the Josephus Problem in which three persons are to be eliminated at the same time.
  * @author Gregory Morse
  */
 public class A114144 extends LambdaSequence {

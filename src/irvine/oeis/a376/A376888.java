@@ -8,7 +8,7 @@ import irvine.math.z.ZUtils;
 import irvine.oeis.MultiplicativeSequence;
 
 /**
- * A376888
+ * A376888 The sum of divisors of n that are products of factors of the form p^(k!) with multiplicities not larger than their multiplicity in n, where p is a prime and k &gt;= 1, when the factorization of n is uniquely done using the factorial-base representation of the exponents in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A376888 extends MultiplicativeSequence {

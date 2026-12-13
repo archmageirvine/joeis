@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A286470
+ * A286470 a(n) = maximal gap between indices of successive primes in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A286470 extends LambdaSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A176619
+ * A176619 Primes p such that 2p + 3, 4p + 9, 3p + 2 and 9p + 8 are also primes.
  * @author Gregory Morse
  */
 public class A176619 extends FilterSequence {

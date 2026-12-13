@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A144620
+ * A144620 Numbers k such that k and 19*k + 8 are both prime.
  * @author Gregory Morse
  */
 public class A144620 extends FilterSequence {

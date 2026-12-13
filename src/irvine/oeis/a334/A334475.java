@@ -6,7 +6,7 @@ import irvine.oeis.TriangularCurve;
 import irvine.util.Pair;
 
 /**
- * A334475
+ * A334475 a(n) is the X-coordinate of the n-th point of the space filling curve T defined in A334474; sequence A334476 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A334475 extends LambdaSequence {

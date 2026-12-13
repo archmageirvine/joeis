@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A206347
+ * A206347 Numbers n such that 10*n+1, 20*n+1, and 30*n+1 are all primes.
  * @author Gregory Morse
  */
 public class A206347 extends FilterSequence {

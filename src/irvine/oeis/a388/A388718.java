@@ -5,7 +5,7 @@ import irvine.oeis.WordRunCounts;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A388718
+ * A388718 Triangle read by rows: T(n,k) is the number of binary strings of length n which are not all zero and whose shortest run of 1's is of length k.
  * @author Gregory Morse
  */
 public class A388718 extends Triangle {

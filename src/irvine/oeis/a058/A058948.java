@@ -5,7 +5,7 @@ import irvine.math.polynomial.BinaryPolynomial;
 import irvine.math.z.Z;
 
 /**
- * A058948
+ * A058948 Coefficients of monic irreducible polynomials over GF(4) listed in lexicographic order.
  * @author Gregory Morse
  */
 public class A058948 extends A058944 {

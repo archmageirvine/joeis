@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A392370
+ * A392370 Sum of even-indexed parts of the reversed n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A392370 extends CompositionPartSequence {

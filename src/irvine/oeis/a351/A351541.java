@@ -9,7 +9,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a005.A005843;
 
 /**
- * A351541
+ * A351541 Even numbers k that have an odd prime factor p such that p^(1+valuation(k,p)) divides sigma(k), but p does not divide A003961(k), where A003961 is fully multiplicative with a(p) = nextprime(p), and sigma is the sum of divisors function.
  * @author Gregory Morse
  */
 public class A351541 extends FilterSequence {

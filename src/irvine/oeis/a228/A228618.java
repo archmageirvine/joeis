@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A228618
+ * A228618 Sum of lengths of shortest runs with the same value over all s in {1,...,n}^n.
  * @author Gregory Morse
  */
 public class A228618 extends AbstractSequence {

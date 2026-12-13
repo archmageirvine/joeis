@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.SpellingJosephus;
 
 /**
- * A381129
+ * A381129 A version of the Josephus problem: a(n) is the surviving integer under the spelling version of the elimination process, called Down-SpellUnder.
  * @author Gregory Morse
  */
 public class A381129 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183375
+ * A183375 Number of n X n binary arrays with no element equal to the mod 3 sum of its king-move neighbors.
  * @author Gregory Morse
  */
 public class A183375 extends ArraySelector {

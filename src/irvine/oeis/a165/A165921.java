@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000048;
 import irvine.oeis.a001.A001037;
 
 /**
- * A165921
+ * A165921 Number of 6-elements orbits of S3 action on irreducible polynomials of degree n &gt; 1 over GF(2).
  * @author Gregory Morse
  */
 public class A165921 extends AbstractSequence {

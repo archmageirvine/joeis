@@ -5,7 +5,7 @@ import irvine.oeis.RunningAverageGrid.Condition;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200825
+ * A200825 Number of n X 2 0..5 arrays with every row and column running average nondecreasing rightwards and downwards.
  * @author Gregory Morse
  */
 public class A200825 extends ArraySelector {

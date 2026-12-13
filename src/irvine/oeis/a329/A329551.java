@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A329551
+ * A329551 Primes p such that 4*p+3, 6*p+5 and 8*p+7 are all primes.
  * @author Gregory Morse
  */
 public class A329551 extends FilterSequence {

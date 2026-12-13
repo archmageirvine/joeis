@@ -4,7 +4,7 @@ import irvine.oeis.ModularWindowArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200662
+ * A200662 Number of 0..2 arrays x(0..n-1) of n elements with each no smaller than the sum of its three previous neighbors modulo 3.
  * @author Georg Fischer
  * @author Gregory Morse
  */

@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200577
+ * A200577 Number of nX6 0..2 arrays with no average of any element and its horizontal and vertical neighbors equal to one.
  * @author Gregory Morse
  */
 public class A200577 extends ArraySelector {

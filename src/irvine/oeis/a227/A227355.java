@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A227355
+ * A227355 Product of run lengths in Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A227355 extends LambdaSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a199;
 import irvine.oeis.AdjacentSumWords;
 
 /**
- * A199835
+ * A199835 Number of -n..n arrays x(0..5) of 6 elements with zero sum and no two neighbors summing to zero.
  * @author Georg Fischer
  * @author Gregory Morse
  */

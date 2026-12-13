@@ -3,7 +3,7 @@ package irvine.oeis.a219;
 import irvine.oeis.PartialSumSequence;
 
 /**
- * A219646
+ * A219646 Partial sums of A219642.
  * @author Gregory Morse
  */
 public class A219646 extends PartialSumSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A180078
+ * A180078 A180076(A180076(n)).
  * @author Gregory Morse
  */
 public class A180078 extends DirectTransformSequence {

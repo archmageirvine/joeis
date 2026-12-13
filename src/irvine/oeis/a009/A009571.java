@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A009571
+ * A009571 Least m such that if a/b &lt; c/d are Farey fractions of order n then there exists k such that a/b &lt; k/m &lt; c/d, k/m reduced.
  * @author Sean A. Irvine
  * @author Gregory Morse
  */

@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A309593
+ * A309593 Numbers k with 4 zeros in a fundamental period of A006190 mod k.
  * @author Gregory Morse
  */
 public class A309593 extends FilterSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A341216
+ * A341216 Triangle read by columns T(n,k) k &gt; n &gt;= 1: Last survivor positions in a modified Josephus problem for n numbers, where after each deletion the counting starts over at the lowest existing number n, rather than continuing from the current position.
  * @author Gregory Morse
  */
 public class A341216 extends Triangle {

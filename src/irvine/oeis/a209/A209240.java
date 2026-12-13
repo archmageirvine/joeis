@@ -5,7 +5,7 @@ import irvine.oeis.WordRunCounts;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A209240
+ * A209240 Triangular array read by rows. T(n,k) is the number of ternary length-n words in which the longest run of consecutive 0's is exactly k; n&gt;=0, 0&lt;=k&lt;=n.
  * @author Gregory Morse
  */
 public class A209240 extends Triangle {

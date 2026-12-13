@@ -5,7 +5,7 @@ import irvine.oeis.BoundedCarrylessSearch;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A115861
+ * A115861 Number of integers m in range 1 .. n-1, such that there exists at least one such i in range 1 .. n^3 for which m*i = A048720(n, i), where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A115861 extends LambdaSequence {

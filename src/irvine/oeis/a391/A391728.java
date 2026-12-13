@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a115.A115873;
 
 /**
- * A391728
+ * A391728 Terms of A115873 that are not binary palindromes, in the order of appearance, including duplicates.
  * @author Gregory Morse
  */
 public class A391728 extends FilterSequence {

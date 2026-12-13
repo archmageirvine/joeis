@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A156012
+ * A156012 Primes p such that 2*p+3 and 32*p+93 are both prime.
  * @author Gregory Morse
  */
 public class A156012 extends FilterSequence {

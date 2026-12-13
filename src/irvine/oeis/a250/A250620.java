@@ -3,7 +3,7 @@ package irvine.oeis.a250;
 import irvine.oeis.MonotoneMaximumWindowArray;
 
 /**
- * A250620
+ * A250620 T(n,k)=Number of (n+1)X(k+1) 0..2 arrays with nondecreasing maximum of every two consecutive values in every row and column.
  * @author Gregory Morse
  */
 public class A250620 extends MonotoneMaximumWindowArray {

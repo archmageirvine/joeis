@@ -5,7 +5,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A231316
+ * A231316 Number of (n+1)X(n+1) 0..2 arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors, with values 0..2 introduced in row major order.
  * @author Gregory Morse
  */
 public class A231316 extends ArraySelector {

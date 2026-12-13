@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A140552
+ * A140552 Primes p such that neither p - 34 nor p + 34 is prime.
  * @author Gregory Morse
  */
 public class A140552 extends FilterSequence {

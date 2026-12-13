@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.GreedyMultiplicationSequence;
 
 /**
- * A266195
+ * A266195 Match-making permutation: start with a(1) = 1, then always choose for a(n) the least unused number such that multiplying a(n) by a(n-1) does not produce any carries when performed in base 2.
  * @author Gregory Morse
  */
 public class A266195 extends GreedyMultiplicationSequence {

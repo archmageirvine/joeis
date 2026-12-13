@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A361351
+ * A361351 Carryless n-th powers of n base 10.
  * @author Gregory Morse
  */
 public class A361351 extends LambdaSequence {

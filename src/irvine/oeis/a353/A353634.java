@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.FilterSequence;
 
 /**
- * A353634
+ * A353634 Nondeficient numbers k such that phi(k) = phi(sigma(k)) and A003958(k) = A003958(sigma(k)).
  * @author Gregory Morse
  */
 public class A353634 extends FilterSequence {

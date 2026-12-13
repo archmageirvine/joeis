@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a020.A020986;
 
 /**
- * A334576
+ * A334576 a(n) is the X-coordinate of the n-th point of the space filling curve P defined in Comments section; sequence A334577 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A334576 extends Sequence0 {

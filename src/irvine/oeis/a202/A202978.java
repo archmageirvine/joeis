@@ -5,7 +5,7 @@ import irvine.oeis.OrderedNeighborArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202978
+ * A202978 Number of n X 7 0..1 arrays with every nonzero element less than or equal to at least two horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A202978 extends ArraySelector {

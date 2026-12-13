@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A341163
+ * A341163 a(n) is the X-coordinate of the n-th point of the space filling curve A defined in Comments section; A341164 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A341163 extends LambdaSequence {

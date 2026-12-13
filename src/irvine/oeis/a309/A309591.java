@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A309591
+ * A309591 Numbers k with 1 zero in a fundamental period of A006190 mod k.
  * @author Gregory Morse
  */
 public class A309591 extends FilterSequence {

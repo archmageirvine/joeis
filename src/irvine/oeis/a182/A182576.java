@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A182576
+ * A182576 Number of 1's in the Zeckendorf representation of n^2.
  * @author Gregory Morse
  */
 public class A182576 extends LambdaSequence {

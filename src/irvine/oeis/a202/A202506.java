@@ -4,7 +4,7 @@ import irvine.oeis.BoundedDifferenceWords;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202506
+ * A202506 Number of zero-sum -3..3 arrays of n elements with first through third differences also in -3..3.
  * @author Gregory Morse
  */
 public class A202506 extends ArraySelector {

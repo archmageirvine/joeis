@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A321793
+ * A321793 Josephus problem: Records in the rows of A321781.
  * @author Gregory Morse
  */
 public class A321793 extends LambdaSequence {

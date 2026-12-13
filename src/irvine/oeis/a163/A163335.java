@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A163335
+ * A163335 Inverse permutation to A163334.
  * @author Gregory Morse
  */
 public class A163335 extends MultiTransformSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169886
+ * A169886 Fourth powers (n * n * n * n) in carryless arithmetic mod 10.
  * @author Gregory Morse
  */
 public class A169886 extends LambdaSequence {

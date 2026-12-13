@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A162501
+ * A162501 Lexicographically earliest permutation of the natural numbers such that in decimal representation the initial digit for each term is equal to the last nonzero digit of its predecessor; a(1)=1.
  * @author Gregory Morse
  */
 public class A162501 extends GreedyLeadingDigitSequence {

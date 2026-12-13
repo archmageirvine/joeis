@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A169962
+ * A169962 Number of n-digit primes in carryless arithmetic mod 10.
  * @author Gregory Morse
  */
 public class A169962 extends LambdaSequence {

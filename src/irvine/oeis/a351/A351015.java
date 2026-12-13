@@ -7,7 +7,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a061.A061017;
 
 /**
- * A351015
+ * A351015 Smallest k such that the k-th composition in standard order has n distinct runs.
  * @author Gregory Morse
  */
 public class A351015 extends Sequence0 {

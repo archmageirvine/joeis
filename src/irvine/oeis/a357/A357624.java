@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A357624
+ * A357624 Skew-alternating sum of the reversed n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A357624 extends CompositionPartSequence {

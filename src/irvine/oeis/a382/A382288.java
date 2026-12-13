@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A382288
+ * A382288 Number of records in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A382288 extends CompositionPartSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A334033
+ * A334033 The a(n)-th composition in standard order (graded reverse-lexicographic) is the reversed unsorted prime signature of n.
  * @author Gregory Morse
  */
 public class A334033 extends SimpleTransformSequence {

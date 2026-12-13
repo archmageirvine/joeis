@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A106294
+ * A106294 Period of the Lucas 3-step sequence A001644 mod prime(n).
  * @author Gregory Morse
  */
 public class A106294 extends SimpleTransformSequence {

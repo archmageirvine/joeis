@@ -6,7 +6,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A325319
+ * A325319 a(n) = -A325313(A228058(n)).
  * @author Gregory Morse
  */
 public class A325319 extends SimpleTransformSequence {

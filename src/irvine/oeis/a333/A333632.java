@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A333632
+ * A333632 Rotational period of the k-th composition in standard order; a(0) = 0.
  * @author Gregory Morse
  */
 public class A333632 extends CompositionPartSequence {

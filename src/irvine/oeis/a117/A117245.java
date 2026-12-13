@@ -4,7 +4,7 @@ import irvine.oeis.PartialSumSequence;
 import irvine.oeis.a115.A115975;
 
 /**
- * A117245
+ * A117245 Partial sums of A115975.
  * @author Gregory Morse
  */
 public class A117245 extends PartialSumSequence {

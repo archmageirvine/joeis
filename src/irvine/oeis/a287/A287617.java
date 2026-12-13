@@ -4,7 +4,7 @@ import irvine.oeis.a045.A045847;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A287617
+ * A287617 Main diagonal of A045847.
  * @author Gregory Morse
  */
 public class A287617 extends TriangleSelector {

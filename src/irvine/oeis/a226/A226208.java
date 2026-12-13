@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A226208
+ * A226208 Zeckendorf distance between n and n+1.
  * @author Gregory Morse
  */
 public class A226208 extends LambdaSequence {

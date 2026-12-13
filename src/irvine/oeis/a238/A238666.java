@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238666
+ * A238666 Primes p such that (p+4)^2+4 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;4.
  * @author Gregory Morse
  */
 public class A238666 extends FilterSequence {

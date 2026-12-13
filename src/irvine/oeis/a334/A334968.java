@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A334968
+ * A334968 Number of possible sums of subsequences (not necessarily contiguous) of the n-th composition in standard order (A066099).
  * @author Gregory Morse
  */
 public class A334968 extends CompositionPartSequence {

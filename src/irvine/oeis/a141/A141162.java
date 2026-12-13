@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A141162
+ * A141162 Smallest k such that lambda(k) = n, or 0 if there is no such k.
  * @author Gregory Morse
  */
 public class A141162 extends SimpleTransformSequence {

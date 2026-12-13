@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000727;
 import irvine.oeis.a004.A004009;
 
 /**
- * A403429
+ * A403429 allocated for Karan Sharma.
  * @author Gregory Morse
  */
 public class A403429 extends ConvolutionSequence {

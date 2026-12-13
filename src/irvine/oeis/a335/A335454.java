@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionPatternCounts;
 
 /**
- * A335454
+ * A335454 Number of normal patterns matched by the n-th composition in standard order (A066099).
  * @author Gregory Morse
  */
 public class A335454 extends CompositionPartSequence {

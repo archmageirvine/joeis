@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A140550
+ * A140550 Primes p such that neither p - 26 nor p + 26 is prime.
  * @author Gregory Morse
  */
 public class A140550 extends FilterSequence {

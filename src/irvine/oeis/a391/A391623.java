@@ -4,7 +4,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A391623
+ * A391623 Positive integers k such that there is more than one nonnegative sequence whose first sums are the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A391623 extends CompositionRankFilter {

@@ -3,7 +3,7 @@ package irvine.oeis.a163;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A163339
+ * A163339 Inverse permutation to A163338.
  * @author Gregory Morse
  */
 public class A163339 extends SimpleTransformSequence {

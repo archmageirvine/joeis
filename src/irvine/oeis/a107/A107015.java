@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A107015
+ * A107015 Number of even terms in Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A107015 extends LambdaSequence {

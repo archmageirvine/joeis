@@ -4,7 +4,7 @@ import irvine.oeis.FourCellPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A250498
+ * A250498 Number of (n+2)X(2+2) 0..1 arrays with nondecreasing medians of every three consecutive values in every row and column.
  * @author Gregory Morse
  */
 public class A250498 extends ArraySelector {

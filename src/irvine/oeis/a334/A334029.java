@@ -5,7 +5,7 @@ import irvine.oeis.CompositionLyndonCounts;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A334029
+ * A334029 Length of the co-Lyndon factorization of the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A334029 extends CompositionPartSequence {

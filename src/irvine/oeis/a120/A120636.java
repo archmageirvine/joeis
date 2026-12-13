@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.MultiplicativeSequence;
 
 /**
- * A120636
+ * A120636 a(1) = 1. Replace each prime power in the prime factorization of n with the next lower prime power.
  * @author Gregory Morse
  */
 public class A120636 extends MultiplicativeSequence {

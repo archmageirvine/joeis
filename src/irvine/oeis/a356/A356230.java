@@ -8,7 +8,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A356230
+ * A356230 The a(n)-th composition in standard order is the sequence of lengths of maximal gapless submultisets of the prime indices of n.
  * @author Gregory Morse
  */
 public class A356230 extends SimpleTransformSequence {

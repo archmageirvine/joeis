@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionPatternCounts;
 
 /**
- * A335474
+ * A335474 Number of nonempty normal patterns contiguously matched by the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A335474 extends CompositionPartSequence {

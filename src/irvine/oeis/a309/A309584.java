@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A309584
+ * A309584 Numbers k with 2 zeros in a fundamental period of A000129 mod k.
  * @author Gregory Morse
  */
 public class A309584 extends FilterSequence {

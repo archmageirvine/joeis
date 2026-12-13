@@ -6,7 +6,7 @@ import irvine.oeis.a005.A005383;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A354345
+ * A354345 Numbers k such that k = x * A005383(i), where x is either 2, 3, 8, 9 or 15 and i &gt; 2 [i.e., A005383(i) &gt; 5].
  * @author Gregory Morse
  */
 public class A354345 extends UnionSequence {

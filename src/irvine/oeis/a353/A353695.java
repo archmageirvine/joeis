@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A353695
+ * A353695 Indices of records in A353693.
  * @author Gregory Morse
  */
 public class A353695 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A214685
+ * A214685 a(n) is obtained from n by removing 2s, 3s, and 5s from the prime factorization of n that do not contribute to a factor of 30.
  * @author Gregory Morse
  */
 public class A214685 extends LambdaSequence {

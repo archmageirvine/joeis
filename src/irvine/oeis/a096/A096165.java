@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.a000.A000961;
 
 /**
- * A096165
+ * A096165 Prime powers with exponents that are themselves prime powers.
  * @author Gregory Morse
  */
 public class A096165 extends PrimePowerMergeSequence {

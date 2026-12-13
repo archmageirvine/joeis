@@ -4,7 +4,7 @@ import irvine.oeis.LocalLineSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A251847
+ * A251847 Number of (n+2)X(2+2) 0..3 arrays with every row, column, diagonal or antidiagonal in each 3X3 subblock summing to a prime.
  * @author Gregory Morse
  */
 public class A251847 extends ArraySelector {

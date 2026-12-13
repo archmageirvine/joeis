@@ -5,7 +5,7 @@ import irvine.oeis.CompositionParts.RunType;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A375139
+ * A375139 Numbers k such that the leaders of strictly increasing runs in the k-th composition in standard order are not weakly decreasing.
  * @author Gregory Morse
  */
 public class A375139 extends CompositionRankFilter {

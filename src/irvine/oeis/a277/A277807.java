@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A277807
+ * A277807 Numbers n such that A048720(n, A065621(n)) is a perfect square, but n is not in A023758.
  * @author Gregory Morse
  */
 public class A277807 extends FilterSequence {

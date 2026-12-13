@@ -5,7 +5,7 @@ import irvine.oeis.SparseKingNeighborTable;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A305686
+ * A305686 Number of n X n 0..1 arrays with every element unequal to 1, 2, 3, 4, 5 or 6 king-move adjacent elements, with upper left element zero.
  * @author Gregory Morse
  */
 public class A305686 extends ArraySelector {

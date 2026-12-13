@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A227788
+ * A227788 Sum of indices of Fibonacci numbers in Zeckendorf representation of n, assuming the units place is Fibonacci(2).
  * @author Gregory Morse
  */
 public class A227788 extends LambdaSequence {

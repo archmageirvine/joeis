@@ -5,7 +5,7 @@ import irvine.oeis.PhiSigmaFunctions;
 import irvine.oeis.a000.A000027;
 
 /**
- * A353684
+ * A353684 Numbers k for which phi(sigma(k)) &gt;= phi(k).
  * @author Gregory Morse
  */
 public class A353684 extends FilterSequence {

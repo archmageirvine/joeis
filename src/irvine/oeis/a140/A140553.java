@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A140553
+ * A140553 Primes p such that neither p - 210 nor p + 210 is prime.
  * @author Gregory Morse
  */
 public class A140553 extends FilterSequence {

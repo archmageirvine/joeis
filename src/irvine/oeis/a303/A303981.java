@@ -4,7 +4,7 @@ import irvine.math.lattice.AmmannBeenkerLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A303981
+ * A303981 Coordination sequence for a node with global 8-fold symmetry in the Ammann-Beenker tiling (also known as the Standard Octagonal tiling).
  * @author Gregory Morse
  */
 public class A303981 extends CoordinationShellSequence {

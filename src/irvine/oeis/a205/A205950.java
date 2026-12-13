@@ -4,7 +4,7 @@ import irvine.oeis.ClockwiseBlockArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A205950
+ * A205950 Number of (n+1) X 4 0..3 arrays with no 2 X 2 subblock having the same number of clockwise edge increases as its horizontal neighbors or the same number of counterclockwise edge increases as its vertical neighbors.
  * @author Gregory Morse
  */
 public class A205950 extends ArraySelector {

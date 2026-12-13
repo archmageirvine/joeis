@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A277699
+ * A277699 Main diagonal of A277320: a(n) = A048720(n, A065621(n)).
  * @author Gregory Morse
  */
 public class A277699 extends LambdaSequence {

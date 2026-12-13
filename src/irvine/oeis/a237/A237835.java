@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A237835
+ * A237835 a(n) = n*(Pisano period of n) divided by (Pisano period of n^2).
  * @author Gregory Morse
  */
 public class A237835 extends LambdaSequence {

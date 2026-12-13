@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A359697
+ * A359697 Triangle T(n,k), n &gt;= 1, 1 &lt;= k &lt;= n, read by rows, where T(n,k) is carryless product n X k base 10.
  * @author Gregory Morse
  */
 public class A359697 extends Sequence1 {

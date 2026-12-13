@@ -5,7 +5,7 @@ import irvine.oeis.DifferenceSequence;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A163534
+ * A163534 The absolute direction (0=east, 1=south, 2=west, 3=north) of the Peano curve A163334 at point n.
  * @author Gregory Morse
  */
 public class A163534 extends MultiTransformSequence {

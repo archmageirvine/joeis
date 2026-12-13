@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A143052
+ * A143052 Inverse permutation to A143051.
  * @author Gregory Morse
  */
 public class A143052 extends Sequence0 implements DirectSequence {

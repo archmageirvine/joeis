@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A230359
+ * A230359 Prime numbers p such that their Fibonacci entry points are less than p+1.
  * @author Gregory Morse
  */
 public class A230359 extends FilterSequence {

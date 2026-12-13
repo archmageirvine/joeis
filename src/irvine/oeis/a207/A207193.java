@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000961;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A207193
+ * A207193 Auxiliary function for computing the Carmichael lambda function (A002322).
  * @author Gregory Morse
  */
 public class A207193 extends SimpleTransformSequence {

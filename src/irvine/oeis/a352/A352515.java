@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A352515
+ * A352515 Number of weak nonexcedances (parts on or below the diagonal) of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A352515 extends CompositionPartSequence {

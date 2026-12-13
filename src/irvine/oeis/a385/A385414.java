@@ -8,7 +8,7 @@ import irvine.oeis.a059.A059253;
 import irvine.oeis.ca.ToroidalLife;
 
 /**
- * A385414
+ * A385414 Number of distinct states of Conway's Game of Life, starting from an n-th level Hilbert curve on a toroidal 2^(n+1)-1 by 2^(n+1)-1 grid.
  * @author Gregory Morse
  */
 public class A385414 extends LambdaSequence {

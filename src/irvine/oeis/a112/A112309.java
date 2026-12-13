@@ -8,7 +8,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.Sequence1;
 
 /**
- * A112309
+ * A112309 Triangle read by rows: row n gives terms in lazy Fibonacci representation of n.
  * @author Gregory Morse
  */
 public class A112309 extends Sequence1 {

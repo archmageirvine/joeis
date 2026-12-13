@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A384771
+ * A384771 Primes p such that p + 8, p + 12, p + 20, p + 24 and p + 32 are also primes.
  * @author Gregory Morse
  */
 public class A384771 extends FilterSequence {

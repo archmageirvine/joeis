@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a059.A059692;
 
 /**
- * A169999
+ * A169999 Carryless product n X n in base 3.
  * @author Gregory Morse
  */
 public class A169999 extends A059692 {

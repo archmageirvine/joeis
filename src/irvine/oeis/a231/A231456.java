@@ -5,7 +5,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A231456
+ * A231456 Number of (6+1)X(n+1) 0..3 arrays with no element unequal to a strict majority of its horizontal and antidiagonal neighbors, with values 0..3 introduced in row major order.
  * @author Gregory Morse
  */
 public class A231456 extends ArraySelector {

@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A207873
+ * A207873 Numerator of Z(n,1/2), where Z(n,x) is the n-th Zeckendorf polynomial.
  * @author Gregory Morse
  */
 public class A207873 extends LambdaSequence {

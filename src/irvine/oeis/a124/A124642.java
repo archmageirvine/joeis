@@ -4,7 +4,7 @@ import irvine.oeis.a096.A096465;
 import irvine.oeis.triangle.TriangleAntidiagonalSumSequence;
 
 /**
- * A124642
+ * A124642 Antidiagonal sums of A096465.
  * @author Gregory Morse
  */
 public class A124642 extends TriangleAntidiagonalSumSequence {

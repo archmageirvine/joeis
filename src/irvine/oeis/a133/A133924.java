@@ -9,7 +9,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a115.A115627;
 
 /**
- * A133924
+ * A133924 a(n) = number of exponents occurring only once each in the prime factorization of n!.
  * @author Gregory Morse
  */
 public class A133924 extends LambdaSequence {

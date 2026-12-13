@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.PhiSigmaFunctions;
 
 /**
- * A370689
+ * A370689 Numerator of sigma(phi(n))/phi(sigma(n)), where sigma is the sum of the divisors function and phi is the Euler totient function.
  * @author Gregory Morse
  */
 public class A370689 extends LambdaSequence {

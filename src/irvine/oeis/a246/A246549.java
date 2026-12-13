@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.a000.A000040;
 
 /**
- * A246549
+ * A246549 Prime powers p^e where p is a prime and e &gt;= 3 (prime powers without 1, the primes, or the squares of primes).
  * @author Gregory Morse
  */
 public class A246549 extends PrimePowerMergeSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a200;
 import irvine.oeis.PolynomialWordSequence;
 
 /**
- * A200156
+ * A200156 Number of 0..n arrays x(0..4) of 5 elements with zero 4th difference.
  * @author Georg Fischer
  * @author Gregory Morse
  */

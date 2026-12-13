@@ -7,7 +7,7 @@ import irvine.oeis.a059.A059252;
 import irvine.oeis.a059.A059253;
 
 /**
- * A341018
+ * A341018 a(n) is the X-coordinate of the n-th point of the space filling curve M defined in Comments section; A341019 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A341018 extends Sequence0 {

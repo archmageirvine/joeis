@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A325568
+ * A325568 a(1) = 0; for n &gt; 1, a(n) = 1 + a(A325567(n)).
  * @author Gregory Morse
  */
 public class A325568 extends LambdaSequence {

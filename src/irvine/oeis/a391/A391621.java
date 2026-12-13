@@ -5,7 +5,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A391621
+ * A391621 Number of nonnegative integer sequences whose first sums are the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A391621 extends CompositionPartSequence {

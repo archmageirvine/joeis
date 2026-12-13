@@ -3,7 +3,7 @@ package irvine.oeis.a135;
 import irvine.oeis.triangle.UnitMatrixPowerTriangle;
 
 /**
- * A135892
+ * A135892 Triangle, read by rows, equal to P^5, where triangle P = A135880.
  * @author Gregory Morse
  */
 public class A135892 extends UnitMatrixPowerTriangle {

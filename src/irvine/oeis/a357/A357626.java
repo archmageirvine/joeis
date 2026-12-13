@@ -4,7 +4,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A357626
+ * A357626 Numbers k such that the reversed k-th composition in standard order has half-alternating sum 0.
  * @author Gregory Morse
  */
 public class A357626 extends CompositionRankFilter {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A144594
+ * A144594 Primes p such that p, p+4, p+10, p+22, p+24, p+42 are all primes.
  * @author Gregory Morse
  */
 public class A144594 extends FilterSequence {

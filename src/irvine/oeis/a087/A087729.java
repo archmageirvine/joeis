@@ -60,7 +60,7 @@ public class A087729 extends Sequence0 {
     if (depth == v) {
       final long[] transformed = new long[faces.length];
       for (int i = 0; i < faces.length; ++i) {
-        long x = faces[i];
+        final long x = faces[i];
         long y = 0;
         for (int j = 0; j < v; ++j) {
           if ((x & (1L << j)) != 0) {
@@ -85,7 +85,6 @@ public class A087729 extends Sequence0 {
       }
     }
   }
-
 
   @Override
   public Z next() {

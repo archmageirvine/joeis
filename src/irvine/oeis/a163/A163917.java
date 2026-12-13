@@ -3,7 +3,7 @@ package irvine.oeis.a163;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A163917
+ * A163917 Permutation A163915 shown in N x N grid.
  * @author Gregory Morse
  */
 public class A163917 extends DirectTransformSequence {

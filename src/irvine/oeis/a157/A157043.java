@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A157043
+ * A157043 Primes p such that 6p-7, 6p-5, 6p-3, 6p-1 are not prime.
  * @author Gregory Morse
  */
 public class A157043 extends FilterSequence {

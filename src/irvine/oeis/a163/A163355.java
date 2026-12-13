@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A163355
+ * A163355 Permutation of integers for constructing Hilbert curve in N x N grid.
  * @author Gregory Morse
  */
 public class A163355 extends Sequence0 implements DirectSequence {

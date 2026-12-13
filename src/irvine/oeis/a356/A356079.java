@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A356079
+ * A356079 Primes p such that p+6, p-6, 2*p+3 and 2*p-3 are prime.
  * @author Gregory Morse
  */
 public class A356079 extends FilterSequence {

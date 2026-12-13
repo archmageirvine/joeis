@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A161822
+ * A161822 a(n) = the smallest positive integer such that both n and a(n), when represented in binary, contain the same types of runs of 0's, the runs being in any order.
  * @author Gregory Morse
  */
 public class A161822 extends SimpleTransformSequence {

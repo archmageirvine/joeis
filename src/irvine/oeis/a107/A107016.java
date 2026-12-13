@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A107016
+ * A107016 Number of odd terms in Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A107016 extends LambdaSequence {

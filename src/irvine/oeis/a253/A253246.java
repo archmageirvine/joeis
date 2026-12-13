@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A253246
+ * A253246 Pisano period of A006190 to mod prime(n).
  * @author Gregory Morse
  */
 public class A253246 extends SimpleTransformSequence {

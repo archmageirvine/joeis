@@ -4,7 +4,7 @@ import irvine.math.lattice.ManhattanHexagonalLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A354958
+ * A354958 Coordination sequence for the Manhattan hexagonal lattice with respect to the point (X=0, Y=1).
  * @author Gregory Morse
  */
 public class A354958 extends CoordinationShellSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a107;
 import irvine.oeis.EllipsoidThetaSeries;
 
 /**
- * A107498
+ * A107498 Theta series of quadratic form with Gram matrix [ 4, -1, 1, 1; -1, 10, 3, 3; 1, 3, 10, -3; 1, 3, -3, 88].
  * @author Gregory Morse
  */
 public class A107498 extends EllipsoidThetaSeries {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A107228
+ * A107228 Numbers having no even terms in their Zeckendorf representation.
  * @author Gregory Morse
  */
 public class A107228 extends FilterSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A163918
+ * A163918 Inverse permutation to A163917.
  * @author Gregory Morse
  */
 public class A163918 extends DirectTransformSequence {

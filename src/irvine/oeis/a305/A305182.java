@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SparseKingNeighborTable;
 
 /**
- * A305182
+ * A305182 T(n,k)=Number of nXk 0..1 arrays with every element unequal to 1, 2, 5, 6 or 7 king-move adjacent elements, with upper left element zero.
  * @author Gregory Morse
  */
 public class A305182 extends SparseKingNeighborTable {

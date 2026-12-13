@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.a300.A300837;
 
 /**
- * A333621
+ * A333621 Numbers that are divisible by the total number of 1's in both the Zeckendorf and the dual Zeckendorf representations of all their divisors (A300837 and A333618).
  * @author Gregory Morse
  */
 public class A333621 extends FilterSequence {

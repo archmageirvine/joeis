@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A217036
+ * A217036 Term preceding the first zero in the Fibonacci numbers modulo n.
  * @author Gregory Morse
  */
 public class A217036 extends LambdaSequence {

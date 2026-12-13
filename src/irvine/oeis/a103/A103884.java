@@ -3,7 +3,7 @@ package irvine.oeis.a103;
 import irvine.oeis.RootLatticeCoordination;
 
 /**
- * A103884
+ * A103884 Square array A(n,k) read by antidiagonals: row n gives coordination sequence for lattice C_n.
  * @author Gregory Morse
  */
 public class A103884 extends RootLatticeCoordination {

@@ -3,7 +3,7 @@ package irvine.oeis.a135;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A135887
+ * A135887 Column 2 of triangle Q = A135885; also equals column 0 of Q^3 = A135893.
  * @author Gregory Morse
  */
 public class A135887 extends TriangleSelector {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A272800
+ * A272800 Flavius Josephus factor of n.
  * @author Gregory Morse
  */
 public class A272800 extends LambdaSequence {

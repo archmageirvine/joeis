@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.base.RunsBaseSequence;
 
 /**
- * A284579
+ * A284579 Carryless base-2 product (A048720) of run lengths in binary representation of n.
  * @author Gregory Morse
  */
 public class A284579 extends RunsBaseSequence {

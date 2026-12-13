@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a210.A210252;
 
 /**
- * A290326
+ * A290326 Triangle read by rows: T(n,k) is the number of c-nets with n+1 faces and k+1 vertices.
  * @author Gregory Morse
  */
 public class A290326 extends Sequence1 {

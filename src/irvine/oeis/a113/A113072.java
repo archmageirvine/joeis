@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A113072
+ * A113072 Tridiagonal matrix associated with coordination sequences.
  * @author Gregory Morse
  */
 public class A113072 extends Triangle {

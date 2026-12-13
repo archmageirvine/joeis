@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A333224
+ * A333224 Number of distinct positive consecutive subsequence-sums of the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A333224 extends CompositionPartSequence {

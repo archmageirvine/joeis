@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A119706
+ * A119706 Total length of longest runs of 1's in all bitstrings of length n.
  * @author Gregory Morse
  */
 public class A119706 extends AbstractSequence {

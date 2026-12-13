@@ -3,7 +3,7 @@ package irvine.oeis.a115;
 import irvine.oeis.MultivariateIrreduciblePolynomialSequence;
 
 /**
- * A115457
+ * A115457 Number of monic irreducible polynomials of degree n in GF(2)[x,y].
  * @author Gregory Morse
  */
 public class A115457 extends MultivariateIrreduciblePolynomialSequence {

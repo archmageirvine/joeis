@@ -4,7 +4,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A333627
+ * A333627 The a(n)-th composition in standard order is the sequence of run-lengths of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A333627 extends CompositionPartSequence {

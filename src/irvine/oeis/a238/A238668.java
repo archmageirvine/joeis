@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238668
+ * A238668 Primes p such that (p+6)^2+6 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;6.
  * @author Gregory Morse
  */
 public class A238668 extends FilterSequence {

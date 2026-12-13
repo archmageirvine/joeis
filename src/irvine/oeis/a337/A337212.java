@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a351.A351889;
 
 /**
- * A337212
+ * A337212 Modulo 3 Pisano period of 'n-bonacci' series.
  * @author Gregory Morse
  */
 public class A337212 extends LambdaSequence {

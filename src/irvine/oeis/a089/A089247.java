@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A089247
+ * A089247 a(n) is the smallest number obtainable by permuting the exponents in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A089247 extends LambdaSequence {

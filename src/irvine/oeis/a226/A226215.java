@@ -5,7 +5,7 @@ import irvine.math.z.FibonacciWord;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A226215
+ * A226215 Zeckendorf distance between n! and (n+1)!.
  * @author Gregory Morse
  */
 public class A226215 extends LambdaSequence {

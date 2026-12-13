@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A207869
+ * A207869 a(n) = Z(n,-1), where Z(n,x) is the n-th Zeckendorf polynomial.
  * @author Gregory Morse
  */
 public class A207869 extends LambdaSequence {

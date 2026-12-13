@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A353693
+ * A353693 a(n) is the least multiplier k such that the exponents in the prime factorization of k*n are mutually distinct (A130091).
  * @author Gregory Morse
  */
 public class A353693 extends LambdaSequence {

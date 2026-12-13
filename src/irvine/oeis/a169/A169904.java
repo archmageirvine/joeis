@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169904
+ * A169904 Carryless squares of carryless primes (cf. A169887).
  * @author Gregory Morse
  */
 public class A169904 extends Sequence1 {

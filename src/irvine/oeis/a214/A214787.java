@@ -4,7 +4,7 @@ import irvine.oeis.FibonacciResidueCycle;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A214787
+ * A214787 a(n) is the smallest k&gt;=2 such that n divides Fibonacci(k-1)+5, or zero if no such k exists.
  * @author Gregory Morse
  */
 public class A214787 extends LambdaSequence {

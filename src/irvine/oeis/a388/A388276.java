@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a386.A386428;
 
 /**
- * A388276
+ * A388276 Numbers k for which A053585(sigma(k)) is equal to A053585(k) and that satisfy also Euler's condition for odd perfect numbers (A228058).
  * @author Gregory Morse
  */
 public class A388276 extends Sequence1 {

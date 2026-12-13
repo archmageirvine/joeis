@@ -12,7 +12,7 @@ import irvine.oeis.EulerSquareFormSequence;
 import irvine.oeis.a003.A003961;
 
 /**
- * A387166
+ * A387166 Numbers k for which gcd(k, A003961(k)) = gcd(sigma(k), A003961(k)) &gt; 1, and that satisfy Euler's condition for odd perfect numbers (A228058).
  * @author Gregory Morse
  */
 public class A387166 extends EulerSquareFormSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A321781
+ * A321781 Least q &gt; 1 letting Josephus survive if he finds himself at position j in the circle of m persons, but is allowed to name the elimination parameter q such that every q-th person is executed, written as triangle T(m,j), m &gt; 1, j &lt;= m.
  * @author Gregory Morse
  */
 public class A321781 extends Triangle {

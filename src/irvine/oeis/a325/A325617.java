@@ -7,7 +7,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a115.A115627;
 
 /**
- * A325617
+ * A325617 Multinomial coefficient of the prime signature of n!.
  * @author Gregory Morse
  */
 public class A325617 extends LambdaSequence {

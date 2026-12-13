@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A128047
+ * A128047 Binomial transform of A128046.
  * @author Gregory Morse
  */
 public class A128047 extends Triangle {

@@ -4,7 +4,7 @@ import irvine.oeis.MonotoneMaximumWindowArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A250457
+ * A250457 Number of (n+2)X(3+2) 0..2 arrays with nondecreasing maximum of every three consecutive values in every row and column.
  * @author Gregory Morse
  */
 public class A250457 extends ArraySelector {

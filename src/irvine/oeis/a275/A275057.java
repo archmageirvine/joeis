@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A275057
+ * A275057 Numbers of closed lambda terms of natural size n.
  * @author Gregory Morse
  */
 public class A275057 extends Sequence0 {

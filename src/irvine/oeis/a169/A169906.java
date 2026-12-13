@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.base.CarrylessPrimeSequence;
 
 /**
- * A169906
+ * A169906 Carryless products 2*A169887, sorted and duplicates removed.
  * @author Gregory Morse
  */
 public class A169906 extends CarrylessPrimeSequence {

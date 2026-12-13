@@ -7,7 +7,7 @@ import irvine.oeis.a365.A365328;
 import irvine.oeis.a365.A365329;
 
 /**
- * A400288
+ * A400288 Successor function of the FRACTRAN program COLLATZGAME (A365328/A365329).
  * @author Gregory Morse
  */
 public class A400288 extends LambdaSequence {

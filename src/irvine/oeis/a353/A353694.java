@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A353694
+ * A353694 a(n) is the least multiple of n with mutually distinct exponents in its prime factorization (A130091).
  * @author Gregory Morse
  */
 public class A353694 extends LambdaSequence {

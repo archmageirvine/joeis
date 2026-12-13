@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188708
+ * A188708 Number of 4 X n binary arrays without the pattern 0 0 diagonally or vertically.
  * @author Gregory Morse
  */
 public class A188708 extends ArraySelector {

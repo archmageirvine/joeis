@@ -9,7 +9,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.LongDynamicBooleanArray;
 
 /**
- * A163891
+ * A163891 Positions where A163890 obtains distinct new values.
  * @author Gregory Morse
  */
 public class A163891 extends Sequence0 {

@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.a000.A000045;
 
 /**
- * A115975
+ * A115975 Numbers of the form p^k, where p is a prime and k is a Fibonacci number.
  * @author Gregory Morse
  */
 public class A115975 extends PrependSequence {

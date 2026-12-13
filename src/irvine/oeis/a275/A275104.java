@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000695;
 import irvine.oeis.a163.A163355;
 
 /**
- * A275104
+ * A275104 First row of Hilbert curve in A275103.
  * @author Gregory Morse
  */
 public class A275104 extends Sequence0 {

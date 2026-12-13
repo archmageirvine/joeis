@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A331580
+ * A331580 Smallest number whose unsorted prime signature is the reversed unsorted prime signature of n.
  * @author Gregory Morse
  */
 public class A331580 extends LambdaSequence {

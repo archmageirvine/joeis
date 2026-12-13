@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A320390
+ * A320390 Prime signature of n (sorted in decreasing order), concatenated.
  * @author Gregory Morse
  */
 public class A320390 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A325570
+ * A325570 Numbers n that have no divisor d &gt; 1 such that A048720(A065621(d),n/d) = n.
  * @author Gregory Morse
  */
 public class A325570 extends FilterSequence {

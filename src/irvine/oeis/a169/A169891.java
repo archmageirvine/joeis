@@ -9,7 +9,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169891
+ * A169891 Number of numbers i in the range 1 &lt;= i &lt;= n such that there is a number j in the range 1 &lt;= j &lt;= n for which the carryless product i*j equals n.
  * @author Gregory Morse
  */
 public class A169891 extends LambdaSequence {

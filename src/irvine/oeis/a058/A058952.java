@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A058952
+ * A058952 Coefficients of monic primitive irreducible polynomials over GF(4) listed in lexicographic order.
  * @author Gregory Morse
  */
 public class A058952 extends Sequence1 {

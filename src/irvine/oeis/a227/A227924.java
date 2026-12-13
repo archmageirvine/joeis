@@ -5,7 +5,7 @@ import irvine.oeis.WordRunCounts;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A227924
+ * A227924 Triangle T(n,k): the number of binary sequences of n zeros and n ones in which the shortest run is of length k.
  * @author Gregory Morse
  */
 public class A227924 extends Triangle {

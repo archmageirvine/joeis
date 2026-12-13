@@ -6,7 +6,7 @@ import irvine.oeis.base.CarrylessDigitArithmetic;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A169894
+ * A169894 Table of carryless sums i + j, i&gt;=0, j&gt;=0, read by antidiagonals.
  * @author Gregory Morse
  */
 public class A169894 extends AntidiagonalSequence {

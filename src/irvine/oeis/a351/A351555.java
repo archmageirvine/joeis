@@ -8,7 +8,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a003.A003961;
 
 /**
- * A351555
+ * A351555 a(n) is the number of odd prime factors of sigma(n) that do not divide A003961(n) and the valuation(n, p) is different from valuation(sigma(n), p).
  * @author Gregory Morse
  */
 public class A351555 extends LambdaSequence {

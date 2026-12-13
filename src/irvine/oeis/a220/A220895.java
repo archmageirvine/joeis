@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A220895
+ * A220895 Number of closed lambda-terms of size n with at most 1 free de Bruijn index.
  * @author Gregory Morse
  */
 public class A220895 extends Sequence0 {

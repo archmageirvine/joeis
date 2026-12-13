@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a196.A196020;
 
 /**
- * A209246
+ * A209246 Row sums of triangle A196020.
  * @author Gregory Morse
  */
 public class A209246 extends Sequence1 {

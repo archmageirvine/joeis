@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A325566
+ * A325566 a(n) is the largest divisor d of n such that A048720(A065621(d),n/d) = n.
  * @author Gregory Morse
  */
 public class A325566 extends LambdaSequence {

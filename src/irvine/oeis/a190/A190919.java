@@ -3,7 +3,7 @@ package irvine.oeis.a190;
 import irvine.oeis.SeparatedMultisetWords;
 
 /**
- * A190919
+ * A190919 Number of permutations of n copies of 1..4 introduced in order 1..4 with no element equal to another within a distance of 2.
  * @author Gregory Morse
  */
 public class A190919 extends SeparatedMultisetWords {

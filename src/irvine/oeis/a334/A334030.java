@@ -4,7 +4,7 @@ import irvine.oeis.CompositionMultisetCounts;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A334030
+ * A334030 Number of combinatory separations of a multiset whose multiplicities are the parts of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A334030 extends CompositionPartSequence {

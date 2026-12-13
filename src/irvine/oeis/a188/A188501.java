@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188501
+ * A188501 Number of n X 2 binary arrays without the pattern 0 1 0 diagonally, vertically or horizontally.
  * @author Gregory Morse
  */
 public class A188501 extends ArraySelector {

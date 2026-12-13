@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.RecordSequence;
 
 /**
- * A163896
+ * A163896 Record values of A163894.
  * @author Gregory Morse
  */
 public class A163896 extends RecordSequence {

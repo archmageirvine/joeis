@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A245305
+ * A245305 Numbers k such that 4k+1, 4k+3, and 6k+5 are all primes.
  * @author Gregory Morse
  */
 public class A245305 extends FilterSequence {

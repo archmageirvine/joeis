@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A163332
+ * A163332 Self-inverse permutation of the integers for constructing the Peano curve in an N X N grid.
  * @author Gregory Morse
  */
 public class A163332 extends Sequence0 implements DirectSequence {

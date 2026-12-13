@@ -4,7 +4,7 @@ import irvine.oeis.CarrylessDigitVariants;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A169917
+ * A169917 Squares in carryless arithmetic mod 10 with addition and multiplication of digits both defined to be multiplication mod 10.
  * @author Gregory Morse
  */
 public class A169917 extends LambdaSequence {

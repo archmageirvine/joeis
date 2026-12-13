@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A207872
+ * A207872 Denominator of Z(n,1/2), where Z(n,x) is the n-th Zeckendorf polynomial.
  * @author Gregory Morse
  */
 public class A207872 extends LambdaSequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a124.A124010;
 
 /**
- * A136568
+ * A136568 Irregular triangle read by rows: row n contains the distinct values (in numerical order) making up the nonzero exponents in the prime factorization of n. (Row 1 = (0).).
  * @author Gregory Morse
  */
 public class A136568 extends A124010 {

@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a169.A169911;
 
 /**
- * A179506
+ * A179506 Semiprimes in carryless digital root arithmetic in base 10.
  * @author Gregory Morse
  */
 public class A179506 extends Sequence1 {

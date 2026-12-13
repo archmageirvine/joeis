@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000040;
 
 /**
- * A267572
+ * A267572 Number of steps J. H. Conway's Fractran program needs to calculate the n-th prime when starting from 2^n.
  * @author Gregory Morse
  */
 public class A267572 extends Sequence1 {

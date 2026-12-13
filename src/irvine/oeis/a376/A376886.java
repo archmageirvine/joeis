@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a060.A060130;
 
 /**
- * A376886
+ * A376886 The number of distinct factors of n of the form p^(k!), where p is a prime and k &gt;= 1, when the factorization is uniquely done using the factorial-base representation of the exponents in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A376886 extends AdditiveSequence {

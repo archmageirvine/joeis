@@ -4,7 +4,7 @@ import irvine.oeis.CircularZeroProductWords;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202001
+ * A202001 Number of -3..3 circular arrays x(0..n+1) of n+2 elements with zero sums of x(i) and x(i)*x((i+1) mod (n+2)).
  * @author Gregory Morse
  */
 public class A202001 extends ArraySelector {

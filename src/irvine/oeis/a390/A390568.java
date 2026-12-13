@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A390568
+ * A390568 The number k such that the k-th composition in standard order is the first sums of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A390568 extends CompositionPartSequence {

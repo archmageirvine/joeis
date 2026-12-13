@@ -5,7 +5,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A374683
+ * A374683 Irregular triangle read by rows where row n lists the leaders of strictly increasing runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A374683 extends CompositionPartArray {

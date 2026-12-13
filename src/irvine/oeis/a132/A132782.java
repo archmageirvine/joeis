@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A132782
+ * A132782 Numbers with at least one occurrence of '1010' in binary representation.
  * @author Gregory Morse
  */
 public class A132782 extends FilterSequence {

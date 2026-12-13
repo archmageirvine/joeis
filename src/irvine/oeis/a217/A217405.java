@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A217405
+ * A217405 2-adic valuation of A217404.
  * @author Gregory Morse
  */
 public class A217405 extends SimpleTransformSequence {

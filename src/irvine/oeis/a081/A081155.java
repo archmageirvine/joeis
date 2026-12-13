@@ -4,7 +4,7 @@ import irvine.oeis.CatalanFixedCycles;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A081155
+ * A081155 Number of odd cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with fixed-points of both A057163 and A057164.
  * @author Gregory Morse
  */
 public class A081155 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A390747
+ * A390747 Numbers k such that there is no nonnegative integer sequence whose first sums are the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A390747 extends CompositionRankFilter {

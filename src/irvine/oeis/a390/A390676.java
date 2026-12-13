@@ -4,7 +4,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A390676
+ * A390676 Numbers k such that there exists a composition whose first sums are the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A390676 extends CompositionRankFilter {

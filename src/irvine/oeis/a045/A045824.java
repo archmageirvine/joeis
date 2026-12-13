@@ -4,7 +4,7 @@ import irvine.oeis.a004.A004034;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A045824
+ * A045824 a(n) = A004034(n)/16.
  * @author Gregory Morse
  */
 public class A045824 extends SimpleTransformSequence {

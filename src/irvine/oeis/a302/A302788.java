@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a223.A223490;
 
 /**
- * A302788
+ * A302788 Number of times the smallest Fermi-Dirac factor of n is the smallest Fermi-Dirac factor for numbers &lt;= n; a(1) = 1.
  * @author Gregory Morse
  */
 public class A302788 extends Sequence1 {

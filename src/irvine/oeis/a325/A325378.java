@@ -7,7 +7,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A325378
+ * A325378 a(n) = A162296(A228058(n)) - A048250(A228058(n)), where A162296 is the sum of divisors that have a square factor, A048250 the sum of the squarefree divisors, and A228058 lists numbers satisfying Euler's condition for odd perfect numbers.
  * @author Gregory Morse
  */
 public class A325378 extends SimpleTransformSequence {

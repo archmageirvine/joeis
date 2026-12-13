@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A213224
+ * A213224 Minimal order A(n,k) of degree-n irreducible polynomials over GF(prime(k)); square array A(n,k), n&gt;=1, k&gt;=1, read by antidiagonals.
  * @author Gregory Morse
  */
 public class A213224 extends UpperLeftTriangle {

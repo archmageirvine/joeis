@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403531
+ * A403531 allocated for Vladeta Jovovic.
  * @author Gregory Morse
  */
 public class A403531 extends Sequence1 {

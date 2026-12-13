@@ -3,7 +3,7 @@ package irvine.oeis.a249;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A249278
+ * A249278 Lexicographically earliest permutation of the nonnegative integers such that the parity of the first digit of a(n+1) equals that of a(n)'s last digit.
  * @author Gregory Morse
  */
 public class A249278 extends GreedyLeadingDigitSequence {

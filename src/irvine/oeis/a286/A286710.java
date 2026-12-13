@@ -3,7 +3,7 @@ package irvine.oeis.a286;
 import irvine.oeis.FibonacciSymmetricSequence;
 
 /**
- * A286710
+ * A286710 Numbers n whose Zeckendorf representation is of the form ww, for w a nonempty block of digits.
  * @author Gregory Morse
  */
 public class A286710 extends FibonacciSymmetricSequence {

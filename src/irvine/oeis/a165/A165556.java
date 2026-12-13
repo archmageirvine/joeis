@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a325.A325594;
 
 /**
- * A165556
+ * A165556 A symmetric version of the Josephus problem read modulo 2.
  * @author Gregory Morse
  */
 public class A165556 extends LambdaSequence {

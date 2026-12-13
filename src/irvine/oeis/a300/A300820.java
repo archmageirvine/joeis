@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A300820
+ * A300820 Length of the longest sequence of consecutive primes in the prime factorization of n. a(1) = 0.
  * @author Gregory Morse
  */
 public class A300820 extends LambdaSequence {

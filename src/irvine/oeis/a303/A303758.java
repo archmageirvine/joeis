@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a002.A002322;
 
 /**
- * A303758
+ * A303758 a(1) = 1 and for n &gt; 1, a(n) = number of values of k, 2 &lt;= k &lt;= n, with A002322(k) = A002322(n), where A002322 is Carmichael lambda.
  * @author Gregory Morse
  */
 public class A303758 extends Sequence1 {

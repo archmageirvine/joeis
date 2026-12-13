@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A391247
+ * A391247 Numbers k such that there are no divisor pair (d, k/d) with 1 &lt; d &lt;= k/d for which k = A048720(k/d, A065621(d)).
  * @author Gregory Morse
  */
 public class A391247 extends FilterSequence {

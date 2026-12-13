@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a046.A046737;
 
 /**
- * A154753
+ * A154753 Reduced period of the Fibonacci 3-step sequence A000073 mod prime(n).
  * @author Gregory Morse
  */
 public class A154753 extends FilterSequence {

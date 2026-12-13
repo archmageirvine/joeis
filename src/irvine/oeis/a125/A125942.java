@@ -3,7 +3,7 @@ package irvine.oeis.a125;
 import irvine.oeis.OctalGameSequence;
 
 /**
- * A125942
+ * A125942 Sprague-Grundy values for octal game 4.344.
  * @author Gregory Morse
  */
 public class A125942 extends OctalGameSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a163;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A163905
+ * A163905 Permutation A163355 applied twice.
  * @author Gregory Morse
  */
 public class A163905 extends DirectTransformSequence {

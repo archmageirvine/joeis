@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A206024
+ * A206024 Numbers k such that 6k+1, 12k+1, 18k+1 and 36k+1 are all primes.
  * @author Gregory Morse
  */
 public class A206024 extends FilterSequence {

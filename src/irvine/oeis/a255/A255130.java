@@ -4,7 +4,7 @@ import irvine.oeis.InverseSequence;
 import irvine.oeis.PrependSequence;
 
 /**
- * A255130
+ * A255130 Inverse permutation to A255129.
  * @author Gregory Morse
  */
 public class A255130 extends InverseSequence {

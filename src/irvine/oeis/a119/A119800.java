@@ -5,7 +5,7 @@ import irvine.oeis.a008.A008288;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A119800
+ * A119800 Array of coordination sequences for cubic lattices (rows) and of numbers of L1 forms in cubic lattices (columns) (array read by antidiagonals).
  * @author Gregory Morse
  */
 public class A119800 extends UpperLeftTriangle {

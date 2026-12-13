@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A215453
+ * A215453 a(n) = least k&gt;0 such that n^n divides Fibonacci(k).
  * @author Gregory Morse
  */
 public class A215453 extends LambdaSequence {

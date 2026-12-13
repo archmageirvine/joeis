@@ -3,7 +3,7 @@ package irvine.oeis.a135;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A135889
+ * A135889 Column 0 of triangle A135888, which equals the matrix cube of triangle A135880; also equals column 1 of triangle A135894.
  * @author Gregory Morse
  */
 public class A135889 extends TriangleSelector {

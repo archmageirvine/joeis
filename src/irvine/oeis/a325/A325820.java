@@ -6,7 +6,7 @@ import irvine.oeis.base.CarrylessDigitArithmetic;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A325820
+ * A325820 Multiplication table for carryless product i X j in base 3 for i &gt;= 0 and j &gt;= 0, read by antidiagonals.
  * @author Gregory Morse
  */
 public class A325820 extends AntidiagonalSequence {

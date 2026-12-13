@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A132781
+ * A132781 Numbers not containing '1010' in binary representation.
  * @author Gregory Morse
  */
 public class A132781 extends FilterSequence {

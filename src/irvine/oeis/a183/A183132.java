@@ -6,7 +6,7 @@ import irvine.oeis.FractranProgram;
 import irvine.oeis.Sequence1;
 
 /**
- * A183132
+ * A183132 Successive integers produced by Conway's PRIMEGAME using Kilminster's Fractran program with only nine fractions.
  * @author Gregory Morse
  */
 public class A183132 extends Sequence1 {

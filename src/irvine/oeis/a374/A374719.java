@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A374719
+ * A374719 Primes p such that p + 48 and p + 96 are also prime.
  * @author Gregory Morse
  */
 public class A374719 extends FilterSequence {

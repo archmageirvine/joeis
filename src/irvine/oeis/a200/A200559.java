@@ -5,7 +5,7 @@ import irvine.oeis.NonzeroDifferenceWords.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200559
+ * A200559 Number of -n..n arrays x(0..8) of 9 elements with zero sum and nonzero second differences.
  * @author Gregory Morse
  */
 public class A200559 extends ArraySelector {

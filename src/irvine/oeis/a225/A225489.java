@@ -6,7 +6,7 @@ import irvine.oeis.a088.A088443;
 import java.util.Arrays;
 
 /**
- * A225489
+ * A225489 Elimination order for the first person in a linear Josephus problem.
  * @author Gregory Morse
  */
 public class A225489 extends LambdaSequence {

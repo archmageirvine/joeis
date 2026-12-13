@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a115.A115873;
 
 /**
- * A391589
+ * A391589 a(n) = A003817(n) - A115873(n), where A115873(n) = the least k &gt;= 1 for which A048720(A065621(n),k) = n*k.
  * @author Gregory Morse
  */
 public class A391589 extends Sequence1 {

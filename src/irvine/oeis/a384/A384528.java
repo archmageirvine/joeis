@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A384528
+ * A384528 Primes p such that p + 6, p + 12, p + 16, p + 22 and p + 28 are also primes.
  * @author Gregory Morse
  */
 public class A384528 extends FilterSequence {

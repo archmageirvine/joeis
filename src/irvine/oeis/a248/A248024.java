@@ -3,7 +3,7 @@ package irvine.oeis.a248;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A248024
+ * A248024 Lexicographically earliest permutation of the positive integers such that the first digit of a(n+1) divides a(n).
  * @author Gregory Morse
  */
 public class A248024 extends GreedyLeadingDigitSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A241485
+ * A241485 Primes p such that p+2, p+222 and p+2222 are also prime.
  * @author Gregory Morse
  */
 public class A241485 extends FilterSequence {

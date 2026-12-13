@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a228.A228058;
 
 /**
- * A387162
+ * A387162 Numbers k satisfying Euler's criterion for odd perfect numbers (A228058), such that sigma(k)+k is also a multiple of 3, and sigma(k) preserves the 3-adic valuation of k, where sigma is the sum of divisors function.
  * @author Gregory Morse
  */
 public class A387162 extends FilterSequence {

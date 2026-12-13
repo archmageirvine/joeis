@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A227397
+ * A227397 Related to Pisano periods: Numbers k such that the period of Fibonacci numbers mod k equals k+2.
  * @author Gregory Morse
  */
 public class A227397 extends FilterSequence {

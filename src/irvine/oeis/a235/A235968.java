@@ -4,7 +4,7 @@ import irvine.oeis.RankedBlockColorArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A235968
+ * A235968 Number of (n+1)X(4+1) 0..3 arrays colored with the upper median value of each 2X2 subblock.
  * @author Gregory Morse
  */
 public class A235968 extends ArraySelector {

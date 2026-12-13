@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A134194
+ * A134194 a(n) = the smallest positive divisor of n that does not occur among the exponents in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A134194 extends LambdaSequence {

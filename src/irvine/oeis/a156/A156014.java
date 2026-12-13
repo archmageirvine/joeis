@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A156014
+ * A156014 Primes p such that 4*p+9, 8*p+21 are both prime.
  * @author Gregory Morse
  */
 public class A156014 extends FilterSequence {

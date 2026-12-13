@@ -5,7 +5,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183309
+ * A183309 Half the number of nX8 binary arrays with no element equal to a strict majority of its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A183309 extends ArraySelector {

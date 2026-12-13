@@ -8,7 +8,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A212737
+ * A212737 Square array A(n,k), n&gt;=1, k&gt;=1, read by antidiagonals, where column k lists the orders of degree-d irreducible polynomials over GF(prime(k)); listing order for each column: ascending d, ascending value.
  * @author Gregory Morse
  */
 public class A212737 extends UpperLeftTriangle {

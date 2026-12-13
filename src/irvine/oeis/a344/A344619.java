@@ -4,7 +4,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A344619
+ * A344619 The a(n)-th composition in standard order (A066099) has alternating sum 0.
  * @author Gregory Morse
  */
 public class A344619 extends CompositionRankFilter {

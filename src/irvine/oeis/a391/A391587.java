@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a115.A115873;
 
 /**
- * A391587
+ * A391587 a(n) = 2*n - A115873(n).
  * @author Gregory Morse
  */
 public class A391587 extends Sequence1 {

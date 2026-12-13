@@ -7,7 +7,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A277820
+ * A277820 Square array: A(r,1) = A065621(r); for c &gt; 1, A(r,c) = A048724(A(r,c-1)), read by descending antidiagonals as A(1,1), A(1,2), A(2,1), A(1,3), A(2,2), A(3,1), etc.
  * @author Gregory Morse
  */
 public class A277820 extends LambdaArray {

@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000695;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A163483
+ * A163483 Row 0 of A163359 (column 0 of A163357).
  * @author Gregory Morse
  */
 public class A163483 extends SimpleTransformSequence {

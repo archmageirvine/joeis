@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A088443
+ * A088443 A linear version of the Josephus problem: a(n) = the function w_3(n).
  * @author Gregory Morse
  */
 public class A088443 extends Sequence1 {

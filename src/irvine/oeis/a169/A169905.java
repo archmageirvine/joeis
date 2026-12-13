@@ -14,7 +14,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.a058.A058945;
 
 /**
- * A169905
+ * A169905 Carryless products of exactly two carryless primes.
  * @author Gregory Morse
  */
 public class A169905 extends FilterSequence {

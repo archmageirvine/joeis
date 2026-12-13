@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A290810
+ * A290810 Numbers k such that 6k-1, 12k-1 and 18k-1 are all primes.
  * @author Gregory Morse
  */
 public class A290810 extends FilterSequence {

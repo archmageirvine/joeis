@@ -4,7 +4,7 @@ import irvine.oeis.ColorOrbitNeighborArray;
 import irvine.oeis.KingNeighborArray.Directions;
 
 /**
- * A280480
+ * A280480 T(n,k)=Number of nXk 0..2 arrays with no element unequal to a strict majority of its horizontal and antidiagonal neighbors, with the exception of exactly two elements, and with new values introduced in order 0 sequentially upwards.
  * @author Gregory Morse
  */
 public class A280480 extends ColorOrbitNeighborArray {

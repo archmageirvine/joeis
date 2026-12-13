@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A386428
+ * A386428 Odd numbers of the form p^(1+4k) * r^2, where p is prime of the form 1+4m, k &gt; 0, r &gt; 1, and gcd(p,r) = 1.
  * @author Gregory Morse
  */
 public class A386428 extends Sequence1 {

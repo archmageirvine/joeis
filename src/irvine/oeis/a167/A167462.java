@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A167462
+ * A167462 Primes p such that 2*p-5 is composite.
  * @author Gregory Morse
  */
 public class A167462 extends FilterSequence {

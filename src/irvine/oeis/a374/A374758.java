@@ -8,7 +8,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A374758
+ * A374758 Sum of leaders of strictly decreasing runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A374758 extends CompositionPartSequence {

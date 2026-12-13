@@ -3,7 +3,7 @@ package irvine.oeis.a202;
 import irvine.oeis.ShortBoundedDifferenceWords;
 
 /**
- * A202512
+ * A202512 Number of zero-sum -n..n arrays of 4 elements with first through third differences also in -n..n.
  * @author Georg Fischer
  * @author Gregory Morse
  */

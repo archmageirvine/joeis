@@ -8,7 +8,7 @@ import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence0;
 
 /**
- * A163894
+ * A163894 The least i for which A163355^n(i) is not equal to i, 0 if no such i exists, i.e., when A163355^n = A001477.
  * @author Gregory Morse
  */
 public class A163894 extends Sequence0 {

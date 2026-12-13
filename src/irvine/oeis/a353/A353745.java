@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A353745
+ * A353745 Number of runs in the ordered prime signature of n.
  * @author Gregory Morse
  */
 public class A353745 extends LambdaSequence {

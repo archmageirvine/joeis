@@ -3,7 +3,7 @@ package irvine.oeis.a389;
 import irvine.oeis.Combiner;
 
 /**
- * A389209
+ * A389209 a(n) = gcd(A389207(n), A389208(n)).
  * @author Gregory Morse
  */
 public class A389209 extends Combiner {

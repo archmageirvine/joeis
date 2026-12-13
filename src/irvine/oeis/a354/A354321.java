@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A354321
+ * A354321 Digit above the least significant 01 digit pair in the Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A354321 extends LambdaSequence {

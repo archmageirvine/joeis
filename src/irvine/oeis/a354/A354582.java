@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A354582
+ * A354582 Number of distinct contiguous constant subsequences (or partial runs) in the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A354582 extends CompositionPartSequence {

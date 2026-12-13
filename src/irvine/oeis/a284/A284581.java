@@ -3,7 +3,7 @@ package irvine.oeis.a284;
 import irvine.math.z.Z;
 
 /**
- * A284581
+ * A284581 a(n) = n minus (carryless base-2 product of run lengths in binary representation of n) = n - A284579(n).
  * @author Gregory Morse
  */
 public class A284581 extends A284579 {

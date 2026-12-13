@@ -5,7 +5,7 @@ import irvine.oeis.HilbertCycles;
 import irvine.oeis.Sequence0;
 
 /**
- * A163901
+ * A163901 The positions i where A163355(i) = i, that is, the fixed points of permutation A163355.
  * @author Gregory Morse
  */
 public class A163901 extends Sequence0 {

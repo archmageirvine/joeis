@@ -5,7 +5,7 @@ import irvine.oeis.OrderedNeighborArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202986
+ * A202986 Number of nX6 0..2 arrays with every nonzero element less than or equal to some NW, E or S neighbor.
  * @author Gregory Morse
  */
 public class A202986 extends ArraySelector {

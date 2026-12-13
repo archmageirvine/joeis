@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A114183
+ * A114183 a(1) = 1; for n&gt;1, a(n) = floor(sqrt(a(n-1))) if that number is not already in the sequence, otherwise a(n) = 2a(n-1).
  * @author Gregory Morse
  */
 public class A114183 extends Sequence1 {

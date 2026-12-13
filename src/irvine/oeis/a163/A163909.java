@@ -4,7 +4,7 @@ import irvine.oeis.HilbertCycles;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A163909
+ * A163909 a(n) = A163914(2n).
  * @author Gregory Morse
  */
 public class A163909 extends LambdaSequence {

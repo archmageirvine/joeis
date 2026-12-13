@@ -3,7 +3,7 @@ package irvine.oeis.a135;
 import irvine.oeis.triangle.TriangleSelector;
 
 /**
- * A135884
+ * A135884 Column 3 of triangle A135880.
  * @author Gregory Morse
  */
 public class A135884 extends TriangleSelector {

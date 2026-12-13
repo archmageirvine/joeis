@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a003.A003961;
 
 /**
- * A273664
+ * A273664 a(n) = A249746(A032766(n)).
  * @author Gregory Morse
  */
 public class A273664 extends LambdaSequence {

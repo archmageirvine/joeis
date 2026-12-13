@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A209243
+ * A209243 3^n times the expected value of the shortest run of 0's in a length n word on alphabet {0,1,2}.
  * @author Gregory Morse
  */
 public class A209243 extends AbstractSequence {

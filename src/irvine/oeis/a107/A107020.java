@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A107020
+ * A107020 Primes p such that 2p+1, 4p+3, 6p+5 are all primes.
  * @author Gregory Morse
  */
 public class A107020 extends FilterSequence {

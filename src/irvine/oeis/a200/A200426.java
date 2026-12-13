@@ -4,7 +4,7 @@ import irvine.oeis.AdjacentSumWords;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200426
+ * A200426 Number of -4..4 arrays x(0..n+2) of n+3 elements with zero sum and no two or three adjacent elements summing to zero.
  * @author Gregory Morse
  */
 public class A200426 extends ArraySelector {

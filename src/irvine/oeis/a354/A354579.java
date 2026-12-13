@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A354579
+ * A354579 Number of distinct lengths of runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A354579 extends CompositionPartSequence {

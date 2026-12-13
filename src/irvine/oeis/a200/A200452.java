@@ -5,7 +5,7 @@ import irvine.oeis.NonzeroDifferenceWords.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200452
+ * A200452 Number of -6..6 arrays x(0..n+1) of n+2 elements with zero sum and nonzero first and second differences.
  * @author Gregory Morse
  */
 public class A200452 extends ArraySelector {

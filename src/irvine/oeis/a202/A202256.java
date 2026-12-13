@@ -4,7 +4,7 @@ import irvine.oeis.BoundedDifferenceWords;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202256
+ * A202256 Number of zero-sum -n..n arrays of 6 elements with adjacent element differences also in -n..n.
  * @author Georg Fischer
  * @author Gregory Morse
  */

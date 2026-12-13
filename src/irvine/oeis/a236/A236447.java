@@ -4,7 +4,7 @@ import irvine.oeis.RankedBlockColorArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A236447
+ * A236447 Number of (n+1)X(3+1) 0..3 arrays colored with the difference of the maximum and minimum in each 2X2 subblock.
  * @author Gregory Morse
  */
 public class A236447 extends ArraySelector {

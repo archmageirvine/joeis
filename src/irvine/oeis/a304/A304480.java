@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a258.A258781;
 
 /**
- * A304480
+ * A304480 a(n) is the least m such that lambda(k) &gt;= n for all k &gt;= m where lambda is A002322, the Carmichael lambda function.
  * @author Gregory Morse
  */
 public class A304480 extends Sequence1 {

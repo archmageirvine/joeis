@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A320599
+ * A320599 Numbers k such that 4k + 1 and 8k + 1 are both primes.
  * @author Gregory Morse
  */
 public class A320599 extends FilterSequence {

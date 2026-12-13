@@ -3,7 +3,7 @@ package irvine.oeis.a391;
 import irvine.oeis.base.CarrylessMultiplierSequence;
 
 /**
- * A391860
+ * A391860 Numbers k such that 49*k = A048720(m, k) for some m, where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A391860 extends CarrylessMultiplierSequence {

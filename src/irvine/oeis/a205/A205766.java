@@ -4,7 +4,7 @@ import irvine.oeis.ClockwiseBlockArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A205766
+ * A205766 Number of (n+1) X 7 0..3 arrays with every 2 X 2 subblock having nonzero determinant and having the same number of clockwise edge increases as its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A205766 extends ArraySelector {

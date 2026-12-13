@@ -3,7 +3,7 @@ package irvine.oeis.a163;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A163531
+ * A163531 The square of the distance from the origin to the n-th point in the Peano curve A163334.
  * @author Gregory Morse
  */
 public class A163531 extends MultiTransformSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A175181
+ * A175181 Pisano period of the 2-Fibonacci numbers A000129.
  * @author Gregory Morse
  */
 public class A175181 extends LambdaSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a200;
 import irvine.oeis.PolynomialWordSequence;
 
 /**
- * A200155
+ * A200155 Number of 0..n arrays x(0..3) of 4 elements with zero 3rd differences.
  * @author Georg Fischer
  * @author Gregory Morse
  */

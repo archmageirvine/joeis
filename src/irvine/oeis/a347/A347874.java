@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a005.A005408;
 
 /**
- * A347874
+ * A347874 Odd composites for which A342926(n) is even and A342926(2*n) is a multiple of 3.
  * @author Gregory Morse
  */
 public class A347874 extends FilterSequence {

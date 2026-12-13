@@ -7,7 +7,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A389163
+ * A389163 a(n) = A325973(A228058(n)), where A325973 is the arithmetic mean of {sum of unitary divisors} and {sum of squarefree divisors} and A228058 gives the numbers satisfying Euler's condition for odd perfect numbers.
  * @author Gregory Morse
  */
 public class A389163 extends SimpleTransformSequence {

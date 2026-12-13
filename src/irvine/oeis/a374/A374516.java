@@ -8,7 +8,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A374516
+ * A374516 Sum of leaders of maximal anti-runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A374516 extends CompositionPartSequence {

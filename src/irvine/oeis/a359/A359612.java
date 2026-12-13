@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A359612
+ * A359612 Largest prime factor with minimal exponent in canonical prime factorization of n.
  * @author Gregory Morse
  */
 public class A359612 extends LambdaSequence {

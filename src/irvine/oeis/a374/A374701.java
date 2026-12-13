@@ -5,7 +5,7 @@ import irvine.oeis.CompositionParts.RunType;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A374701
+ * A374701 Numbers k such that the leaders of weakly decreasing runs in the k-th composition in standard order (A066099) are distinct.
  * @author Gregory Morse
  */
 public class A374701 extends CompositionRankFilter {

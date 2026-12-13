@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a005.A005408;
 
 /**
- * A351534
+ * A351534 Odd numbers for which sigma(k) is congruent to 2 modulo 4 and the 3-adic valuation of k is one larger than the 3-adic valuation of sigma(k).
  * @author Gregory Morse
  */
 public class A351534 extends FilterSequence {

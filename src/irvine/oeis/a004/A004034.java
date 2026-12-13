@@ -9,7 +9,7 @@ import irvine.oeis.OddUnimodularThetaSeries;
 import irvine.oeis.Sequence0;
 
 /**
- * A004034
+ * A004034 Theta series of Leech lattice with respect to deep hole of type A_1.
  * @author Gregory Morse
  */
 public class A004034 extends Sequence0 {

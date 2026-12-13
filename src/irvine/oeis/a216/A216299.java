@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A216299
+ * A216299 Numbers k such that 10k+1 is composite but 10k+3, 10k+7, 10k+9 are all prime.
  * @author Gregory Morse
  */
 public class A216299 extends FilterSequence {

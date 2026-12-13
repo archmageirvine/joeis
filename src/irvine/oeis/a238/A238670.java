@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238670
+ * A238670 Primes p such that (p+8)^2+8 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;8.
  * @author Gregory Morse
  */
 public class A238670 extends FilterSequence {

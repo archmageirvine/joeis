@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A107017
+ * A107017 Second largest term in Zeckendorf representation of n, a(n)=0 if n itself is a Fibonacci number.
  * @author Gregory Morse
  */
 public class A107017 extends LambdaSequence {

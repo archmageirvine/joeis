@@ -6,7 +6,7 @@ import irvine.oeis.a065.A065621;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A391244
+ * A391244 Triangular table T(n,k) = A048720(n, A065621(k)), n &gt;= 1, 1 &lt;= k &lt;= n, read by rows.
  * @author Gregory Morse
  */
 public class A391244 extends LambdaTriangle {

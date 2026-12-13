@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A209241
+ * A209241 3^n times the expected value of the longest run of 0's in all length n words on {0,1,2}.
  * @author Gregory Morse
  */
 public class A209241 extends AbstractSequence {

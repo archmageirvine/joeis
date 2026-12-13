@@ -4,7 +4,7 @@ import irvine.oeis.FibonacciResidueCycle;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A214781
+ * A214781 a(n) = smallest k&gt;=2 such that n divides Fibonacci(k-1)+2.
  * @author Gregory Morse
  */
 public class A214781 extends LambdaSequence {

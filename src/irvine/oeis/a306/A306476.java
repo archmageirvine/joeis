@@ -12,7 +12,7 @@ import irvine.oeis.DivisorSetPartitions;
 import irvine.oeis.Sequence1;
 
 /**
- * A306476
+ * A306476 Numbers k, with sigma(k) &gt;= 3k and sigma(k) divisible by 3, that are not in A204830.
  * @author Gregory Morse
  */
 public class A306476 extends Sequence1 {

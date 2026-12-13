@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a057.A057889;
 
 /**
- * A356759
+ * A356759 Bit-reverse the odd part of the dual Zeckendorf representation of n: a(n) = A022290(A057889(A003754(n+1))).
  * @author Gregory Morse
  */
 public class A356759 extends LambdaSequence {

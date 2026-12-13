@@ -7,7 +7,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.Sequence0;
 
 /**
- * A333629
+ * A333629 Least k such that the runs-resistance of the k-th composition in standard order is n.
  * @author Gregory Morse
  */
 public class A333629 extends Sequence0 {

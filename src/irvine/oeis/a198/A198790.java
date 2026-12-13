@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A198790
+ * A198790 Irregular table T(n,k) read by rows: Last survivor positions in Josephus problem for n numbers and a count of k, n &gt;= 1, lcm(1, 2, 3, ..., n) &gt;= k &gt;= 1.
  * @author Gregory Morse
  */
 public class A198790 extends Sequence1 {

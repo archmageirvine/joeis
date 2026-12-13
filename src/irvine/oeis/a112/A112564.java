@@ -6,7 +6,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A112564
+ * A112564 Square array, read by ascending antidiagonals, where each row is a generalized Flavius Josephus sieve (A000960).
  * @author Gregory Morse
  */
 public class A112564 extends UpperLeftTriangle {

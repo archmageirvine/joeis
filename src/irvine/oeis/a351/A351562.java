@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a005.A005408;
 
 /**
- * A351562
+ * A351562 Odd composites k such that A342926(2*k) is a multiple of 3.
  * @author Gregory Morse
  */
 public class A351562 extends FilterSequence {

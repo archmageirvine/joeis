@@ -5,7 +5,7 @@ import irvine.oeis.TripleColorOrbitArray.Colors;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A252842
+ * A252842 Number of (n+2)X(2+2) 0..3 arrays with every consecutive three elements in every row and diagonal having one or two distinct values, and in every column and antidiagonal having two or three distinct values, and new values 0 upwards introduced in row major order.
  * @author Gregory Morse
  */
 public class A252842 extends ArraySelector {

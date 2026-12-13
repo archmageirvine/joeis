@@ -70,7 +70,7 @@ public class A087725 extends Sequence1 {
         final int shiftTarget = 4 * target;
         final long tile = (state >>> shiftTarget) & 15;
         // Swap the blank and the adjacent tile.
-        final long diff = (blankValue ^ tile);
+        final long diff = blankValue ^ tile;
         final long next = state ^ (diff << shiftBlank) ^ (diff << shiftTarget);
         if (seen.add(next)) {
           final int newDepth = depth + 1;

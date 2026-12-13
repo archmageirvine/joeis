@@ -4,7 +4,7 @@ import irvine.oeis.FourCellPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A250455
+ * A250455 Number of (n+2) X (1+2) 0..2 arrays with nondecreasing maximum of every three consecutive values in every row and column.
  * @author Gregory Morse
  */
 public class A250455 extends ArraySelector {

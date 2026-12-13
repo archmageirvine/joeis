@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A336233
+ * A336233 a(n) is the player who has highest winning probability in the "Random Josephus Game" with n players.
  * @author Gregory Morse
  */
 public class A336233 extends Sequence1 {

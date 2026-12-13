@@ -10,7 +10,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A379113
+ * A379113 a(1) = 1; for n &gt; 1, a(n) is the greatest proper unitary divisor d of n such that A048720(A065621(sigma(d)),sigma(n/d)) is equal to sigma(n).
  * @author Gregory Morse
  */
 public class A379113 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183366
+ * A183366 Number of n X 4 binary arrays with no element equal to the sum modulo 3 of its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A183366 extends ArraySelector {

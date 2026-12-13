@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188712
+ * A188712 Number of 8Xn binary arrays without the pattern 0 0 diagonally or vertically.
  * @author Gregory Morse
  */
 public class A188712 extends ArraySelector {

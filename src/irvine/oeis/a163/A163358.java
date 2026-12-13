@@ -6,7 +6,7 @@ import irvine.oeis.a059.A059253;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A163358
+ * A163358 Inverse permutation to A163357.
  * @author Gregory Morse
  */
 public class A163358 extends MultiTransformSequence {

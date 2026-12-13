@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A309587
+ * A309587 Primes p with 2 zeros in a fundamental period of A006190 mod p.
  * @author Gregory Morse
  */
 public class A309587 extends FilterSequence {

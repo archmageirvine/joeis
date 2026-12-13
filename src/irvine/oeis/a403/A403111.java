@@ -15,7 +15,7 @@ public class A403111 extends Sequence1 {
   private final TreeSet<Z> mSet = new TreeSet<>();
   private int mU = 2;
 
-  private static Z g(int u, int v) {
+  private static Z g(final int u, final int v) {
     final Z uz = Z.valueOf(u);
     final Z vz = Z.valueOf(v);
     final Z u2 = uz.square();
@@ -24,12 +24,12 @@ public class A403111 extends Sequence1 {
   }
 
   // Lower bound for all admissible v at this u.
-  private static Z lowerBound(int u) {
+  private static Z lowerBound(final int u) {
     return (u & 1) == 0 ? g(u, 1) : g(u, u - 1);
   }
 
   // Add all values corresponding to a particular u.
-  private void addRow(int u) {
+  private void addRow(final int u) {
     for (int v = 1 + (u & 1); v < u; v += 2) {
       if (Functions.GCD.i(u, v) == 1) {
         mSet.add(g(u, v));

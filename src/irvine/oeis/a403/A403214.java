@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A403214
+ * A403214 allocated for Maher El Hmissi.
  * @author Gregory Morse
  */
 public class A403214 extends HolonomicRecurrence {

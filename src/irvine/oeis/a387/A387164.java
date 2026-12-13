@@ -9,7 +9,7 @@ import irvine.oeis.a003.A003961;
 import irvine.oeis.a228.A228058;
 
 /**
- * A387164
+ * A387164 Numbers k for which gcd(k, A003961(k)) = gcd(sigma(k), A003961(k)), and that satisfy Euler's condition for odd perfect numbers (A228058).
  * @author Gregory Morse
  */
 public class A387164 extends FilterSequence {

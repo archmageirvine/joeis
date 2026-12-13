@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169885
+ * A169885 Cubes (n * n * n) in carryless arithmetic mod 10.
  * @author Gregory Morse
  */
 public class A169885 extends LambdaSequence {

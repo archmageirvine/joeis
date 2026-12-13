@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A208442
+ * A208442 Number of n X 5 0..2 arrays with no element equal the average of immediate neighbors vertically above and horizontally left of it.
  * @author Gregory Morse
  */
 public class A208442 extends ArraySelector {

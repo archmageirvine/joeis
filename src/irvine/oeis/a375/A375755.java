@@ -3,7 +3,7 @@ package irvine.oeis.a375;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A375755
+ * A375755 Lexicographically earliest sequence of distinct positive integers such that two consecutive terms have different initial digits.
  * @author Gregory Morse
  */
 public class A375755 extends GreedyLeadingDigitSequence {

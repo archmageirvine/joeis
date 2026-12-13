@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A226210
+ * A226210 a(n) is the Zeckendorf distance between n and Fibonacci(n).
  * @author Gregory Morse
  */
 public class A226210 extends LambdaSequence {

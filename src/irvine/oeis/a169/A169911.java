@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A169911
+ * A169911 Primes in carryless digital root arithmetic in base 10.
  * @author Gregory Morse
  */
 public class A169911 extends Sequence1 {

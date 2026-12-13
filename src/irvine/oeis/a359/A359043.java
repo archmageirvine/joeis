@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A359043
+ * A359043 Sum of adjusted partial sums of the n-th composition in standard order (A066099). Row sums of A242628.
  * @author Gregory Morse
  */
 public class A359043 extends CompositionPartSequence {

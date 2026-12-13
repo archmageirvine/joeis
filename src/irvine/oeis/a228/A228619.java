@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A228619
+ * A228619 Number of s in {1,...,n}^n having shortest run with the same value of length one.
  * @author Gregory Morse
  */
 public class A228619 extends AbstractSequence {

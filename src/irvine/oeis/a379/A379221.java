@@ -8,7 +8,7 @@ import irvine.oeis.a065.A065621;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A379221
+ * A379221 Square array A(n, k) = A048720(A065621(sigma((2n-1)^2)), sigma((2k-1)^2)), read by falling antidiagonals, (1,1), (1,2), (2,1), (1,3), (2,2), (3,1), etc.
  * @author Gregory Morse
  */
 public class A379221 extends LambdaArray {

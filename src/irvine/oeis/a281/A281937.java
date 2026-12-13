@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A281937
+ * A281937 Numbers k such that k - 13, k + 1, k + 5, k + 7, and k + 13 are all prime.
  * @author Gregory Morse
  */
 public class A281937 extends FilterSequence {

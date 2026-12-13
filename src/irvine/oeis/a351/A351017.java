@@ -5,7 +5,7 @@ import irvine.oeis.a032.A032020;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A351017
+ * A351017 Number of binary words of length n with all distinct run-lengths.
  * @author Gregory Morse
  */
 public class A351017 extends SimpleTransformSequence {

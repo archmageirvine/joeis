@@ -4,7 +4,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.FilterSequence;
 
 /**
- * A283206
+ * A283206 Fixed points of A283192.
  * @author Gregory Morse
  */
 public class A283206 extends FilterPositionSequence {

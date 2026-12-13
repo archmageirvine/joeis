@@ -5,7 +5,7 @@ import irvine.oeis.OrderedNeighborArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A203049
+ * A203049 Number of n X n 0..5 arrays with every nonzero element less than or equal to some horizontal or vertical neighbor.
  * @author Gregory Morse
  */
 public class A203049 extends ArraySelector {

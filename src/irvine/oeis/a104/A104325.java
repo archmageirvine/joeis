@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A104325
+ * A104325 Number of runs of equal bits in the dual Zeckendorf representation of n (A104326).
  * @author Gregory Morse
  */
 public class A104325 extends LambdaSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A374629
+ * A374629 Irregular triangle listing the leaders of maximal weakly increasing runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A374629 extends CompositionPartArray {

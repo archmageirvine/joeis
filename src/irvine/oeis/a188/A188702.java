@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188702
+ * A188702 Number of nX5 binary arrays without the pattern 0 0 diagonally or vertically.
  * @author Gregory Morse
  */
 public class A188702 extends ArraySelector {

@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A115873
+ * A115873 The least k &gt;= 1 for which A048720(A065621(n),k) = n*k.
  * @author Gregory Morse
  */
 public class A115873 extends LambdaSequence {

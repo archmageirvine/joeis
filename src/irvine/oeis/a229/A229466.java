@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A229466
+ * A229466 Numbers k such that the period of Fibonacci numbers mod k is 3*(k+10).
  * @author Gregory Morse
  */
 public class A229466 extends FilterSequence {

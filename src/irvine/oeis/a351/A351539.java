@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A351539
+ * A351539 Number of odd prime factors p of n such that p^(1+valuation(n,p)) divides sigma(n).
  * @author Gregory Morse
  */
 public class A351539 extends LambdaSequence {

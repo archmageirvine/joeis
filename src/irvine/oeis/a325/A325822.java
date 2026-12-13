@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A325822
+ * A325822 Terms k of A228058 for which A325814(k) is a multiple of A034460(k).
  * @author Gregory Morse
  */
 public class A325822 extends Sequence1 {

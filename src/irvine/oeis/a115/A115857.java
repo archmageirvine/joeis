@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A115857
+ * A115857 If n is a power of 2, then a(n) = n, otherwise a(n) is the smallest integer m &gt; n, for which there exists an odd number i &lt;= n^3 such that n*i = A048720(m, i), where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A115857 extends LambdaSequence {

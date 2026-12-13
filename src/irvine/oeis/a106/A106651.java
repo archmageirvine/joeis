@@ -3,7 +3,7 @@ package irvine.oeis.a106;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A106651
+ * A106651 c(n) = number of c-nets on n vertices.
  * @author Gregory Morse
  */
 public class A106651 extends HolonomicRecurrence {

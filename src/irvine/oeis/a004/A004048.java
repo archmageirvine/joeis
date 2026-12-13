@@ -8,7 +8,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a007.A007332;
 
 /**
- * A004048
+ * A004048 Theta series of 14-dimensional extremal 3-modular lattice with det 3^7, minimal norm 4, group 2 X G_2(3).
  * @author Gregory Morse
  */
 public class A004048 extends Sequence0 {

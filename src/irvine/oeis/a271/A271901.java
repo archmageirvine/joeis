@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A271901
+ * A271901 Length of period of Narayana sequence A000930 modulo n-th prime.
  * @author Gregory Morse
  */
 public class A271901 extends SimpleTransformSequence {

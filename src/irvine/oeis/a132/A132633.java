@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A132633
+ * A132633 Minimal m &gt; 0 such that Fibonacci(m) == 0 (mod n^3).
  * @author Gregory Morse
  */
 public class A132633 extends LambdaSequence {

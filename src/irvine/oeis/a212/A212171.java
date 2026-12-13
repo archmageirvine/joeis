@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a124.A124010;
 
 /**
- * A212171
+ * A212171 Prime signature of n (nonincreasing version): row n of table lists positive exponents in canonical prime factorization of n, in nonincreasing order.
  * @author Gregory Morse
  */
 public class A212171 extends A124010 {

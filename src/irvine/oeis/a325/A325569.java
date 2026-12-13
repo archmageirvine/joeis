@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A325569
+ * A325569 Numbers n for which A325565(n) &lt; A325568(n).
  * @author Gregory Morse
  */
 public class A325569 extends FilterSequence {

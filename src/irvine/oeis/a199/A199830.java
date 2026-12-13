@@ -4,7 +4,7 @@ import irvine.oeis.AdjacentSumWords;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A199830
+ * A199830 Number of -6..6 arrays x(0..n+1) of n+2 elements with zero sum and no two neighbors summing to zero.
  * @author Gregory Morse
  */
 public class A199830 extends ArraySelector {

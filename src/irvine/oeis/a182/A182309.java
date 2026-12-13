@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A182309
+ * A182309 Triangle T(n,k) with 2 &lt;= k &lt;= floor(2(n+1)/3) gives the number of length-n binary sequences with exactly k zeros and with length two for the longest run of zeros.
  * @author Gregory Morse
  */
 public class A182309 extends AbstractSequence {

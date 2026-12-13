@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A395151
+ * A395151 Number of compositions covered by the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A395151 extends CompositionPartSequence {

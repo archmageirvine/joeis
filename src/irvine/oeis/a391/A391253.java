@@ -8,7 +8,7 @@ import irvine.oeis.a001.A001358;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A391253
+ * A391253 Odd semiprimes p*q such that either p*q = A048720(p,x) or p*q = A048720(q,x) for some x, where A048720 is the carryless binary multiplication.
  * @author Gregory Morse
  */
 public class A391253 extends FilterSequence {

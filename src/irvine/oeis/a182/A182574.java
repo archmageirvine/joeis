@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A182574
+ * A182574 Primes that have seven terms in their Zeckendorf representation.
  * @author Gregory Morse
  */
 public class A182574 extends FilterSequence {

@@ -10,7 +10,7 @@ import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.LambdaArray;
 
 /**
- * A115872
+ * A115872 Square array where row n gives all solutions k &gt; 0 to the cross-domain congruence n*k = A048720(A065621(n),k).
  * @author Gregory Morse
  */
 public class A115872 extends LambdaArray {

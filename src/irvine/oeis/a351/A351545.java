@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A351545
+ * A351545 a(n) is the largest unitary divisor of sigma(n) such that its every prime factor p also divides A003961(n), and valuation(sigma(n),p) &gt;= valuation(A003961(n),p).
  * @author Gregory Morse
  */
 public class A351545 extends LambdaSequence {

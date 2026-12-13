@@ -8,7 +8,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A300836
+ * A300836 a(n) is the total number of terms (1-digits) in Zeckendorf representation of all proper divisors of n.
  * @author Gregory Morse
  */
 public class A300836 extends LambdaSequence {

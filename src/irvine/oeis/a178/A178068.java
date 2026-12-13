@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A178068
+ * A178068 Primes p such that 2p+1, 3p+2 and 5p-2 are also primes.
  * @author Gregory Morse
  */
 public class A178068 extends FilterSequence {

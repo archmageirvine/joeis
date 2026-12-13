@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A356603
+ * A356603 Position in A356226 of first appearance of the n-th composition in standard order (row n of A066099).
  * @author Gregory Morse
  */
 public class A356603 extends CompositionPartSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A348533
+ * A348533 Generalized Josephus problem: Let T(m,k), k&gt;=2, m=1,2,3,.., be the number of people on a circle such that the survivor is one of the first k-1 people after every k-th person has been removed.
  * @author Gregory Morse
  */
 public class A348533 extends UpperLeftTriangle {

@@ -4,7 +4,7 @@ import irvine.math.lattice.SubstitutionTilingLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A304077
+ * A304077 Coordination sequence for one of the inner vertices introduced in the first inflation-deflation step in a chair tiling (see Comments for precise definition).
  * @author Gregory Morse
  */
 public class A304077 extends CoordinationShellSequence {

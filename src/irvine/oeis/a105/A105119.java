@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A105119
+ * A105119 Numbers obtained by rotating right the indices in the prime signature of n.
  * @author Gregory Morse
  */
 public class A105119 extends LambdaSequence {

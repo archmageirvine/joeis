@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188986
+ * A188986 Number of n X 3 binary arrays without the pattern 0 0 1 antidiagonally or horizontally.
  * @author Gregory Morse
  */
 public class A188986 extends ArraySelector {

@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a059.A059729;
 
 /**
- * A169889
+ * A169889 Numbers that are carryless squares in base 10.
  * @author Gregory Morse
  */
 public class A169889 extends Sequence1 {

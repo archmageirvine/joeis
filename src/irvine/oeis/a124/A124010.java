@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A124010
+ * A124010 Triangle in which first row is 0, n-th row (n&gt;1) lists the exponents of distinct prime factors ("ordered prime signature") in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A124010 extends AbstractSequence {

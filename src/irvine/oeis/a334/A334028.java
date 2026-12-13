@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A334028
+ * A334028 Number of distinct parts in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A334028 extends CompositionPartSequence {

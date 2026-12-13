@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A198789
+ * A198789 Array T(n,k) read by antidiagonals: Last survivor positions in Josephus problem for n numbers and a count of k, n &gt;= 1, k &gt;= 1.
  * @author Gregory Morse
  */
 public class A198789 extends UpperLeftTriangle {

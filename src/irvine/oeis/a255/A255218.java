@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A255218
+ * A255218 Numbers k such that 12*k+1, 24*k+1, 36*k+1 and 72*k+1 are all prime.
  * @author Gregory Morse
  */
 public class A255218 extends FilterSequence {

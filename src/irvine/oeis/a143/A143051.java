@@ -5,7 +5,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A143051
+ * A143051 Smallest number not occurring earlier and smaller than the largest square so far, the next square if no such number exists.
  * @author Gregory Morse
  */
 public class A143051 extends Sequence0 implements DirectSequence {

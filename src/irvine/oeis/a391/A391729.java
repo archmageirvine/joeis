@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A391729
+ * A391729 a(n) = Sum_{k=1..A003817(n)} [A048720(A065621(n),k) == n*k], where [ ] is the Iverson bracket.
  * @author Gregory Morse
  */
 public class A391729 extends LambdaSequence {

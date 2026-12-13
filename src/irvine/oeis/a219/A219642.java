@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A219642
+ * A219642 Number of steps to reach 0 starting with n and using the iterated process: x -&gt; x - (number of 1's in Zeckendorf expansion of x).
  * @author Gregory Morse
  */
 public class A219642 extends MemorySequence {

@@ -5,7 +5,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A325823
+ * A325823 Sum of unitary proper divisors of A228058(n): a(n) = A034460(A228058(n)).
  * @author Gregory Morse
  */
 public class A325823 extends SimpleTransformSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A115627
+ * A115627 Irregular triangle read by rows: T(n,k) = multiplicity of prime(k) as a divisor of n!.
  * @author Gregory Morse
  */
 public class A115627 extends Sequence2 {

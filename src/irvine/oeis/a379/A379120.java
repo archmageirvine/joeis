@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a325.A325567;
 
 /**
- * A379120
+ * A379120 a(1) = 1; and for n &gt; 1, a(n) is the smallest divisor d &gt; 1 of n such that A048720(A065621(n/d),d) is equal to n.
  * @author Gregory Morse
  */
 public class A379120 extends LambdaSequence {

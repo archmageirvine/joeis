@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000796;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A139728
+ * A139728 Number of digits between successive occurrences of digit 0 in decimal representation of Pi.
  * @author Gregory Morse
  */
 public class A139728 extends SimpleTransformSequence {

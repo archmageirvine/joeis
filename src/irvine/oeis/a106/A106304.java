@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A106304
+ * A106304 Period of the Fibonacci 5-step sequence A001591 mod prime(n).
  * @author Gregory Morse
  */
 public class A106304 extends SimpleTransformSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.TranslatedPatternArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A251116
+ * A251116 Number of (n+1)X(3+1) 0..3 arrays with nondecreasing maximum of every two consecutive values in every row and column.
  * @author Gregory Morse
  */
 public class A251116 extends ArraySelector {

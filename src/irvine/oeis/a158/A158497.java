@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A158497
+ * A158497 Triangle T(n,k) formed by the coordination sequences and the number of leaves for trees.
  * @author Gregory Morse
  */
 public class A158497 extends Triangle {

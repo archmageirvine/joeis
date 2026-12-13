@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A391576
+ * A391576 Numbers k such that A048720(3,k) = 3*m for some m, where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A391576 extends FilterSequence {

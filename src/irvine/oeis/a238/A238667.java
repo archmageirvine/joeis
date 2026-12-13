@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238667
+ * A238667 Primes p such that (p+5)^2+5 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;5.
  * @author Gregory Morse
  */
 public class A238667 extends FilterSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a008.A008289;
 
 /**
- * A351639
+ * A351639 Number of length n word structures with all distinct run-lengths using at most 3 symbols.
  * @author Gregory Morse
  */
 public class A351639 extends Sequence0 {

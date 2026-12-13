@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A357181
+ * A357181 Last run-length of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A357181 extends CompositionPartSequence {

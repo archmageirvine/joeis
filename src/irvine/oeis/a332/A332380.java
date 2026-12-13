@@ -3,7 +3,7 @@ package irvine.oeis.a332;
 import irvine.oeis.GridCurve;
 
 /**
- * A332380
+ * A332380 a(n) is the X-coordinate of the n-th point of the Peano curve. Sequence A332381 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A332380 extends GridCurve {

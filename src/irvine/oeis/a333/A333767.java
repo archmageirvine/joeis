@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.base.RunsBaseSequence;
 
 /**
- * A333767
+ * A333767 Length of shortest run of zeros after a one in the binary expansion of n. a(0) = 0.
  * @author Gregory Morse
  */
 public class A333767 extends RunsBaseSequence {

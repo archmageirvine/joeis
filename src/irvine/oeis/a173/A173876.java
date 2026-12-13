@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A173876
+ * A173876 Primes p such that 3*p+2, 5*p+4 and 7*p+6 are also prime.
  * @author Gregory Morse
  */
 public class A173876 extends FilterSequence {

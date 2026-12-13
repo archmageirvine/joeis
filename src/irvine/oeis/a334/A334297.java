@@ -6,7 +6,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A334297
+ * A334297 Length of the Lyndon factorization of the reversed n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A334297 extends CompositionPartSequence {

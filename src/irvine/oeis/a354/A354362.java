@@ -11,7 +11,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a386.A386428;
 
 /**
- * A354362
+ * A354362 Intersection of A228058 and A260021.
  * @author Gregory Morse
  */
 public class A354362 extends Sequence1 {

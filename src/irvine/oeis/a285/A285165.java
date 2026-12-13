@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A285165
+ * A285165 Triangle read by rows: T(n,k) is the number of c-nets with n-k inner vertices and k outer vertices, 3 &lt;= n, 2 &lt;= k &lt;= n-1.
  * @author Gregory Morse
  */
 public class A285165 extends Triangle {

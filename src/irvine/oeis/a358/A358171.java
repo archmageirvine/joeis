@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A358171
+ * A358171 The a(n)-th composition in standard order (A066099) is the first differences plus one of the prime indices of n (A112798).
  * @author Gregory Morse
  */
 public class A358171 extends SimpleTransformSequence {

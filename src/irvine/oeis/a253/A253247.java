@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A253247
+ * A253247 Pisano period of A006190(n^2) divided by Pisano period of A006190(n).
  * @author Gregory Morse
  */
 public class A253247 extends LambdaSequence {

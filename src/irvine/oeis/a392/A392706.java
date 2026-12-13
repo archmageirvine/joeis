@@ -5,7 +5,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A392706
+ * A392706 Least even-indexed part in row n of A391983 (the 0-based partial alternating sums of the n-th composition in standard order).
  * @author Gregory Morse
  */
 public class A392706 extends CompositionPartSequence {

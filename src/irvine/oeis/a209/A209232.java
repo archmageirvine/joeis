@@ -5,7 +5,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.WordRunCounts;
 
 /**
- * A209232
+ * A209232 a(n) is 2^n times the expected value of the shortest run of 0's in a binary word of length n.
  * @author Gregory Morse
  */
 public class A209232 extends AbstractSequence {

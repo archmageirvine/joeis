@@ -5,7 +5,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A389164
+ * A389164 Sum of the squarefree divisors of the numbers satisfying Euler's condition for odd perfect numbers: a(n) = A048250(A228058(n)).
  * @author Gregory Morse
  */
 public class A389164 extends SimpleTransformSequence {

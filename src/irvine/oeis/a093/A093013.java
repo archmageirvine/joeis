@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A093013
+ * A093013 Numbers n such that 10*n-3 and 10*n+3 are both primes.
  * @author Gregory Morse
  */
 public class A093013 extends FilterSequence {

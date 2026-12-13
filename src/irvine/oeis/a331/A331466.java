@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A331466
+ * A331466 The number of common terms in the Zeckendorf and dual Zeckendorf representations of n.
  * @author Gregory Morse
  */
 public class A331466 extends LambdaSequence {

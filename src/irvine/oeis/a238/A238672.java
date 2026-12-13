@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238672
+ * A238672 Primes p such that (p+10)^2+10 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;10.
  * @author Gregory Morse
  */
 public class A238672 extends FilterSequence {

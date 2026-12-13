@@ -6,7 +6,7 @@ import irvine.oeis.triangle.UpperLeftTriangle;
 import irvine.util.Permutation;
 
 /**
- * A357217
+ * A357217 Array read by descending antidiagonals: T(n,k) is the number of cycles of the permutation given by the order of elimination in the Josephus problem for n numbers and a count of k; n, k &gt;= 1.
  * @author Gregory Morse
  */
 public class A357217 extends UpperLeftTriangle {

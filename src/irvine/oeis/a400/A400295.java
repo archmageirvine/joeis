@@ -7,7 +7,7 @@ import irvine.oeis.a350.A350663;
 import irvine.oeis.a350.A350664;
 
 /**
- * A400295
+ * A400295 Successor function of Conway's POLYGAME FRACTRAN program, with -1 for values where it isn't defined.
  * @author Gregory Morse
  */
 public class A400295 extends LambdaSequence {

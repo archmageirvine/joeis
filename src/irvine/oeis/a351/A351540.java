@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A351540
+ * A351540 Numbers k that have an odd prime factor p such that p^(1+valuation(k,p)) divides sigma(k).
  * @author Gregory Morse
  */
 public class A351540 extends FilterSequence {

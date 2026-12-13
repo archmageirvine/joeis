@@ -3,7 +3,7 @@ package irvine.oeis.a029;
 import irvine.oeis.AverageUnimodularThetaSeries;
 
 /**
- * A029822
+ * A029822 Average theta series of odd unimodular lattices of dimension 21 (multiplied by 5412941).
  * @author Gregory Morse
  */
 public class A029822 extends AverageUnimodularThetaSeries {

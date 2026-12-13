@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A326612
+ * A326612 Indices where A001175 (Pisano period) sets a new record value.
  * @author Gregory Morse
  */
 public class A326612 extends Sequence1 {

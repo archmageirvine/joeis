@@ -5,7 +5,7 @@ import irvine.oeis.a227.A227349;
 import irvine.oeis.a227.A227350;
 
 /**
- * A284582
+ * A284582 a(n) = gcd(A227349(n), A227350(n)).
  * @author Gregory Morse
  */
 public class A284582 extends Combiner {

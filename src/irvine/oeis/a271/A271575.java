@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A271575
+ * A271575 Primes p such that p+10, p+100 and p+1000 are all prime.
  * @author Gregory Morse
  */
 public class A271575 extends FilterSequence {

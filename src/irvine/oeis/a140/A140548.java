@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A140548
+ * A140548 Primes p such that neither p - 14 nor p + 14 is prime.
  * @author Gregory Morse
  */
 public class A140548 extends FilterSequence {

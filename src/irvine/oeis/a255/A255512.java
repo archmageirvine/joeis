@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A255512
+ * A255512 Numbers k such that 60*k+41, 90*k+61 and 150*k+101 are all prime.
  * @author Gregory Morse
  */
 public class A255512 extends FilterSequence {

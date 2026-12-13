@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a124.A124010;
 
 /**
- * A143078
+ * A143078 Triangle read by rows: row n (n &gt;= 2) has length pi(n) (see A000720) and the k-th term gives the exponent of prime(k) in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A143078 extends A124010 {

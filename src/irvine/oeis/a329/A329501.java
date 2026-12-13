@@ -5,7 +5,7 @@ import irvine.oeis.CoordinationTorus;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A329501
+ * A329501 Array read by upward antidiagonals: row n = coordination sequence for cylinder formed by rolling up a strip of width n squares cut from the square grid by cuts parallel to grid lines.
  * @author Gregory Morse
  */
 public class A329501 extends UpperLeftTriangle {

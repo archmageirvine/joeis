@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a115.A115627;
 
 /**
- * A118486
+ * A118486 a(n) is the smallest prime occurring in the prime factorization of n! to an odd power.
  * @author Gregory Morse
  */
 public class A118486 extends LambdaSequence {

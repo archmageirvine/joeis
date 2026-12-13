@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a386.A386427;
 
 /**
- * A387709
+ * A387709 Primitive nondeficient numbers (A006039) that satisfy Euler's criteria for odd perfect numbers (A228058).
  * @author Gregory Morse
  */
 public class A387709 extends FilterSequence {

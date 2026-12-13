@@ -4,7 +4,7 @@ import irvine.oeis.CatalanFixedCycles;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A081162
+ * A081162 Number of even cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with two fixed-points of A057163.
  * @author Gregory Morse
  */
 public class A081162 extends LambdaSequence {

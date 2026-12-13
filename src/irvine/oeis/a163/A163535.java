@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A163535
+ * A163535 The absolute direction (0=east, 1=south, 2=west, 3=north) of the Peano curve A163336 at point n.
  * @author Gregory Morse
  */
 public class A163535 extends SimpleTransformSequence {

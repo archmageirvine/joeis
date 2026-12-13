@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A127453
+ * A127453 Primes p such that 6p - 13 and 6p + 13 are also primes.
  * @author Gregory Morse
  */
 public class A127453 extends FilterSequence {

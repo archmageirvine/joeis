@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A384298
+ * A384298 Primes p such that p + 4, p + 12 and p + 16 are also primes.
  * @author Gregory Morse
  */
 public class A384298 extends FilterSequence {

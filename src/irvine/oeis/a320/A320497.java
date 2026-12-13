@@ -4,7 +4,7 @@ import irvine.math.lattice.HexagonPackingLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A320497
+ * A320497 Coordination sequence of thinnest 5-neighbor packing of the plane with congruent hexagons with respect to a point of type C.
  * @author Georg Fischer
  * @author Gregory Morse
  */

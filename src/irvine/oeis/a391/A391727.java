@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a115.A115873;
 
 /**
- * A391727
+ * A391727 Numbers k such that A115873(k) is not a binary palindrome (in A006995).
  * @author Gregory Morse
  */
 public class A391727 extends FilterPositionSequence {

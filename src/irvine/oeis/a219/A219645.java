@@ -3,7 +3,7 @@ package irvine.oeis.a219;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A219645
+ * A219645 Greatest inverse of A219642; a(n) = maximal i such that A219642(i) = n.
  * @author Gregory Morse
  */
 public class A219645 extends SimpleTransformSequence {

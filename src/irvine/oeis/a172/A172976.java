@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A172976
+ * A172976 Primes p such that 2p - 1 and 6p - 1 are prime.
  * @author Gregory Morse
  */
 public class A172976 extends FilterSequence {

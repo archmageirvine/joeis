@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A242415
+ * A242415 Reverse the deltas of indices of distinct primes in the prime factorization of n.
  * @author Gregory Morse
  */
 public class A242415 extends LambdaSequence {

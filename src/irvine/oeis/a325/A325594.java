@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A325594
+ * A325594 Last remaining numbers after a symmetric variation of the Josephus problem.
  * @author Gregory Morse
  */
 public class A325594 extends LambdaSequence {

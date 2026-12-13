@@ -5,7 +5,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a014.A014577;
 
 /**
- * A332383
+ * A332383 a(n) is the X-coordinate of the n-th point of the dragon curve. Sequence A332384 gives Y-coordinates.
  * @author Gregory Morse
  */
 public class A332383 extends GridCurve {

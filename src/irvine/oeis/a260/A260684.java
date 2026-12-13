@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A260684
+ * A260684 Irregular triangular array read by rows.  Row n gives the primes in the prime factorization of n! that have exponent of 1.
  * @author Gregory Morse
  */
 public class A260684 extends Sequence2 {

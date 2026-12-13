@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A355577
+ * A355577 Primes p such that 5*p+6, 5*p+12, 5*p+18 and 5*p+24 are all primes.
  * @author Gregory Morse
  */
 public class A355577 extends FilterSequence {

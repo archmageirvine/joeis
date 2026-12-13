@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A360460
+ * A360460 Two times the median of the unordered prime signature of n; a(1) = 1.
  * @author Gregory Morse
  */
 public class A360460 extends LambdaSequence {

@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A106530
+ * A106530 Least common multiple of all parts in Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A106530 extends LambdaSequence {

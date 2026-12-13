@@ -5,7 +5,7 @@ import irvine.oeis.WordRunCounts;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A228617
+ * A228617 T(n,k) is the number of s in {1,...,n}^n having shortest run with the same value of length k; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n, read by rows.
  * @author Gregory Morse
  */
 public class A228617 extends Triangle {

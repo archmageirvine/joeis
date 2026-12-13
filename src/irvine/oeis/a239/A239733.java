@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A239733
+ * A239733 Primes p such that 4p+9 and 9p+4 are both prime.
  * @author Gregory Morse
  */
 public class A239733 extends FilterSequence {

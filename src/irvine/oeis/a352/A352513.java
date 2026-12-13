@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A352513
+ * A352513 Number of nonfixed points in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A352513 extends CompositionPartSequence {

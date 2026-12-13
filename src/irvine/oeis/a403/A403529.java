@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403529
+ * A403529 allocated for Jianing Song.
  * @author Gregory Morse
  */
 public class A403529 extends Sequence1 {

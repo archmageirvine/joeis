@@ -8,7 +8,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A389600
+ * A389600 Run-compression sum (A373953) minus number of maximal runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A389600 extends CompositionPartSequence {

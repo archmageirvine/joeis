@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A214528
+ * A214528 a(n) = least k&gt;0 such that n! divides Fibonacci(k).
  * @author Gregory Morse
  */
 public class A214528 extends Sequence0 {

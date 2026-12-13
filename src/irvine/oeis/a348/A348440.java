@@ -4,7 +4,7 @@ import irvine.oeis.RecordSequence;
 import irvine.oeis.a088.A088177;
 
 /**
- * A348440
+ * A348440 Records in A088177.
  * @author Gregory Morse
  */
 public class A348440 extends RecordSequence {

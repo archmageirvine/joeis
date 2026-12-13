@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a228.A228058;
 
 /**
- * A349755
+ * A349755 Numbers k for which the 3-adic valuations of k and sigma(k) are equal, and that also satisfy Euler's criterion for odd perfect numbers (see A228058).
  * @author Gregory Morse
  */
 public class A349755 extends FilterSequence {

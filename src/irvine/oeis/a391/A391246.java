@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a325.A325565;
 
 /**
- * A391246
+ * A391246 Number of natural number pairs (x, y) such that x &gt;= y, x*y = n and n = A048720(x, A065621(y)).
  * @author Gregory Morse
  */
 public class A391246 extends LambdaSequence {

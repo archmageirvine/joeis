@@ -3,7 +3,7 @@ package irvine.oeis.a331;
 import irvine.oeis.GreedyLeadingDigitSequence;
 
 /**
- * A331880
+ * A331880 Lexicographically earliest sequence of distinct positive integers such that (last digit of a(n)) &gt; (first digit of a(n+1)).
  * @author Gregory Morse
  */
 public class A331880 extends GreedyLeadingDigitSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A323394
+ * A323394 Carryless sum of divisors of n.
  * @author Gregory Morse
  */
 public class A323394 extends LambdaSequence {

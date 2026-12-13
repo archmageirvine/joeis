@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A349593
+ * A349593 Square array read by downward diagonals: for n &gt;= 0, k &gt;= 1, T(n,k) is the period of {binomial(N,n) mod k: N in Z}.
  * @author Gregory Morse
  */
 public class A349593 extends UpperLeftTriangle {

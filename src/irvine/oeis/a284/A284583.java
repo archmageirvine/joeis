@@ -6,7 +6,7 @@ import irvine.oeis.a227.A227349;
 import irvine.oeis.a227.A227350;
 
 /**
- * A284583
+ * A284583 a(n) = lcm(A227349(n), A227350(n)).
  * @author Gregory Morse
  */
 public class A284583 extends Combiner {

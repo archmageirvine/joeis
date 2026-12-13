@@ -4,7 +4,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A358525
+ * A358525 Number of distinct permutations of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A358525 extends CompositionPartSequence {

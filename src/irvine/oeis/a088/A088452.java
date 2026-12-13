@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A088452
+ * A088452 The survivor w(n,4) in a modified Josephus problem, with a step of 4.
  * @author Gregory Morse
  */
 public class A088452 extends LambdaSequence {

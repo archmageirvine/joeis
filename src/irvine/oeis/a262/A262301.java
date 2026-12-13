@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A262301
+ * A262301 Number of normal linear lambda terms of size n with no free variables.
  * @author Gregory Morse
  */
 public class A262301 extends Sequence1 {

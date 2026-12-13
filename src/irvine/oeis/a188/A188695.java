@@ -3,7 +3,7 @@ package irvine.oeis.a188;
 import irvine.oeis.TranslatedPatternArray;
 
 /**
- * A188695
+ * A188695 T(n,k)=Number of nXk binary arrays without the pattern 0 1 0 diagonally, vertically, antidiagonally or horizontally.
  * @author Gregory Morse
  */
 public class A188695 extends TranslatedPatternArray {

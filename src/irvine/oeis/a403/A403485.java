@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000931;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A403485
+ * A403485 allocated for Amiram Eldar.
  * @author Gregory Morse
  */
 public class A403485 extends SimpleTransformSequence {

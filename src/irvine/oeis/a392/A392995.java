@@ -4,7 +4,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionShapeChains;
 
 /**
- * A392995
+ * A392995 Number of plane partitions with multiplicities of parts matching the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A392995 extends CompositionPartSequence {

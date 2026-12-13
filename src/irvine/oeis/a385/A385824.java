@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A385824
+ * A385824 Primes p such that p + 10, p + 18, p + 24, p + 28 and p + 30 are also primes.
  * @author Gregory Morse
  */
 public class A385824 extends FilterSequence {

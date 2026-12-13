@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A214027
+ * A214027 The number of zeros in the fundamental Pisano period of the sequence A000129 mod n.
  * @author Gregory Morse
  */
 public class A214027 extends LambdaSequence {

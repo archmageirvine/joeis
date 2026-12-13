@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A334658
+ * A334658 Triangular array read by rows.  T(n,k) is the number of length n words on alphabet {0,1} with k maximal runs of 0's having length 2 or more, n&gt;=0, 0&lt;=k&lt;=nearest integer to n/3.
  * @author Gregory Morse
  */
 public class A334658 extends Sequence0 {

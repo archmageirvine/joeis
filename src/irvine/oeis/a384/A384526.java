@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.prime.AffinePrimeArguments;
 
 /**
- * A384526
+ * A384526 Primes p such that p + 6, p + 14 and p + 20 are also primes.
  * @author Gregory Morse
  */
 public class A384526 extends FilterSequence {

@@ -8,7 +8,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.DynamicLongArray;
 
 /**
- * A337642
+ * A337642 Coordination sequence for Even Conant Lattice with respect to origin.
  * @author Gregory Morse
  */
 public class A337642 extends Sequence0 {

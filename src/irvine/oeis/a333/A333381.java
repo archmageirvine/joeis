@@ -6,7 +6,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A333381
+ * A333381 Number of maximal anti-runs of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A333381 extends CompositionPartSequence {

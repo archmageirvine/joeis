@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A107225
+ * A107225 Numbers having in their Zeckendorf representation not more odd than even terms.
  * @author Gregory Morse
  */
 public class A107225 extends FilterSequence {

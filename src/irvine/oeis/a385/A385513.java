@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.SpellingJosephus;
 
 /**
- * A385513
+ * A385513 The numbers of people in the "SpellUnder-Down" variant of the Josephus problem such that the last person is freed.
  * @author Gregory Morse
  */
 public class A385513 extends Sequence1 {

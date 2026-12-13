@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A354443
+ * A354443 a(n) = Fibonacci(n^n) mod n.
  * @author Gregory Morse
  */
 public class A354443 extends SimpleTransformSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.a386.A386428;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A388279
+ * A388279 Positions of powerful terms among the numbers satisfying Euler's condition for odd perfect numbers (A228058).
  * @author Gregory Morse
  */
 public class A388279 extends SimpleTransformSequence {

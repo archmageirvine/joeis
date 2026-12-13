@@ -4,7 +4,7 @@ import irvine.oeis.a001.A001477;
 import irvine.oeis.base.DigitRunEditSequence;
 
 /**
- * A321537
+ * A321537 Write n in base 10, shorten all the runs of successive identical digits by 1.
  * @author Gregory Morse
  */
 public class A321537 extends DigitRunEditSequence {

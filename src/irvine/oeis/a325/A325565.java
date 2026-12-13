@@ -8,7 +8,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a065.A065621;
 
 /**
- * A325565
+ * A325565 a(n) is the number of such divisors d of n that A048720(A065621(d),n/d) is equal to n.
  * @author Gregory Morse
  */
 public class A325565 extends LambdaSequence {

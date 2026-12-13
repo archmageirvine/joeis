@@ -4,7 +4,7 @@ import irvine.oeis.CompositionLyndonCounts;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A333940
+ * A333940 Number of Lyndon factorizations of the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A333940 extends CompositionPartSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A128529
+ * A128529 Survivor of the Josephus problem, counting direction reversed after each step.
  * @author Gregory Morse
  */
 public class A128529 extends LambdaSequence {

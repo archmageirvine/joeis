@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A238671
+ * A238671 Primes p such that (p+9)^2+9 is prime but (p+j)^2+j is not prime for all 0&lt;j&lt;9.
  * @author Gregory Morse
  */
 public class A238671 extends FilterSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183373
+ * A183373 Number of nX6 binary arrays with no element equal to the mod 3 sum of its diagonal and antidiagonal neighbors.
  * @author Gregory Morse
  */
 public class A183373 extends ArraySelector {

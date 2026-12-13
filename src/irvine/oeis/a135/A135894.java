@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A135894
+ * A135894 Triangle R, read by rows, where column k of R equals column 0 of P^(2k+1) where P=A135880.
  * @author Gregory Morse
  */
 public class A135894 extends Triangle {

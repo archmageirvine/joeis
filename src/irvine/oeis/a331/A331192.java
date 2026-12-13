@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a094.A094202;
 
 /**
- * A331192
+ * A331192 Numbers whose Zeckendorf representation (A014417) and dual Zeckendorf representation (A104326) are both palindromic.
  * @author Gregory Morse
  */
 public class A331192 extends FilterSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A106295
+ * A106295 Period of the Lucas 4-step sequence A073817 mod n.
  * @author Gregory Morse
  */
 public class A106295 extends LambdaSequence {

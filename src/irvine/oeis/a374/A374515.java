@@ -5,7 +5,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionParts.RunType;
 
 /**
- * A374515
+ * A374515 Irregular triangle read by rows where row n lists the leaders of anti-runs in the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A374515 extends CompositionPartArray {

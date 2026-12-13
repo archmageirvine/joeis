@@ -7,7 +7,7 @@ import irvine.oeis.a048.A048250;
 import irvine.oeis.a228.A228058;
 
 /**
- * A325376
+ * A325376 Terms k of A228058 such that gcd(k - A048250(k), A162296(k) - k) = A162296(k) - k.
  * @author Gregory Morse
  */
 public class A325376 extends FilterSequence {

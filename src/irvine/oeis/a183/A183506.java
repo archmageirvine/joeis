@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183506
+ * A183506 Number of nX4 0..3 arrays with no element equal to the sum mod 4 of its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A183506 extends ArraySelector {

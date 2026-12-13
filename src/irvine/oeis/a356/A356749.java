@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A356749
+ * A356749 a(n) is the number of trailing 1's in the dual Zeckendorf representation of n (A104326).
  * @author Gregory Morse
  */
 public class A356749 extends LambdaSequence {

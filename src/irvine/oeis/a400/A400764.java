@@ -4,7 +4,7 @@ import irvine.oeis.CompositionParts;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A400764
+ * A400764 Numbers k &gt; 0 such that the k-th composition in standard order has the same first and last parts.
  * @author Gregory Morse
  */
 public class A400764 extends CompositionRankFilter {

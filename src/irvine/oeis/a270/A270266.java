@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a002.A002174;
 
 /**
- * A270266
+ * A270266 Numbers that are values of the reduced totient function (A002174) but not of the totient function (A002202).
  * @author Gregory Morse
  */
 public class A270266 extends FilterSequence {

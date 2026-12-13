@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A088177
+ * A088177 a(1)=1, a(2)=1; for n&gt;2, a(n) is the smallest positive integer such that the products a(i)*a(i+1), i=1..n-1, are all distinct.
  * @author Gregory Morse
  */
 public class A088177 extends Sequence1 {

@@ -5,7 +5,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A353849
+ * A353849 Number of distinct positive run-sums of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A353849 extends CompositionPartSequence {

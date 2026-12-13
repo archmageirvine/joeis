@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A383338
+ * A383338 Square array read by antidiagonals, where the n-th row is the coordination sequence of a certain tiling with an n-dimensional analog of the X pentomino (or Greek cross), n &gt;= 1.
  * @author Gregory Morse
  */
 public class A383338 extends UpperLeftTriangle {

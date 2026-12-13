@@ -4,7 +4,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A163333
+ * A163333 Self-inverse permutation of integers: A163327-conjugate of A163332.
  * @author Gregory Morse
  */
 public class A163333 extends DirectTransformSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.GreedyMultiplicationSequence;
 import irvine.oeis.transform.FactorialBaseDigits;
 
 /**
- * A266117
+ * A266117 Lexicographically first injection of positive integers beginning with a(1) such that a(n)*a(n+1) is a term of A265349, i.e., has no multiple occurrences of any nonzero digit when viewed in factorial base (A007623).
  * @author Gregory Morse
  */
 public class A266117 extends GreedyMultiplicationSequence {

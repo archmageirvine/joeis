@@ -9,7 +9,7 @@ import irvine.oeis.CarrylessQuotients;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A391725
+ * A391725 Square array read by descending antidiagonals: A(n, k) is the k-th odd number i that satisfies i*n = A048720(i,m) for some m, where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A391725 extends AntidiagonalSequence {

@@ -4,7 +4,7 @@ import irvine.math.lattice.DiamondPolytypeLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A403066
+ * A403066 Coordination sequence for the atoms of the hexagonal layers of the 6H (ABCACB) stacking of the tetrahedral (diamond-type) network.
  * @author Gregory Morse
  */
 public class A403066 extends CoordinationShellSequence {

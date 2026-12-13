@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A199105
+ * A199105 Numbers k such that lambda(k) &lt; A011773(k) &lt; phi(k), where lambda is the Carmichael reduced totient function and phi the Euler totient function.
  * @author Gregory Morse
  */
 public class A199105 extends FilterSequence {

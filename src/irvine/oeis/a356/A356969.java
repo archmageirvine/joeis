@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A356969
+ * A356969 A(n, k) is the sum of the terms in common in the dual Zeckendorf representations of n and of k; square array A(n, k) read by antidiagonals, n, k &gt;= 0.
  * @author Gregory Morse
  */
 public class A356969 extends UpperLeftTriangle {

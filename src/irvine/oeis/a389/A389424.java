@@ -6,7 +6,7 @@ import irvine.oeis.base.CarrylessDigitArithmetic;
 import irvine.oeis.triangle.AntidiagonalSequence;
 
 /**
- * A389424
+ * A389424 Array read by antidiagonals: T(n,k) is the carryless sum of n + n in base k, n &gt;=0, k &gt;= 2.
  * @author Gregory Morse
  */
 public class A389424 extends AntidiagonalSequence {

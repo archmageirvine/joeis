@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A207871
+ * A207871 Numbers matched to Zeckendorf polynomials divisible by x^2 + 1.
  * @author Gregory Morse
  */
 public class A207871 extends FilterSequence {

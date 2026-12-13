@@ -4,7 +4,7 @@ import irvine.oeis.Combiner;
 import irvine.oeis.a307.A307720;
 
 /**
- * A348460
+ * A348460 a(n) = min(A307720(n), A307720(n+1)).
  * @author Gregory Morse
  */
 public class A348460 extends Combiner {

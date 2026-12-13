@@ -4,7 +4,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A334300
+ * A334300 Number of distinct nonempty subsequences (not necessarily contiguous) in the n-th composition in standard order (A066099).
  * @author Gregory Morse
  */
 public class A334300 extends CompositionPartSequence {

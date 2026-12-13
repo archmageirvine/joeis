@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A095734
+ * A095734 Asymmetricity-index for Zeckendorf-expansion A014417(n) of n.
  * @author Gregory Morse
  */
 public class A095734 extends LambdaSequence {

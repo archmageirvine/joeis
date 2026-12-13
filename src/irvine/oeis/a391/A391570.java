@@ -5,7 +5,7 @@ import irvine.oeis.CarrylessQuotients;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A391570
+ * A391570 a(n) is the smallest odd k &gt; 1 such that k*n = A048720(k,m) for some m, where A048720 is carryless base-2 multiplication.
  * @author Gregory Morse
  */
 public class A391570 extends LambdaSequence {

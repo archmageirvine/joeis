@@ -5,7 +5,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A183401
+ * A183401 Half the number of nX5 binary arrays with no element equal to a strict majority of its diagonal and antidiagonal neighbors.
  * @author Gregory Morse
  */
 public class A183401 extends ArraySelector {

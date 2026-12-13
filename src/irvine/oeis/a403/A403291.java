@@ -4,7 +4,7 @@ import irvine.math.lattice.DiamondPolytypeLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A403291
+ * A403291 Coordination sequence for the cubic-layer atoms of the 6H (ABCACB) stacking of diamond that are bonded to a hexagonal layer.
  * @author Gregory Morse
  */
 public class A403291 extends CoordinationShellSequence {

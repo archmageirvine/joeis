@@ -6,7 +6,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A273156
+ * A273156 Product of all parts in Zeckendorf representation of n.
  * @author Gregory Morse
  */
 public class A273156 extends LambdaSequence {

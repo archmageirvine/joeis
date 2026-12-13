@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A226207
+ * A226207 Table by antidiagonals:  D(m,n) = Zeckendorf distance between m and n.
  * @author Gregory Morse
  */
 public class A226207 extends UpperLeftTriangle {

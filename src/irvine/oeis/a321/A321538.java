@@ -3,7 +3,7 @@ package irvine.oeis.a321;
 import irvine.oeis.base.DigitRunEditSequence;
 
 /**
- * A321538
+ * A321538 a(n) = A321536(A321537(n)).
  * @author Gregory Morse
  */
 public class A321538 extends DigitRunEditSequence {

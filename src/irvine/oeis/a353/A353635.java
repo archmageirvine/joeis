@@ -6,7 +6,7 @@ import irvine.oeis.a003.A003958;
 import irvine.oeis.a006.A006872;
 
 /**
- * A353635
+ * A353635 Numbers k such that phi(k) = phi(sigma(k)) and A003958(k) = A003958(sigma(k)).
  * @author Gregory Morse
  */
 public class A353635 extends FilterSequence {

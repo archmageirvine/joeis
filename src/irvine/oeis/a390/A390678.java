@@ -6,7 +6,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionRankFilter;
 
 /**
- * A390678
+ * A390678 Numbers k such that (1) the k-th composition in standard order contains no 1's, and (2) there is no composition whose first sums are the k-th composition in standard order.
  * @author Gregory Morse
  */
 public class A390678 extends CompositionRankFilter {

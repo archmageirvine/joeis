@@ -7,7 +7,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A357137
+ * A357137 Maximal run-length of the n-th composition in standard order; a(0) = 0.
  * @author Gregory Morse
  */
 public class A357137 extends CompositionPartSequence {

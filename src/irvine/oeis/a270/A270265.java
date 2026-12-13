@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A270265
+ * A270265 Numbers that are values of the totient function (A002202) but not of the reduced totient function (A002174).
  * @author Gregory Morse
  */
 public class A270265 extends Sequence1 {

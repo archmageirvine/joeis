@@ -11,7 +11,7 @@ import irvine.oeis.DivisorMeanPartitions.Mean;
 import irvine.oeis.Sequence1;
 
 /**
- * A348719
+ * A348719 Numbers k delivering the records in the number of partitions of divisors of k into two sets of size &gt; 1 with an integer arithmetic mean in each set.
  * @author Gregory Morse
  */
 public class A348719 extends Sequence1 {

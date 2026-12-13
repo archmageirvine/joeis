@@ -8,7 +8,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A333618
+ * A333618 a(n) is the total number of terms (1-digits) in the dual Zeckendorf representation of all divisors of n.
  * @author Gregory Morse
  */
 public class A333618 extends LambdaSequence {

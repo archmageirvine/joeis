@@ -4,7 +4,7 @@ import irvine.oeis.NeighborResidueArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A197105
+ * A197105 Half the number of nX4 0..3 arrays with no element equal to the average of its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A197105 extends ArraySelector {

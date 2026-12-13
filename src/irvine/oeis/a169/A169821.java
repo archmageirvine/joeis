@@ -4,7 +4,7 @@ import irvine.oeis.CarrylessDigitVariants;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A169821
+ * A169821 a(n) = n*n in carryless arithmetic mod 9 in base 10.
  * @author Gregory Morse
  */
 public class A169821 extends LambdaSequence {

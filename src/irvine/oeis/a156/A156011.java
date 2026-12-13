@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
 /**
- * A156011
+ * A156011 Primes p such that 2*p+3 and 16*p+45 are both prime.
  * @author Gregory Morse
  */
 public class A156011 extends FilterSequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A351889
+ * A351889 Table T(n,k) read by downward antidiagonals: period of n-step Fibonacci numbers mod k, n &gt;= 1, k &gt;= 1.
  * @author Gregory Morse
  */
 public class A351889 extends UpperLeftTriangle {

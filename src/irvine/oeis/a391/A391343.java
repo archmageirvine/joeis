@@ -8,7 +8,7 @@ import irvine.oeis.a001.A001358;
 import irvine.oeis.a065.A065621;
 
 /**
- * A391343
+ * A391343 Odd semiprimes k = p*q such that either k = A048720(A065621(p),x) or k = A048720(A065621(q),x) for some x.
  * @author Gregory Morse
  */
 public class A391343 extends FilterSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.HilbertChess;
 import irvine.oeis.Sequence1;
 
 /**
- * A397052
+ * A397052 Consider the Hilbert curve with its cells numbered starting at 0. Two players take turns and place knights at the smallest unoccupied cell not attacked by an existing knight of the other player. Sequence lists cells occupied by the first player.
  * @author Gregory Morse
  */
 public class A397052 extends Sequence1 {

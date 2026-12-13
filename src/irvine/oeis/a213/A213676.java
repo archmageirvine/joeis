@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.Sequence0;
 
 /**
- * A213676
+ * A213676 Reversed Zeckendorf binary representation of natural numbers.
  * @author Gregory Morse
  */
 public class A213676 extends Sequence0 {

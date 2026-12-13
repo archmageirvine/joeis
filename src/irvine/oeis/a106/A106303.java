@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A106303
+ * A106303 Period of the Fibonacci 5-step sequence A001591 mod n.
  * @author Gregory Morse
  */
 public class A106303 extends LambdaSequence {

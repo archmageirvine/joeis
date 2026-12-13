@@ -8,7 +8,7 @@ import irvine.oeis.a163.A163355;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A342217
+ * A342217 The n-th and a(n)-th points of Hilbert's Hamiltonian walk (A059252, A059253) are symmetrical with respect to the line X=Y.
  * @author Gregory Morse
  */
 public class A342217 extends MultiTransformSequence {

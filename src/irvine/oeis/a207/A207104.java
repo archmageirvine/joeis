@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ModularWindowArray;
 
 /**
- * A207104
+ * A207104 Number of 0..n arrays x(0..6) of 7 elements with each no smaller than the sum of its two previous neighbors modulo (n+1).
  * @author Gregory Morse
  */
 public class A207104 extends LambdaSequence {

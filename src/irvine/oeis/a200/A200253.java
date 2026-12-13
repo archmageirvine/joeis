@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.ModularWindowArray;
 
 /**
- * A200253
+ * A200253 Number of 0..n arrays x(0..3) of 4 elements with each no smaller than the sum of its previous elements modulo (n+1).
  * @author Georg Fischer
  * @author Gregory Morse
  */

@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A119999
+ * A119999 Number of partitions of n into parts that occur in decimal representation as substrings of n.
  * @author Gregory Morse
  */
 public class A119999 extends Sequence0 {

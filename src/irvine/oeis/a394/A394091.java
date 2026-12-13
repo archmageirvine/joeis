@@ -7,7 +7,7 @@ import irvine.oeis.CompositionFirstSums;
 import irvine.oeis.CompositionPartSequence;
 
 /**
- * A394091
+ * A394091 Greatest partial alternating sum of the n-th composition in standard order (row n of A066099). Row-maxima of A391983.
  * @author Gregory Morse
  */
 public class A394091 extends CompositionPartSequence {

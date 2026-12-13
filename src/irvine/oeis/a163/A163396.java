@@ -3,7 +3,7 @@ package irvine.oeis.a163;
 import irvine.oeis.base.CarrylessPrimeSequence;
 
 /**
- * A163396
+ * A163396 Primes in carryless arithmetic mod 10 in which all digits except the rightmost are even.
  * @author Gregory Morse
  */
 public class A163396 extends CarrylessPrimeSequence {

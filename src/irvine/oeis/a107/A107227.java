@@ -5,7 +5,7 @@ import irvine.math.z.Zeckendorf;
 import irvine.oeis.Sequence1;
 
 /**
- * A107227
+ * A107227 Numbers having no odd terms in their Zeckendorf representation.
  * @author Gregory Morse
  */
 public class A107227 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.ModularWindowArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A200249
+ * A200249 Number of 0..5 arrays x(0..n-1) of n elements with each no smaller than the sum of its previous elements modulo 6.
  * @author Georg Fischer
  * @author Gregory Morse
  */

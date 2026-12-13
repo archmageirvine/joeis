@@ -5,7 +5,7 @@ import irvine.oeis.CachedSequence;
 import irvine.oeis.DirectSequence;
 
 /**
- * A269366
+ * A269366 a(1) = 1, a(2n) = A269361(1+a(n)), a(2n+1) = A269363(a(n)).
  * @author Gregory Morse
  */
 public class A269366 extends CachedSequence {

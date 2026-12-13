@@ -4,7 +4,7 @@ import irvine.oeis.ClockwiseBlockArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A205364
+ * A205364 Number of (n+1)X3 0..3 arrays with the number of clockwise edge increases in every 2X2 subblock the same.
  * @author Gregory Morse
  */
 public class A205364 extends ArraySelector {

@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A357877
+ * A357877 The a(n)-th composition in standard order is the sequence of run-sums of the prime indices of n.
  * @author Gregory Morse
  */
 public class A357877 extends SimpleTransformSequence {

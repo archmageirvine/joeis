@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a001.A001477;
 
 /**
- * A255513
+ * A255513 Numbers k such that 24*k+13, 72*k+37 and 192*k+97 are all prime.
  * @author Gregory Morse
  */
 public class A255513 extends FilterSequence {

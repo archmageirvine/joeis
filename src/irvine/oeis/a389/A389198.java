@@ -5,7 +5,7 @@ import irvine.oeis.a228.A228058;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A389198
+ * A389198 Sum of unitary divisors of the numbers satisfying Euler's condition for odd perfect numbers: a(n) = A034448(A228058(n)).
  * @author Gregory Morse
  */
 public class A389198 extends SimpleTransformSequence {

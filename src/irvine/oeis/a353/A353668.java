@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a351.A351546;
 
 /**
- * A353668
+ * A353668 a(n) = A351546(n) / gcd(n, A351546(n)).
  * @author Gregory Morse
  */
 public class A353668 extends LambdaSequence {

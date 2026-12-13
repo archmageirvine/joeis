@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A391331
+ * A391331 Odd semiprimes k = p*q such that k = A325820(p,q), with p, q primes &gt; 3, and A325820 is the carryless base-3 multiplication.
  * @author Gregory Morse
  */
 public class A391331 extends Sequence1 {

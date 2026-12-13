@@ -4,7 +4,7 @@ import irvine.oeis.a000.A000027;
 import irvine.oeis.base.DigitRunEditSequence;
 
 /**
- * A320038
+ * A320038 Write n in binary, then modify each run of 0's by prepending one 1, and modify each run of 1's by prepending one 0. a(n) is the decimal equivalent of the result.
  * @author Gregory Morse
  */
 public class A320038 extends DigitRunEditSequence {

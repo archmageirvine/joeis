@@ -4,7 +4,7 @@ import irvine.oeis.CompositionPartSequence;
 import irvine.oeis.CompositionParts;
 
 /**
- * A333226
+ * A333226 Least common multiple of the n-th composition in standard order.
  * @author Gregory Morse
  */
 public class A333226 extends CompositionPartSequence {

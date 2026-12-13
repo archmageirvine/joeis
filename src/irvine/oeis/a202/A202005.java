@@ -1,0 +1,16 @@
+package irvine.oeis.a202;
+
+import irvine.oeis.CircularZeroProductWords;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A202005
+ * @author Gregory Morse
+ */
+public class A202005 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A202005() {
+    super(1, new CircularZeroProductWords(), 1, n -> new int[] {n, 7});
+  }
+}

@@ -10,7 +10,7 @@ import junit.framework.TestCase;
  */
 public class KingNeighborTableTest extends TestCase {
 
-  private static final int[] MASKS = {15, 7, 11, 13, 14, 3, 9, 10};
+  private static final int[] MASKS = {15, 7, 11, 13, 14, 3, 9, 10, 12};
 
   private static long brute(final int rows, final int cols, final int directions, final boolean equal, final boolean onesOnly, final int allowed) {
     long result = 0;

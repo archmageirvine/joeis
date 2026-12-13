@@ -8,15 +8,17 @@ import irvine.oeis.Sequence0;
  * @author Sean A. Irvine
  */
 public class A003714 extends Sequence0 {
+  private Z mN = null;
 
-  private long mN = -1;
+  static Z successor(final Z n) {
+    // Set the lowest available zero not preceded by a one, then clear the suffix.
+    final int k = n.or(n.shiftRight(1)).add(1).getLowestSetBit();
+    return n.shiftRight(k).shiftLeft(k).setBit(k);
+  }
 
   @Override
   public Z next() {
-    while (true) {
-      if ((++mN & (mN >>> 1)) == 0) {
-        return Z.valueOf(mN);
-      }
-    }
+    mN = mN == null ? Z.ZERO : successor(mN);
+    return mN;
   }
 }

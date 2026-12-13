@@ -10,7 +10,7 @@ import junit.framework.TestCase;
  */
 public class ColorOrbitNeighborArrayTest extends TestCase {
 
-  private static final int[] DIRECTIONS = {15, 7, 11, 13, 14, 3, 9, 10};
+  private static final int[] DIRECTIONS = {15, 7, 11, 13, 14, 3, 9, 10, 12};
   private static final int EQUAL = 16;
   private static final int MAJORITY = 32;
   private static final int CUTOFF = 64;

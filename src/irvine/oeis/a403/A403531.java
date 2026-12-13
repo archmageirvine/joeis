@@ -1,0 +1,32 @@
+package irvine.oeis.a403;
+
+import irvine.math.function.Functions;
+import irvine.math.group.PolynomialRingField;
+import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
+import irvine.math.q.Rationals;
+import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
+
+/**
+ * A403531
+ * @author Gregory Morse
+ */
+public class A403531 extends Sequence1 {
+
+  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final Polynomial<Q> CYCLE = RING.monomial(Q.HALF, 2);
+  private static final Polynomial<Q> BLOCK = RING.add(RING.monomial(new Q(1, 6), 3), RING.monomial(new Q(1, 3), 6));
+  private static final Polynomial<Q> DENOM = RING.pow(RING.oneMinusXToTheN(3), 5);
+  private int mN = 0;
+
+  @Override
+  public Z next() {
+    final int degree = mN++;
+    final Polynomial<Q> f = RING.add(RING.x(), RING.add(RING.series(CYCLE, RING.oneMinusXToTheN(2), degree),
+      RING.series(BLOCK, DENOM, degree)));
+    // Lagrange inversion of R = x*exp(f(R)).
+    return RING.exp(RING.multiply(f, new Q(mN)), degree).coeff(degree)
+      .multiply(Functions.FACTORIAL.z(degree)).divide(mN).toZ();
+  }
+}

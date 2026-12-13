@@ -18,6 +18,10 @@ import irvine.math.z.Z;
  */
 final class DistinctWindowCore {
   private static final long[] FACT = new long[17];
+  private static final int HALF_BITS = 8;
+  private static final int HALF_MASK = (1 << HALF_BITS) - 1;
+  private static final int[][][] SUBMASKS = submasks();
+  private static final int[][] CHOOSE = binomials();
   static {
     FACT[0] = 1;
     for (int i = 1; i < FACT.length; ++i) {
@@ -44,6 +48,41 @@ final class DistinctWindowCore {
       mMasks[mLength] = mask;
       mCounts[mLength++] = count;
     }
+  }
+
+  private static int[][][] submasks() {
+    final int[][][] result = new int[HALF_MASK + 1][HALF_BITS + 1][];
+    for (int mask = 0; mask <= HALF_MASK; ++mask) {
+      final int[] sizes = new int[HALF_BITS + 1];
+      int s = mask;
+      do {
+        ++sizes[Integer.bitCount(s)];
+        s = (s - 1) & mask;
+      } while (s != mask);
+      for (int i = 0; i <= HALF_BITS; ++i) {
+        result[mask][i] = new int[sizes[i]];
+      }
+      Arrays.fill(sizes, 0);
+      s = mask;
+      do {
+        final int cardinality = Integer.bitCount(s);
+        result[mask][cardinality][sizes[cardinality]++] = s;
+        s = (s - 1) & mask;
+      } while (s != mask);
+    }
+    return result;
+  }
+
+  private static int[][] binomials() {
+    final int[][] binomials = new int[FACT.length][FACT.length];
+    for (int n = 0; n < binomials.length; ++n) {
+      binomials[n][0] = 1;
+      binomials[n][n] = 1;
+      for (int k = 1; k < n; ++k) {
+        binomials[n][k] = binomials[n - 1][k - 1] + binomials[n - 1][k];
+      }
+    }
+    return binomials;
   }
 
   private static final class Key {
@@ -79,6 +118,7 @@ final class DistinctWindowCore {
   private final long[] mScratch;
   private final long[] mLookup;
   private final int[] mTouched;
+  private final int[][] mMasksBySize;
   private final Map<Long, Table> mForms = new HashMap<>();
   private final Map<Key, Table> mProducts = new HashMap<>();
   private final Map<Key, Long> mTotals = new HashMap<>();
@@ -101,6 +141,20 @@ final class DistinctWindowCore {
     mScratch = new long[mAll + 1];
     mLookup = new long[mAll + 1];
     mTouched = new int[mAll + 1];
+    mMasksBySize = new int[mN + 1][];
+  }
+
+  private int[] masks(final int size) {
+    if (mMasksBySize[size] == null) {
+      final int[] masks = new int[CHOOSE[mN][size]];
+      for (int mask = 1, k = 0; mask <= mAll; ++mask) {
+        if (mBits[mask] == size) {
+          masks[k++] = mask;
+        }
+      }
+      mMasksBySize[size] = masks;
+    }
+    return mMasksBySize[size];
   }
 
   private Table[] buckets(final int size) {
@@ -150,21 +204,39 @@ final class DistinctWindowCore {
     final Table b = a == x ? y : x;
     int used = 0;
     final int complement = mN - a.mSize;
-    if ((1 << complement) < 2 * b.mLength) {
+    final int size = a.mSize + b.mSize;
+    final int candidates = CHOOSE[complement][b.mSize];
+    // At high occupancy, visit the result masks once after accumulation.
+    final long work = (long) a.mLength * b.mLength * candidates;
+    final boolean dense = work > 4L * CHOOSE[mN][b.mSize] * CHOOSE[mN][size];
+    if (candidates < 2 * b.mLength) {
       for (int j = 0; j < b.mLength; ++j) {
         mLookup[b.mMasks[j]] = b.mCounts[j];
       }
       for (int i = 0; i < a.mLength; ++i) {
         final int mask = a.mMasks[i];
         final int available = mAll ^ mask;
-        for (int s = available; s != 0; s = (s - 1) & available) {
-          final long w = mLookup[s];
-          if (w != 0) {
-            final int u = mask | s;
-            if (mScratch[u] == 0) {
-              mTouched[used++] = u;
+        final int low = available & HALF_MASK;
+        final int high = available >>> HALF_BITS;
+        // Every mask of b has exactly b.mSize labels. Other submasks have
+        // zero lookup weight, so visit only the matching cardinality.
+        final int first = Math.max(0, b.mSize - mBits[high]);
+        final int last = Math.min(b.mSize, mBits[low]);
+        final long weight = a.mCounts[i];
+        for (int k = first; k <= last; ++k) {
+          for (final int v : SUBMASKS[high][b.mSize - k]) {
+            final int shifted = v << HALF_BITS;
+            for (final int u : SUBMASKS[low][k]) {
+              final int s = shifted | u;
+              final long w = mLookup[s];
+              if (w != 0) {
+                final int union = mask | s;
+                if (!dense && mScratch[union] == 0) {
+                  mTouched[used++] = union;
+                }
+                mScratch[union] += weight * w;
+              }
             }
-            mScratch[u] += a.mCounts[i] * w;
           }
         }
       }
@@ -178,7 +250,7 @@ final class DistinctWindowCore {
           final int other = b.mMasks[j];
           if ((mask & other) == 0) {
             final int u = mask | other;
-            if (mScratch[u] == 0) {
+            if (!dense && mScratch[u] == 0) {
               mTouched[used++] = u;
             }
             mScratch[u] += a.mCounts[i] * b.mCounts[j];
@@ -186,11 +258,20 @@ final class DistinctWindowCore {
         }
       }
     }
-    final Table result = new Table(a.mSize + b.mSize);
-    for (int k = 0; k < used; ++k) {
-      final int mask = mTouched[k];
-      result.add(mask, mScratch[mask]);
-      mScratch[mask] = 0;
+    final Table result = new Table(size);
+    if (dense) {
+      for (final int mask : masks(size)) {
+        if (mScratch[mask] != 0) {
+          result.add(mask, mScratch[mask]);
+          mScratch[mask] = 0;
+        }
+      }
+    } else {
+      for (int k = 0; k < used; ++k) {
+        final int mask = mTouched[k];
+        result.add(mask, mScratch[mask]);
+        mScratch[mask] = 0;
+      }
     }
     return result;
   }

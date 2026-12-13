@@ -6,6 +6,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import irvine.math.MemoryFunction2;
+import irvine.math.function.Functions;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.UpperLeftTriangle;
@@ -477,6 +479,10 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
     }
 
     private void advance() {
+      advance(mPosition + 1);
+    }
+
+    private void advance(final int placed) {
       final int col = mPosition % mWidth;
       final int row = mPosition / mWidth;
       final int len = mFrontier.length;
@@ -515,7 +521,7 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
         cells[kept++] = mPosition;
       }
       final int[] keep = Arrays.copyOf(indices, kept);
-      final int closed = mPosition + 1 - kept;
+      final int closed = placed - kept;
       // Even if all unclosed cells ultimately become marked, an exact
       // target cannot be reached below this many already marked cells.
       final int lower = mArea != 0 && mExact ? Math.max(0, mTarget - (mArea - closed)) : 0;
@@ -543,8 +549,9 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
       ++mPosition;
     }
 
-    private Z finish() {
-      Z total = Z.ZERO;
+    private Z[] finish(final boolean byColors) {
+      final Z[] totals = new Z[byColors ? mPalette + 1 : 1];
+      Arrays.fill(totals, Z.ZERO);
       final int[] degree = new int[mFrontier.length];
       if (mExceptions >= 0 && mDegreeLimit < 0) {
         final int bottom = mPosition / mWidth - 1;
@@ -565,11 +572,12 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
         for (int j = first; j <= Math.min(c.mUpper, needed); ++j) {
           final Z value = c.value(j);
           if (value != null) {
-            total = total.add(value);
+            final int index = byColors ? e.getKey().mSeen : 0;
+            totals[index] = totals[index].add(value);
           }
         }
       }
-      return total;
+      return totals;
     }
 
     private Z count(final int rows) {
@@ -577,7 +585,7 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
         for (int c = 0; c < mWidth; ++c) {
           advance();
         }
-        mTotals.add(finish());
+        mTotals.add(finish(false)[0]);
       }
       return mTotals.get(rows - 1);
     }
@@ -586,7 +594,21 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
       while (mPosition < mArea) {
         advance();
       }
-      return finish();
+      return finish(false)[0];
+    }
+
+    private Z[] countParity(final int parity) {
+      int placed = 0;
+      while (mPosition < mArea) {
+        final int r = mPosition / mWidth;
+        final int c = mPosition % mWidth;
+        if (((r + c) & 1) == parity) {
+          advance(++placed);
+        } else {
+          ++mPosition;
+        }
+      }
+      return finish(true);
     }
   }
 
@@ -595,8 +617,33 @@ public class ColorOrbitNeighborArray extends UpperLeftTriangle {
     return new Strip(directions, Math.min(n, k), Math.multiplyExact(n, k)).countFinite();
   }
 
+  Z countDiagonalRectangle(final int n, final int k) {
+    final int width = Math.min(n, k);
+    final int area = Math.multiplyExact(n, k);
+    final Z[] even = new Strip(Directions.BOTH_DIAGONALS, width, area).countParity(0);
+    final Z[] odd = new Strip(Directions.BOTH_DIAGONALS, width, area).countParity(1);
+    Z total = Z.ZERO;
+    for (int p = 0; p <= mPalette; ++p) {
+      for (int q = 0; q <= mPalette; ++q) {
+        final Z product = even[p].multiply(odd[q]);
+        if (!product.isZero()) {
+          // A global color orbit is a pair of parity orbits together
+          // with a partial bijection between the colors they use.
+          for (int shared = Math.max(0, p + q - mPalette); shared <= Math.min(p, q); ++shared) {
+            total = total.add(product.multiply(Binomial.binomial(p, shared))
+              .multiply(Binomial.binomial(q, shared)).multiply(Functions.FACTORIAL.z(shared)));
+          }
+        }
+      }
+    }
+    return total;
+  }
+
   @Override
   public Z matrixElement(final int n, final int k) {
+    if (mDirections == Directions.BOTH_DIAGONALS && mExceptions == 0 && Math.min(n, k) >= 6) {
+      return countDiagonalRectangle(n, k);
+    }
     final Directions directions = n < k ? mDirections.transpose() : mDirections;
     final int width = Math.min(n, k);
     // Wide table entries are evaluated separately, so a table traversal

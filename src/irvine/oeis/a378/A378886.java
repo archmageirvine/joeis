@@ -1,0 +1,15 @@
+package irvine.oeis.a378;
+
+import irvine.oeis.a300.A300820;
+
+/**
+ * A378886
+ * @author Gregory Morse
+ */
+public class A378886 extends A300820 {
+
+  /** Construct the sequence. */
+  public A378886() {
+    super(true);
+  }
+}

@@ -1,48 +1,54 @@
 package irvine.oeis.a009;
 
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
-import irvine.oeis.UnimplementedSequence;
 
 /**
- * A009571 Least m such that if a/b &lt; c/d are Farey fractions of order n then there exists k such that a/b &lt; k/m &lt; c/d, k/m reduced.
+ * A009571
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A009571 extends Sequence1 implements UnimplementedSequence {
+public class A009571 extends Sequence1 {
 
-  //private long mN = 0;
+  private long mOrder = 0;
+  private Z mDenominator = Z.TWO;
+
+  private boolean fits() {
+    long a = 0;
+    long b = 1;
+    long c = 1;
+    long d = mOrder;
+    while (true) {
+      // Check the open interval between consecutive Farey fractions.
+      final Z last = mDenominator.multiply(c).subtract(1).divide(d);
+      Z k = mDenominator.multiply(a).divide(b).add(1);
+      while (k.compareTo(last) <= 0 && !Functions.GCD.z(k, mDenominator).isOne()) {
+        k = k.add(1);
+      }
+      if (k.compareTo(last) > 0) {
+        return false;
+      }
+      if (c == d) {
+        return true;
+      }
+      final long f = (mOrder + b) / d;
+      final long nextNumerator = f * c - a;
+      final long nextDenominator = f * d - b;
+      a = c;
+      b = d;
+      c = nextNumerator;
+      d = nextDenominator;
+    }
+  }
 
   @Override
   public Z next() {
-    return null;
-//    ++mN;
-//    // Generate consecutive Farey fractions a/b, c/d of order n
-//    // Initially a/b = 0/1, c/d = 1/n
-//    long a = 0;
-//    long b = 1;
-//    long c = 1;
-//    long d = mN;
-//    long min = Long.MAX_VALUE;
-//    do {
-//      // Compute the number that will first appear between a/b, c/d
-//      final long u = a + c;
-//      final long v = b + d;
-//      final long gcd = LongUtils.gcd(u, v);
-//      final long m = v / gcd;
-//      if (m < min) {
-//        min = m;
-//      }
-//      // Compute next order n Farey fraction p/q from a/b, c/d
-//      final long f = (mN + b) /d;
-//      final long p = f * c - a;
-//      final long q = f * d - b;
-//      System.out.println(new Q(a, b) + " " + new Q(c, d) + " " + new Q(p, q) + " :: " + new Q(u, v));
-//      // Move along
-//      a = c;
-//      b = d;
-//      c = p;
-//      d = q;
-//    } while (2 * c < d);
-//    return Z.valueOf(min);
+    ++mOrder;
+    // The finer Farey partition cannot make a smaller denominator work.
+    while (!fits()) {
+      mDenominator = mDenominator.add(1);
+    }
+    return mDenominator;
   }
 }

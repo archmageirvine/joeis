@@ -1,15 +1,16 @@
 package irvine.oeis.a065;
 
-import irvine.oeis.InverseSequence;
+import irvine.math.z.Z;
+import irvine.oeis.PermutationInverseSequence;
 
 /**
  * A065578 Inverse permutation to A065561.
  * @author Sean A. Irvine
  */
-public class A065578 extends InverseSequence {
+public class A065578 extends PermutationInverseSequence {
 
   /** Construct the sequence. */
   public A065578() {
-    super(new A065561());
+    super(1, new A065561(), Z.ONE);
   }
 }

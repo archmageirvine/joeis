@@ -1,0 +1,17 @@
+package irvine.oeis.a374;
+
+import irvine.oeis.CompositionPartArray;
+import irvine.oeis.CompositionParts;
+import irvine.oeis.CompositionParts.RunType;
+
+/**
+ * A374757
+ * @author Gregory Morse
+ */
+public class A374757 extends CompositionPartArray {
+
+  /** Construct the sequence. */
+  public A374757() {
+    super(0, p -> CompositionParts.runLeaders(p, RunType.DECREASING));
+  }
+}

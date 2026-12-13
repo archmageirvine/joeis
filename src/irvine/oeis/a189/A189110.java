@@ -1,0 +1,17 @@
+package irvine.oeis.a189;
+
+import irvine.oeis.TranslatedPatternArray;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A189110
+ * @author Gregory Morse
+ */
+public class A189110 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A189110() {
+    super(1, new TranslatedPatternArray(1, 1, 1, 2, 3, "", "", "110", "110", true),
+      1, 1, n -> new int[] {n, 8}, true);
+  }
+}

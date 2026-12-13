@@ -1,0 +1,21 @@
+package irvine.oeis.a216;
+
+import irvine.math.z.Z;
+import irvine.oeis.ExactPrimePredicate;
+import irvine.oeis.FilterSequence;
+import irvine.oeis.a001.A001477;
+
+/**
+ * A216302
+ * @author Gregory Morse
+ */
+public class A216302 extends FilterSequence {
+
+  /** Construct the sequence. */
+  public A216302() {
+    super(1, new A001477(), k -> k.multiply(10).add(9).compareTo(Z.ONE) > 0 && !ExactPrimePredicate.is(k.multiply(10).add(9))
+      && ExactPrimePredicate.is(k.multiply(10).add(1))
+      && ExactPrimePredicate.is(k.multiply(10).add(3))
+      && ExactPrimePredicate.is(k.multiply(10).add(7)));
+  }
+}

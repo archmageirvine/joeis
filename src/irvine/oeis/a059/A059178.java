@@ -4,7 +4,6 @@ package irvine.oeis.a059;
 import irvine.math.cr.CR;
 import irvine.oeis.EngelExpansionSequence;
 
-
 /**
  * A059178 Engel expansion of 2^(1/3) = 1.25992.
  * @author Georg Fischer

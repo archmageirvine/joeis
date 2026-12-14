@@ -12,7 +12,8 @@ import irvine.oeis.a051.A051349;
  */
 public class A053767 extends Sequence0 {
 
-  final Sequence mA051349 = new A051349();
+  private final Sequence mA051349 = new A051349();
+
   /** Construct the sequence. */
   public A053767() {
     mA051349.next();

@@ -1,15 +1,15 @@
 package irvine.oeis.a036;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.DistinctSquareSuffixes;
 
 /**
  * A036756 Number of strings of n distinct digits from 1-9 that are the last n digits of a square in base 10.
  * @author Georg Fischer
  */
-public class A036756 extends FiniteSequence {
+public class A036756 extends DistinctSquareSuffixes {
 
   /** Construct the sequence. */
   public A036756() {
-    super(1, FINITE, 5, 17, 85, 340, 1468, 5076, 14659, 28198, 27901);
+    super(10, true);
   }
 }

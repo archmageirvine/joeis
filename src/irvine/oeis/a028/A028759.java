@@ -1,15 +1,15 @@
 package irvine.oeis.a028;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SquareResidues;
 
 /**
  * A028759 Nonsquares mod 46.
  * @author Georg Fischer
  */
-public class A028759 extends FiniteSequence {
+public class A028759 extends SquareResidues {
 
   /** Construct the sequence. */
   public A028759() {
-    super(1, FINITE, 5, 7, 10, 11, 14, 15, 17, 19, 20, 21, 22, 28, 30, 33, 34, 37, 38, 40, 42, 43, 44, 45);
+    super(46, false);
   }
 }

@@ -1,16 +1,16 @@
 package irvine.oeis.a003;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.CharacterDegrees;
 
 /**
  * A003869 Degrees of irreducible representations of symmetric group S_5.
  * @author Sean A. Irvine
  */
-public class A003869 extends FiniteSequence {
+public class A003869 extends CharacterDegrees {
 
   /** Construct the sequence. */
   public A003869() {
-    super(1, FINITE, 1, 1, 4, 4, 5, 5, 6);
+    super(5, false);
   }
 }
 

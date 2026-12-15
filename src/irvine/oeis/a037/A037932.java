@@ -1,15 +1,15 @@
 package irvine.oeis.a037;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.HomePrimeFactors;
 
 /**
  * A037932 Trajectory of 32 under prime factor concatenation procedure.
  * @author Georg Fischer
  */
-public class A037932 extends FiniteSequence {
+public class A037932 extends HomePrimeFactors {
 
   /** Construct the sequence. */
   public A037932() {
-    super(32, 2, 2, 2, 2, 2, 2, 41, 271, 241271);
+    super(0, 32);
   }
 }

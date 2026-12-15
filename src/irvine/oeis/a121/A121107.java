@@ -1,15 +1,15 @@
 package irvine.oeis.a121;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.DigitProductTrajectory;
 
 /**
  * A121107 Trajectory of 68889 under "x -&gt; product of digits of x" map.
  * @author Georg Fischer
  */
-public class A121107 extends FiniteSequence {
+public class A121107 extends DigitProductTrajectory {
 
   /** Construct the sequence. */
   public A121107() {
-    super(1, FINITE, 68889, 27648, 2688, 768, 336, 54, 20, 0);
+    super(68889L);
   }
 }

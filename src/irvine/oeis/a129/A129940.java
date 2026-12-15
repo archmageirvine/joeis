@@ -1,15 +1,15 @@
 package irvine.oeis.a129;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A129940 Left truncatable primes in base 4 (written in decimal form).
  * @author Georg Fischer
  */
-public class A129940 extends FiniteSequence {
+public class A129940 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A129940() {
-    super(1, FINITE, 2, 3, 7, 11, 23, 43, 59, 107, 151, 251, 619, 919, 1019, 3067, 3691, 4091);
+    super(4, true, Output.VALUES);
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a024;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A024776 Every prefix and suffix prime in base 8 (written in base 8).
  * @author Georg Fischer
  */
-public class A024776 extends FiniteSequence {
+public class A024776 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A024776() {
-    super(1, FINITE, 2, 3, 5, 7, 23, 27, 35, 37, 53, 57, 73, 75, 213, 235, 357, 373, 513, 535, 573, 737, 753, 3513);
+    super(8, false, Output.BOTH);
   }
 }

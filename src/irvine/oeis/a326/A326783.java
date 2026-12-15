@@ -1,0 +1,15 @@
+package irvine.oeis.a326;
+
+import irvine.oeis.BinarySetSystemSequence;
+
+/**
+ * A326783
+ * @author Gregory Morse
+ */
+public class A326783 extends BinarySetSystemSequence {
+
+  /** Construct the sequence. */
+  public A326783() {
+    super(Relation.ANY, s -> s.uniform());
+  }
+}

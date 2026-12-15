@@ -1,15 +1,16 @@
 package irvine.oeis.a147;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.BinaryBchWeightDistribution;
 
 /**
  * A147632 Weight distribution of [64,16,24] extended binary primitive BCH (or XBCH) code.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A147632 extends FiniteSequence {
+public class A147632 extends BinaryBchWeightDistribution {
 
   /** Construct the sequence. */
   public A147632() {
-    super(1, 0, 0, 0, 0, 0, 5040, 12544, 30366, 12544, 5040, 0, 0, 0, 0, 0, 1);
+    super(64, 16, 4);
   }
 }

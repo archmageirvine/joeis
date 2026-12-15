@@ -11,6 +11,7 @@ public class AllTests extends TestSuite {
 
   public static Test suite() {
     final TestSuite suite = new TestSuite();
+    suite.addTestSuite(TrueAlreadySequenceTest.class);
     suite.addTestSuite(RunsBaseSequenceTest.class);
     suite.addTestSuite(SquareDigitsSequenceTest.class);
     return suite;

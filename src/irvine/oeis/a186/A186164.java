@@ -1,0 +1,16 @@
+package irvine.oeis.a186;
+
+import irvine.oeis.FixedColorNeighborArray;
+import irvine.oeis.triangle.ArraySelector;
+
+/**
+ * A186164
+ * @author Gregory Morse
+ */
+public class A186164 extends ArraySelector {
+
+  /** Construct the sequence. */
+  public A186164() {
+    super(1, new FixedColorNeighborArray(4), 1, n -> new int[] {n, 5});
+  }
+}

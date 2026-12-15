@@ -1,15 +1,15 @@
 package irvine.oeis.a024;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A024777 Every prefix and suffix prime in base 9 (written in base 9).
  * @author Georg Fischer
  */
-public class A024777 extends FiniteSequence {
+public class A024777 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A024777() {
-    super(1, FINITE, 2, 3, 5, 7, 25, 32, 52, 212);
+    super(9, false, Output.BOTH);
   }
 }

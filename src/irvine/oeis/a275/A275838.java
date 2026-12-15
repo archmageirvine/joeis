@@ -1,0 +1,17 @@
+package irvine.oeis.a275;
+
+import irvine.oeis.NestedSequence;
+import irvine.oeis.a225.A225901;
+import irvine.oeis.a273.A273668;
+
+/**
+ * A275838
+ * @author Gregory Morse
+ */
+public class A275838 extends NestedSequence {
+
+  /** Construct the sequence. */
+  public A275838() {
+    super(0, new A273668(), new A225901());
+  }
+}

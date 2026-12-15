@@ -1,15 +1,15 @@
 package irvine.oeis.a008;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.ProjectiveCharacterDegrees;
 
 /**
  * A008945 Degrees of irreducible representations of group U4(2).
  * @author Sean A. Irvine
  */
-public class A008945 extends FiniteSequence {
+public class A008945 extends ProjectiveCharacterDegrees {
 
   /** Construct the sequence. */
   public A008945() {
-    super(1, FINITE, 1, 5, 5, 6, 10, 10, 15, 15, 20, 24, 30, 30, 30, 40, 40, 45, 45, 60, 64, 81);
+    super(4, 2, true);
   }
 }

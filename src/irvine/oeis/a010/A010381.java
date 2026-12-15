@@ -1,15 +1,15 @@
 package irvine.oeis.a010;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SquareResidues;
 
 /**
  * A010381 Squares mod 19.
  * @author Sean A. Irvine
  */
-public class A010381 extends FiniteSequence {
+public class A010381 extends SquareResidues {
 
   /** Construct the sequence. */
   public A010381() {
-    super(1, FINITE, 0, 1, 4, 5, 6, 7, 9, 11, 16, 17);
+    super(19, true);
   }
 }

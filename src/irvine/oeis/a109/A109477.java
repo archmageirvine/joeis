@@ -1,15 +1,16 @@
 package irvine.oeis.a109;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.BinaryBchWeightDistribution;
 
 /**
  * A109477 Weight enumerator of [32,11,10] extended BCH code.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A109477 extends FiniteSequence {
+public class A109477 extends BinaryBchWeightDistribution {
 
   /** Construct the sequence. */
   public A109477() {
-    super(1, 0, 0, 496, 1054, 496, 0, 0, 1);
+    super(32, 11, 4);
   }
 }

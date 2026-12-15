@@ -1,15 +1,15 @@
 package irvine.oeis.a050;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A050986 Number of n-digit right-truncatable primes.
  * @author Georg Fischer
  */
-public class A050986 extends FiniteSequence {
+public class A050986 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A050986() {
-    super(1, FINITE, 4, 9, 14, 16, 15, 12, 8, 5, 0);
+    super(10, false, Output.COUNT);
   }
 }

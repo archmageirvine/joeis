@@ -1,15 +1,15 @@
 package irvine.oeis.a024;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A024764 Every prefix prime in base 4 (written in base 4).
  * @author Georg Fischer
  */
-public class A024764 extends FiniteSequence {
+public class A024764 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A024764() {
-    super(1, FINITE, 2, 3, 23, 31, 233, 311, 2333);
+    super(4, false, Output.DIGITS);
   }
 }

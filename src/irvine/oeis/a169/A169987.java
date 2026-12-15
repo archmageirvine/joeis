@@ -1,15 +1,15 @@
 package irvine.oeis.a169;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.FiniteBinomialProduct;
 
 /**
  * A169987 Expansion of Product_{i=0..m-1} (1 + x^(2*i+1)) for m=4.
  * @author Georg Fischer
  */
-public class A169987 extends FiniteSequence {
+public class A169987 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A169987() {
-    super(1, 1, 0, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 0, 1, 1);
+    super(1, 2, 4, 0);
   }
 }

@@ -1,15 +1,16 @@
 package irvine.oeis.a010;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.BinaryBchWeightDistribution;
 
 /**
  * A010463 Weight distribution of [32,21,6] BCH code.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A010463 extends FiniteSequence {
+public class A010463 extends BinaryBchWeightDistribution {
 
   /** Construct the sequence. */
   public A010463() {
-    super(1, 0, 0, 992, 10540, 60512, 228160, 446400, 603942, 446400, 228160, 60512, 10540, 992, 0, 0, 1);
+    super(32, 21, 2);
   }
 }

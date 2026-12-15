@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A029751 Average theta series of odd unimodular lattices in dimension 12.
+ * A029751 Eight times the signed sum of fifth powers of the divisors d of n, with a positive sign when n/d is odd and a negative sign when n/d is even; a(0) = 1.
  * @author Sean A. Irvine
  */
 public class A029751 extends Sequence0 {

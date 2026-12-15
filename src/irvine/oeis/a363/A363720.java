@@ -1,0 +1,15 @@
+package irvine.oeis.a363;
+
+import irvine.oeis.PartitionStatisticsSequence;
+
+/**
+ * A363720
+ * @author Gregory Morse
+ */
+public class A363720 extends PartitionStatisticsSequence {
+
+  /** Construct the sequence. */
+  public A363720() {
+    super(0, false, p -> !centered(p) && sum(p) != (long) mode(p) * p.length && median2(p) != 2L * mode(p));
+  }
+}

@@ -1,15 +1,15 @@
 package irvine.oeis.a037;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.HomePrimeFactors;
 
 /**
  * A037929 Trajectory of 26 under prime factor concatenation procedure.
  * @author Georg Fischer
  */
-public class A037929 extends FiniteSequence {
+public class A037929 extends HomePrimeFactors {
 
   /** Construct the sequence. */
   public A037929() {
-    super(26, 2, 13, 3, 71, 7, 53, 3, 251, 3251);
+    super(0, 26);
   }
 }

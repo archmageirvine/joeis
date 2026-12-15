@@ -10,6 +10,6 @@ public class A072996 extends PaddingSequence {
 
   /** Construct the sequence. */
   public A072996() {
-    super("1, 1", "5, 2");
+    super("1", "5, 2");
   }
 }

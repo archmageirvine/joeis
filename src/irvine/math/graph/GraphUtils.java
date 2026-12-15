@@ -1354,6 +1354,8 @@ public final class GraphUtils {
 
   /**
    * Box product (also called Cartesian product) of two graphs.
+   * Vertices are numbered u + k * sg, where u is a vertex
+   * of g and k is a vertex of h.
    * @param g first graph
    * @param h second graph
    * @return product
@@ -1362,19 +1364,52 @@ public final class GraphUtils {
     final int sg = g.order();
     final int sh = h.order();
     final Graph prod = GraphFactory.create(sg * sh);
-    // Transfer edges from g
+
+    // Transfer edges from g, keeping the h-coordinate fixed.
     for (int u = 0; u < sg; ++u) {
       for (int v = g.nextVertex(u, u); v >= 0; v = g.nextVertex(u, v)) {
         for (int k = 0; k < sh; ++k) {
-          prod.addEdge(u + k * sh, v + k * sh);
+          prod.addEdge(u + k * sg, v + k * sg);
         }
       }
     }
-    // Transfer edges from h
+
+    // Transfer edges from h, keeping the g-coordinate fixed.
     for (int u = 0; u < sh; ++u) {
       for (int v = h.nextVertex(u, u); v >= 0; v = h.nextVertex(u, v)) {
         for (int k = 0; k < sg; ++k) {
-          prod.addEdge(u * sh + k, v * sh + k);
+          prod.addEdge(k + u * sg, k + v * sg);
+        }
+      }
+    }
+    return prod;
+  }
+
+  /**
+   * Strong graph product of two graphs.
+   * Vertices (u, a) and (v, b) are adjacent if each coordinate
+   * is either equal or adjacent in its respective graph, and
+   * at least one coordinate is adjacent.
+   * @param g first graph
+   * @param h second graph
+   * @return strong product
+   */
+  public static Graph strongProduct(final Graph g, final Graph h) {
+    final int sg = g.order();
+    final int sh = h.order();
+    if ((long) sg * sh > Integer.MAX_VALUE) {
+      throw new IllegalArgumentException("Graph too large");
+    }
+    final Graph prod = boxProduct(g, h);
+    // Add the diagonal edges arising from pairs of edges
+    // (u, v) in g and (a, b) in h.
+    for (int u = 0; u < sg; ++u) {
+      for (int v = g.nextVertex(u, u); v >= 0; v = g.nextVertex(u, v)) {
+        for (int a = 0; a < sh; ++a) {
+          for (int b = h.nextVertex(a, a); b >= 0; b = h.nextVertex(a, b)) {
+            prod.addEdge(u + a * sg, v + b * sg);
+            prod.addEdge(u + b * sg, v + a * sg);
+          }
         }
       }
     }

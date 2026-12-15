@@ -162,7 +162,6 @@ A002929 Magnetization cubic lattice
 A002930 Magnetization diamond
 A002962 Counting squares in rectangle, possible? but hard
 A002967 Egyptian fractions, hard to do efficient (sim A002966)
-A002976 Paths in square lattice, have paper, might be possible, but has lots of conditions
 A002978 Susceptibility series for honeycomb
 A002979 Susceptibility series for square lattice
 A003006 Ladder, have paper, pos. same as A052321
@@ -378,9 +377,6 @@ A006067 Number of ways to quarter an n X n chessboard, cf. A003213
 A006075 Minimal number of knights needed to cover an n X n board, doable but not competitive?
 A006076 Similar A006075
 A006126 Number of hierarchical models with linear terms forced (antichains related)
-A006142 Number of self-avoiding walks on square lattice, type mu00, have paper
-A006143 Number of self-avoiding walks on square lattice, type mu01, have paper
-A006144 Number of self-avoiding walks on square lattice, type mu11, have paper
 A006181 Maximal partial Steiner triple systems of order n
 A006182 Deficiencies of partial Steiner triple systems of order n
 A006186 Number of pair-coverings with largest block size 4, have Grannell paper

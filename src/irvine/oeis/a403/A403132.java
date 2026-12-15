@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403132
+ * A403132 allocated for Bartlomiej Pawlik.
  * @author Sean A. Irvine
  */
 public class A403132 extends Sequence1 {

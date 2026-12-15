@@ -1,16 +1,16 @@
 package irvine.oeis.a003;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.CharacterDegrees;
 
 /**
  * A003860 Degrees of irreducible representations of alternating group A_5.
  * @author Sean A. Irvine
  */
-public class A003860 extends FiniteSequence {
+public class A003860 extends CharacterDegrees {
 
   /** Construct the sequence. */
   public A003860() {
-    super(1, FINITE, 1, 3, 3, 4, 5);
+    super(5, true);
   }
 }
 

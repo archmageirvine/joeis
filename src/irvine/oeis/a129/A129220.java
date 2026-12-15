@@ -1,15 +1,16 @@
 package irvine.oeis.a129;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.LucasLehmerResidues;
 
 /**
  * A129220 Residues of the Lucas - Lehmer primality test for M(11) = 2047.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A129220 extends FiniteSequence {
+public class A129220 extends LucasLehmerResidues {
 
   /** Construct the sequence. */
   public A129220() {
-    super(4, 14, 194, 788, 701, 119, 1877, 240, 282, 1736);
+    super(11, 4);
   }
 }

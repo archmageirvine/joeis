@@ -1,15 +1,16 @@
 package irvine.oeis.a028;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.BinaryBchWeightDistribution;
 
 /**
  * A028382 Weight distribution of [ 31,16,7 ] binary BCH and quadratic-residue codes.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A028382 extends FiniteSequence {
+public class A028382 extends BinaryBchWeightDistribution {
 
   /** Construct the sequence. */
   public A028382() {
-    super(1, 0, 0, 0, 0, 0, 0, 155, 465, 0, 0, 5208, 8680, 0, 0, 18259, 18259, 0, 0, 8680, 5208, 0, 0, 465, 155, 0, 0, 0, 0, 0, 0, 1);
+    super(31, 16);
   }
 }

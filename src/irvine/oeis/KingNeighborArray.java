@@ -106,7 +106,7 @@ public class KingNeighborArray extends Sequence1 {
     this(width, directions, true, true, allowed);
   }
 
-  private KingNeighborArray(final int width, final Directions directions, final boolean equal, final boolean onesOnly, final int... allowed) {
+  KingNeighborArray(final int width, final Directions directions, final boolean equal, final boolean onesOnly, final int... allowed) {
     if (width < 1 || width > 15) {
       throw new IllegalArgumentException("Invalid strip width: " + width);
     }
@@ -138,7 +138,7 @@ public class KingNeighborArray extends Sequence1 {
     }
   }
 
-  private static void add(final Z[] terms, final int i, final Z z) {
+  static void add(final Z[] terms, final int i, final Z z) {
     terms[i] = terms[i] == null ? z : terms[i].add(z);
   }
 
@@ -146,7 +146,7 @@ public class KingNeighborArray extends Sequence1 {
     return row < 0 ? 0 : Integer.bitCount((one ? row : ~row) & mask);
   }
 
-  private boolean accepts(final int above, final int row, final int below, final int col) {
+  boolean accepts(final int above, final int row, final int below, final int col) {
     final boolean cell = (row & (1 << col)) != 0;
     if (mOnesOnly && !cell) {
       return true;
@@ -166,7 +166,7 @@ public class KingNeighborArray extends Sequence1 {
   }
 
   // Complementing every bit preserves all equal and unequal neighbor counts.
-  private int state(final int row, final int below) {
+  int state(final int row, final int below) {
     final int pair = (row << mWidth) | below;
     return mOnesOnly ? pair : Math.min(pair, pair ^ ((mFollowers.length << 1) - 1));
   }

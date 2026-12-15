@@ -1,0 +1,16 @@
+package irvine.oeis.a239;
+
+import irvine.math.partition.PartitionUtils;
+import irvine.oeis.PartitionPredicateSequence;
+
+/**
+ * A239514
+ * @author Gregory Morse
+ */
+public class A239514 extends PartitionPredicateSequence {
+
+  /** Construct the sequence. */
+  public A239514() {
+    super(1, false, p -> separates(p, p[0] - PartitionUtils.min(p), 0));
+  }
+}

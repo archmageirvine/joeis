@@ -1,15 +1,15 @@
 package irvine.oeis.a037;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.HomePrimeFactors;
 
 /**
  * A037924 Trajectory of 15 under prime factor concatenation procedure.
  * @author Georg Fischer
  */
-public class A037924 extends FiniteSequence {
+public class A037924 extends HomePrimeFactors {
 
   /** Construct the sequence. */
   public A037924() {
-    super(15, 3, 5, 5, 7, 3, 19, 11, 29, 1129);
+    super(0, 15);
   }
 }

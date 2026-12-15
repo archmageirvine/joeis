@@ -1,16 +1,16 @@
 package irvine.oeis.a003;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.ProjectiveCharacterDegrees;
 
 /**
  * A003882 Degrees of irreducible representations of group L2(11).
  * @author Sean A. Irvine
  */
-public class A003882 extends FiniteSequence {
+public class A003882 extends ProjectiveCharacterDegrees {
 
   /** Construct the sequence. */
   public A003882() {
-    super(1, FINITE, 1, 5, 5, 10, 10, 11, 12, 12);
+    super(2, 11, false);
   }
 }
 

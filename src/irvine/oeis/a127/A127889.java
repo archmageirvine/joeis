@@ -1,15 +1,15 @@
 package irvine.oeis.a127;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A127889 Smallest n-digit right-truncatable prime.
  * @author Georg Fischer
  */
-public class A127889 extends FiniteSequence {
+public class A127889 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A127889() {
-    super(1, FINITE, 2, 23, 233, 2333, 23333, 233993, 2339933, 23399339);
+    super(10, false, Output.MIN);
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a008;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.DescendingBases;
 
 /**
  * A008714 17 in base 17-n.
  * @author Sean A. Irvine
  */
-public class A008714 extends FiniteSequence {
+public class A008714 extends DescendingBases {
 
   /** Construct the sequence. */
   public A008714() {
-    super(10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 25, 32, 101, 122, 10001, 11111111111111111L);
+    super(0, 17, 17);
   }
 }

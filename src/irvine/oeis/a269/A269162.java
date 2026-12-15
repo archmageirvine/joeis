@@ -1,0 +1,28 @@
+package irvine.oeis.a269;
+
+import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
+
+/**
+ * A269162
+ * @author Gregory Morse
+ */
+public class A269162 extends Sequence0 {
+
+  private final A269160 mRule = new A269160();
+  private Z mN = Z.NEG_ONE;
+
+  @Override
+  public Z next() {
+    mN = mN.add(1);
+    // Each bit is forced by the corresponding output and the two lower
+    // input bits. A nonzero input gains exactly two bits under Rule 30.
+    Z k = Z.ZERO;
+    for (int i = 0; i < mN.bitLength() - 2; ++i) {
+      if (mN.testBit(i) != ((i > 0 && k.testBit(i - 1)) || (i > 1 && k.testBit(i - 2)))) {
+        k = k.setBit(i);
+      }
+    }
+    return mRule.a(k).equals(mN) ? k : Z.ZERO;
+  }
+}

@@ -1,15 +1,15 @@
 package irvine.oeis.a020;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.PrimeDivisorClosure;
 
 /**
  * A020605 Smallest nonempty set S containing prime divisors of 6k+8 for each k in S.
  * @author Georg Fischer
  */
-public class A020605 extends FiniteSequence {
+public class A020605 extends PrimeDivisorClosure {
 
   /** Construct the sequence. */
   public A020605() {
-    super(1, FINITE, 2, 5, 7, 11, 17, 19, 23, 37, 61, 73, 223, 673);
+    super(6, 8);
   }
 }

@@ -1,0 +1,16 @@
+package irvine.oeis.a294;
+
+import irvine.math.z.Z;
+import irvine.oeis.triangle.EulerProductArray;
+
+/**
+ * A294589
+ * @author Gregory Morse
+ */
+public class A294589 extends EulerProductArray {
+
+  /** Construct the sequence. */
+  public A294589() {
+    super(0, (k, j, r) -> Z.valueOf(j).pow(k + r));
+  }
+}

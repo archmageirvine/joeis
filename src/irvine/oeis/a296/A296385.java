@@ -1,0 +1,15 @@
+package irvine.oeis.a296;
+
+import irvine.oeis.KingNeighborArray;
+
+/**
+ * A296385
+ * @author Gregory Morse
+ */
+public class A296385 extends KingNeighborArray {
+
+  /** Construct the sequence. */
+  public A296385() {
+    super(7, Directions.VERTICAL_ANTIDIAGONAL, 1, 2);
+  }
+}

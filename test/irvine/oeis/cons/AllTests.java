@@ -11,6 +11,9 @@ public class AllTests extends TestSuite {
 
   public static Test suite() {
     final TestSuite suite = new TestSuite();
+    suite.addTestSuite(DyadicHarmonicSumTest.class);
+    suite.addTestSuite(CentroidPhiloTest.class);
+    suite.addTestSuite(PrimeRationalSumTest.class);
     suite.addTestSuite(ContinuedFractionOfSqrtSequenceTest.class);
     return suite;
   }

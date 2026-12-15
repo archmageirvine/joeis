@@ -1,15 +1,15 @@
 package irvine.oeis.a020;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.PrimeDivisorClosure;
 
 /**
  * A020582 Smallest nonempty set S containing prime divisors of 3k+4 for each k in S.
  * @author Georg Fischer
  */
-public class A020582 extends FiniteSequence {
+public class A020582 extends PrimeDivisorClosure {
 
   /** Construct the sequence. */
   public A020582() {
-    super(1, FINITE, 5, 7, 11, 17, 19, 23, 37, 61, 73, 223, 673);
+    super(3, 4);
   }
 }

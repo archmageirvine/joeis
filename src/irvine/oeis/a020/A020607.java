@@ -1,15 +1,15 @@
 package irvine.oeis.a020;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.PrimeDivisorClosure;
 
 /**
  * A020607 Smallest nonempty set S containing prime divisors of 7k + 1 for each k in S.
  * @author Georg Fischer
  */
-public class A020607 extends FiniteSequence {
+public class A020607 extends PrimeDivisorClosure {
 
   /** Construct the sequence. */
   public A020607() {
-    super(1, FINITE, 2, 3, 5, 11, 13, 23);
+    super(7, 1);
   }
 }

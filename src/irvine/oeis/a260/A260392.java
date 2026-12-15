@@ -1,0 +1,15 @@
+package irvine.oeis.a260;
+
+import irvine.oeis.FilterPositionSequence;
+
+/**
+ * A260392
+ * @author Gregory Morse
+ */
+public class A260392 extends FilterPositionSequence {
+
+  /** Construct the sequence. */
+  public A260392() {
+    super(1, 1, new A260390(), 1);
+  }
+}

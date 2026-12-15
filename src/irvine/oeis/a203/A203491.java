@@ -1,0 +1,15 @@
+package irvine.oeis.a203;
+
+import irvine.oeis.AdjacentLineSums;
+
+/**
+ * A203491
+ * @author Gregory Morse
+ */
+public class A203491 extends AdjacentLineSums {
+
+  /** Construct the sequence. */
+  public A203491() {
+    super(Rule.EQUAL_ROWS, 2);
+  }
+}

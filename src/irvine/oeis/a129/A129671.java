@@ -1,15 +1,15 @@
 package irvine.oeis.a129;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A129671 Right truncatable primes in base 5 (written in decimal form).
  * @author Georg Fischer
  */
-public class A129671 extends FiniteSequence {
+public class A129671 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A129671() {
-    super(1, FINITE, 2, 3, 11, 13, 17, 19, 59, 67, 89, 97, 337, 449, 487, 2437);
+    super(5, false, Output.VALUES);
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a127;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A127890 Largest n-digit right-truncatable prime.
  * @author Georg Fischer
  */
-public class A127890 extends FiniteSequence {
+public class A127890 extends TruncatablePrimes {
 
   /** Construct the sequence. */
   public A127890() {
-    super(1, FINITE, 7, 79, 797, 7393, 73939, 739399, 7393933, 73939133);
+    super(10, false, Output.MAX);
   }
 }

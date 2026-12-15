@@ -1,16 +1,16 @@
 package irvine.oeis.a003;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.CharacterDegrees;
 
 /**
  * A003872 Degrees of irreducible representations of symmetric group S_8.
  * @author Sean A. Irvine
  */
-public class A003872 extends FiniteSequence {
+public class A003872 extends CharacterDegrees {
 
   /** Construct the sequence. */
   public A003872() {
-    super(1, FINITE, 1, 1, 7, 7, 14, 14, 20, 20, 21, 21, 28, 28, 35, 35, 42, 56, 56, 64, 64, 70, 70, 90);
+    super(8, false);
   }
 }
 

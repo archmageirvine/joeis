@@ -1,0 +1,17 @@
+package irvine.oeis.a193;
+
+import irvine.math.z.Binomial;
+import irvine.math.z.Z;
+import irvine.oeis.triangle.PolynomialFusion;
+
+/**
+ * A193792
+ * @author Gregory Morse
+ */
+public class A193792 extends PolynomialFusion {
+
+  /** Construct the sequence. */
+  public A193792() {
+    super((n, k) -> Binomial.binomial(n, k).multiply(Z.valueOf(3).pow(n - k)), (n, k) -> k == 0 || k.equals(n) ? Z.ONE : Z.ZERO);
+  }
+}

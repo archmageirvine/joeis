@@ -4,7 +4,7 @@ import irvine.oeis.FiniteSequence;
 import irvine.oeis.InradiusTriangles;
 
 /**
- * A332924 6*a(n) are the perimeters of distinct triangles with integer sides i <= j <= k, whose area equals 4 times their perimeter. Terms occurring more than once belong to different triangles.
+ * A332924 6*a(n) are the perimeters of distinct triangles with integer sides i &lt;= j &lt;= k, whose area equals 4 times their perimeter. Terms occurring more than once belong to different triangles.
  * @author Georg Fischer
  * @author Gregory Morse
  */

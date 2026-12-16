@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SinglePairSumStrip;
 
 /**
- * A269219
+ * A269219 Number of 6Xn 0..3 arrays with some element plus some horizontally, diagonally or antidiagonally adjacent neighbor totalling three exactly once.
  * @author Gregory Morse
  */
 public class A269219 extends SinglePairSumStrip {

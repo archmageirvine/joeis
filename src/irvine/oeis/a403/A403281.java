@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403281 Triangle read by rows: T(n,k) is the number of cographs on n unlabeled vertices with independence number k, 1 &lt;= k &lt;= n.
+ * A403281 allocated for Andrew Howroyd.
  * @author Gregory Morse
  */
 public class A403281 extends Sequence1 {

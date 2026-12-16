@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A361861
+ * A361861 Number of integer partitions of n where the median is twice the minimum.
  * @author Gregory Morse
  */
 public class A361861 extends PartitionStatisticsSequence {

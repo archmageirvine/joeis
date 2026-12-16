@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SinglePairSumStrip;
 
 /**
- * A268892
+ * A268892 Number of 7Xn binary arrays with some element plus some horizontally or antidiagonally adjacent neighbor totalling two exactly once.
  * @author Gregory Morse
  */
 public class A268892 extends SinglePairSumStrip {

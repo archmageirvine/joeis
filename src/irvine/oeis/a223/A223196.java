@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.GridHomomorphisms;
 
 /**
- * A223196
+ * A223196 Rolling cube footprints: number of n X n 0..5 arrays starting with 0 where 0..5 label faces of a cube and every array movement to a horizontal or vertical neighbor moves across a corresponding cube edge.
  * @author Gregory Morse
  */
 public class A223196 extends GridHomomorphisms {

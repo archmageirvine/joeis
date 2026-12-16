@@ -5,7 +5,7 @@ import irvine.oeis.NeighborDegreeArray.Degree;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A198651
+ * A198651 Number of nX4 0..6 arrays with values 0..6 introduced in row major order and each element equal to at least one horizontal or vertical neighbor.
  * @author Gregory Morse
  */
 public class A198651 extends ArraySelector {

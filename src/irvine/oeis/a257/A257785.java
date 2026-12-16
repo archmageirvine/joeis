@@ -4,7 +4,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A257785
+ * A257785 Numbers that are Belgian-k for exactly one k.
  * @author Gregory Morse
  */
 public class A257785 extends FilterNumberSequence {

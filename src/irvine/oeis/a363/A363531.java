@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A363531
+ * A363531 Heinz numbers of integer partitions such that 3*(sum) = (reverse-weighted sum).
  * @author Gregory Morse
  */
 public class A363531 extends HeinzPartitionSequence {

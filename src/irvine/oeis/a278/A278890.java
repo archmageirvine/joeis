@@ -4,7 +4,7 @@ import irvine.oeis.LexicographicMistakeArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A278890
+ * A278890 Number of nX2 0..3 arrays with rows in nondecreasing lexicographic order and columns in nonincreasing lexicographic order, but with exactly three mistakes.
  * @author Gregory Morse
  */
 public class A278890 extends ArraySelector {

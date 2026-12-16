@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188209
+ * A188209 Number of nondecreasing arrangements of n numbers in -(n+5)..(n+5) with sum zero.
  * @author Gregory Morse
  */
 public class A188209 extends ArraySelector {

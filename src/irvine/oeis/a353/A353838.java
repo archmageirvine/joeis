@@ -3,7 +3,7 @@ package irvine.oeis.a353;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A353838
+ * A353838 Numbers whose prime indices have all distinct run-sums.
  * @author Gregory Morse
  */
 public class A353838 extends PrimeIndexPredicateSequence {

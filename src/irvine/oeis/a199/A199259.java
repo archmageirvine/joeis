@@ -5,7 +5,7 @@ import irvine.oeis.NeighborDegreeArray.Degree;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A199259
+ * A199259 Number of 2n X 3 0..2 arrays with values 0..2 introduced in row major order, the number of instances of each value within one of each other, and every element equal to exactly one horizontal or vertical neighbor.
  * @author Gregory Morse
  */
 public class A199259 extends ArraySelector {

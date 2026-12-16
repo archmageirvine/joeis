@@ -4,7 +4,7 @@ import irvine.oeis.DistinctPartCompositions;
 import irvine.oeis.a000.A000040;
 
 /**
- * A348325
+ * A348325 Number of compositions (ordered partitions) of n into two or more distinct primes.
  * @author Gregory Morse
  */
 public class A348325 extends DistinctPartCompositions {

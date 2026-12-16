@@ -8,7 +8,7 @@ import irvine.oeis.InradiusTriangles;
 import irvine.oeis.Sequence1;
 
 /**
- * A290451 Irregular triangle read by rows: row n (n>=1) lists the distinct areas of integer-sided triangles whose area equals n times their perimeter.
+ * A290451 Irregular triangle read by rows: row n (n&gt;=1) lists the distinct areas of integer-sided triangles whose area equals n times their perimeter.
  * @author Gregory Morse
  */
 public class A290451 extends Sequence1 {

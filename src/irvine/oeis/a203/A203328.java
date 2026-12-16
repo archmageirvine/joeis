@@ -5,7 +5,7 @@ import irvine.oeis.AdjacentLineSums.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A203328
+ * A203328 Number of nX6 0..2 arrays with the row and column sums nondecreasing.
  * @author Gregory Morse
  */
 public class A203328 extends ArraySelector {

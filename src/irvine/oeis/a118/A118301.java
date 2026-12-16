@@ -3,7 +3,7 @@ package irvine.oeis.a118;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A118301
+ * A118301 Number of partitions of n into distinct parts with largest part congruent to n modulo 2.
  * @author Gregory Morse
  */
 public class A118301 extends PartitionStatisticsSequence {

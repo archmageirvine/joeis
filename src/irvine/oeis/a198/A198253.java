@@ -3,7 +3,7 @@ package irvine.oeis.a198;
 import irvine.oeis.NeighborDegreeArray;
 
 /**
- * A198253
+ * A198253 T(n,k)=Number of 2nX2k 0..4 arrays with values 0..4 introduced in row major order and each element equal to exactly two horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A198253 extends NeighborDegreeArray {

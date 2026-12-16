@@ -5,7 +5,7 @@ import irvine.oeis.PrependSequence;
 import irvine.oeis.a000.A000032;
 
 /**
- * A357306
+ * A357306 Number of compositions (ordered partitions) of n into distinct Lucas numbers (beginning at 2).
  * @author Gregory Morse
  */
 public class A357306 extends DistinctPartCompositions {

@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A326837
+ * A326837 Heinz numbers of integer partitions whose length and maximum both divide their sum.
  * @author Gregory Morse
  */
 public class A326837 extends HeinzPartitionSequence {

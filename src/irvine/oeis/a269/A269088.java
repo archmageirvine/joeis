@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SinglePairSumStrip;
 
 /**
- * A269088
+ * A269088 Number of nX7 binary arrays with some element plus some horizontally, vertically or antidiagonally adjacent neighbor totalling two not more than once.
  * @author Gregory Morse
  */
 public class A269088 extends SinglePairSumStrip {

@@ -3,7 +3,7 @@ package irvine.oeis.a360;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A360690
+ * A360690 Number of integer partitions of n with non-integer median of multiplicities.
  * @author Gregory Morse
  */
 public class A360690 extends PartitionStatisticsSequence {

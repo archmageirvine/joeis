@@ -6,7 +6,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A216456
+ * A216456 Number of horizontal, diagonal and antidiagonal neighbor colorings of the even squares of an n X n array with new integer colors introduced in row major order.
  * @author Gregory Morse
  */
 public class A216456 extends ArraySelector {

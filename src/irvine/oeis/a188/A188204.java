@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188204
+ * A188204 Number of nondecreasing arrangements of n numbers in -(2n-2)..(2n-2) with sum zero.
  * @author Gregory Morse
  */
 public class A188204 extends ArraySelector {

@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -2017,6 +2018,84 @@ public final class GraphUtils {
    */
   public static boolean isEdgeTransitive(final Graph graph) {
     return isVertexTransitive(graph.lineGraph());
+  }
+
+  private static boolean searchZeroForcing(final int[][] adj, final BitSet blue, final int start, final int remaining) {
+    if (remaining == 0) {
+      return canForceAll(adj, (BitSet) blue.clone());
+    }
+
+    final int n = adj.length;
+    for (int v = start; v <= n - remaining; ++v) {
+      blue.set(v);
+      if (searchZeroForcing(adj, blue, v + 1, remaining - 1)) {
+        blue.clear(v);
+        return true;
+      }
+      blue.clear(v);
+    }
+    return false;
+  }
+
+  private static boolean canForceAll(final int[][] adj, final BitSet blue) {
+    final int n = adj.length;
+    int count = blue.cardinality();
+
+    while (count < n) {
+      boolean changed = false;
+      for (int v = blue.nextSetBit(0); v >= 0; v = blue.nextSetBit(v + 1)) {
+        int white = -1;
+        for (final int w : adj[v]) {
+          if (!blue.get(w)) {
+            if (white >= 0) {
+              white = -2;
+              break;
+            }
+            white = w;
+          }
+        }
+        if (white >= 0) {
+          blue.set(white);
+          ++count;
+          changed = true;
+        }
+      }
+      if (!changed) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * Compute the zero forcing number of a graph.
+   * @param graph the graph
+   * @return zero forcing number
+   */
+  public static int zeroForcingNumber(final Graph graph) {
+    final int n = graph.order();
+    if (n == 0) {
+      return 0;
+    }
+
+    // Precompute adjacency lists.
+    final int[][] adj = new int[n][];
+    for (int v = 0; v < n; ++v) {
+      final int d = (int) graph.degree(v);
+      adj[v] = new int[d];
+      int k = 0;
+      for (int w = graph.nextVertex(v, -1); w >= 0; w = graph.nextVertex(v, w)) {
+        adj[v][k++] = w;
+      }
+    }
+
+    // Try initial blue sets of increasing size.
+    for (int k = 1; k <= n; ++k) {
+      if (searchZeroForcing(adj, new BitSet(n), 0, k)) {
+        return k;
+      }
+    }
+    return n;
   }
 }
 

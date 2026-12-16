@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a233.A233271;
 
 /**
- * A257804
+ * A257804 Positions of even numbers in A233271, the infinite trunk of inverted binary beanstalk.
  * @author Gregory Morse
  */
 public class A257804 extends FilterPositionSequence {

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325131
+ * A325131 Heinz numbers of integer partitions where the set of distinct parts is disjoint from the set of distinct multiplicities.
  * @author Gregory Morse
  */
 public class A325131 extends HeinzPartitionSequence {

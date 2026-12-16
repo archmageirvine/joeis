@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A300706
+ * A300706 Number of compositions (ordered partitions) of n into squarefree parts that do not divide n.
  * @author Gregory Morse
  */
 public class A300706 extends SelectedPartCompositions {

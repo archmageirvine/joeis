@@ -4,7 +4,7 @@ import irvine.oeis.DifferenceSequence;
 import irvine.oeis.a392.A392178;
 
 /**
- * A395351
+ * A395351 First differences of A392178.
  * @author Gregory Morse
  */
 public class A395351 extends DifferenceSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.MonomialContinuedFraction;
 import irvine.oeis.triangle.ColumnSeriesArray;
 
 /**
- * A286933
+ * A286933 Square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where column k is the expansion of continued fraction 1/(1 - k*x/(1 - k*x^2/(1 - k*x^3/(1 - k*x^4/(1 - k*x^5/(1 - ...)))))).
  * @author Gregory Morse
  */
 public class A286933 extends ColumnSeriesArray {

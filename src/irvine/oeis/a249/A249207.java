@@ -3,7 +3,7 @@ package irvine.oeis.a249;
 import irvine.oeis.MultisetWindowSequence;
 
 /**
- * A249207
+ * A249207 Number of length n+6 0..3 arrays with no seven consecutive terms having five times the sum of any two elements equal to two times the sum of the remaining five.
  * @author Gregory Morse
  */
 public class A249207 extends MultisetWindowSequence {

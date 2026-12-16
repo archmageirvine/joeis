@@ -3,7 +3,7 @@ package irvine.oeis.a363;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A363719
+ * A363719 Number of integer partitions of n satisfying (mean) = (median) = (mode), assuming there is a unique mode.
  * @author Gregory Morse
  */
 public class A363719 extends PartitionStatisticsSequence {

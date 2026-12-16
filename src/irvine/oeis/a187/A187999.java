@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A187999
+ * A187999 Number of nondecreasing arrangements of n numbers x(i) in -(n+4)..(n+4) with the sum of sign(x(i))*x(i)^2 zero.
  * @author Gregory Morse
  */
 public class A187999 extends ArraySelector {

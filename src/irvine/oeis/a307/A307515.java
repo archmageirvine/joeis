@@ -3,7 +3,7 @@ package irvine.oeis.a307;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A307515
+ * A307515 Heinz numbers of integer partitions with Durfee square of length &gt; 2.
  * @author Gregory Morse
  */
 public class A307515 extends HeinzPartitionSequence {

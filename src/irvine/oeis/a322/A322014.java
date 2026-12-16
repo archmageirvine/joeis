@@ -3,7 +3,7 @@ package irvine.oeis.a322;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A322014
+ * A322014 Heinz numbers of integer partitions with an even number of even parts.
  * @author Gregory Morse
  */
 public class A322014 extends HeinzPartitionSequence {

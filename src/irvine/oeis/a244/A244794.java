@@ -3,7 +3,7 @@ package irvine.oeis.a244;
 import irvine.oeis.PartialSumDeviationSequence;
 
 /**
- * A244794
+ * A244794 Number of length 6 0..n arrays with each partial sum starting from the beginning no more than one standard deviation from its mean.
  * @author Gregory Morse
  */
 public class A244794 extends PartialSumDeviationSequence {

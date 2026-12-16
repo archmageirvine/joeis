@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A326751
+ * A326751 BII-numbers of blobs.
  * @author Gregory Morse
  */
 public class A326751 extends BinarySetSystemSequence {

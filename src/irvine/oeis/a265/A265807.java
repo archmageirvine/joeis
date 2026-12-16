@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.PrimeRatioApproximations;
 
 /**
- * A265807
+ * A265807 Denominators of primes-only best approximates (POBAs) to 1/(golden ratio) = 1/phi; see Comments.
  * @author Gregory Morse
  */
 public class A265807 extends PrimeRatioApproximations {

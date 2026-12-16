@@ -3,7 +3,7 @@ package irvine.oeis.a302;
 import irvine.oeis.KingNeighborArray;
 
 /**
- * A302085
+ * A302085 Number of 6Xn 0..1 arrays with every element equal to 0, 1, 3 or 4 horizontally or antidiagonally adjacent elements, with upper left element zero.
  * @author Gregory Morse
  */
 public class A302085 extends KingNeighborArray {

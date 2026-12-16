@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A326750
+ * A326750 BII-numbers of clutters (connected antichains of nonempty sets).
  * @author Gregory Morse
  */
 public class A326750 extends BinarySetSystemSequence {

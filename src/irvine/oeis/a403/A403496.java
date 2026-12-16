@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.BoundedIndegreeDigraphs;
 
 /**
- * A403496 Number of strongly connected digraphs on n labeled nodes in which every node has in-degree at most 3.
+ * A403496 allocated for Tyler Satchel Orden.
  * @author Gregory Morse
  */
 public class A403496 extends BoundedIndegreeDigraphs {

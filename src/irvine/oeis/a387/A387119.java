@@ -6,7 +6,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A387119
+ * A387119 Numbers whose prime indices all have exactly 2 divisors in common.
  * @author Gregory Morse
  */
 public class A387119 extends PrimeIndexPredicateSequence {

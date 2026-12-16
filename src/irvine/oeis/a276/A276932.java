@@ -5,7 +5,7 @@ import irvine.oeis.transform.FactorialBaseDigits;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A276932
+ * A276932 Row 2 of A276953: a(n) = A153880(A273670(n)).
  * @author Gregory Morse
  */
 public class A276932 extends SimpleTransformSequence {

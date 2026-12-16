@@ -3,7 +3,7 @@ package irvine.oeis.a382;
 import irvine.oeis.cons.PrimeRationalSum;
 
 /**
- * A382601
+ * A382601 Decimal expansion of Sum_{p prime} 1/((p - 1)*p*(p + 1)^3).
  * @author Gregory Morse
  */
 public class A382601 extends PrimeRationalSum {

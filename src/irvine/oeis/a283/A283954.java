@@ -3,7 +3,7 @@ package irvine.oeis.a283;
 import irvine.oeis.NeighborExceptionSequence;
 
 /**
- * A283954
+ * A283954 Number of 5Xn 0..1 arrays with no 1 equal to more than three of its horizontal, diagonal and antidiagonal neighbors, with the exception of exactly one element.
  * @author Gregory Morse
  */
 public class A283954 extends NeighborExceptionSequence {

@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A360241
+ * A360241 Number of integer partitions of n whose distinct parts have integer mean.
  * @author Gregory Morse
  */
 public class A360241 extends PartitionStatisticsSequence {

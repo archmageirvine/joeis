@@ -4,7 +4,7 @@ import irvine.oeis.FixedSubsetSums;
 import irvine.oeis.a016.A016754;
 
 /**
- * A343099
+ * A343099 Sums of 3 distinct odd squares.
  * @author Gregory Morse
  */
 public class A343099 extends FixedSubsetSums {

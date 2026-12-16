@@ -6,7 +6,7 @@ import irvine.oeis.a065.A065642;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A285321
+ * A285321 Square array A(1,k) = A019565(k), A(n,k) = A065642(A(n-1,k)), read by descending antidiagonals.
  * @author Gregory Morse
  */
 public class A285321 extends Triangle {

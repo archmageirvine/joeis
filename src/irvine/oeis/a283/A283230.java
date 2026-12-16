@@ -3,7 +3,7 @@ package irvine.oeis.a283;
 import irvine.oeis.NeighborExceptionSequence;
 
 /**
- * A283230
+ * A283230 Number of nX6 0..1 arrays with no 1 equal to more than two of its horizontal and vertical neighbors, with the exception of exactly two elements.
  * @author Gregory Morse
  */
 public class A283230 extends NeighborExceptionSequence {

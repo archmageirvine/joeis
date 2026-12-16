@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.PolynomialFusion;
 
 /**
- * A193821
+ * A193821 Triangular array:  the fusion of polynomial sequences P and Q given by p(n,x)=(x+2)^n and q(n,x)=x^n+x^(n-1)+...+x+1.
  * @author Gregory Morse
  */
 public class A193821 extends PolynomialFusion {

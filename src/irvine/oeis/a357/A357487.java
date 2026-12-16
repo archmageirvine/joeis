@@ -3,7 +3,7 @@ package irvine.oeis.a357;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A357487
+ * A357487 Number of integer partitions of n with the same length as reverse-alternating sum.
  * @author Gregory Morse
  */
 public class A357487 extends PartitionStatisticsSequence {

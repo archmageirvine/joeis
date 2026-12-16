@@ -3,7 +3,7 @@ package irvine.oeis.a325;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325091
+ * A325091 Heinz numbers of integer partitions of powers of 2.
  * @author Gregory Morse
  */
 public class A325091 extends HeinzPartitionSequence {

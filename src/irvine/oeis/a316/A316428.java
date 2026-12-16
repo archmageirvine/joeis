@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A316428
+ * A316428 Heinz numbers of integer partitions such that every part is divisible by the number of parts.
  * @author Gregory Morse
  */
 public class A316428 extends HeinzPartitionSequence {

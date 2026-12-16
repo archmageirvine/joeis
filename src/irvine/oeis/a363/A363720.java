@@ -3,7 +3,7 @@ package irvine.oeis.a363;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A363720
+ * A363720 Number of integer partitions of n with different mean, median, and mode.
  * @author Gregory Morse
  */
 public class A363720 extends PartitionStatisticsSequence {

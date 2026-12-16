@@ -3,7 +3,7 @@ package irvine.oeis.a325;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325364
+ * A325364 Heinz numbers of integer partitions whose differences (with the last part taken to be zero) are weakly decreasing.
  * @author Gregory Morse
  */
 public class A325364 extends HeinzPartitionSequence {

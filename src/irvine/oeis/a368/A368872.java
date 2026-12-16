@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A368872
+ * A368872 Number of compositions (ordered partitions) of n into prime parts not greater than sqrt(n).
  * @author Gregory Morse
  */
 public class A368872 extends SelectedPartCompositions {

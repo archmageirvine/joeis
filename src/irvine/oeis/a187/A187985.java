@@ -4,7 +4,7 @@ import irvine.oeis.SignedPowerMultisets;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A187985
+ * A187985 Number of nondecreasing arrangements of n numbers x(i) in -(n+4)..(n+4) with the sum of sign(x(i))*2^|x(i)| zero.
  * @author Gregory Morse
  */
 public class A187985 extends ArraySelector {

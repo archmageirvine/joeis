@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A368112
+ * A368112 Sorted positions of first appearances in A368109 (number of ways to choose a binary index of each binary index).
  * @author Gregory Morse
  */
 public class A368112 extends FilterPositionSequence {

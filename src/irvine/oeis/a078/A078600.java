@@ -17,7 +17,7 @@ import irvine.oeis.Sequence2;
 import irvine.oeis.a246.A246655;
 
 /**
- * A078600
+ * A078600 Number of permutation polynomials over F_q of degree &lt; q-2, as q runs through the prime powers &gt;= 2.
  * @author Sean A. Irvine
  * @author Gregory Morse
  */

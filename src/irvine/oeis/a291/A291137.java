@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.EulerProductArray;
 
 /**
- * A291137
+ * A291137 Square array A(n,k), n &gt;= 0, k &gt;= 0, read by antidiagonals, where column k is the expansion of inverse of k-th cyclotomic polynomial.
  * @author Gregory Morse
  */
 public class A291137 extends EulerProductArray {

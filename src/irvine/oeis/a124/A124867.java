@@ -4,7 +4,7 @@ import irvine.oeis.FixedSubsetSums;
 import irvine.oeis.a000.A000040;
 
 /**
- * A124867
+ * A124867 Numbers that are the sum of 3 distinct primes.
  * @author Gregory Morse
  */
 public class A124867 extends FixedSubsetSums {

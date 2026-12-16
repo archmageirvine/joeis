@@ -3,7 +3,7 @@ package irvine.oeis.a260;
 import irvine.oeis.PalindromicWord;
 
 /**
- * A260444
+ * A260444 Infinite palindromic word (a(1),a(2),a(3),...) with initial word w(1) = (1,0,0) and midword sequence (a(n)); see A260390.
  * @author Gregory Morse
  */
 public class A260444 extends PalindromicWord {

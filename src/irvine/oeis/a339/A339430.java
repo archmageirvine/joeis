@@ -4,7 +4,7 @@ import irvine.oeis.DistinctPartCompositions;
 import irvine.oeis.a000.A000290;
 
 /**
- * A339430
+ * A339430 Number of compositions (ordered partitions) of n into an even number of distinct squares.
  * @author Gregory Morse
  */
 public class A339430 extends DistinctPartCompositions {

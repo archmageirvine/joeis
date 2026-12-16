@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A240303
+ * A240303 Number of partitions of n such that (maximal multiplicity of parts) = (multiplicity of the least part).
  * @author Gregory Morse
  */
 public class A240303 extends PartitionStatisticsSequence {

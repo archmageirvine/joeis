@@ -3,7 +3,7 @@ package irvine.oeis.a278;
 import irvine.oeis.LexicographicMistakeArray;
 
 /**
- * A278855
+ * A278855 T(n,k)=Number of nXk 0..1 arrays with rows in nondecreasing lexicographic order and columns in nonincreasing lexicographic order, but with exactly three mistakes.
  * @author Gregory Morse
  */
 public class A278855 extends LexicographicMistakeArray {

@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.CentroidPhilo;
 
 /**
- * A195412
+ * A195412 Decimal expansion of shortest length, (A), of segment from side AB through centroid to side AC in right triangle ABC with sidelengths (a,b,c)=(5,12,13).
  * @author Gregory Morse
  */
 public class A195412 extends CentroidPhilo {

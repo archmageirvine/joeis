@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A365615
+ * A365615 a(n) = number of partitions p of n such that the least multiplicity of the parts of p is not a part of p.
  * @author Gregory Morse
  */
 public class A365615 extends PartitionPredicateSequence {

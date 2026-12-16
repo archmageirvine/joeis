@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A236545
+ * A236545 Number of partitions of n for which (number of occurrences of the least part) &lt; (number of occurrences of greatest part).
  * @author Gregory Morse
  */
 public class A236545 extends PartitionStatisticsSequence {

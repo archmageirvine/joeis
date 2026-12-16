@@ -4,7 +4,7 @@ import irvine.oeis.BoundedWindowSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A241960
+ * A241960 Number of length n+3 0..4 arrays with no consecutive four elements summing to more than 2*4.
  * @author Gregory Morse
  */
 public class A241960 extends ArraySelector {

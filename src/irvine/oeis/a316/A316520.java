@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A316520
+ * A316520 Heinz numbers of integer partitions whose average is a prime number.
  * @author Gregory Morse
  */
 public class A316520 extends HeinzPartitionSequence {

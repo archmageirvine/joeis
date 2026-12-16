@@ -5,7 +5,7 @@ import irvine.oeis.a005.A005843;
 import irvine.oeis.a233.A233271;
 
 /**
- * A269392
+ * A269392 Permutation of natural numbers: a(1) = 1, a(2n) = A233271(1+a(n)), a(2n+1) = A269390(a(n)).
  * @author Gregory Morse
  */
 public class A269392 extends RecursiveRankPermutation {

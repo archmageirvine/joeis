@@ -3,7 +3,7 @@ package irvine.oeis.a389;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A389599
+ * A389599 Heinz numbers of integer partitions whose first differences are not all distinct.
  * @author Gregory Morse
  */
 public class A389599 extends HeinzPartitionSequence {

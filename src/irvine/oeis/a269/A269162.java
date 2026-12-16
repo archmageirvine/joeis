@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A269162
+ * A269162 a(0) = 0, for n &gt; 0, a(n) = the least (necessarily also unique) k such that A269160(k) = n, or 0 if no such k exists.
  * @author Gregory Morse
  */
 public class A269162 extends Sequence0 {

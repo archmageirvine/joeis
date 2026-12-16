@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A213423
+ * A213423 Number of partitions of n in which all parts are &gt;= 2 and the largest part occurs at least four times.
  * @author Gregory Morse
  */
 public class A213423 extends PartitionStatisticsSequence {

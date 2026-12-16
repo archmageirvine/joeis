@@ -4,7 +4,7 @@ import irvine.oeis.CharacteristicFunction;
 import irvine.oeis.PartialSumSequence;
 
 /**
- * A269169
+ * A269169 The least monotonic left inverse for A269164.
  * @author Gregory Morse
  */
 public class A269169 extends PartialSumSequence {

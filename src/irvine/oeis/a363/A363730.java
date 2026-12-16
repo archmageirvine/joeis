@@ -3,7 +3,7 @@ package irvine.oeis.a363;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A363730
+ * A363730 Numbers whose prime indices have different mean, median, and mode.
  * @author Gregory Morse
  */
 public class A363730 extends PrimeIndexPredicateSequence {

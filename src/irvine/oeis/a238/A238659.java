@@ -3,7 +3,7 @@ package irvine.oeis.a238;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A238659
+ * A238659 Number of partitions of n having standard deviation \u03c3 &lt;= 2.
  * @author Gregory Morse
  */
 public class A238659 extends PartitionStatisticsSequence {

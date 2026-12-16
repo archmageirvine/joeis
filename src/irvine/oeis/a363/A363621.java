@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A363621
+ * A363621 Positive integers whose prime indices have reverse-weighted alternating sum 0.
  * @author Gregory Morse
  */
 public class A363621 extends PrimeIndexPredicateSequence {

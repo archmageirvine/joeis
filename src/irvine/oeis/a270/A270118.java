@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SinglePairSumArray;
 
 /**
- * A270118
+ * A270118 T(n,k)=Number of nXk 0..7 arrays with some element plus some horizontally or vertically adjacent neighbor totalling seven exactly once.
  * @author Gregory Morse
  */
 public class A270118 extends SinglePairSumArray {

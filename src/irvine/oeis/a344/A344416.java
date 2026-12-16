@@ -3,7 +3,7 @@ package irvine.oeis.a344;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A344416
+ * A344416 Heinz numbers of integer partitions whose sum is even and is at most twice the greatest part.
  * @author Gregory Morse
  */
 public class A344416 extends HeinzPartitionSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a349;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A349158
+ * A349158 Heinz numbers of integer partitions with exactly one odd part.
  * @author Gregory Morse
  */
 public class A349158 extends HeinzPartitionSequence {

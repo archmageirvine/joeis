@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a326.A326750;
 
 /**
- * A329627
+ * A329627 Smallest BII-number of a clutter (connected antichain) with n edges.
  * @author Gregory Morse
  */
 public class A329627 extends Sequence0 {

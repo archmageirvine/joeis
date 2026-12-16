@@ -5,7 +5,7 @@ import irvine.oeis.a273.A273663;
 import irvine.oeis.a273.A273670;
 
 /**
- * A275842
+ * A275842 Permutation of nonnegative integers: a(n) = A273663(A275838(A273670(n))).
  * @author Gregory Morse
  */
 public class A275842 extends NestedSequence {

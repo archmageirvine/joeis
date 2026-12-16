@@ -3,7 +3,7 @@ package irvine.oeis.a360;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A360009
+ * A360009 Numbers whose prime indices have integer mean and integer median.
  * @author Gregory Morse
  */
 public class A360009 extends PrimeIndexPredicateSequence {

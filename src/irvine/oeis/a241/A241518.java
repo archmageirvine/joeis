@@ -3,7 +3,7 @@ package irvine.oeis.a241;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A241518
+ * A241518 Number of partitions p of n such that #m(1) = #m(2), where #m(i) = number of numbers in p that have multiplicity i.
  * @author Gregory Morse
  */
 public class A241518 extends PartitionPredicateSequence {

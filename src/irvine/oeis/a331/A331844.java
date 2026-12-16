@@ -4,7 +4,7 @@ import irvine.oeis.DistinctPartCompositions;
 import irvine.oeis.a000.A000290;
 
 /**
- * A331844
+ * A331844 Number of compositions (ordered partitions) of n into distinct squares.
  * @author Gregory Morse
  */
 public class A331844 extends DistinctPartCompositions {

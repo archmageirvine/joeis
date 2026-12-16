@@ -6,7 +6,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A238628
+ * A238628 Number of partitions p of n such that n - max(p) is a part of p.
  * @author Gregory Morse
  */
 public class A238628 extends PartitionPredicateSequence {

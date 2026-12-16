@@ -3,7 +3,7 @@ package irvine.oeis.a106;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A106792
+ * A106792 Belgian-5 numbers.
  * @author Gregory Morse
  */
 public class A106792 extends BelgianNumbers {

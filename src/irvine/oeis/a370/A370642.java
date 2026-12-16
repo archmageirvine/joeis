@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a368.A368532;
 
 /**
- * A370642
+ * A370642 Number of minimal subsets of {1..n} such that it is not possible to choose a different binary index of each element.
  * @author Gregory Morse
  */
 public class A370642 extends Sequence0 {

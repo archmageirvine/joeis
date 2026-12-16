@@ -5,7 +5,7 @@ import irvine.oeis.RecursiveRankPermutation;
 import irvine.oeis.a256.A256450;
 
 /**
- * A276958
+ * A276958 Permutation of natural numbers: a(A255411(n)) = A153880(n), a(A256450(n)) = A273670(n).
  * @author Gregory Morse
  */
 public class A276958 extends RecursiveRankPermutation {

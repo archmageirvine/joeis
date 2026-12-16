@@ -3,7 +3,7 @@ package irvine.oeis.a348;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A348551
+ * A348551 Heinz numbers of integer partitions whose mean is not an integer.
  * @author Gregory Morse
  */
 public class A348551 extends HeinzPartitionSequence {

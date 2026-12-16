@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188174
+ * A188174 Number of strictly increasing arrangements of n numbers in -(2n-2)..(2n-2) with sum zero.
  * @author Gregory Morse
  */
 public class A188174 extends ArraySelector {

@@ -3,7 +3,7 @@ package irvine.oeis.a309;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A309326
+ * A309326 BII-numbers of minimal covers.
  * @author Gregory Morse
  */
 public class A309326 extends BinarySetSystemSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A327041
+ * A327041 a(n) is the number whose binary indices are the union of the set-system with BII-number n.
  * @author Gregory Morse
  */
 public class A327041 extends BinarySetSystemSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a347;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A347454
+ * A347454 Numbers whose multiset of prime indices has integer alternating product.
  * @author Gregory Morse
  */
 public class A347454 extends PrimeIndexPredicateSequence {

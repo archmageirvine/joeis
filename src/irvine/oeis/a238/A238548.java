@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A238548
+ * A238548 Number of partitions p of n such that (number of parts of p) - min(p) is not a part of p.
  * @author Gregory Morse
  */
 public class A238548 extends PartitionPredicateSequence {

@@ -4,7 +4,7 @@ import irvine.math.partition.IntegerPartition;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A240727
+ * A240727 Number of partitions p of n such that m(p) &lt;= m(c(p)), where m = maximal multiplicity of parts, and c = conjugate.
  * @author Gregory Morse
  */
 public class A240727 extends PartitionPredicateSequence {

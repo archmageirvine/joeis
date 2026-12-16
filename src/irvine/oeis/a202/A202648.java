@@ -5,7 +5,7 @@ import irvine.oeis.AdjacentLineSums.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202648
+ * A202648 Number of n X n 0..1 arrays with no row or column sum equal to the previous.
  * @author Gregory Morse
  */
 public class A202648 extends ArraySelector {

@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188235
+ * A188235 Number of nondecreasing arrangements of n numbers in -(n+6)..(n+6) with sum zero and not more than two numbers equal.
  * @author Gregory Morse
  */
 public class A188235 extends ArraySelector {

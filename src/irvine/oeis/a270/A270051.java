@@ -5,7 +5,7 @@ import irvine.oeis.SinglePairSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A270051
+ * A270051 Number of n X n 0..4 arrays with some element plus some horizontally or vertically adjacent neighbor totalling four exactly once.
  * @author Gregory Morse
  */
 public class A270051 extends ArraySelector {

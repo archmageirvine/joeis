@@ -3,7 +3,7 @@ package irvine.oeis.a283;
 import irvine.oeis.KingNeighborArray;
 
 /**
- * A283542
+ * A283542 Number of nX7 0..1 arrays with no 1 equal to more than one of its horizontal, diagonal and antidiagonal neighbors.
  * @author Gregory Morse
  */
 public class A283542 extends KingNeighborArray {

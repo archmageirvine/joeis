@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.PrimeRatioApproximations;
 
 /**
- * A265775
+ * A265775 Denominators of upper primes-only best approximates (POBAs) to sqrt(2); see Comments.
  * @author Gregory Morse
  */
 public class A265775 extends PrimeRatioApproximations {

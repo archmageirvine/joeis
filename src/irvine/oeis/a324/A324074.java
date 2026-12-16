@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a061.A061168;
 
 /**
- * A324074
+ * A324074 Total number of distorted ancestor-successor pairs in all defective (binary) heaps on n elements.
  * @author Gregory Morse
  */
 public class A324074 extends Sequence0 {

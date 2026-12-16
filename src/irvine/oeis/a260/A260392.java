@@ -3,7 +3,7 @@ package irvine.oeis.a260;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A260392
+ * A260392 Positions of 1 in the infinite palindromic word at A260390.
  * @author Gregory Morse
  */
 public class A260392 extends FilterPositionSequence {

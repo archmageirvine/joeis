@@ -3,7 +3,7 @@ package irvine.oeis.a360;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A360244
+ * A360244 Number of integer partitions of n where the parts do not have the same median as the distinct parts.
  * @author Gregory Morse
  */
 public class A360244 extends PartitionStatisticsSequence {

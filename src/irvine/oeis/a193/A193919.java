@@ -5,7 +5,7 @@ import irvine.math.z.Binomial;
 import irvine.oeis.triangle.PolynomialFusion;
 
 /**
- * A193919
+ * A193919 Triangular array:  the fusion of (p(n,x)) by (q(n,x)), where p(n,x)=sum{F(k+1)*x^(n-k) : 0&lt;=k&lt;=n}, where F=A000045 (Fibonacci numbers), and q(n,x)=(x+1)^n.
  * @author Gregory Morse
  */
 public class A193919 extends PolynomialFusion {

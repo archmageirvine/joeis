@@ -4,7 +4,7 @@ import irvine.oeis.GridColorPartitions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A208786
+ * A208786 Number of n X 6 nonnegative integer arrays with new values 0 upwards introduced in row major order and no element equal to any antidiagonal neighbor (colorings ignoring permutations of colors).
  * @author Gregory Morse
  */
 public class A208786 extends ArraySelector {

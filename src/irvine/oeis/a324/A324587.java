@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A324587
+ * A324587 Heinz numbers of integer partitions of n into distinct perfect squares (A033461).
  * @author Gregory Morse
  */
 public class A324587 extends HeinzPartitionSequence {

@@ -3,7 +3,7 @@ package irvine.oeis.a363;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A363954
+ * A363954 Numbers whose prime indices have low mean 2.
  * @author Gregory Morse
  */
 public class A363954 extends PrimeIndexPredicateSequence {

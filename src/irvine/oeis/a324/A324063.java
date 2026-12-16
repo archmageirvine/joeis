@@ -3,7 +3,7 @@ package irvine.oeis.a324;
 import irvine.oeis.HeapInversions;
 
 /**
- * A324063
+ * A324063 Number of defective (binary) heaps on n elements where two ancestor-successor pairs do not have the correct order.
  * @author Gregory Morse
  */
 public class A324063 extends HeapInversions {

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A357981
+ * A357981 Numbers whose prime indices have only prime numbers as their own prime indices.
  * @author Gregory Morse
  */
 public class A357981 extends PrimeIndexPredicateSequence {

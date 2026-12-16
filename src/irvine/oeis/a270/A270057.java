@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.SinglePairSumStrip;
 
 /**
- * A270057
+ * A270057 Number of nX7 0..4 arrays with some element plus some horizontally or vertically adjacent neighbor totalling four exactly once.
  * @author Gregory Morse
  */
 public class A270057 extends SinglePairSumStrip {

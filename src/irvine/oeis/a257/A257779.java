@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A257779
+ * A257779 Largest k, such that n is a Belgian-k number.
  * @author Gregory Morse
  */
 public class A257779 extends LambdaSequence {

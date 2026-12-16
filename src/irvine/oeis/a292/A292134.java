@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a008.A008284;
 
 /**
- * A292134
+ * A292134 Main diagonal of A292133.
  * @author Gregory Morse
  */
 public class A292134 extends Sequence0 {

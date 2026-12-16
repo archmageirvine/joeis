@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a326.A326704;
 
 /**
- * A329626
+ * A329626 Smallest BII-number of an antichain with n edges.
  * @author Gregory Morse
  */
 public class A329626 extends Sequence0 {

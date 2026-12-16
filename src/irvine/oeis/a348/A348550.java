@@ -3,7 +3,7 @@ package irvine.oeis.a348;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A348550
+ * A348550 Heinz numbers of integer partitions whose length is 2/3 their sum, rounded down.
  * @author Gregory Morse
  */
 public class A348550 extends HeinzPartitionSequence {

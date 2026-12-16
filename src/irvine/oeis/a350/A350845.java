@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A350845
+ * A350845 Heinz numbers of integer partitions with at least two adjacent parts of quotient 2.
  * @author Gregory Morse
  */
 public class A350845 extends HeinzPartitionSequence {

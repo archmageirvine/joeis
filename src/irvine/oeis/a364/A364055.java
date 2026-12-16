@@ -3,7 +3,7 @@ package irvine.oeis.a364;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A364055
+ * A364055 Number of integer partitions of n satisfying (length) = (mean). Partitions of n into sqrt(n) parts.
  * @author Gregory Morse
  */
 public class A364055 extends PartitionStatisticsSequence {

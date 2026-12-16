@@ -3,7 +3,7 @@ package irvine.oeis.a362;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A362047
+ * A362047 Numbers whose prime indices satisfy: (maximum) - (minimum) = (mean).
  * @author Gregory Morse
  */
 public class A362047 extends PrimeIndexPredicateSequence {

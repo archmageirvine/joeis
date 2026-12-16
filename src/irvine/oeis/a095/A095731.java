@@ -7,7 +7,7 @@ import irvine.oeis.a000.A000045;
 import irvine.oeis.a094.A094202;
 
 /**
- * A095731
+ * A095731 Number of such primes p (A095730) such that Fib(n+1) &lt;= p &lt; Fib(n+2) (where Fib = A000045) and p's Zeckendorf-expansion A014417(p) is palindromic.
  * @author Gregory Morse
  */
 public class A095731 extends Sequence1 {

@@ -5,7 +5,7 @@ import irvine.oeis.a225.A225901;
 import irvine.oeis.a273.A273670;
 
 /**
- * A275954
+ * A275954 a(n) = A225901(A273670(A225901(n))).
  * @author Gregory Morse
  */
 public class A275954 extends NestedSequence {

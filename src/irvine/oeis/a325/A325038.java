@@ -3,7 +3,7 @@ package irvine.oeis.a325;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325038
+ * A325038 Heinz numbers of integer partitions whose sum of parts is greater than their product.
  * @author Gregory Morse
  */
 public class A325038 extends HeinzPartitionSequence {

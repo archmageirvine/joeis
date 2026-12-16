@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A387881
+ * A387881 Numbers whose prime indices are subdiagonal.
  * @author Gregory Morse
  */
 public class A387881 extends PrimeIndexPredicateSequence {

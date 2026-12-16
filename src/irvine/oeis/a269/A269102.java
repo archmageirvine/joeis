@@ -5,7 +5,7 @@ import irvine.oeis.SinglePairSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A269102
+ * A269102 Number of n X n 0..3 arrays with some element plus some horizontally or vertically adjacent neighbor totalling three no more than once.
  * @author Gregory Morse
  */
 public class A269102 extends ArraySelector {

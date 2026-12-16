@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A331888
+ * A331888 Number of compositions (ordered partitions) of n into parts having a common factor &gt; 1 with n.
  * @author Gregory Morse
  */
 public class A331888 extends SelectedPartCompositions {

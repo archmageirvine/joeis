@@ -5,7 +5,7 @@ import irvine.oeis.AdjacentLineSums.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A202635
+ * A202635 Number of n X 5 0..3 arrays with adjacent row and column sums unequal.
  * @author Gregory Morse
  */
 public class A202635 extends ArraySelector {

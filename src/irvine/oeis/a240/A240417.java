@@ -4,7 +4,7 @@ import irvine.oeis.ResiduePrefixSumStrip;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A240417
+ * A240417 Number of 6Xn 0..3 arrays with no element equal to zero plus the sum of elements to its left or one plus the sum of the elements above it or zero plus the sum of the elements diagonally to its northwest, modulo 4.
  * @author Gregory Morse
  */
 public class A240417 extends ArraySelector {

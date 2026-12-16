@@ -5,7 +5,7 @@ import irvine.oeis.GridColorPartitions.Board;
 import irvine.oeis.KingNeighborArray.Directions;
 
 /**
- * A215745
+ * A215745 T(n,k)=Number of horizontal, vertical, diagonal and antidiagonal neighbor colorings of the odd squares of an nXk array with new integer colors introduced in row major order.
  * @author Gregory Morse
  */
 public class A215745 extends GridColorPartitions {

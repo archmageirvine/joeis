@@ -3,7 +3,7 @@ package irvine.oeis.a367;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A367906
+ * A367906 Numbers k such that it is possible to choose a different binary index of each binary index of k.
  * @author Gregory Morse
  */
 public class A367906 extends BinarySetSystemSequence {

@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A387113
+ * A387113 Numbers whose prime indices do not have (strictly) choosable initial intervals.
  * @author Gregory Morse
  */
 public class A387113 extends PrimeIndexPredicateSequence {

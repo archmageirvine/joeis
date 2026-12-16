@@ -3,7 +3,7 @@ package irvine.oeis.a282;
 import irvine.oeis.KingNeighborArray;
 
 /**
- * A282315
+ * A282315 Number of nX7 0..1 arrays with no 1 equal to more than four of its king-move neighbors.
  * @author Gregory Morse
  */
 public class A282315 extends KingNeighborArray {

@@ -3,7 +3,7 @@ package irvine.oeis.a359;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A359908
+ * A359908 Numbers whose prime indices have integer median.
  * @author Gregory Morse
  */
 public class A359908 extends PrimeIndexPredicateSequence {

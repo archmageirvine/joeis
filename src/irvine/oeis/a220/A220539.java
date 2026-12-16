@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.NeighborImageSequence;
 
 /**
- * A220539
+ * A220539 Equals one maps: number of 3Xn binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal, diagonal and antidiagonal neighbors in a random 0..1 3Xn array.
  * @author Gregory Morse
  */
 public class A220539 extends NeighborImageSequence {

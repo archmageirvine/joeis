@@ -5,7 +5,7 @@ import irvine.oeis.DifferenceSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A395356
+ * A395356 a(n) = |A395355(n)| - |A395355(n-1)|.
  * @author Gregory Morse
  */
 public class A395356 extends DifferenceSequence {

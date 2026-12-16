@@ -5,7 +5,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A269166
+ * A269166 If A269162(n) = 0, then a(n) = 0, otherwise a(n) = 1 + a(A269162(n)).
  * @author Gregory Morse
  */
 public class A269166 extends MemorySequence {

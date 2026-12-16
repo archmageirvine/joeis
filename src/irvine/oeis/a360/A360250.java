@@ -3,7 +3,7 @@ package irvine.oeis.a360;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A360250
+ * A360250 Number of integer partitions of n where the parts have greater mean than the distinct parts.
  * @author Gregory Morse
  */
 public class A360250 extends PartitionStatisticsSequence {

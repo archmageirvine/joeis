@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A307824
+ * A307824 Heinz numbers of integer partitions whose augmented differences are all equal.
  * @author Gregory Morse
  */
 public class A307824 extends HeinzPartitionSequence {

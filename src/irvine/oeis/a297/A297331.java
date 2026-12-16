@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000122;
 import irvine.oeis.triangle.PowerSeriesArray;
 
 /**
- * A297331
+ * A297331 Square array A(n,k), n &gt;= 0, k &gt;= 0, read by antidiagonals, where column k is the expansion of (theta_3(q^(1/2))^k + theta_4(q^(1/2))^k)/2.
  * @author Gregory Morse
  */
 public class A297331 extends PowerSeriesArray {

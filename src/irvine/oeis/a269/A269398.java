@@ -5,7 +5,7 @@ import irvine.oeis.a179.A179016;
 import irvine.oeis.a233.A233271;
 
 /**
- * A269398
+ * A269398 Permutation of natural numbers: a(1) = 1, a(A179016(1+n)) = A233271(1+a(n)), a(A213713(n)) = A269390(a(n)), where A179016, A233271 are the infinite trunks of binary beanstalk and inverted binary beanstalk and A213713, A269390 are their complements.
  * @author Gregory Morse
  */
 public class A269398 extends RecursiveRankPermutation {

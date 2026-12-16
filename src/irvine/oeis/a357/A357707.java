@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A357707
+ * A357707 Numbers whose prime indices have equal number of parts congruent to each of 1 and 3 (mod 4).
  * @author Gregory Morse
  */
 public class A357707 extends PrimeIndexPredicateSequence {

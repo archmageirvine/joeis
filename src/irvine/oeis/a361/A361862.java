@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A361862
+ * A361862 Number of integer partitions of n such that (maximum) - (minimum) = (mean).
  * @author Gregory Morse
  */
 public class A361862 extends PartitionStatisticsSequence {

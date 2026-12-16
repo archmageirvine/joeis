@@ -4,7 +4,7 @@ import irvine.oeis.GridColorPartitions;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A208000
+ * A208000 Number of nX4 nonnegative integer arrays with new values 0 upwards introduced in row major order and no element equal to any knight-move neighbor (colorings ignoring permutations of colors).
  * @author Gregory Morse
  */
 public class A208000 extends ArraySelector {

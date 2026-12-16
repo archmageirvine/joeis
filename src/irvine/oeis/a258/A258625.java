@@ -3,7 +3,7 @@ package irvine.oeis.a258;
 import irvine.oeis.RestrictedPartialSumArray;
 
 /**
- * A258625
+ * A258625 Number of length n 1..(2+1) arrays with every leading partial sum divisible by 2, 3, 5 or 7.
  * @author Gregory Morse
  */
 public class A258625 extends RestrictedPartialSumArray {

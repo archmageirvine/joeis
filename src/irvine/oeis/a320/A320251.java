@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.triangle.ColumnSeriesArray;
 
 /**
- * A320251
+ * A320251 Square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where column k is the expansion of 1/(1 - Sum_{j&gt;=1} j^k*x^j).
  * @author Gregory Morse
  */
 public class A320251 extends ColumnSeriesArray {

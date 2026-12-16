@@ -33,6 +33,7 @@
     <suppress checks="FileLength" files=".*Z.java"/>
     <suppress checks="FileLength" files=".*ZUtils.java"/>
     <suppress checks="JavadocMethod" files=".*Tests?.java"/>
+    <suppress checks="MethodLength" files=".*A002976.java"/>
     <suppress checks="MethodLength" files=".*A010089.java"/>
     <suppress checks="MethodLength" files=".*A018190.java"/>
     <suppress checks="MethodLength" files=".*A028486.java"/>
@@ -41,6 +42,7 @@
     <suppress checks="MethodLength" files=".*A070911.java"/>
     <suppress checks="MethodLength" files=".*A335798.java"/>
     <suppress checks="MethodLength" files=".*A402445.java"/>
+    <suppress checks="MethodLength" files=".*A402788.java"/>
     <suppress checks="MethodLength" files=".*AbstractInspector.java"/>
     <suppress checks="MethodLength" files=".*AllTests.java"/>
     <suppress checks="MethodLength" files=".*BinaryLambdaCensus.java"/>

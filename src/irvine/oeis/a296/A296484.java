@@ -3,7 +3,7 @@ package irvine.oeis.a296;
 import irvine.oeis.recur.ComplementaryColumns;
 
 /**
- * A296484
+ * A296484 Solution (a(n)) of the system of 3 complementary equations in Comments.
  * @author Gregory Morse
  */
 public class A296484 extends ComplementaryColumns {

@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.NeighborImageSequence;
 
 /**
- * A220924
+ * A220924 Majority value maps: number of 3 X n binary arrays indicating the locations of corresponding elements equal to at least half of their horizontal, diagonal and antidiagonal neighbors in a random 0..2 3 X n array.
  * @author Gregory Morse
  */
 public class A220924 extends NeighborImageSequence {

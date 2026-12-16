@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A365003
+ * A365003 Heinz numbers of integer partitions where the sum of all parts is twice the sum of distinct parts.
  * @author Gregory Morse
  */
 public class A365003 extends HeinzPartitionSequence {

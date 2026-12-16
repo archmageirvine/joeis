@@ -6,7 +6,7 @@ import irvine.oeis.a257.A257803;
 import irvine.oeis.a257.A257804;
 
 /**
- * A260434
+ * A260434 Permutation of natural numbers: a(1) = 1, a(2n) = A257803(1+a(n)), a(2n+1) = A257804(a(n)), where A257803 and A257804 give the positions of odd and even terms in A233271, the infinite trunk of inverted binary beanstalk.
  * @author Gregory Morse
  */
 public class A260434 extends RecursiveRankPermutation {

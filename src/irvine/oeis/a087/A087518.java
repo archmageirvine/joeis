@@ -265,17 +265,6 @@ public class A087518 extends Sequence1 {
 //      final long mask = 1L << v;
 //      currentDp.put(mask, Z.ONE);
 //    }
-////    for (int r = 0; 2 * r <= mN; ++r) {
-////      for (int c = 0; 2 * c <= mN; ++c) {
-////        currentDp.put(1L << (r * mN + c), Z.ONE);
-////      }
-////    }
-////    if ((mN & 1) == 1) {
-////      for (int r = 0; 2 * r <= mN; ++r) {
-////        currentDp.put(1L << (r * mN + mN / 2), Z.TWO);
-////      }
-////      currentDp.put(1L << ((mN / 2) * mN + mN / 2), Z.FOUR);
-////    }
 //
 //    // Grow subsets one vertex at a time.
 //    for (int k = 1; k < m; ++k) {

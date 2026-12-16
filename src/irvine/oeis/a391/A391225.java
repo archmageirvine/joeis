@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A391225
+ * A391225 Number of integer partitions of n such that the least and greatest parts are both even or both odd.
  * @author Gregory Morse
  */
 public class A391225 extends PartitionStatisticsSequence {

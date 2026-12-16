@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A371287
+ * A371287 Numbers whose product of prime indices has exactly two distinct prime factors.
  * @author Gregory Morse
  */
 public class A371287 extends PrimeIndexPredicateSequence {

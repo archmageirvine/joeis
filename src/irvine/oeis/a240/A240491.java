@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A240491
+ * A240491 Number of partitions p of n such that the multiplicity of the mean of p is a part of p.
  * @author Gregory Morse
  */
 public class A240491 extends PartitionPredicateSequence {

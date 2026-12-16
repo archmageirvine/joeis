@@ -4,7 +4,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.RollingDigitSumSequence;
 
 /**
- * A112585
+ * A112585 Lengths of the loop of the sequences "Sum of last n digits" beginning with (n-1) zeros followed by digit 6.
  * @author Gregory Morse
  */
 public class A112585 extends LambdaSequence {

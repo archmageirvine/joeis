@@ -3,7 +3,7 @@ package irvine.oeis.a291;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A291679
+ * A291679 Main diagonal of A291678.
  * @author Gregory Morse
  */
 public class A291679 extends LambdaSequence {

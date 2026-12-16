@@ -3,7 +3,7 @@ package irvine.oeis.a361;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A361800
+ * A361800 Number of integer partitions of n with the same length as median.
  * @author Gregory Morse
  */
 public class A361800 extends PartitionStatisticsSequence {

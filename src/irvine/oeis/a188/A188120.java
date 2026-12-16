@@ -5,7 +5,7 @@ import irvine.oeis.SymmetricZeroSumArray.Rule;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A188120
+ * A188120 Number of strictly increasing arrangements of n nonzero numbers in -(n+5)..(n+5) with sum zero.
  * @author Gregory Morse
  */
 public class A188120 extends ArraySelector {

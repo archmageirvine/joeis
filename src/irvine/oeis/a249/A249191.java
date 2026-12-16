@@ -3,7 +3,7 @@ package irvine.oeis.a249;
 import irvine.oeis.MultisetWindowSequence;
 
 /**
- * A249191
+ * A249191 Number of length n+6 0..2 arrays with no seven consecutive terms having four times the sum of any three elements equal to three times the sum of the remaining four.
  * @author Gregory Morse
  */
 public class A249191 extends MultisetWindowSequence {

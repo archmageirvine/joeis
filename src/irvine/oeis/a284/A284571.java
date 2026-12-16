@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A284571
+ * A284571 Permutation of natural numbers: a(1) = 1, a(A005117(1+n)) = 2*a(n), a(A065642(1+n)) = 1 + 2*a(n).
  * @author Gregory Morse
  */
 public class A284571 extends MemorySequence {

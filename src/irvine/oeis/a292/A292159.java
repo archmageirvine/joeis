@@ -5,7 +5,7 @@ import irvine.oeis.a008.A008284;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
- * A292159
+ * A292159 Square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where column k is the expansion of Re((k*i; x)_inf), and (a; q)_inf is the q-Pochhammer symbol, i = sqrt(-1).
  * @author Gregory Morse
  */
 public class A292159 extends UpperLeftTriangle {

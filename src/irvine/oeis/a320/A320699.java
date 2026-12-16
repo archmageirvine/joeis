@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A320699
+ * A320699 Numbers whose product of prime indices is a nonprime prime power (A246547).
  * @author Gregory Morse
  */
 public class A320699 extends PrimeIndexPredicateSequence {

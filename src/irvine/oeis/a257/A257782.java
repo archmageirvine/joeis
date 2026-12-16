@@ -4,7 +4,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A257782
+ * A257782 Numbers that are not Belgian-0 numbers.
  * @author Gregory Morse
  */
 public class A257782 extends FilterNumberSequence {

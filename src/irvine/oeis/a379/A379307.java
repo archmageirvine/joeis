@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A379307
+ * A379307 Positive integers whose prime indices include no squarefree numbers.
  * @author Gregory Morse
  */
 public class A379307 extends PrimeIndexPredicateSequence {

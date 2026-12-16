@@ -4,7 +4,7 @@ import irvine.oeis.ResiduePrefixSumStrip;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A240346
+ * A240346 Number of nX6 0..3 arrays with no element equal to one plus the sum of elements to its left or one plus the sum of elements above it or three plus the sum of the elements diagonally to its northwest, modulo 4.
  * @author Gregory Morse
  */
 public class A240346 extends ArraySelector {

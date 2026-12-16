@@ -3,7 +3,7 @@ package irvine.oeis.a240;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A240313
+ * A240313 Number of partitions p of n such that (maximal multiplicity of the parts of p) &gt;= (maximal part of p).
  * @author Gregory Morse
  */
 public class A240313 extends PartitionPredicateSequence {

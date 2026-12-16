@@ -3,7 +3,7 @@ package irvine.oeis.a240;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A240090
+ * A240090 Number of partitions of n that have integer contraharmonic mean.
  * @author Gregory Morse
  */
 public class A240090 extends PartitionStatisticsSequence {

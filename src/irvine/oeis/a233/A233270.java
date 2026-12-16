@@ -4,7 +4,7 @@ import irvine.oeis.a179.A179016;
 import irvine.oeis.transform.PairTransformSequence;
 
 /**
- * A233270
+ * A233270 a(n) = A233271(n) - A179016(n).
  * @author Gregory Morse
  */
 public class A233270 extends PairTransformSequence {

@@ -5,7 +5,7 @@ import irvine.oeis.a233.A233271;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A257799
+ * A257799 Parity of binary weight of each term in the infinite trunk of inverted binary beanstalk: a(n) = A010060(A233271(n)).
  * @author Gregory Morse
  */
 public class A257799 extends SimpleTransformSequence {

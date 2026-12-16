@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A391228
+ * A391228 Number of strict integer partitions of n &gt; 0 such that the least part and the greatest part are both odd (equivalently, their product is odd).
  * @author Gregory Morse
  */
 public class A391228 extends PartitionStatisticsSequence {

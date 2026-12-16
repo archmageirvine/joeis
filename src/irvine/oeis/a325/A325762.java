@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325762
+ * A325762 Heinz numbers of integer partitions with no part greater than the number of ones.
  * @author Gregory Morse
  */
 public class A325762 extends HeinzPartitionSequence {

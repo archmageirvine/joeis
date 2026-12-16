@@ -4,7 +4,7 @@ import irvine.oeis.KingNeighborArray.Directions;
 import irvine.oeis.NeighborImageSequence;
 
 /**
- * A220284
+ * A220284 Equals one maps: number of nX3 binary arrays indicating the locations of corresponding elements equal to exactly one of their horizontal and vertical neighbors in a random 0..1 nX3 array.
  * @author Gregory Morse
  */
 public class A220284 extends NeighborImageSequence {

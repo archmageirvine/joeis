@@ -3,7 +3,7 @@ package irvine.oeis.a247;
 import irvine.oeis.MultisetWindowSequence;
 
 /**
- * A247725
+ * A247725 Number of length n+3 0..7 arrays with no disjoint pairs in any consecutive four terms having the same sum.
  * @author Gregory Morse
  */
 public class A247725 extends MultisetWindowSequence {

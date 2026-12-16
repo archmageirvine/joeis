@@ -3,7 +3,7 @@ package irvine.oeis.a115;
 import irvine.oeis.a079.A079000;
 
 /**
- * A115841
+ * A115841 Self-describing sequence. The n-th integer of the sequence indicates how many integers of the sequence are strictly &lt; 7n.
  * @author Gregory Morse
  */
 public class A115841 extends A079000 {

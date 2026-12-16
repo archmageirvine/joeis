@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325129
+ * A325129 Heinz numbers of integer partitions into nonsquares (A087153).
  * @author Gregory Morse
  */
 public class A325129 extends HeinzPartitionSequence {

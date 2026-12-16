@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.base.CarrylessDigitArithmetic;
 
 /**
- * A169903
+ * A169903 Primitive primes in carryless arithmetic mod 10.
  * @author Gregory Morse
  */
 public class A169903 extends FilterSequence {

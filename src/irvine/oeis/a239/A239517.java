@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A239517
+ * A239517 Number of partitions of n that are separable by the greatest part; see Comments.
  * @author Gregory Morse
  */
 public class A239517 extends PartitionStatisticsSequence {

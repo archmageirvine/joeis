@@ -3,7 +3,7 @@ package irvine.oeis.a340;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A340931
+ * A340931 Heinz numbers of integer partitions of odd numbers into an odd number of parts.
  * @author Gregory Morse
  */
 public class A340931 extends HeinzPartitionSequence {

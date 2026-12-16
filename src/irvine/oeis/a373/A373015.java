@@ -3,7 +3,7 @@ package irvine.oeis.a373;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A373015
+ * A373015 Number of partitions p of n such that max(p) == 2 mod 3.
  * @author Gregory Morse
  */
 public class A373015 extends PartitionPredicateSequence {

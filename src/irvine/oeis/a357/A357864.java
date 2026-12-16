@@ -3,7 +3,7 @@ package irvine.oeis.a357;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A357864
+ * A357864 Numbers whose prime indices have strictly decreasing run-sums. Heinz numbers of the partitions counted by A304430.
  * @author Gregory Morse
  */
 public class A357864 extends PrimeIndexPredicateSequence {

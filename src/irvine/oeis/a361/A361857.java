@@ -3,7 +3,7 @@ package irvine.oeis.a361;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A361857
+ * A361857 Number of integer partitions of n such that the maximum is greater than twice the median.
  * @author Gregory Morse
  */
 public class A361857 extends PartitionStatisticsSequence {

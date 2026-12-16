@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A239515
+ * A239515 Number of partitions of n that are separable by the least part; see Comments.
  * @author Gregory Morse
  */
 public class A239515 extends PartitionStatisticsSequence {

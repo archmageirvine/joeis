@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A329628
+ * A329628 Smallest BII-number of an intersecting antichain with n edges.
  * @author Gregory Morse
  */
 public class A329628 extends Sequence0 {

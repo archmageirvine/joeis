@@ -3,7 +3,7 @@ package irvine.oeis.a356;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A356232
+ * A356232 Numbers whose prime indices are all odd and cover an initial interval of odd positive integers.
  * @author Gregory Morse
  */
 public class A356232 extends PrimeIndexPredicateSequence {

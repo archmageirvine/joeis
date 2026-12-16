@@ -3,7 +3,7 @@ package irvine.oeis.a359;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A359907
+ * A359907 Number of strict integer partitions of n with integer median.
  * @author Gregory Morse
  */
 public class A359907 extends PartitionStatisticsSequence {

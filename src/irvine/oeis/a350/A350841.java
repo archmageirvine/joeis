@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A350841
+ * A350841 Heinz numbers of integer partitions with a difference &lt; -1 and a conjugate difference &lt; -1.
  * @author Gregory Morse
  */
 public class A350841 extends HeinzPartitionSequence {

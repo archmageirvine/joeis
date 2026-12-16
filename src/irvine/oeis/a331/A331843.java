@@ -4,7 +4,7 @@ import irvine.oeis.DistinctPartCompositions;
 import irvine.oeis.a000.A000217;
 
 /**
- * A331843
+ * A331843 Number of compositions (ordered partitions) of n into distinct triangular numbers.
  * @author Gregory Morse
  */
 public class A331843 extends DistinctPartCompositions {

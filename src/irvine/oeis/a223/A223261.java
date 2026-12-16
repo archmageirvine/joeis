@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.GridHomomorphisms;
 
 /**
- * A223261
+ * A223261 Rolling icosahedron footprints: number of nX6 0..11 arrays starting with 0 where 0..11 label vertices of an icosahedron and every array movement to a horizontal or vertical neighbor moves along an icosahedral edge.
  * @author Gregory Morse
  */
 public class A223261 extends GridHomomorphisms {

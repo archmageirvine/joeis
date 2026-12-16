@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A354235
+ * A354235 Heinz numbers of integer partitions with at least one part divisible by 3.
  * @author Gregory Morse
  */
 public class A354235 extends HeinzPartitionSequence {

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A379313
+ * A379313 Positive integers whose prime indices are not all composite.
  * @author Gregory Morse
  */
 public class A379313 extends PrimeIndexPredicateSequence {

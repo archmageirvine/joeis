@@ -3,7 +3,7 @@ package irvine.oeis.a359;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A359890
+ * A359890 Numbers whose prime indices do not have the same mean as median.
  * @author Gregory Morse
  */
 public class A359890 extends PrimeIndexPredicateSequence {

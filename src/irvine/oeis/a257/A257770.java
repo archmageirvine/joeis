@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A257770
+ * A257770 Table read by rows: Row n &gt;= 0 lists numbers k, 0 &lt;= k &lt;= 9, such that n is a Belgian-k number.
  * @author Gregory Morse
  */
 public class A257770 extends Sequence0 {

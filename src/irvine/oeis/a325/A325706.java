@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325706
+ * A325706 Heinz numbers of integer partitions containing all of their distinct multiplicities.
  * @author Gregory Morse
  */
 public class A325706 extends HeinzPartitionSequence {

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A302594
+ * A302594 Numbers whose prime indices other than 1 are equal prime numbers.
  * @author Gregory Morse
  */
 public class A302594 extends PrimeIndexPredicateSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.FixedSubsetSums;
 import irvine.oeis.a002.A002110;
 
 /**
- * A177709
+ * A177709 Sums of 4 distinct primorials.
  * @author Gregory Morse
  */
 public class A177709 extends FixedSubsetSums {

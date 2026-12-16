@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A291686
+ * A291686 Numbers whose prime indices other than 1 are distinct prime numbers.
  * @author Gregory Morse
  */
 public class A291686 extends PrimeIndexPredicateSequence {

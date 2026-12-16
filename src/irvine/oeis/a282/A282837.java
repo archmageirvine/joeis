@@ -3,7 +3,7 @@ package irvine.oeis.a282;
 import irvine.oeis.NeighborExceptionSequence;
 
 /**
- * A282837
+ * A282837 Number of nX7 0..1 arrays with no 1 equal to more than one of its king-move neighbors, with the exception of exactly two elements.
  * @author Gregory Morse
  */
 public class A282837 extends NeighborExceptionSequence {

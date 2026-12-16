@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a326.A326749;
 
 /**
- * A329625
+ * A329625 Smallest BII-number of a connected set-system with n edges.
  * @author Gregory Morse
  */
 public class A329625 extends Sequence0 {

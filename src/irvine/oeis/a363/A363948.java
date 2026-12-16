@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.closure.MultiplicativeClosureSequence;
 
 /**
- * A363948
+ * A363948 Numbers whose prime indices have mean &lt; 3/2.
  * @author Gregory Morse
  */
 public class A363948 extends Sequence1 {

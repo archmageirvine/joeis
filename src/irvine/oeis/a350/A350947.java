@@ -3,7 +3,7 @@ package irvine.oeis.a350;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A350947
+ * A350947 Heinz numbers of integer partitions with the same number of even parts, odd parts, even conjugate parts, and odd conjugate parts.
  * @author Gregory Morse
  */
 public class A350947 extends HeinzPartitionSequence {

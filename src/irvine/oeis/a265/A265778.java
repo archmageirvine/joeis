@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.PrimeRatioApproximations;
 
 /**
- * A265778
+ * A265778 Numerators of lower primes-only best approximates (POBAs) to sqrt(3); see Comments.
  * @author Gregory Morse
  */
 public class A265778 extends PrimeRatioApproximations {

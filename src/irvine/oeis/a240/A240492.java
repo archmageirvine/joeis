@@ -3,7 +3,7 @@ package irvine.oeis.a240;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A240492
+ * A240492 Number of partitions p of n such that the multiplicity of the median of p is a part of p.
  * @author Gregory Morse
  */
 public class A240492 extends PartitionPredicateSequence {

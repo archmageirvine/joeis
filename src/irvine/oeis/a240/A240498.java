@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A240498
+ * A240498 Number of partitions p of n such that the multiplicity of min(p)*max(p)  is a part.
  * @author Gregory Morse
  */
 public class A240498 extends PartitionPredicateSequence {

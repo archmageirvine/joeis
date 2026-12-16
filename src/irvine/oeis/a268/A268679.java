@@ -3,7 +3,7 @@ package irvine.oeis.a268;
 import irvine.oeis.FilterSequence;
 
 /**
- * A268679
+ * A268679 a(n) = A268389(A001969(1+n)); A268389 without its zero terms.
  * @author Gregory Morse
  */
 public class A268679 extends FilterSequence {

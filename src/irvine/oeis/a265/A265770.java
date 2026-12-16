@@ -4,7 +4,7 @@ import irvine.math.q.Q;
 import irvine.oeis.PrimeRatioApproximations;
 
 /**
- * A265770
+ * A265770 Numerators of primes-only best approximates (POBAs) to 6; see Comments.
  * @author Gregory Morse
  */
 public class A265770 extends PrimeRatioApproximations {

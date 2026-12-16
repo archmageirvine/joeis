@@ -3,7 +3,7 @@ package irvine.oeis.a364;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A364058
+ * A364058 Heinz numbers of integer partitions with median &gt; 1. Numbers whose multiset of prime factors has median &gt; 2.
  * @author Gregory Morse
  */
 public class A364058 extends HeinzPartitionSequence {

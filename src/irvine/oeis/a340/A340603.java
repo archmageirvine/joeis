@@ -3,7 +3,7 @@ package irvine.oeis.a340;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A340603
+ * A340603 Heinz numbers of integer partitions of odd rank.
  * @author Gregory Morse
  */
 public class A340603 extends HeinzPartitionSequence {

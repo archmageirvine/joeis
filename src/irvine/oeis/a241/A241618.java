@@ -4,7 +4,7 @@ import irvine.oeis.BoundedWindowSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A241618
+ * A241618 Number of length n+2 0..12 arrays with no consecutive three elements summing to more than 12.
  * @author Gregory Morse
  */
 public class A241618 extends ArraySelector {

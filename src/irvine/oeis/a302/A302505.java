@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A302505
+ * A302505 Numbers whose prime indices are squarefree and have disjoint prime indices.
  * @author Gregory Morse
  */
 public class A302505 extends PrimeIndexPredicateSequence {

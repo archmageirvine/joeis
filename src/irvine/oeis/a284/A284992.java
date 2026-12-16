@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.EulerProductArray;
 
 /**
- * A284992
+ * A284992 Square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where column k is the expansion of Product_{j&gt;=1} (1+x^j)^(j^k) in powers of x.
  * @author Gregory Morse
  */
 public class A284992 extends EulerProductArray {

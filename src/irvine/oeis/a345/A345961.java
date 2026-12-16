@@ -3,7 +3,7 @@ package irvine.oeis.a345;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A345961
+ * A345961 Numbers whose prime indices have reverse-alternating sum 2.
  * @author Gregory Morse
  */
 public class A345961 extends PrimeIndexPredicateSequence {

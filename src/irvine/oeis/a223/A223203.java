@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.GridHomomorphisms;
 
 /**
- * A223203
+ * A223203 Rolling icosahedron face footprints: number of n X n 0..19 arrays starting with 0 where 0..19 label faces of an icosahedron and every array movement to a horizontal or vertical neighbor moves across an icosahedral edge.
  * @author Gregory Morse
  */
 public class A223203 extends GridHomomorphisms {

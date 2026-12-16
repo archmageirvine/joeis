@@ -3,7 +3,7 @@ package irvine.oeis.a336;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A336106
+ * A336106 Number of integer partitions of n whose greatest part is at most one more than the sum of the other parts.
  * @author Gregory Morse
  */
 public class A336106 extends PartitionStatisticsSequence {

@@ -5,7 +5,7 @@ import java.util.stream.IntStream;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A363530
+ * A363530 Heinz numbers of integer partitions such that 3*(sum) = (weighted sum).
  * @author Gregory Morse
  */
 public class A363530 extends HeinzPartitionSequence {

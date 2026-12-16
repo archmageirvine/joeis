@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A100347
+ * A100347 Number of compositions of n into parts all relatively prime to n.
  * @author Gregory Morse
  */
 public class A100347 extends SelectedPartCompositions {

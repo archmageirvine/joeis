@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325097
+ * A325097 Heinz numbers of integer partitions whose distinct parts have no binary carries.
  * @author Gregory Morse
  */
 public class A325097 extends HeinzPartitionSequence {

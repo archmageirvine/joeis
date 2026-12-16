@@ -3,7 +3,7 @@ package irvine.oeis.a342;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A342526
+ * A342526 Heinz numbers of integer partitions with weakly decreasing first quotients.
  * @author Gregory Morse
  */
 public class A342526 extends HeinzPartitionSequence {

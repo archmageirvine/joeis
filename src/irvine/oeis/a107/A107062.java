@@ -4,7 +4,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.base.BelgianNumbers;
 
 /**
- * A107062
+ * A107062 Union of set of Belgian-k numbers for k = 0..9 which begin with k.
  * @author Gregory Morse
  */
 public class A107062 extends FilterNumberSequence {

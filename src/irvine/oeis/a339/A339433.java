@@ -4,7 +4,7 @@ import irvine.oeis.DistinctPartCompositions;
 import irvine.oeis.a000.A000040;
 
 /**
- * A339433
+ * A339433 Number of compositions (ordered partitions) of n into an odd number of distinct primes.
  * @author Gregory Morse
  */
 public class A339433 extends DistinctPartCompositions {

@@ -5,7 +5,7 @@ import irvine.oeis.a392.A392177;
 import irvine.oeis.a392.A392178;
 
 /**
- * A393449
+ * A393449 A392178(n) - A392177(n).
  * @author Gregory Morse
  */
 public class A393449 extends Combiner {

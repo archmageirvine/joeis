@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.CentroidPhilo;
 
 /**
- * A195490
+ * A195490 Decimal expansion of normalized Philo sum, Philo(ABC,G), where G=centroid of the sqrt(7),3,4 right triangle ABC.
  * @author Gregory Morse
  */
 public class A195490 extends CentroidPhilo {

@@ -6,7 +6,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A316430
+ * A316430 Heinz numbers of integer partitions whose length is equal to the GCD of all the parts.
  * @author Gregory Morse
  */
 public class A316430 extends HeinzPartitionSequence {

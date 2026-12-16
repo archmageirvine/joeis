@@ -3,7 +3,7 @@ package irvine.oeis.a250;
 import irvine.oeis.MultisetWindowSequence;
 
 /**
- * A250367
+ * A250367 Number of length n+6 0..2 arrays with every seven consecutive terms having the maximum of some three terms equal to the minimum of the remaining four terms.
  * @author Gregory Morse
  */
 public class A250367 extends MultisetWindowSequence {

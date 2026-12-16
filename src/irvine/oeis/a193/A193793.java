@@ -3,7 +3,7 @@ package irvine.oeis.a193;
 import irvine.oeis.triangle.Transpose;
 
 /**
- * A193793
+ * A193793 Mirror of the triangle A193792.
  * @author Gregory Morse
  */
 public class A193793 extends Transpose {

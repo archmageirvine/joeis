@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A389812
+ * A389812 Numbers whose prime indices are not in arithmetic progression.
  * @author Gregory Morse
  */
 public class A389812 extends PrimeIndexPredicateSequence {

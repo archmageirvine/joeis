@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A239514
+ * A239514 Number of partitions p of n such that if h = max(p) - min(p), then h is an (h,0)-separator of p; see Comments.
  * @author Gregory Morse
  */
 public class A239514 extends PartitionPredicateSequence {

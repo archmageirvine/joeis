@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A356734
+ * A356734 Heinz numbers of integer partitions with at least one neighborless part.
  * @author Gregory Morse
  */
 public class A356734 extends HeinzPartitionSequence {

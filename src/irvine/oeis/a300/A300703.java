@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A300703
+ * A300703 Number of compositions (ordered partitions) of n into prime parts that do not divide n.
  * @author Gregory Morse
  */
 public class A300703 extends SelectedPartCompositions {

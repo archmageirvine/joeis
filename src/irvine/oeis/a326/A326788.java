@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A326788
+ * A326788 BII-numbers of simple labeled graphs.
  * @author Gregory Morse
  */
 public class A326788 extends BinarySetSystemSequence {

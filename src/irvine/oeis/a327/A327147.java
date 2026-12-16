@@ -3,7 +3,7 @@ package irvine.oeis.a327;
 import irvine.oeis.InverseSequence;
 
 /**
- * A327147
+ * A327147 Smallest BII-number of a set-system with spanning edge-connectivity n.
  * @author Gregory Morse
  */
 public class A327147 extends InverseSequence {

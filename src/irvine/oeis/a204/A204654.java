@@ -4,7 +4,7 @@ import irvine.oeis.MonochromaticLineArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A204654
+ * A204654 Number of (n+2)X5 0..3 arrays with every 3x3 subblock having three equal elements in a row horizontally, vertically, diagonally or antidiagonally, and new values 0..3 introduced in row major order.
  * @author Gregory Morse
  */
 public class A204654 extends ArraySelector {

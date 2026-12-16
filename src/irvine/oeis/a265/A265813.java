@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.PrimeRatioApproximations;
 
 /**
- * A265813
+ * A265813 Denominators of primes-only best approximates (POBAs) to Pi; see Comments.
  * @author Gregory Morse
  */
 public class A265813 extends PrimeRatioApproximations {

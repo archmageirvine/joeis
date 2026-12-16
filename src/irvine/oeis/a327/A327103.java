@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A327103
+ * A327103 Minimum vertex-degree in the set-system with BII-number n.
  * @author Gregory Morse
  */
 public class A327103 extends BinarySetSystemSequence {

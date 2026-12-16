@@ -4,7 +4,7 @@ import irvine.oeis.FixedSubsetSums;
 import irvine.oeis.a000.A000332;
 
 /**
- * A104398
+ * A104398 Sums of 8 distinct positive pentatope numbers (A000332).
  * @author Gregory Morse
  */
 public class A104398 extends FixedSubsetSums {

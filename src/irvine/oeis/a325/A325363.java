@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325363
+ * A325363 Heinz numbers of integer partitions into nonzero triangular numbers A000217.
  * @author Gregory Morse
  */
 public class A325363 extends HeinzPartitionSequence {

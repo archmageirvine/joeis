@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A365826
+ * A365826 Number of strict integer partitions of n that are not of length 2 and do not contain n/2.
  * @author Gregory Morse
  */
 public class A365826 extends PartitionStatisticsSequence {

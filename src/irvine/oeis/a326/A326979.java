@@ -3,7 +3,7 @@ package irvine.oeis.a326;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A326979
+ * A326979 BII-numbers of T_1 set-systems.
  * @author Gregory Morse
  */
 public class A326979 extends BinarySetSystemSequence {

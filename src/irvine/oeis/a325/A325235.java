@@ -3,7 +3,7 @@ package irvine.oeis.a325;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A325235
+ * A325235 Heinz numbers of integer partitions with Dyson rank 1 or -1.
  * @author Gregory Morse
  */
 public class A325235 extends HeinzPartitionSequence {

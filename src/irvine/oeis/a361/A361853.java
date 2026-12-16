@@ -3,7 +3,7 @@ package irvine.oeis.a361;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A361853
+ * A361853 Number of integer partitions of n such that (length) * (maximum) = 2n.
  * @author Gregory Morse
  */
 public class A361853 extends PartitionStatisticsSequence {

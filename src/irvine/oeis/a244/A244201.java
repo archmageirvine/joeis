@@ -3,7 +3,7 @@ package irvine.oeis.a244;
 import irvine.oeis.BallotExtrema;
 
 /**
- * A244201
+ * A244201 Number of ballot sequences of length n having largest descent 5.
  * @author Gregory Morse
  */
 public class A244201 extends BallotExtrema {

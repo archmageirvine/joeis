@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000292;
 import irvine.oeis.triangle.ColumnSeriesArray;
 
 /**
- * A290429
+ * A290429 Square array A(n,k), n&gt;=0, k&gt;=0, read by antidiagonals, where column k is the expansion of (Sum_{j&gt;=0} x^(j*(j+1)*(j+2)/6))^k.
  * @author Gregory Morse
  */
 public class A290429 extends ColumnSeriesArray {

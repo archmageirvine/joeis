@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A394458
+ * A394458 Number of partitions p of n such that 2 * (the greatest multiplicity of the parts of p) is a part of p.
  * @author Gregory Morse
  */
 public class A394458 extends PartitionPredicateSequence {

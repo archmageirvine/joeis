@@ -5,7 +5,7 @@ import irvine.oeis.SinglePairSumArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A269894
+ * A269894 Number of n X n 0..6 arrays with some element plus some horizontally or vertically adjacent neighbor totalling six exactly once.
  * @author Gregory Morse
  */
 public class A269894 extends ArraySelector {

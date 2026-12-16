@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A364537
+ * A364537 Heinz numbers of integer partitions where some part is the difference of two consecutive parts.
  * @author Gregory Morse
  */
 public class A364537 extends HeinzPartitionSequence {

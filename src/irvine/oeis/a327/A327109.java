@@ -3,7 +3,7 @@ package irvine.oeis.a327;
 import irvine.oeis.BinarySetSystemSequence;
 
 /**
- * A327109
+ * A327109 BII-numbers of set-systems with spanning edge-connectivity &gt;= 2.
  * @author Gregory Morse
  */
 public class A327109 extends BinarySetSystemSequence {

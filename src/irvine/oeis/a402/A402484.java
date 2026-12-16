@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A402484
+ * A402484 Number of partitions of n such that (greatest part) / (least part) = number of parts.
  * @author Gregory Morse
  */
 public class A402484 extends PartitionStatisticsSequence {

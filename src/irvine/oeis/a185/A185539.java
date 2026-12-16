@@ -4,7 +4,7 @@ import irvine.oeis.FixedColorNeighborArray;
 import irvine.oeis.triangle.ArraySelector;
 
 /**
- * A185539
+ * A185539 1/6 the number of nX6 0..5 arrays with every element equal to exactly one or two of its horizontal and vertical neighbors.
  * @author Gregory Morse
  */
 public class A185539 extends ArraySelector {

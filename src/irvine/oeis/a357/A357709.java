@@ -3,7 +3,7 @@ package irvine.oeis.a357;
 import irvine.oeis.PartitionStatisticsSequence;
 
 /**
- * A357709
+ * A357709 Number of integer partitions of n whose length is twice their alternating sum.
  * @author Gregory Morse
  */
 public class A357709 extends PartitionStatisticsSequence {

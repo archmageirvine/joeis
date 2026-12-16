@@ -5,7 +5,7 @@ import java.util.Arrays;
 import irvine.oeis.PrimeIndexPredicateSequence;
 
 /**
- * A353833
+ * A353833 Numbers whose multiset of prime indices has all equal run-sums.
  * @author Gregory Morse
  */
 public class A353833 extends PrimeIndexPredicateSequence {

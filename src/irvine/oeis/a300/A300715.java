@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.SelectedPartCompositions;
 
 /**
- * A300715
+ * A300715 Number of compositions (ordered partitions) of n into squares that do not divide n.
  * @author Gregory Morse
  */
 public class A300715 extends SelectedPartCompositions {

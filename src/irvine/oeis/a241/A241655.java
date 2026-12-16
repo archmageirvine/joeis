@@ -4,7 +4,7 @@ import irvine.math.partition.PartitionUtils;
 import irvine.oeis.PartitionPredicateSequence;
 
 /**
- * A241655
+ * A241655 Number of partitions p of n such that 2*(number of even numbers in p) &gt; (number of odd numbers in p).
  * @author Gregory Morse
  */
 public class A241655 extends PartitionPredicateSequence {

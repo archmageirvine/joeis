@@ -4,7 +4,7 @@ import irvine.oeis.LargestBlockPartitionTriangle;
 import irvine.oeis.PrependSequence;
 
 /**
- * A157401
+ * A157401 A partition product of Stirling_2 type [parameter k = 1] with biggest-part statistic (triangle read by rows).
  * @author Gregory Morse
  */
 public class A157401 extends PrependSequence {

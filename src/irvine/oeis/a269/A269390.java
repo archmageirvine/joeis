@@ -4,7 +4,7 @@ import irvine.oeis.ComplementSequence;
 import irvine.oeis.a233.A233271;
 
 /**
- * A269390
+ * A269390 Complement of A233271.
  * @author Gregory Morse
  */
 public class A269390 extends ComplementSequence {

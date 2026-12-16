@@ -3,7 +3,7 @@ package irvine.oeis.a355;
 import irvine.oeis.gf.ImplicitThetaSeries;
 
 /**
- * A355356
+ * A355356 G.f. A(x) satisfies: x^2 = Sum_{n=-oo..+oo} (-1)^n * x^(n*(n+1)/2) * A(x)^n.
  * @author Gregory Morse
  */
 public class A355356 extends ImplicitThetaSeries {

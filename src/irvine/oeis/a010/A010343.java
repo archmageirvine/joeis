@@ -1,15 +1,16 @@
 package irvine.oeis.a010;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.ArmstrongNumbers;
 
 /**
  * A010343 Base-4 Armstrong or narcissistic positive numbers.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A010343 extends FiniteSequence {
+public class A010343 extends ArmstrongNumbers {
 
   /** Construct the sequence. */
   public A010343() {
-    super(1, FINITE, 1, 2, 3, 130, 131, 203, 223, 313, 332, 1103, 3303);
+    super(4, true);
   }
 }

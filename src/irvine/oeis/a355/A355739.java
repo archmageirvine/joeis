@@ -1,0 +1,20 @@
+package irvine.oeis.a355;
+
+import irvine.math.z.Z;
+import irvine.oeis.PrimeIndexChoices;
+import irvine.oeis.Sequence1;
+
+/**
+ * A355739 Number of ways to choose a sequence of all different divisors, one of each prime index of n (with multiplicity).
+ * @author Gregory Morse
+ */
+public class A355739 extends Sequence1 {
+
+  private long mN;
+
+  @Override
+  public Z next() {
+    final int[] p = PrimeIndexChoices.indices(++mN);
+    return PrimeIndexChoices.distinct(p, false);
+  }
+}

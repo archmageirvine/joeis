@@ -1,15 +1,17 @@
 package irvine.oeis.a169;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A169684 Decimal expansion of 2^107 - 1.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A169684 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A169684() {
-    super(33, FINITE, 1, 6, 2, 2, 5, 9, 2, 7, 6, 8, 2, 9, 2, 1, 3, 3, 6, 3, 3, 9, 1, 5, 7, 8, 0, 1, 0, 2, 8, 8, 1, 2, 7);
+    super(33, FINITE, Z.ONE.shiftLeft(107).subtract(1).toString().chars().map(c -> c - '0').toArray());
   }
 }

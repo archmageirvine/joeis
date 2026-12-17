@@ -1,0 +1,24 @@
+package irvine.oeis.a366;
+
+import irvine.math.function.Functions;
+import irvine.oeis.PartitionStatisticsSequence;
+
+/**
+ * A366850 Number of integer partitions of n whose odd parts are relatively prime.
+ * @author Gregory Morse
+ */
+public class A366850 extends PartitionStatisticsSequence {
+
+  /** Construct the sequence. */
+  public A366850() {
+    super(0, false, p -> {
+      long gcd = 0;
+      for (final int v : p) {
+        if ((v & 1) == 1) {
+          gcd = Functions.GCD.l(gcd, v);
+        }
+      }
+      return gcd == 1;
+    });
+  }
+}

@@ -18,8 +18,8 @@ public final class PerimeterPatternDiagram {
   private static final int NODE_LIMIT = 40000;
   private static final int MEMO_LIMIT = 120000;
   private static final int CACHE_LIMIT = 120000;
-  private static final Ref ZERO = new Ref(0, Z.ZERO);
-  private static final Ref ONE = new Ref(0, Z.ONE);
+  static final Ref ZERO = new Ref(0, Z.ZERO);
+  static final Ref ONE = new Ref(0, Z.ONE);
   private final int[] mRules;
   private final PerimeterPatternGrid mFallback;
   private final Map<Integer, State> mStates = new LinkedHashMap<>(16, 0.75f, true);
@@ -39,26 +39,33 @@ public final class PerimeterPatternDiagram {
   private static final class Limit extends RuntimeException {
   }
 
-  private static final class Ref extends Pair<Integer, Z> {
+  static final class Ref extends Pair<Integer, Z> {
     private Ref(final int node, final Z weight) {
       super(node, weight);
     }
 
-    private Ref scale(final Z factor) {
+    Ref scale(final Z factor) {
       return right().isZero() || factor.isZero() ? ZERO : factor.isOne() ? this : new Ref(left(), right().multiply(factor));
     }
   }
 
-  private static final class Diagram {
+  static final class Diagram {
     private final List<List<Ref>> mNodes = new ArrayList<>();
     private final Map<List<Ref>, Integer> mIndex = new HashMap<>();
     private final Map<Pair<Ref, Ref>, Ref> mSums = new HashMap<>();
 
-    private Diagram() {
+    private final boolean mBounded;
+
+    Diagram(final boolean bounded) {
+      mBounded = bounded;
       mNodes.add(List.of());
     }
 
-    private Ref intern(final Ref[] edges) {
+    Ref edge(final int node, final int digit) {
+      return mNodes.get(node).get(digit);
+    }
+
+    Ref intern(final Ref[] edges) {
       Z gcd = Z.ZERO;
       for (final Ref edge : edges) {
         gcd = gcd.gcd(edge.right());
@@ -76,7 +83,7 @@ public final class PerimeterPatternDiagram {
       Integer node = mIndex.get(shape);
       if (node == null) {
         node = mNodes.size();
-        if (node >= NODE_LIMIT) {
+        if (mBounded && node >= NODE_LIMIT) {
           throw new Limit();
         }
         mNodes.add(shape);
@@ -85,7 +92,7 @@ public final class PerimeterPatternDiagram {
       return new Ref(node, gcd);
     }
 
-    private Ref add(final Ref x, final Ref y) {
+    Ref add(final Ref x, final Ref y) {
       if (x.right().isZero()) {
         return y;
       }
@@ -103,12 +110,12 @@ public final class PerimeterPatternDiagram {
       final Pair<Ref, Ref> key = new Pair<>(new Ref(first.left(), a), new Ref(second.left(), b));
       Ref sum = mSums.get(key);
       if (sum == null) {
-        final Ref[] edges = new Ref[4];
+        final Ref[] edges = new Ref[mNodes.get(first.left()).size()];
         for (int k = 0; k < edges.length; ++k) {
           edges[k] = add(mNodes.get(first.left()).get(k).scale(a), mNodes.get(second.left()).get(k).scale(b));
         }
         sum = intern(edges);
-        if (mSums.size() >= MEMO_LIMIT) {
+        if (mBounded && mSums.size() >= MEMO_LIMIT) {
           throw new Limit();
         }
         mSums.put(key, sum);
@@ -116,7 +123,7 @@ public final class PerimeterPatternDiagram {
       return sum.scale(gcd);
     }
 
-    private void seal() {
+    void seal() {
       mIndex.clear();
       mSums.clear();
     }
@@ -137,14 +144,14 @@ public final class PerimeterPatternDiagram {
       return memo[node];
     }
 
-    private Z total(final Ref root) {
+    Z total(final Ref root) {
       return total(root.left(), new Z[mNodes.size()]).multiply(root.right());
     }
   }
 
   private final class Step {
     private final Diagram mBefore;
-    private final Diagram mAfter = new Diagram();
+    private final Diagram mAfter = new Diagram(true);
     private final Map<Long, Ref> mMemo = new HashMap<>();
 
     private Step(final Diagram before) {
@@ -179,7 +186,7 @@ public final class PerimeterPatternDiagram {
   }
 
   private final class State {
-    private Diagram mDiagram = new Diagram();
+    private Diagram mDiagram = new Diagram(true);
     private Ref mRoot = ONE;
     private int mHeight = 2;
 

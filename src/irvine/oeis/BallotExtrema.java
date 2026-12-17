@@ -10,12 +10,24 @@ import java.util.Map;
 import irvine.math.z.Z;
 
 /**
- * Ballot sequences counted by their largest ascent or descent.
+ * Ballot sequences counted by step statistics.
  * @author Gregory Morse
  */
 public class BallotExtrema extends AbstractSequence {
 
-  private final boolean mAscent;
+  /** Statistic of the consecutive letters of the ballot sequence. */
+  public enum Statistic {
+    /** Largest ascent. */
+    ASCENT,
+    /** Largest descent. */
+    DESCENT,
+    /** Number of descents. */
+    DESCENTS,
+    /** Number of flat steps. */
+    FLATS
+  }
+
+  private final Statistic mStatistic;
   private final int mColumn;
   private Map<List<Integer>, Map<Integer, Z[]>> mCounts = new HashMap<>();
   private Z[] mRow = {Z.ONE};
@@ -29,11 +41,35 @@ public class BallotExtrema extends AbstractSequence {
    * @param column fixed column, or -1 for the whole triangle
    */
   public BallotExtrema(final int offset, final boolean ascent, final int column) {
+    this(offset, ascent ? Statistic.ASCENT : Statistic.DESCENT, column);
+  }
+
+  /**
+   * Construct the triangle or one of its columns.
+   * @param offset first index
+   * @param statistic step statistic
+   * @param column fixed column, or -1 for the whole triangle
+   */
+  public BallotExtrema(final int offset, final Statistic statistic, final int column) {
     super(offset);
-    mAscent = ascent;
+    mStatistic = statistic;
     mColumn = column;
     mCounts.put(Collections.emptyList(), Collections.singletonMap(0, mRow));
+  }
 
+  private int update(final int k, final int step) {
+    switch (mStatistic) {
+      case ASCENT:
+        return Math.max(k, step);
+      case DESCENT:
+        return Math.max(k, -step);
+      case DESCENTS:
+        return step < 0 ? k + 1 : k;
+      case FLATS:
+        return mLength > 1 && step == 0 ? k + 1 : k;
+      default:
+        throw new IllegalStateException();
+    }
   }
 
   private void advance() {
@@ -58,12 +94,12 @@ public class BallotExtrema extends AbstractSequence {
           // The child and its last letter determine the parent shape uniquely.
           next.computeIfAbsent(child, key -> new HashMap<>()).put(j, totals);
           for (final Map.Entry<Integer, Z[]> last : state.getValue().entrySet()) {
-            final int step = mAscent ? j - last.getKey() : last.getKey() - j;
+            final int step = j - last.getKey();
             final Z[] old = last.getValue();
-            if (step < totals.length) {
-              for (int k = 0; k < old.length; ++k) {
-                if (!old[k].isZero()) {
-                  final int index = Math.max(k, step);
+            for (int k = 0; k < old.length; ++k) {
+              if (!old[k].isZero()) {
+                final int index = update(k, step);
+                if (index < totals.length) {
                   totals[index] = totals[index].add(old[k]);
                   mRow[index] = mRow[index].add(old[k]);
                 }
@@ -80,6 +116,10 @@ public class BallotExtrema extends AbstractSequence {
   @Override
   public Z next() {
     if (mColumn >= 0) {
+      if (mLength == 0 && getOffset() == 0 && mIndex == 0) {
+        ++mIndex;
+        return mColumn == 0 ? Z.ONE : Z.ZERO;
+      }
       do {
         advance();
       } while (mLength < getOffset());

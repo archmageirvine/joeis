@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 
 /**
  * Coefficients of a finite product of factors <code>1+x^k</code>
- * with exponents in arithmetic progression.
+ * with specified exponents.
  * @author Gregory Morse
  */
 public class FiniteBinomialProduct extends FiniteSequence {
@@ -20,6 +20,22 @@ public class FiniteBinomialProduct extends FiniteSequence {
       p = RING.multiply(p, RING.onePlusXToTheN(start + step * i));
     }
     return extra == 0 ? p : RING.multiply(p, RING.onePlusXToTheN(extra));
+  }
+
+  private static Polynomial<Z> product(final int[] exponents) {
+    Polynomial<Z> p = RING.one();
+    for (final int e : exponents) {
+      p = RING.multiply(p, RING.onePlusXToTheN(e));
+    }
+    return p;
+  }
+
+  /**
+   * Construct the coefficient sequence.
+   * @param exponents exponents of the factors
+   */
+  public FiniteBinomialProduct(final int[] exponents) {
+    super(product(exponents));
   }
 
   /**

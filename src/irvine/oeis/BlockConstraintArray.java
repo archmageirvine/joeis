@@ -51,7 +51,17 @@ public class BlockConstraintArray extends UpperLeftTriangle {
     /** Number of distinct clockwise edge differences. */
     DISTINCT_EDGE_DIFFERENCES,
     /** Number of distinct edge sums. */
-    DISTINCT_EDGE_SUMS
+    DISTINCT_EDGE_SUMS,
+    /** Whether the two middle entries in sorted order coincide (1 for yes). */
+    EQUAL_MEDIANS,
+    /** The two extreme entries sum to the same value as the middle pair. */
+    BALANCED_EXTREMES,
+    /** Each entry is a sum of two others modulo the parameter. */
+    PAIR_SUM_MOD,
+    /** One 1 or a pair on an edge, optionally also a pair on the main diagonal. */
+    SINGLE_OR_PAIR,
+    /** Number of directions around the block with no upward step greater than one. */
+    BOUNDED_RISE_DIRECTIONS
   }
 
   /** Statistics of either diagonal of a 2 by 2 block. */
@@ -87,6 +97,7 @@ public class BlockConstraintArray extends UpperLeftTriangle {
 
   private final int mQ;
   private final int[] mChoices;
+  private final boolean[] mTopPairs;
   private final boolean mUnequal;
   private final boolean mMirror;
   private final boolean mInvert;
@@ -154,6 +165,7 @@ public class BlockConstraintArray extends UpperLeftTriangle {
     }
     mQ = alphabet;
     mUnequal = unequal;
+    mTopPairs = new boolean[mQ * mQ];
     mChoices = new int[mQ * mQ * mQ];
     boolean any = false;
     boolean all = true;
@@ -162,6 +174,7 @@ public class BlockConstraintArray extends UpperLeftTriangle {
         for (int c = 0; c < mQ; ++c) {
           for (int d = 0; d < mQ; ++d) {
             if ((!unequal || a != b && a != c && b != d && c != d) && predicate.accepts(a, b, c, d)) {
+              mTopPairs[a * mQ + b] = true;
               mChoices[index(a, b, c)] |= 1 << d;
               any = true;
             } else {
@@ -231,9 +244,31 @@ public class BlockConstraintArray extends UpperLeftTriangle {
       + (a != d && b != d && c != d ? 1 : 0);
   }
 
+  private static boolean pairSum(final int mod, final int target, final int a, final int b, final int c) {
+    return (a + b) % mod == target || (a + c) % mod == target || (b + c) % mod == target;
+  }
+
   private static boolean accepts(final Rule rule, final int[] p, final int a, final int b, final int c, final int d) {
     final int value;
     switch (rule) {
+      case EQUAL_MEDIANS:
+        final int lo = Math.min(Math.max(a, b), Math.max(c, d));
+        final int hi = Math.max(Math.min(a, b), Math.min(c, d));
+        value = lo == hi ? 1 : 0;
+        break;
+      case BALANCED_EXTREMES:
+        return 2 * (Math.min(Math.min(a, b), Math.min(c, d)) + Math.max(Math.max(a, b), Math.max(c, d))) == a + b + c + d;
+      case PAIR_SUM_MOD:
+        return pairSum(p[0], a, b, c, d) && pairSum(p[0], b, a, c, d)
+          && pairSum(p[0], c, a, b, d) && pairSum(p[0], d, a, b, c);
+      case BOUNDED_RISE_DIRECTIONS:
+        final boolean clockwise = b - a <= 1 && d - b <= 1 && c - d <= 1 && a - c <= 1;
+        final boolean reverse = c - a <= 1 && d - c <= 1 && b - d <= 1 && a - b <= 1;
+        value = (clockwise ? 1 : 0) + (reverse ? 1 : 0);
+        break;
+      case SINGLE_OR_PAIR:
+        final int ones = a + b + c + d;
+        return ones == 1 || (ones == 2 && b * c == 0 && (p[0] != 0 || a * d == 0));
       case STRESS:
         value = Math.abs(a + d - b - c);
         break;
@@ -426,13 +461,13 @@ public class BlockConstraintArray extends UpperLeftTriangle {
       }
     }
 
+    // One-row rectangles are handled directly in matrixElement. Each
+    // adjacent pair in a longer strip must admit at least one block below.
     private boolean initial(final int row) {
-      if (mUnequal) {
-        int x = row;
-        for (int j = 1; j < mWidth; ++j, x /= mQ) {
-          if (x % mQ == x / mQ % mQ) {
-            return false;
-          }
+      int x = row;
+      for (int j = 1; j < mWidth; ++j, x /= mQ) {
+        if (!mTopPairs[(x % mQ) * mQ + x / mQ % mQ]) {
+          return false;
         }
       }
       return true;

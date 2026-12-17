@@ -346,6 +346,72 @@ public class TriangularSubtriangleLimit extends Sequence0 {
     }
   }
 
+  // Sweep from the corners towards the center. Only orbits sharing a
+  // window with an unprocessed orbit can affect subsequent decisions.
+  private Z sweep(final List<int[]> points, final List<int[]> windows) {
+    final int size = points.size();
+    final Integer[] order = new Integer[size];
+    Arrays.setAll(order, k -> k);
+    Arrays.sort(order, Comparator.<Integer>comparingInt(i -> -points.get(i)[0])
+      .thenComparingInt(i -> points.get(i)[2]));
+    final int[] rank = new int[size];
+    final int[] width = new int[size];
+    final List<List<int[]>> checks = new ArrayList<>();
+    for (int i = 0; i < size; ++i) {
+      rank[order[i]] = i;
+      checks.add(new ArrayList<>());
+    }
+    for (final int[] window : windows) {
+      final int[] cells = Arrays.stream(window).map(i -> rank[i]).sorted().toArray();
+      final int end = cells[cells.length - 1];
+      if (end - cells[0] > 21) {
+        return null;
+      }
+      for (int k = cells[0]; k < end; ++k) {
+        width[k] = Math.max(width[k], k - cells[0] + 1);
+      }
+      // A repeated orbit contributes once per cell, not once per orbit.
+      for (int k = mLimit; k < cells.length; ++k) {
+        final int v = cells[k];
+        if (k + 1 == cells.length || cells[k + 1] != v) {
+          final int[] bits = new int[k + 1];
+          for (int i = 0; i <= k; ++i) {
+            bits[i] = 1 << (v - cells[i]);
+          }
+          checks.get(v).add(bits);
+        }
+      }
+    }
+    Z[] counts = {Z.ONE};
+    for (int k = 0; k < size; ++k) {
+      final Z[] next = new Z[1 << width[k]];
+      for (int mask = 0; mask < counts.length; ++mask) {
+        if (counts[mask] != null) {
+          final int key = (mask << 1) & (next.length - 1);
+          next[key] = next[key] == null ? counts[mask] : next[key].add(counts[mask]);
+          if (fits(checks.get(k), (mask << 1) | 1)) {
+            final int one = key | (1 & (next.length - 1));
+            next[one] = next[one] == null ? counts[mask] : next[one].add(counts[mask]);
+          }
+        }
+      }
+      counts = next;
+    }
+    return counts[0];
+  }
+
+  private boolean fits(final List<int[]> checks, final int mask) {
+    for (final int[] bits : checks) {
+      int used = 0;
+      for (final int bit : bits) {
+        if ((mask & bit) != 0 && ++used > mLimit) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
   @Override
   public Z next() {
     final int n = ++mN;
@@ -375,7 +441,19 @@ public class TriangularSubtriangleLimit extends Sequence0 {
     if (windows.isEmpty()) {
       return Z.ONE.shiftLeft(points.size());
     }
+    if (mSymmetry == Symmetry.BOTH) {
+      final Z result = sweep(points, windows);
+      if (result != null) {
+        return result;
+      }
+    }
     final int[] variableOrder = order(points, windows);
+    if (mSymmetry == Symmetry.BOTH) {
+      final Z result = SubtriangleOrbitCounter.count(windows, variableOrder, mLimit);
+      if (result != null) {
+        return result;
+      }
+    }
     if (mUprightOnly && mSymmetry == Symmetry.NONE && side * (side + 1) / 2 - mLimit <= 3) {
       final Z fast = SubtriangleDeficitCounter.count(points.size(), windows, variableOrder, mLimit);
       if (fast != null) {

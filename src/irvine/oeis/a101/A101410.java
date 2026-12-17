@@ -1,15 +1,22 @@
 package irvine.oeis.a101;
 
+import irvine.factor.factor.Jaguar;
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A101410 Divisors of 100K, reversed.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A101410 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A101410() {
-    super(1, FINITE, 1, 2, 4, 5, 8, 1, 61, 2, 52, 23, 4, 5, 8, 1, 521, 61, 2, 52, 4, 5, 526, 8, 1, 521, 2, 52, 5213, 4, 5, 526, 1, 521, 2, 52, 5, 1);
+    super(1, FINITE, new Z[0]);
+    for (final Z d : Jaguar.factor(100000).divisorsSorted()) {
+      add(Functions.REVERSE.z(d));
+    }
   }
 }

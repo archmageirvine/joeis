@@ -1,15 +1,16 @@
 package irvine.oeis.a178;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.FiniteBinomialProduct;
 
 /**
  * A178600 Expansion of the polynomial (1+x^3)*(1+x^11).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A178600 extends FiniteSequence {
+public class A178600 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A178600() {
-    super(1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1);
+    super(3, 8, 2, 0);
   }
 }

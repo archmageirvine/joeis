@@ -1,15 +1,16 @@
 package irvine.oeis.a178;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.FiniteBinomialProduct;
 
 /**
  * A178692 Expansion of the polynomial (1+x^3)*(1+x^5)*(1+x^7)*(1+x^9)*(1+x^11)*(1+x^13)*(1+x^15).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A178692 extends FiniteSequence {
+public class A178692 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A178692() {
-    super(1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 2, 1, 2, 2, 3, 1, 3, 2, 3, 3, 2, 4, 3, 4, 2, 5, 3, 4, 3, 4, 4, 3, 4, 3, 5, 2, 4, 3, 4, 2, 3, 3, 2, 3, 1, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1);
+    super(3, 2, 7, 0);
   }
 }

@@ -1,15 +1,17 @@
 package irvine.oeis.a294;
 
+import irvine.oeis.FinitePermutationAvoidance;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A294753 Number of permutations of [n] avoiding {4321, 1423, 1234}.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A294753 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A294753() {
-    super(1, 1, 2, 6, 21, 72, 198, 367, 359, 147);
+    super(FinitePermutationAvoidance.count("1423"));
   }
 }

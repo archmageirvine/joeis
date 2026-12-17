@@ -30,6 +30,15 @@ public class FiniteBinomialProductTest extends TestCase {
     assertNull(seq.next());
   }
 
+  public void testExponents() {
+    final Sequence seq = new FiniteBinomialProduct(new int[] {2, 3, 5, 7});
+    final Sequence ref = new FiniteBinomialProduct(3, 2, 3, 2);
+    for (int n = 0; n <= 17; ++n) {
+      assertEquals(ref.next(), seq.next());
+    }
+    assertNull(seq.next());
+  }
+
   public void testProducts() {
     for (int m = 1; m <= 12; ++m) {
       check(1, 2, m, 0);

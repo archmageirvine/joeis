@@ -1,15 +1,14 @@
 package irvine.oeis.a135;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A135290 Row 11 of A038207.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A135290 extends FiniteSequence {
+public class A135290 extends A135269 {
 
   /** Construct the sequence. */
   public A135290() {
-    super(2048, 11264, 28160, 42240, 42240, 29568, 14784, 5280, 1320, 220, 22, 1);
+    super(11);
   }
 }

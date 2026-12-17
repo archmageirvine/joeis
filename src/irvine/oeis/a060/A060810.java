@@ -1,6 +1,10 @@
 package irvine.oeis.a060;
 
+import java.util.Arrays;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a122.A122683;
 
 /**
  * A060810 Numbers whose squares have their digits in strictly increasing order.
@@ -10,6 +14,6 @@ public class A060810 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A060810() {
-    super(1, FINITE, 0, 1, 2, 3, 4, 5, 6, 7, 13, 16, 17, 37, 116, 117, 367);
+    super(1, FINITE, Arrays.stream(new A122683().getInitTerms()).map(Z::sqrt).toArray(Z[]::new));
   }
 }

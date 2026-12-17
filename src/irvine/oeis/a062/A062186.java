@@ -1,22 +1,22 @@
 package irvine.oeis.a062;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A062186 a(n) = a(n-1) - a(floor(n/2)), with a(1)=1.
  * @author Sean A. Irvine
  */
-public class A062186 extends MemorySequence {
+public class A062186 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A062186() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     return n == 1 ? Z.ONE : a(n - 1).subtract(a(n / 2));
   }
 }

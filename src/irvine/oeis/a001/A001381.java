@@ -1,16 +1,15 @@
 package irvine.oeis.a001;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A001381 Weight distribution of binary [ 48,24,12 ] quadratic residue code.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A001381 extends FiniteSequence {
+public class A001381 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A001381() {
-    super(1, 0, 0, 17296, 535095, 3995376, 7681680, 3995376, 535095, 17296, 0, 0, 1);
+    super(2, 48, 12, 4, 4, Mode.FULL);
   }
 }
-

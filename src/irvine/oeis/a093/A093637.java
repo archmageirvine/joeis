@@ -1,35 +1,15 @@
 package irvine.oeis.a093;
 
-import irvine.math.partition.IntegerPartition;
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.gf.SelfWeightedProduct;
 
 /**
  * A093637 G.f.: A(x) = Product_{n&gt;=0} 1/(1 - a(n)*x^(n+1)) = Sum_{n&gt;=0} a(n)*x^n.
  * @author Sean A. Irvine
  */
-public class A093637 extends MemorySequence {
+public class A093637 extends SelfWeightedProduct {
 
-  {
-    add(null);
-  }
-
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 1) {
-      return Z.ONE;
-    }
-    Z sum = Z.ZERO;
-    final IntegerPartition part = new IntegerPartition(n - 1);
-    int[] p;
-    while ((p = part.next()) != null) {
-      Z prod = Z.ONE;
-      for (final int k : p) {
-        prod = prod.multiply(a(k));
-      }
-      sum = sum.add(prod);
-    }
-    return sum;
+  /** Construct the sequence. */
+  public A093637() {
+    super(0, 0, 1, 1);
   }
 }

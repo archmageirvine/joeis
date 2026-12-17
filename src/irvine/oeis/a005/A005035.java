@@ -1,11 +1,5 @@
 package irvine.oeis.a005;
 
-import java.util.ArrayList;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.a001.A001764;
 
@@ -20,28 +14,27 @@ public class A005035 extends A001764 {
     super(1);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final ArrayList<Q> mU = new ArrayList<>();
-  private int mN = -1;
+  private long mN = 0;
 
-  {
-    mU.add(new Q(super.next()));
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z a(final long n) {
+    final long k = n - 1;
+    final Z a = A005033.trees(k, 4);
+    final Z b = (k & 1) == 0 ? A005033.trees(k / 2, 2) : Z.ZERO;
+    final Z c = (k & 3) == 0 ? A005033.trees(k / 4, 1) : Z.ZERO;
+    // With U = T(x^2), 1 - x^2 U^2 = 1/U, so U/(1-xU)^2 = U^3 (1+xU)^2.
+    final long h = k / 2;
+    final Z d = (k & 1) == 0 ? A005033.trees(h, 3).add(A005033.trees(h - 1, 5)) : A005033.trees(h, 4).multiply2();
+    return a.add(b.multiply(3)).add(c.add(d).multiply2()).divide(8);
   }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mU.add(new Q(super.next()));
-    final Polynomial<Q> u = RING.create(mU);
-    final Q a = RING.pow(u, 4, mN).coeff(mN);
-    final Polynomial<Q> u2 = u.substitutePower(2);
-    final Q b = RING.pow(u2, 2, mN).coeff(mN).multiply(3);
-    final Q c = u.substitutePower(4).coeff(mN).multiply(2);
-    final Polynomial<Q> den = RING.pow(RING.subtract(RING.one(), u2.shift(1)), 2, mN);
-    final Q d = RING.coeff(u2, den, mN).multiply(2);
-    return a.add(b).add(c).add(d).divide(8).toZ();
+    return a(++mN);
   }
 }
-

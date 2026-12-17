@@ -1,33 +1,26 @@
 package irvine.oeis.a086;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.FussCatalanTable;
 
 /**
  * A086629 Symmetric square table of coefficients, read by antidiagonals, where T(n,k) is the coefficient of x^n*y^k in f(x,y) that satisfies f(x,y) = 1/((1-x)*(1-y)) + x*y*f(x,y)^3.
  * @author Sean A. Irvine
  */
-public class A086629 extends Sequence0 {
+public class A086629 extends FussCatalanTable {
 
-  private static final Polynomial<Z> Y1 = Polynomial.create(1, -1);
-  private Polynomial<Polynomial<Z>> mF = new PolynomialRingField<>(new PolynomialRingField<>(IntegerField.SINGLETON)).one();
-  private int mN = 0;
-  private int mM = -1;
+  protected A086629(final Order order) {
+    super(3, order);
+  }
+
+  /** Construct the sequence. */
+  public A086629() {
+    this(Order.ANTIDIAGONALS);
+  }
 
   @Override
-  public Z next() {
-    if (++mM > mN) {
-      ++mN;
-      mM = 0;
-      final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>(IntegerField.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(inner);
-      mF = ring.add(ring.series(ring.one(), ring.multiply(ring.oneMinusXToTheN(1), Y1), mN),
-        ring.multiply(ring.pow(mF, 3, mN), inner.x()).shift(1));
-    }
-    return mF.coeff(mN - mM).coeff(mM);
+  protected Z basePower(final long n, final long k, final long r) {
+    return Binomial.binomial(r + n - 1, n).multiply(Binomial.binomial(r + k - 1, k));
   }
 }

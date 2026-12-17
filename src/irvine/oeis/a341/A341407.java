@@ -2,17 +2,22 @@ package irvine.oeis.a341;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A341407 INVERT transform of pi (A000720).
  * @author Georg Fischer
  */
-public class A341407 extends MemorySequence {
+public class A341407 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A341407() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

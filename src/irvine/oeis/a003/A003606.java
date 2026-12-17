@@ -6,13 +6,13 @@ import irvine.factor.factor.Jaguar;
 import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A003606 a(n) = number of types of conjugacy classes in GL(n,q) (this is independent of q).
  * @author Sean A. Irvine
  */
-public class A003606 extends MemorySequence {
+public class A003606 extends CachedSequence {
 
   private static class GFunction extends MemoryFunction1<Z> implements Serializable {
     @Override
@@ -28,14 +28,17 @@ public class A003606 extends MemorySequence {
 
   private final GFunction mG = new GFunction();
 
-  {
-    setOffset(1);
-    add(Z.ONE);
+  /** Construct the sequence. */
+  public A003606() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 0) {
+      return Z.ONE;
+    }
     Z s = Z.ZERO;
     for (int k = 0; k < n; ++k) {
       s = s.add(a(k).multiply(mG.get(n - k)));

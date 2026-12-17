@@ -1,10 +1,8 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EtaProductSequence;
 
 /**
  * A001936 Expansion of q^(-1/4) * (eta(q^4) / eta(q))^2 in powers of q.
@@ -12,21 +10,22 @@ import irvine.oeis.Sequence0;
  */
 public class A001936 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private Polynomial<Z> mNum = RING.one();
-  private Polynomial<Z> mDen = RING.one();
-  private int mN = -1;
+  private EtaProductSequence mEta;
 
+  /**
+   * Return the exponent of the product.
+   * @return exponent
+   */
   protected int power() {
     return 2;
   }
 
   @Override
   public Z next() {
-    if (++mN >= 1) {
-      mNum = RING.multiply(mNum, RING.pow(RING.onePlusXToTheN(2 * mN), power()));
-      mDen = RING.multiply(mDen, RING.pow(RING.oneMinusXToTheN(2 * mN - 1), power()));
+    if (mEta == null) {
+      final int p = power();
+      mEta = new EtaProductSequence(0, "[1," + -p + ";4," + p + "]");
     }
-    return RING.coeff(mNum, mDen, mN);
+    return mEta.next();
   }
 }

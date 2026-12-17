@@ -1,15 +1,13 @@
 package irvine.oeis.a154;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A154297 Primes of the form (1+2+3+...+m)/21 = A000217(m)/21, for some m.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A154297 extends FiniteSequence {
+public class A154297 extends A154296 {
 
   /** Construct the sequence. */
   public A154297() {
-    super(1, FINITE, 5, 11, 41, 43);
+    super(21);
   }
 }

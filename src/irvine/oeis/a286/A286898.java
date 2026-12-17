@@ -1,15 +1,16 @@
 package irvine.oeis.a286;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a002.A002252;
 
 /**
  * A286898 ASCII codes of letter keys by rows on standard U.S. "QWERTY" keyboard.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A286898 extends FiniteSequence {
+public class A286898 extends A002252 {
 
   /** Construct the sequence. */
   public A286898() {
-    super(1, FINITE, 81, 87, 69, 82, 84, 89, 85, 73, 79, 80, 65, 83, 68, 70, 71, 72, 74, 75, 76, 90, 88, 67, 86, 66, 78, 77);
+    super(KEYS.chars().toArray());
   }
 }

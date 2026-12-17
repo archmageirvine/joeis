@@ -1,15 +1,15 @@
 package irvine.oeis.a295;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.partition.SquarePartitionMultiplicity;
 
 /**
  * A295745 Numbers that have exactly five representations of a sum of seven nonnegative squares.
  * @author Georg Fischer
  */
-public class A295745 extends FiniteSequence {
+public class A295745 extends SquarePartitionMultiplicity {
 
   /** Construct the sequence. */
   public A295745() {
-    super(1, FINITE, 18, 20, 24);
+    super(7, 5);
   }
 }

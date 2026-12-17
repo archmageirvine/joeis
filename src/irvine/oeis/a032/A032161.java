@@ -9,11 +9,12 @@ import irvine.math.z.Z;
 public class A032161 extends A032160 {
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n < 3) {
-      return Z.TWO;
-    }
-    return super.computeNext();
+  protected Z initial() {
+    return Z.TWO;
+  }
+
+  /** Construct the sequence. */
+  public A032161() {
+    super(1);
   }
 }

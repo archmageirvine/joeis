@@ -1,15 +1,15 @@
 package irvine.oeis.a105;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A105684 Weight distribution of [11,6,5]_3 ternary Golay perfect code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A105684 extends FiniteSequence {
+public class A105684 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A105684() {
-    super(1, 0, 0, 0, 0, 132, 132, 0, 330, 110, 0, 24);
+    super(3, 12, 6, 3, 1, Mode.PUNCTURE);
   }
 }

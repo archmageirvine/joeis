@@ -31,6 +31,10 @@ public class AbstractSequenceTest extends TestCase {
     }
   }
 
+  static int testLimit(final String id) {
+    return TEST_TERMS.getOrDefault(id, Integer.MAX_VALUE);
+  }
+
   private static final int LINES_PER_FILE = 1000;
   private static final long TIMEOUT = 30000;
 
@@ -81,7 +85,7 @@ public class AbstractSequenceTest extends TestCase {
       try {
         final String[] parts = vector.split(",");
         assertTrue(parts.length > 0);
-        final int termsToExamine = Math.min(parts.length, TEST_TERMS.getOrDefault(aNumber, Integer.MAX_VALUE));
+        final int termsToExamine = Math.min(parts.length, testLimit(aNumber));
         if (termsToExamine > 0) {
           final Sequence seq = SequenceFactory.sequence(aNumber);
           if (!(seq instanceof DeadSequence)) {

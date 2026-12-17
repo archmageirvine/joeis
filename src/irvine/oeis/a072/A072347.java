@@ -1,18 +1,23 @@
 package irvine.oeis.a072;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A072347 If n = pqr...st in binary, a(n) = value of continuant [p,q,r,...,s,t].
- * <code>a(2n) = a(floor(n/2)); a(4n+1) = a(2n+1); a(4n+3) = a(2n+1) + a(n)</code>.
  * @author Georg Fischer
  */
-public class A072347 extends MemorySequence {
+public class A072347 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A072347() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n4 = size();
+  protected Z compute(final Z index) {
+    // a(2n) = a(floor(n/2)); a(4n+1) = a(2n+1); a(4n+3) = a(2n+1) + a(n)
+    final int n4 = index.intValueExact();
     if (n4 <= 2) {
       return Z.ONE;
     }

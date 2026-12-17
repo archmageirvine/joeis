@@ -1,26 +1,16 @@
 package irvine.oeis.a001;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A001202 a(1)=0, a(2n) = a(n)+1, a(2n+1) = 10*a(n+1).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A001202 extends MemorySequence {
+public class A001202 extends CachedSequence {
 
-  {
-    setOffset(1);
-  }
-
-  private int mN = -1;
-
-  @Override
-  protected Z computeNext() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    return (mN & 1) == 0 ? a(mN / 2).multiply(10) : a(mN / 2).add(1);
+  /** Construct the sequence. */
+  public A001202() {
+    super(1, Long.class, (self, n) -> n == 1 ? Z.ZERO : (n & 1) == 0 ? self.a(n / 2).add(1) : self.a(n / 2 + 1).multiply(10));
   }
 }
-

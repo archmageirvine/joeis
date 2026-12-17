@@ -1,15 +1,15 @@
 package irvine.oeis.a028;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A028383 Weight distribution of [ 31,15,8 ] binary quadratic-residue code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A028383 extends FiniteSequence {
+public class A028383 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A028383() {
-    super(1, 0, 465, 8680, 18259, 5208, 155);
+    super(2, 32, 8, 4, 4, Mode.SHORTEN);
   }
 }

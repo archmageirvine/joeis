@@ -1,15 +1,16 @@
 package irvine.oeis.a071;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A071360 Smallest n-digit prime with strictly decreasing digits.
  * @author Georg Fischer
  */
-public class A071360 extends FiniteSequence {
+public class A071360 extends MonotoneDigitSequence {
 
   /** Construct the sequence. */
   public A071360() {
-    super(1, FINITE, 2, 31, 421, 5431, 75431, 764321, 8764321, 97654321);
+    super(1, false, Z::isProbablePrime, Selection.LEAST);
   }
 }

@@ -1,28 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.CycleTransformSequence;
+import irvine.oeis.transform.WindmillSequence;
 
 /**
  * A032201 Number of rooted compound windmills with n nodes and leaves of 2 colors.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032201 extends MemorySequence {
+public class A032201 extends WindmillSequence {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    if (size() < 2) {
-      return Z.TWO;
-    }
-    final CycleTransformSequence cts = new CycleTransformSequence(toFiniteSequence(), 0);
-    for (int k = 0; k < size(); ++k) {
-      cts.next();
-    }
-    return cts.next();
+  /** Construct the sequence. */
+  public A032201() {
+    super(1, 2, false);
   }
 }

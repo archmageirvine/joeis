@@ -1,25 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.BhjTransformSequence;
+import irvine.oeis.transform.LabeledTransformFixedPoint;
 
 /**
  * A032082 Shifts left under "BHJ" (reversible, identity, labeled) transform.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032082 extends MemorySequence {
+public class A032082 extends LabeledTransformFixedPoint {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n < 2) {
-      return Z.TWO;
-    }
-    return BhjTransformSequence.bhj(toList()).get(n - 1);
+  /** Construct the sequence. */
+  public A032082() {
+    super(1, 2, true);
   }
 }

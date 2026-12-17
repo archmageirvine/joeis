@@ -1,32 +1,34 @@
 package irvine.oeis.a049;
 
-import java.util.ArrayList;
-
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.EulerTransformUtils;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A049075 Eigensequence of a power series transformation.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A049075 extends MemorySequence {
+public class A049075 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(Z.ZERO);
+  private final EulerTransform mEuler = new EulerTransform() {
+    @Override
+    protected Z advance() {
+      final Z term = A049075.this.a(mN);
+      return (mN & 3) == 0 ? term.subtract(A049075.this.a(mN / 2)) : term;
+    }
+  };
+
+  /** Construct the sequence. */
+  public A049075() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n <= 2) {
-      return Z.ONE;
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    for (int k = values().size() + 1; k < n; ++k) {
+      a(k);
     }
-    final ArrayList<Z> b = new ArrayList<>();
-    for (int k = 1; k < n; ++k) {
-      b.add(a(k).subtract((k & 3) == 0 ? a(k / 2) : Z.ZERO));
-    }
-    return EulerTransformUtils.eulerTransform(b, n - 1);
+    return n == 1 ? Z.ONE : mEuler.next();
   }
 }

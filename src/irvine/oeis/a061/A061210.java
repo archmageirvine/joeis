@@ -1,15 +1,15 @@
 package irvine.oeis.a061;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitSumPowers;
 
 /**
  * A061210 Numbers which are the fourth powers of their digit sum.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A061210 extends FiniteSequence {
+public class A061210 extends DigitSumPowers {
 
   /** Construct the sequence. */
   public A061210() {
-    super(1, FINITE, 0, 1, 2401, 234256, 390625, 614656, 1679616);
+    super(1, 4, Output.POWER);
   }
 }

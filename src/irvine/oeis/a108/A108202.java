@@ -1,25 +1,28 @@
 package irvine.oeis.a108;
 
+import java.util.ArrayList;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a007.A007376;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A108202 a(2n) = A007376(n); a(2n+1) = a(n).
  * @author Georg Fischer
  */
-public class A108202 extends MemorySequence {
+public class A108202 extends Sequence0 {
 
-  private final Sequence mSeq = new A007376();
+  private final ArrayList<Sequence> mStreams = new ArrayList<>();
+  private long mN = 0;
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if ((n & 1) == 0) {
-      return mSeq.next();
-    } else {
-      return a(n / 2);
+  public Z next() {
+    // At indices with exactly k trailing ones we read a fresh copy of A007376.
+    final int k = Long.numberOfTrailingZeros(~mN++);
+    if (k == mStreams.size()) {
+      mStreams.add(new A007376());
     }
+    return mStreams.get(k).next();
   }
 }

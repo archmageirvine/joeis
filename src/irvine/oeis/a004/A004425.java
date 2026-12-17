@@ -1,23 +1,15 @@
 package irvine.oeis.a004;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.ThetaPowerSequence;
 
 /**
  * A004425 Expansion of (Sum x^(n^2), n = -inf .. inf )^(-24).
  * @author Sean A. Irvine
  */
-public class A004425 extends Sequence0 {
+public class A004425 extends ThetaPowerSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    return RING.coeff(RING.one(), RING.pow(ThetaFunctions.theta3z(++mN), 24, mN), mN);
+  /** Construct the sequence. */
+  public A004425() {
+    super(-24, SeriesType.POWER, 1);
   }
 }
-

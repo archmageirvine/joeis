@@ -1,27 +1,29 @@
 package irvine.oeis.a243;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 
 /**
  * A243951 Self-convolution square-root of A243950, which is the sums of the squares of the q-binomial coefficients for q=2 in rows of triangle A022166.
  * @author Gregory Morse
  */
-public class A243951 extends MemorySequence {
+public class A243951 extends CachedSequence {
+
+  private final DirectSequence mSquares = DirectSequence.create(new A243950());
 
   /** Construct the sequence. */
   public A243951() {
-    super();
+    super(0);
   }
 
-  private final A243950 mSquares = new A243950();
-
   @Override
-  protected Z computeNext() {
-    Z total = mSquares.next();
-    for (int k = 1; k < size(); ++k) {
-      total = total.subtract(a(k).multiply(a(size() - k)));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    Z total = mSquares.a(n);
+    for (int k = 1; k < n; ++k) {
+      total = total.subtract(a(k).multiply(a(n - k)));
     }
-    return size() == 0 ? total : total.divide2();
+    return n == 0 ? total : total.divide2();
   }
 }

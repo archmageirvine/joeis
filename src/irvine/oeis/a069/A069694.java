@@ -1,15 +1,13 @@
 package irvine.oeis.a069;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A069694 Triangular numbers with internal digits 2.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A069694 extends FiniteSequence {
+public class A069694 extends A069693 {
 
   /** Construct the sequence. */
   public A069694() {
-    super(1, FINITE, 0, 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 120, 325, 528, 820, 1225);
+    super(2);
   }
 }

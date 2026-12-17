@@ -1,5 +1,6 @@
 package irvine.oeis.a259;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +11,11 @@ public class A259982 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A259982() {
-    super(0, 0, 0, 0, 0, 0, 9, 5, 3, 6, 7, 4, 3, 1, 6, 4, 0, 6, 2, 5);
+    super(0, FINITE, new Z[0]);
+    // The numerator over 10^20 is 5^20.
+    final Z n = Z.FIVE.pow(20);
+    for (int k = 19; k >= 0; --k) {
+      add(n.divide(Z.TEN.pow(k)).mod(Z.TEN));
+    }
   }
 }

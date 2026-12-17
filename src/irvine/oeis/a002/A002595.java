@@ -1,23 +1,20 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A002595 Denominators of Taylor series expansion of arcsin(x). Also arises from arccos(x), arccsc(x), arcsec(x), arcsinh(x).
  * @author Sean A. Irvine
  */
-public class A002595 extends Sequence0 {
+public class A002595 extends DenominatorGfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A002595() {
+    super(0, 2, "asin(x)");
+  }
 
   @Override
-  public Z next() {
-    mN += 2;
-    return RING.asin(RING.x(), mN).coeff(mN).den();
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) + 1;
   }
 }

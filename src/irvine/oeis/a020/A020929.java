@@ -1,26 +1,15 @@
 package irvine.oeis.a020;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
  * A020929 Expansion of (1-4*x)^(17/2).
  * @author Sean A. Irvine
  */
-public class A020929 extends Sequence0 {
+public class A020929 extends HolonomicRecurrence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C = RING.pow(RING.create(Arrays.asList(Q.ONE, new Q(-4))), 17);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    return RING.sqrt(C, ++mN).coeff(mN).toZ();
+  /** Construct the sequence. */
+  public A020929() {
+    super(0, "[[0],[-38,4],[0,-1]]", "[1]", 0);
   }
 }

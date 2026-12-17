@@ -1,32 +1,22 @@
 package irvine.oeis.a086;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.FussCatalanTable;
 
 /**
  * A086614 Triangle read by rows, where T(n,k) is the coefficient of x^n*y^k in f(x,y) that satisfies f(x,y) = 1/(1-x)^2 + xy*f(x,y)^2.
  * @author Sean A. Irvine
  */
-public class A086614 extends Sequence0 {
+public class A086614 extends FussCatalanTable {
 
-  private Polynomial<Polynomial<Z>> mF = new PolynomialRingField<>(new PolynomialRingField<>(IntegerField.SINGLETON)).one();
-  private int mN = 0;
-  private int mM = -1;
+  /** Construct the sequence. */
+  public A086614() {
+    super(2, Order.ROWS);
+  }
 
   @Override
-  public Z next() {
-    if (++mM > mN) {
-      ++mN;
-      mM = 0;
-      final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>(IntegerField.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(inner);
-      mF = ring.add(ring.series(ring.one(), ring.pow(ring.oneMinusXToTheN(1), 2, mN), mN),
-        ring.multiply(ring.pow(mF, 2, mN), inner.x()).shift(1));
-    }
-    return mF.coeff(mN).coeff(mM);
+  protected Z basePower(final long n, final long k, final long r) {
+    return Binomial.binomial(2 * r + n - 1, n);
   }
 }

@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * Products in which the weight of the factor of degree k is a power
  * of the coefficient of degree k-1.
  * @author Gregory Morse
  */
-public class SelfWeightedProduct extends MemorySequence {
+public class SelfWeightedProduct extends CachedSequence {
 
   private final int mDistinct;
   private final int mRepeated;
@@ -33,8 +33,12 @@ public class SelfWeightedProduct extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.subtract(getOffset()).intValueExact();
+    // Complete the logarithmic derivative in order on a direct lookup.
+    while (mLog.size() < n) {
+      a(getOffset() + mLog.size());
+    }
     if (n == 0) {
       mLog.add(Z.ZERO);
       return Z.ONE;

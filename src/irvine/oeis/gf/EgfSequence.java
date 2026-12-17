@@ -6,7 +6,7 @@ import irvine.math.series.Series;
 import irvine.math.series.SeriesParser;
 
 /**
- * A sequence defined by an ordinary generating function.
+ * A sequence defined by an exponential generating function.
  * @author Sean A. Irvine
  */
 public class EgfSequence extends GfSequence {
@@ -51,6 +51,6 @@ public class EgfSequence extends GfSequence {
 
   @Override
   protected Q q(final long n) {
-    return super.q(n).multiply(Functions.FACTORIAL.z(n));
+    return super.q(n).multiply(Functions.FACTORIAL.z(coefficientIndex(n)));
   }
 }

@@ -2,20 +2,26 @@ package irvine.oeis.a051;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.a005.A005130;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A051055 'Connected' alternating sign n X n matrices, i.e., not made from smaller blocks.
  * @author Sean A. Irvine
  */
-public class A051055 extends MemorySequence {
+public class A051055 extends CachedSequence {
 
-  private final MemorySequence mR = MemorySequence.cachedSequence(new A005130());
+  private final DirectSequence mR = DirectSequence.create(new A005130());
+
+  /** Construct the sequence. */
+  public A051055() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ZERO;
     }

@@ -1,5 +1,8 @@
 package irvine.oeis.a270;
 
+import java.util.stream.IntStream;
+
+import irvine.math.function.Functions;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +13,7 @@ public class A270542 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A270542() {
-    super(1, FINITE, 0, 1, 2704, 5184, 7744);
+    // For d digits, n <= 81d^4, so d <= 6.
+    super(1, FINITE, IntStream.rangeClosed(0, 9 * 36).map(s -> s * s).filter(n -> Functions.DIGIT_LENGTH.i(n) * Functions.DIGIT_SUM.i(n) == Functions.SQRT.i(n)).toArray());
   }
 }

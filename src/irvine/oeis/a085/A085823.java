@@ -1,15 +1,15 @@
 package irvine.oeis.a085;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.PrimeSubstringSequence;
 
 /**
  * A085823 Numbers in which all substrings are primes.
  * @author Georg Fischer
  */
-public class A085823 extends FiniteSequence {
+public class A085823 extends PrimeSubstringSequence {
 
   /** Construct the sequence. */
   public A085823() {
-    super(1, FINITE, 2, 3, 5, 7, 23, 37, 53, 73, 373);
+    super(1, 1, false, false);
   }
 }

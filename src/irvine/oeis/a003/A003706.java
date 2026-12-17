@@ -1,29 +1,20 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A003706 Expansion of e.g.f. sin(tan(x)), zeros omitted.
  * @author Sean A. Irvine
  */
-public class A003706 extends Sequence0 {
+public class A003706 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Z mF = Z.ONE;
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A003706() {
+    super(0, 2, "sin(tan(x))");
+  }
 
   @Override
-  public Z next() {
-    mN += 2;
-    if (mN > 1) {
-      mF = mF.multiply(mN).multiply(mN - 1);
-    }
-    final Polynomial<Q> gf = RING.sin(RING.tan(RING.x(), mN), mN);
-    return gf.coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) + 1;
   }
 }

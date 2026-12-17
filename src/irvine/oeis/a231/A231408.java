@@ -1,15 +1,16 @@
 package irvine.oeis.a231;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a000.A000040;
+import irvine.oeis.a001.A001422;
 
 /**
  * A231408 Positive integers that are not the sum of distinct odd primes.
  * @author Georg Fischer
  */
-public class A231408 extends FiniteSequence {
+public class A231408 extends A001422 {
 
   /** Construct the sequence. */
   public A231408() {
-    super(1, FINITE, 1, 2, 4, 6, 9);
+    super(new A000040().skip());
   }
 }

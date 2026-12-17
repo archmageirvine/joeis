@@ -3,22 +3,22 @@ package irvine.oeis.a152;
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A152455 a(n) = minimal integer m such that there exists an m X m integer matrix of order n.
  * @author Sean A. Irvine
  */
-public class A152455 extends MemorySequence {
+public class A152455 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0
+  /** Construct the sequence. */
+  public A152455() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       return Z.valueOf(n - 1);
     }

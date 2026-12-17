@@ -1,16 +1,37 @@
 package irvine.oeis.a086;
 
+import irvine.math.z.Binomial;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A086438 Probability of obtaining a run of n consecutive cards of the same color in a deck of 52, normalized by binomial(52,26).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
 public class A086438 extends FiniteSequence {
 
+  protected static final Z TOTAL = Binomial.binomial(52, 26);
+
+  // Words ending in a run of the first color of length less than n.
+  private static Z avoid(final int n) {
+    final long[][] ways = new long[27][27];
+    ways[0][0] = 1;
+    for (int total = 1; total <= 52; ++total) {
+      for (int i = Math.max(1, total - 26); i <= Math.min(26, total); ++i) {
+        final int j = total - i;
+        for (int k = 1; k < n && k <= i; ++k) {
+          ways[i][j] += ways[j][i - k];
+        }
+      }
+    }
+    return Z.valueOf(ways[26][26]).multiply2();
+  }
+
   /** Construct the sequence. */
   public A086438() {
-    super(1, FINITE, 495918532948104L, 495918532948102L, 495891608417946L, 483007233529142L, 383383164274382L, 230225870774004L, 115103545069198L, 51867074611628L, 21896713385874L, 8797540264506L, 3380811983774L, 1242984465990L, 436291640046L, 145679051728L, 46051769064L, 13699854872L, 3807017060L, 979173756, 230419464, 48877080, 9163350, 1477490, 196856, 20328, 1444, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    super(1, FINITE, new Z[0]);
+    for (int n = 1; n <= 52; ++n) {
+      add(TOTAL.subtract(avoid(n)));
+    }
   }
 }
-

@@ -1,24 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.base.TwoDigitNumbers;
 
 /**
  * A032804 Numbers whose set of base-4 digits is {2,3}.
  * @author Sean A. Irvine
  */
-public class A032804 extends MemorySequence {
+public class A032804 extends TwoDigitNumbers {
 
-  {
-    setOffset(1);
-    add(Z.ZERO);
-  }
-
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    return (n & 1) == 0
-      ? a(n / 2 - 1).multiply(4).add(3)
-      : a((n - 1) / 2).multiply(4).add(2);
+  /** Construct the sequence. */
+  public A032804() {
+    super(4, 2, 3);
   }
 }

@@ -11,6 +11,6 @@ public class A178602 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A178602() {
-    super(new int[] {3, 11, 15, 23});
+    super(0, new int[] {3, 11, 15, 23});
   }
 }

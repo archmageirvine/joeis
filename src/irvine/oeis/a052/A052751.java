@@ -1,32 +1,40 @@
 package irvine.oeis.a052;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A052751 A simple grammar.
  * @author Sean A. Irvine
  */
-public class A052751 extends Sequence0 {
+public class A052751 extends EulerTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mA = RING.onePlusXToTheN(1);
+  private final int mPower;
+
+  /**
+   * Construct the sequence.
+   * @param power exponent inside the Euler transform
+   */
+  protected A052751(final int power) {
+    super(0, 1);
+    mPower = power;
+  }
+
+  /** Construct the sequence. */
+  public A052751() {
+    this(3);
+  }
 
   @Override
-  public Z next() {
-    if (++mN > 0) {
-      final Polynomial<Q> a3 = RING.pow(mA, 3, mN - 1).shift(1);
-      Polynomial<Q> sum = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        sum = RING.add(sum, RING.divide(a3.substitutePower(k, mN), new Q(k)));
-      }
-      mA = RING.exp(sum, mN);
+  protected Z advance() {
+    // The input is x*A(x)^power. Reuse the logarithmic derivative of A.
+    if (mN == 1) {
+      return Z.ONE;
     }
-    return mA.coeff(mN).toZ();
+    Z sum = Z.ZERO;
+    for (int k = 1; k < mN; ++k) {
+      sum = sum.add(mCs.get(k).multiply(mAs.get(mN - k)));
+    }
+    return sum.multiply(mPower).divide(mN - 1);
   }
 }

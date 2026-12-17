@@ -1,33 +1,16 @@
 package irvine.oeis.a007;
 
-import java.util.ArrayList;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
+import irvine.oeis.gf.SeriesReversionSequence;
 
 /**
  * A007296 Reversion of (1 + g.f. for primes).
  * @author Sean A. Irvine
  */
-public class A007296 extends A000040 {
+public class A007296 extends SeriesReversionSequence {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-
-  private final ArrayList<Z> mP = new ArrayList<>();
-  private int mN = 0;
-  {
-    mP.add(Z.ZERO);
-    mP.add(Z.ONE);
+  /** Construct the sequence. */
+  public A007296() {
+    super(1, new A000040().prepend(1));
   }
-
-  @Override
-  public Z next() {
-    ++mN;
-    mP.add(super.next());
-    return RING.reversion(RING.create(mP), mN).coeff(mN);
-  }
-
 }
-

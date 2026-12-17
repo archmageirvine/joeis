@@ -1,15 +1,13 @@
 package irvine.oeis.a014;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A014888 n is equal to the number of 4s in all numbers &lt;= n written in base 7.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A014888 extends FiniteSequence {
+public class A014888 extends A014886 {
 
   /** Construct the sequence. */
   public A014888() {
-    super(1, FINITE, 761729, 761730, 823543, 1585272, 1585273, 1647086, 2408815, 2408816, 2470629, 3232358, 3232359);
+    super(7, 4);
   }
 }

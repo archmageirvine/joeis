@@ -1,15 +1,15 @@
 package irvine.oeis.a118;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.RomanNumeralSequence;
 
 /**
  * A118098 Numbers that require three strokes when written in Roman numerals (excluding serifs). III IV VI IX XI LI XC CII CV CX CL.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A118098 extends FiniteSequence {
+public class A118098 extends RomanNumeralSequence {
 
   /** Construct the sequence. */
   public A118098() {
-    super(1, FINITE, 3, 4, 6, 9, 11, 51, 90, 102, 105, 110, 150, 201, 300, 400, 501, 600);
+    super((k, s) -> s.chars().map(c -> c == 'M' ? 4 : c == 'C' || c == 'I' ? 1 : 2).sum() == 3);
   }
 }

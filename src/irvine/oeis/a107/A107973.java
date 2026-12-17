@@ -1,5 +1,8 @@
 package irvine.oeis.a107;
 
+import java.util.TreeSet;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -8,8 +11,16 @@ import irvine.oeis.FiniteSequence;
  */
 public class A107973 extends FiniteSequence {
 
+  private static TreeSet<Z> values() {
+    final TreeSet<Z> res = new TreeSet<>();
+    for (int a = 21; a <= 40; ++a) {
+      res.add(Z.valueOf(a * a + 41 - a));
+    }
+    return res;
+  }
+
   /** Construct the sequence. */
   public A107973() {
-    super(1, FINITE, 461, 503, 547, 593, 641, 691, 743, 797, 853, 911, 971, 1033, 1097, 1163, 1231, 1301, 1373, 1447, 1523, 1601);
+    super(1, FINITE, values());
   }
 }

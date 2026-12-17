@@ -28,7 +28,7 @@ public class GfSequence extends AbstractSequence implements DirectSequence {
    */
   public GfSequence(final int offset, final long step, final Series<Q> gf) {
     super(offset);
-    mN = offset * step - step;
+    mN = offset - 1L;
     mStep = step;
     mSeries = gf;
   }
@@ -70,18 +70,26 @@ public class GfSequence extends AbstractSequence implements DirectSequence {
   }
 
   /**
+   * Map a sequence index to the corresponding series coefficient.
+   * @param n sequence index
+   * @return coefficient index
+   */
+  protected long coefficientIndex(final long n) {
+    return Math.multiplyExact(n, mStep);
+  }
+
+  /**
    * Return the <code>n</code>th term of this sequence as a rational.
    * @param n term number
    * @return term value
    */
   protected Q q(final long n) {
-    return mSeries.coeff(n);
+    return mSeries.coeff(coefficientIndex(n));
   }
 
   @Override
   public Z next() {
-    mN += mStep;
-    return a(mN);
+    return a(++mN);
   }
 
   @Override

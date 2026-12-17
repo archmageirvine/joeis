@@ -1,30 +1,15 @@
 package irvine.oeis.a383;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A383995 Series expansion of the exponential generating function exp(ff6^!(x)) - 1 where ff6^!(x) = x * (1-3*x-x^2+x^3) / (1+3*x+x^2-x^3).
  * @author Sean A. Irvine
  */
-public class A383995 extends Sequence0 {
+public class A383995 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NUM = Polynomial.create(Q.ZERO, Q.ONE, new Q(-3), Q.NEG_ONE, Q.ONE);
-  private static final Polynomial<Q> DEN = Polynomial.create(Q.ONE, Q.THREE, Q.ONE, Q.NEG_ONE);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    final Polynomial<Q> p = RING.series(NUM, DEN, mN);
-    return RING.exp(p, mN).coeff(mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
+  /** Construct the sequence. */
+  public A383995() {
+    super(0, "exp(x*(1-3*x-x^2+x^3)/(1+3*x+x^2-x^3))-1");
   }
 }

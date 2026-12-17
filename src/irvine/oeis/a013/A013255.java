@@ -1,27 +1,15 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013255 Expansion of e.g.f.: cosh(log(x+1)-arctan(x)).
  * @author Sean A. Irvine
  */
-public class A013255 extends Sequence0 {
+public class A013255 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN);
-    return RING.cosh(RING.subtract(RING.log1p(RING.x(), mN), RING.atan(RING.x(), mN)), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013255() {
+    super(0, "cosh((log(1+x)-atan(x)))");
   }
 }

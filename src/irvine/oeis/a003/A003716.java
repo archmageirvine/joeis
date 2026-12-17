@@ -1,29 +1,20 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A003716 Expansion of e.g.f. tan(sinh(x)) (odd powers only).
  * @author Sean A. Irvine
  */
-public class A003716 extends Sequence0 {
+public class A003716 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Z mF = Z.ONE;
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A003716() {
+    super(0, 2, "tan(sinh(x))");
+  }
 
   @Override
-  public Z next() {
-    mN += 2;
-    if (mN > 1) {
-      mF = mF.multiply(mN).multiply(mN - 1);
-    }
-    final Polynomial<Q> gf = RING.tan(RING.sinh(RING.x(), mN), mN);
-    return gf.coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) + 1;
   }
 }

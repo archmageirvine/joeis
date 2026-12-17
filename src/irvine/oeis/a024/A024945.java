@@ -1,17 +1,17 @@
 package irvine.oeis.a024;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.recur.SelfConvolutionSequence;
 
 /**
  * A024945 a(n) = Sum_{i=1..floor((n+2)/4)} a(2i-1)*a(n-2i+1), with a(1)=a(2)=1 and a(3)=2.
  * @author Sean A. Irvine
  */
-public class A024945 extends MemorySequence {
+public class A024945 extends SelfConvolutionSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A024945() {
+    super(n -> (n + 2) / 4, 1, 1, 2);
   }
 
   protected Z a() {
@@ -23,21 +23,7 @@ public class A024945 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n <= 3) {
-      if (n == 1) {
-        return a();
-      } else if (n == 2) {
-        return Z.ONE;
-      } else {
-        return c();
-      }
-    }
-    Z sum = Z.ZERO;
-    for (int k = 1; k <= (n + 2) / 4; ++k) {
-      sum = sum.add(a(2L * k - 1).multiply(a(n - 2L * k + 1)));
-    }
-    return sum;
+  protected Z initial(final int n) {
+    return n == 1 ? a() : n == 2 ? Z.ONE : c();
   }
 }

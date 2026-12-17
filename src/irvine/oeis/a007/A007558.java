@@ -2,17 +2,22 @@ package irvine.oeis.a007;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007558 Shifts 2 places left when e.g.f. is squared.
  * @author Sean A. Irvine
  */
-public class A007558 extends MemorySequence {
+public class A007558 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A007558() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n < 2) {
       return Z.ONE;
     }

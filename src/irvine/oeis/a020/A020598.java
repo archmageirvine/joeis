@@ -1,6 +1,6 @@
 package irvine.oeis.a020;
 
-import irvine.oeis.PrimeDivisorClosure;
+import irvine.oeis.prime.PrimeDivisorClosure;
 
 /**
  * A020598 Smallest nonempty set S containing prime divisors of 5k+4 for each k in S.

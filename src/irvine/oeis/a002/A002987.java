@@ -1,39 +1,42 @@
 package irvine.oeis.a002;
 
+import java.util.ArrayList;
+
+import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.math.z.ZUtils;
+import irvine.oeis.CachedSequence;
 
 /**
  * A002987 a(1) = 1; a(2) = 2; a(n) == a(k) (mod n-k) for all 1 &lt; k &lt; n.
  * @author Sean A. Irvine
  */
-public class A002987 extends MemorySequence {
+public class A002987 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A002987() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       return Z.valueOf(n);
     }
-    // Brute force Chinese Remainder Theorem
-    Z k = Z.ONE; // Solution must be congruent to 1 (mod n-1)
-    while (true) {
-      boolean ok = true;
-      for (int j = size() - 1; j >= 1; --j) {
-        if (k.mod(j) != a(n - j).mod(j)) {
-          ok = false;
-          break;
-        }
+    // Each smaller modulus divides the lcm of 1,...,n-1. By induction
+    // the congruences agree on common factors, so take maximal prime powers.
+    final Fast prime = new Fast();
+    final ArrayList<Z> mods = new ArrayList<>();
+    final ArrayList<Z> residues = new ArrayList<>();
+    for (long p = 2; p < n; p = prime.nextPrime(p)) {
+      long q = p;
+      while (q * p < n) {
+        q *= p;
       }
-      if (ok) {
-        return k;
-      }
-      k = k.add(n - 1);
+      mods.add(Z.valueOf(q));
+      residues.add(a(n - q));
     }
+    return ZUtils.chineseRemainderTheorem(residues.toArray(new Z[0]), mods.toArray(new Z[0]));
   }
 }

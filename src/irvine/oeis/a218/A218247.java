@@ -1,15 +1,15 @@
 package irvine.oeis.a218;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitPowerCycles;
 
 /**
  * A218247 Recurring digital invariants of order 6.
  * @author Georg Fischer
  */
-public class A218247 extends FiniteSequence {
+public class A218247 extends DigitPowerCycles {
 
   /** Construct the sequence. */
   public A218247() {
-    super(1, FINITE, 17148, 63804, 93531, 239459, 282595);
+    super(1, 6, Selection.MIN);
   }
 }

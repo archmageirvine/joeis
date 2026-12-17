@@ -1,7 +1,7 @@
 package irvine.oeis.a083;
 
-import irvine.math.function.Functions;
-import irvine.math.z.LengthPalindromes;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,15 +15,26 @@ public class A083440 extends Sequence1 {
 
   @Override
   public Z next() {
-    final LengthPalindromes palin = new LengthPalindromes(++mN);
-    while (true) {
-      final Z p = palin.next();
-      if (p == null) {
-        return Z.ZERO;
-      }
-      if (Functions.DIGIT_SUM.i(p) == mN) {
-        return p;
-      }
+    if (++mN == 1) {
+      return Z.ONE;
     }
+    // Reserve the outer ones, then fill the least significant pairs first.
+    final char[] digits = new char[mN];
+    Arrays.fill(digits, '0');
+    digits[0] = '1';
+    digits[mN - 1] = '1';
+    int remaining = mN - 2;
+    if ((mN & 1) != 0) {
+      final int center = Math.min(9, remaining);
+      digits[mN / 2] += center;
+      remaining -= center;
+    }
+    for (int k = mN / 2 - 1; remaining > 0; --k) {
+      final int d = Math.min(9, remaining / 2);
+      digits[k] += d;
+      digits[mN - 1 - k] += d;
+      remaining -= 2 * d;
+    }
+    return new Z(new String(digits));
   }
 }

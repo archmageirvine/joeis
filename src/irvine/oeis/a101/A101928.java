@@ -1,9 +1,5 @@
 package irvine.oeis.a101;
-// manually egfsi at 2022-04-29 11:22
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,19 +9,15 @@ import irvine.oeis.Sequence1;
  */
 public class A101928 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
+  private long mN = 0;
+  private Z mA = Z.ONE;
 
   @Override
   public Z next() {
-    ++mN;
-    if (mN != 0) {
-      mF = mF.multiply(mN);
-    }
-    final Z result = RING.cos(RING.asinh(RING.x(), mN), mN).coeff(mN).multiply(mF).toZ();
-    ++mN;
-    mF = mF.multiply(mN);
-    return result;
+    // (1+x^2)y'' + xy' + y = 0.
+    final Z t = mA;
+    mA = mA.multiply(-mN * mN - 1);
+    mN += 2;
+    return t;
   }
 }

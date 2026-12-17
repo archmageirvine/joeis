@@ -2,41 +2,39 @@ package irvine.oeis.a007;
 
 import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A007549 Number of increasing rooted connected graphs where every block is a complete graph.
  * @author Sean A. Irvine
  */
-public class A007549 extends MemorySequence {
+public class A007549 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final ArrayList<Q> mCoeffs = new ArrayList<>();
-  private Z mF = Z.ONE;
-  {
-    setOffset(1);
-    mCoeffs.add(Q.ZERO);
-    add(Z.ZERO);
+  // For the e.g.f. F put H = exp(F) and G = F' = exp(H - 1).
+  // Then H' = H G and G' = H' G, both binomial convolutions.
+  private final ArrayList<Z> mH = new ArrayList<>();
+  private final ArrayList<Z> mG = new ArrayList<>();
+
+  private Z convolve(final int shift) {
+    final int n = mG.size() - 1;
+    Z sum = Z.ZERO;
+    for (int k = 0; k <= n; ++k) {
+      sum = sum.add(Binomial.binomial(n, k).multiply(mG.get(k)).multiply(mH.get(n - k + shift)));
+    }
+    return sum;
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size() - 1;
-    if (n < 1) {
-      mCoeffs.add(Q.ONE);
-      return Z.ONE;
+  public Z next() {
+    if (mG.isEmpty()) {
+      mH.add(Z.ONE);
+      mG.add(Z.ONE);
     } else {
-      mF = mF.multiply(n);
-      final Polynomial<Q> egf = RING.create(mCoeffs);
-      final Polynomial<Q> et = RING.exp(RING.subtract(RING.exp(egf, n), RING.one()), n);
-      final Q e = et.coeff(n);
-      mCoeffs.add(e.divide(n + 1));
-      return e.multiply(mF).toZ();
+      mH.add(convolve(0));
+      mG.add(convolve(1));
     }
+    return mG.get(mG.size() - 1);
   }
 }

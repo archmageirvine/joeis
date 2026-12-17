@@ -1,25 +1,15 @@
 package irvine.oeis.a032;
 
-import java.util.ArrayList;
-
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.DistinctSizeTransform;
 
 /**
  * A032139 "CFK" (necklace, size, unlabeled) transform of 2,2,2,2...
  * @author Sean A. Irvine
  */
-public class A032139 extends Sequence0 {
+public class A032139 extends DistinctSizeTransform {
 
-  private final ArrayList<Z> mA = new ArrayList<>();
-
-  @Override
-  public Z next() {
-    if (mA.isEmpty()) {
-      mA.add(null);
-      return Z.ONE;
-    }
-    mA.add(Z.TWO);
-    return A032010.cfk(mA).get(mA.size() - 1);
+  /** Construct the sequence. */
+  public A032139() {
+    super(Order.CYCLIC, k -> 2);
   }
 }

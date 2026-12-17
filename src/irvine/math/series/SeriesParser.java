@@ -338,6 +338,9 @@ public class SeriesParser {
   }
 
   private Series<Q> log(final Series<Q> arg) {
+    if (Q.ONE.equals(arg.coeff(0))) {
+      return SQ.integrate(SQ.divide(SQ.diff(arg), arg));
+    }
     return SQ.substitute(RationalSeriesEnum.LOG1P.s(), SQ.subtract(arg, SQ.one()));
   }
 

@@ -1,15 +1,16 @@
 package irvine.oeis.a071;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A071361 Largest n-digit prime with strictly decreasing digits.
  * @author Georg Fischer
  */
-public class A071361 extends FiniteSequence {
+public class A071361 extends MonotoneDigitSequence {
 
   /** Construct the sequence. */
   public A071361() {
-    super(1, FINITE, 7, 97, 983, 9871, 98731, 987631, 9875321, 98765431);
+    super(1, false, Z::isProbablePrime, Selection.GREATEST);
   }
 }

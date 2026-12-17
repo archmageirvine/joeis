@@ -1,15 +1,13 @@
 package irvine.oeis.a014;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A014891 n is equal to the number of 2's in all numbers &lt;= n written in base 6.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A014891 extends FiniteSequence {
+public class A014891 extends A014886 {
 
   /** Construct the sequence. */
   public A014891() {
-    super(1, FINITE, 3878, 3879, 3880, 3881, 3882, 3883, 3888, 46656, 50534, 50535, 50536, 50537, 50538, 50539, 50544);
+    super(6, 2);
   }
 }

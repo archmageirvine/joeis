@@ -1,22 +1,16 @@
 package irvine.oeis.a004;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.LambdaSequence;
 
 /**
  * A004004 a(n) = (3^(2*n+1) - 8*n - 3)/16.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A004004 extends MemorySequence {
+public class A004004 extends LambdaSequence {
 
-  private long mN = 5;
-  private Z mT = null;
-
-  @Override
-  protected Z computeNext() {
-    mT = mT == null ? Z.THREE : mT.multiply(9);
-    mN -= 8;
-    return mT.add(mN).shiftRight(4);
+  /** Construct the sequence. */
+  public A004004() {
+    super(0, n -> Z.THREE.pow(2 * n + 1).subtract(8 * n + 3).shiftRight(4));
   }
 }
-

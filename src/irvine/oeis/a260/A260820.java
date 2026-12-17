@@ -1,5 +1,8 @@
 package irvine.oeis.a260;
 
+import java.util.TreeSet;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -8,8 +11,19 @@ import irvine.oeis.FiniteSequence;
  */
 public class A260820 extends FiniteSequence {
 
+  private static TreeSet<Z> values() {
+    final TreeSet<Z> res = new TreeSet<>();
+    // n - 3 must divide 3^3 - 3.
+    for (int n = 0; n <= 3 + 24; ++n) {
+      if (n != 3 && 24 % (n - 3) == 0) {
+        res.add(Z.valueOf(n));
+      }
+    }
+    return res;
+  }
+
   /** Construct the sequence. */
   public A260820() {
-    super(1, FINITE, 0, 1, 2, 4, 5, 6, 7, 9, 11, 15, 27);
+    super(1, FINITE, values());
   }
 }

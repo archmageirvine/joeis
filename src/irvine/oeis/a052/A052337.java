@@ -1,37 +1,54 @@
 package irvine.oeis.a052;
 
-import irvine.math.MemoryFunction2;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.DirectSequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A052337 Number of partitions into at most a(1) copies of 1, a(2) copies of 2, ...
  * @author Sean A. Irvine
  */
-public class A052337 extends MemorySequence {
+public class A052337 extends Sequence0 implements DirectSequence {
 
   // After Alois P. Heinz
+  private int mN = -1;
+  private Z[] mTerms = new Z[0];
 
-  private final MemoryFunction2<Integer, Z> mB = new MemoryFunction2<>() {
-    @Override
-    protected Z compute(final Integer n, final Integer m) {
-      if (n == 0) {
-        return Z.ONE;
-      }
-      if (m < 1) {
-        return Z.ZERO;
-      }
-      Z sum = Z.ZERO;
-      for (int j = 0; j <= a(m).min(Z.valueOf(n / m)).intValueExact(); ++j) {
-        sum = sum.add(get(n - m * j, m - 1));
-      }
-      return sum;
+  private static Z[] expand(final int length) {
+    final Z[] terms = new Z[length];
+    // Start with unrestricted partitions. Once a(k) is known, exclude
+    // parts k above the cap by multiplying by 1 - x^(k*(a(k)+1)).
+    for (int k = 0; k < length; ++k) {
+      terms[k] = Functions.PARTITIONS.z(k);
     }
-  };
+    for (int k = 1; k < length; ++k) {
+      if (terms[k].compareTo((length - 1) / k) < 0) {
+        final int step = k * (terms[k].intValue() + 1);
+        for (int i = length - 1; i >= step; --i) {
+          terms[i] = terms[i].subtract(terms[i - step]);
+        }
+      }
+    }
+    return terms;
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    return mB.get(n, n - 1).add(n == 0 ? 0 : 1);
+  public Z a(final long n) {
+    final int k = Math.toIntExact(n);
+    if (k >= mTerms.length) {
+      mTerms = expand(Math.max(k + 1, 2 * mTerms.length));
+    }
+    return mTerms[k];
+  }
+
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z next() {
+    return a(++mN);
   }
 }

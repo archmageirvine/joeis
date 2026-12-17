@@ -1,6 +1,9 @@
 package irvine.oeis.a204;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a050.A050289;
 
 /**
  * A204140 Numbers m such that both m and 7m are zeroless pandigital numbers (A050289).
@@ -10,6 +13,16 @@ public class A204140 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A204140() {
-    super(1, FINITE, 123456789L, 123678459L, 123875649L, 124563789L, 124789563L, 127593468L, 127638945L, 127648953L, 132487695L, 132596478L, 134526789L, 135246879L, 135926748L, 135947826L, 136245978L, 136597482L, 136758924L, 136875249L, 137645982L, 137689245L, 137826459L, 138752649L, 138795462L, 138976452L);
+    super(1, FINITE, new Z[0]);
+    final A050289 seq = new A050289();
+    for (Z n; (n = seq.next()) != null; ) {
+      final long m = n.longValueExact() * 7;
+      if (m >= 1000000000) {
+        break;
+      }
+      if (Functions.SYNDROME.i(m) == 1022) {
+        add(n);
+      }
+    }
   }
 }

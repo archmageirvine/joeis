@@ -2,17 +2,22 @@ package irvine.oeis.a000;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A000997 From a differential equation.
  * @author Sean A. Irvine
  */
-public class A000997 extends MemorySequence {
+public class A000997 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A000997() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 3) {
       return n == 1 ? Z.ONE : Z.ZERO;
     }
@@ -23,4 +28,3 @@ public class A000997 extends MemorySequence {
     return sum;
   }
 }
-

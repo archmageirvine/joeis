@@ -1,15 +1,13 @@
 package irvine.oeis.a171;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A171809 Number of 5 X 5 permutation matrices such that the n-th matrix power is the identity matrix and the determinant is -1.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A171809 extends FiniteSequence {
+public class A171809 extends A171806 {
 
   /** Construct the sequence. */
   public A171809() {
-    super(1, FINITE, 0, 10, 0, 30, 0, 20);
+    super(-1, false);
   }
 }

@@ -1,15 +1,16 @@
 package irvine.oeis.a140;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.base.DigitWeightFixedPoints;
 
 /**
  * A140764 Numbers equal to the sum of the squares of their duodecimal digit factorials.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A140764 extends FiniteSequence {
+public class A140764 extends DigitWeightFixedPoints {
 
   /** Construct the sequence. */
   public A140764() {
-    super(1, FINITE, 1, 37, 613, 519018);
+    super(12, d -> Functions.FACTORIAL.z(d).square().longValueExact());
   }
 }

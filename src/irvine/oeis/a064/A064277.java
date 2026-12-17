@@ -1,13 +1,13 @@
 package irvine.oeis.a064;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A064277 Anti-divisorial 2-decomposition values.
  * @author Sean A. Irvine
  */
-public class A064277 extends MemorySequence {
+public class A064277 extends CachedSequence {
 
   /** Construct the sequence. */
   public A064277() {
@@ -15,8 +15,8 @@ public class A064277 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size() + getOffset();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n < 4) {
       return Z.ONE;
     }

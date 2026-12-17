@@ -1,24 +1,27 @@
 package irvine.oeis.a004;
 
 import irvine.math.z.Z;
+import irvine.oeis.CachedSequence;
 import irvine.oeis.Sequence;
 import irvine.oeis.a000.A000699;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A004300 Number of symmetric irreducible diagrams with 2n nodes.
  * @author Sean A. Irvine
  */
-public class A004300 extends MemorySequence {
+public class A004300 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(Z.NEG_ONE);
+  /** Construct the sequence. */
+  public A004300() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 0) {
+      return Z.NEG_ONE;
+    }
     if (n <= 2) {
       return Z.ONE;
     }

@@ -1,7 +1,6 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -11,7 +10,6 @@ import irvine.oeis.Sequence0;
  */
 public class A055788 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private static final int[][] GF = {
     {62, 1, 16},
     {-310, 2, 8},
@@ -26,7 +24,9 @@ public class A055788 extends Sequence0 {
     ++mN;
     Z sum = Z.ZERO;
     for (final int[] t : GF) {
-      sum = sum.add(RING.coeff(RING.one(), RING.pow(RING.oneMinusXToTheN(t[1]), t[2], mN), mN).multiply(t[0]));
+      if (mN % t[1] == 0) {
+        sum = sum.add(Binomial.binomial(mN / t[1] + t[2] - 1L, t[2] - 1).multiply(t[0]));
+      }
     }
     return sum.divide(32);
   }

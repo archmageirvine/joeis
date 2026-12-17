@@ -1,15 +1,15 @@
 package irvine.oeis.a146;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A146893 Weight distribution of [40,20,8] double circulant code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A146893 extends FiniteSequence {
+public class A146893 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A146893() {
-    super(1, 0, 285, 21280, 239970, 525504, 239970, 21280, 285, 0, 1);
+    super(2, 40, 8, 4, 4, Mode.FULL);
   }
 }

@@ -1,11 +1,5 @@
 package irvine.oeis.a005;
 
-import java.util.ArrayList;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.a002.A002293;
 
@@ -20,25 +14,25 @@ public class A005039 extends A002293 {
     super(1);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final ArrayList<Q> mU = new ArrayList<>();
-  private int mN = -1;
+  private long mN = 0;
 
-  {
-    mU.add(new Q(super.next()));
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z a(final long n) {
+    final long k = n - 1;
+    final Z a = A005037.trees(k, 5);
+    final Z b = k % 5 == 0 ? A005037.trees(k / 5, 1).multiply(4) : Z.ZERO;
+    // Each reflection fixes one side and exchanges two pairs of sides.
+    final Z c = A005037.trees(k / 2, (k & 1) == 0 ? 2 : 4);
+    return a.add(b).add(c.multiply(5)).divide(10);
   }
 
   @Override
   public Z next() {
-    ++mN;
-    mU.add(new Q(super.next()));
-    final Polynomial<Q> u = RING.create(mU);
-    final Polynomial<Q> u2 = u.substitutePower(2, mN);
-    final Q a = RING.pow(u, 5, mN).coeff(mN);
-    final Q b = u.substitutePower(5, mN).coeff(mN).multiply(4);
-    final Q c = RING.pow(u2, 2, mN).coeff(mN).multiply(5);
-    final Q d = RING.pow(u2, 4, mN).shift(1).coeff(mN).multiply(5);
-    return a.add(b).add(c).add(d).toZ().divide(10);
+    return a(++mN);
   }
 }
-

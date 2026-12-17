@@ -1,29 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.Sequence;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.DikTransformSequence;
+import irvine.oeis.transform.WindmillSequence;
 
 /**
  * A032291 Shifts left 2 places under "DIK" (bracelet, indistinct, unlabeled) transform.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032291 extends MemorySequence {
+public class A032291 extends WindmillSequence {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    if (size() < 2) {
-      return Z.ONE;
-    }
-    final Sequence s = new DikTransformSequence(toFiniteSequence(), 0);
-    for (int k = 1; k < size(); ++k) {
-      s.next();
-    }
-    return s.next();
+  /** Construct the sequence. */
+  public A032291() {
+    super(2, 1, true);
   }
 }

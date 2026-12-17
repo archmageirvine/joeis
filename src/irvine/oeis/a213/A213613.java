@@ -1,15 +1,17 @@
 package irvine.oeis.a213;
 
-import irvine.oeis.FiniteSequence;
+import java.math.BigDecimal;
+
+import irvine.oeis.cons.FiniteDecimalSequence;
 
 /**
  * A213613 Decimal expansion of the duration of the Gregorian year in SI seconds.
  * @author Georg Fischer
  */
-public class A213613 extends FiniteSequence {
+public class A213613 extends FiniteDecimalSequence {
 
   /** Construct the sequence. */
   public A213613() {
-    super(8, FINITE, 3, 1, 5, 5, 6, 9, 5, 2);
+    super(BigDecimal.valueOf(365 * 400 + 97).multiply(BigDecimal.valueOf(86400 / 400)));
   }
 }

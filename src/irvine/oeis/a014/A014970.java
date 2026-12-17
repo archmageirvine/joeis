@@ -1,23 +1,15 @@
 package irvine.oeis.a014;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EtaProductSequence;
 
 /**
  * A014970 Expansion of (theta_3 / theta_4)^3.
  * @author Sean A. Irvine
  */
-public class A014970 extends Sequence0 {
+public class A014970 extends EtaProductSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    return RING.pow(RING.series(ThetaFunctions.theta3z(mN), ThetaFunctions.theta4z(mN), mN), 3, mN).coeff(mN);
+  /** Construct the sequence. */
+  public A014970() {
+    super(0, "[1,-12;2,18;4,-6]");
   }
 }

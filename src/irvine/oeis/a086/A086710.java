@@ -1,15 +1,18 @@
 package irvine.oeis.a086;
 
-import irvine.oeis.FiniteSequence;
+import java.util.stream.IntStream;
+
+import irvine.oeis.a002.A002252;
 
 /**
  * A086710 Position on a standard U.S. keyboard where the n-th letter of the alphabet can be found.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A086710 extends FiniteSequence {
+public class A086710 extends A002252 {
 
   /** Construct the sequence. */
   public A086710() {
-    super(1, FINITE, 11, 24, 22, 13, 3, 14, 15, 16, 8, 17, 18, 19, 26, 25, 9, 10, 1, 4, 12, 5, 7, 23, 2, 21, 6, 20);
+    super(IntStream.rangeClosed('A', 'Z').map(c -> KEYS.indexOf(c) + 1).toArray());
   }
 }

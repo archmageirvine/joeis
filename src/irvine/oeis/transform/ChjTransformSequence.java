@@ -38,7 +38,7 @@ public class ChjTransformSequence extends Sequence1 {
     return true;
   }
 
-  private static Z t(final List<Z> a, final int n) {
+  static Z t(final List<Z> a, final int n) {
     final IntegerPartition part = new IntegerPartition(n);
     Z sum = Z.ZERO;
     int[] p;

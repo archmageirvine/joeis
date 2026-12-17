@@ -1,15 +1,15 @@
 package irvine.oeis.a105;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.RomanNumeralSequence;
 
 /**
  * A105416 Numbers that are pandigital in Roman numerals using each of the symbols I, V, X, L, C, D and M exactly once.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A105416 extends FiniteSequence {
+public class A105416 extends RomanNumeralSequence {
 
   /** Construct the sequence. */
   public A105416() {
-    super(1, FINITE, 1444, 1446, 1464, 1466, 1644, 1646, 1664, 1666);
+    super((k, s) -> s.length() == 7 && s.chars().distinct().count() == 7);
   }
 }

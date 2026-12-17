@@ -9,7 +9,12 @@ import irvine.math.z.Z;
 public class A032236 extends A032235 {
 
   @Override
-  protected Z start() {
+  protected Z initial() {
     return Z.TWO;
+  }
+
+  /** Construct the sequence. */
+  public A032236() {
+    super(1);
   }
 }

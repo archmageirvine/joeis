@@ -1,4 +1,4 @@
-package irvine.oeis;
+package irvine.oeis.prime;
 
 import java.util.ArrayDeque;
 import java.util.Set;
@@ -7,9 +7,10 @@ import java.util.TreeSet;
 import irvine.factor.factor.Jaguar;
 import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
+import irvine.oeis.FiniteSequence;
 
 /**
- * Smallest nonempty set closed under taking prime divisors of an affine map.
+ * Finite closures under taking prime divisors of an affine map.
  * @author Gregory Morse
  */
 public class PrimeDivisorClosure extends FiniteSequence {
@@ -81,6 +82,26 @@ public class PrimeDivisorClosure extends FiniteSequence {
    * @param b positive constant term
    */
   public PrimeDivisorClosure(final int m, final int b) {
-    super(1, FINITE, minimum(m, b));
+    super(1, FINITE, minimum(m, b).toArray(new Z[0]));
+  }
+
+  private static Z[] commonOrbit(final int m, final int b, final Z start) {
+    final Set<Z> vertices = orbit(start, m, b, Integer.MAX_VALUE);
+    final Set<Z> common = new TreeSet<>(vertices);
+    // Each forward orbit stays inside the original finite orbit.
+    for (final Z p : vertices) {
+      common.retainAll(orbit(p, m, b, vertices.size()));
+    }
+    return common.toArray(new Z[0]);
+  }
+
+  /**
+   * Construct the sequence of primes reachable from every vertex of a finite orbit.
+   * @param m positive multiplier
+   * @param b positive constant term
+   * @param start initial prime
+   */
+  protected PrimeDivisorClosure(final int m, final int b, final Z start) {
+    super(1, FINITE, commonOrbit(m, b, start));
   }
 }

@@ -1,45 +1,32 @@
 package irvine.oeis.a176;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.triangle.LambdaTable;
 
 /**
  * A176703 Coefficients of a recursive polynomial based on Chaitin's S expressions: a(0)=1; a(1)=x; a(2)=1; a(n)=vector(a(n-1)).reverse(a(n-1)).
  * @author Gregory Morse
  */
-public class A176703 extends Sequence0 {
+public class A176703 extends LambdaTable {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final List<Polynomial<Z>> mRows = new ArrayList<>();
-  private int mN = 0;
-  private int mK = -1;
-
-  {
-    mRows.add(RING.one());
-    mRows.add(RING.x());
-    mRows.add(RING.one());
+  // Expand the square root in the bivariate g.f. The m-th term after 1 is
+  // C(m-1) x^(2m-1) (x+y(1-2x))^m / (1-2x)^(2m-1), with C the Catalan numbers.
+  private static Z entry(final int n, final int k) {
+    if (n <= 1) {
+      return n == k ? Z.ONE : Z.ZERO;
+    }
+    Z sum = Z.ZERO;
+    for (int m = Math.max(1, k); 3 * m <= n + k + 1; ++m) {
+      final int j = n + k + 1 - 3 * m;
+      sum = sum.add(Functions.CATALAN.z(m - 1).multiply(Binomial.binomial(m, k)).multiply(Binomial.binomial(n - m - 1, j)).shiftLeft(j));
+    }
+    return sum;
   }
 
-  @Override
-  public Z next() {
-    if (++mK > (mN + 1) / 2) {
-      ++mN;
-      mK = 0;
-      if (mN == mRows.size()) {
-        Polynomial<Z> row = RING.zero();
-        for (int j = 0; j < mN; ++j) {
-          row = RING.add(row, RING.multiply(mRows.get(j), mRows.get(mN - 1 - j)));
-        }
-        mRows.add(row);
-      }
-    }
-    final Polynomial<Z> row = mRows.get(mN);
-    return mK > row.degree() ? Z.ZERO : row.coeff(mK);
+  /** Construct the sequence. */
+  public A176703() {
+    super(0, 0, n -> new Integer[] {0, (n + 1) / 2}, A176703::entry);
   }
 }

@@ -1,16 +1,15 @@
 package irvine.oeis.a002;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A002337 Weight distribution of [8,4,4] Hamming code.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A002337 extends FiniteSequence {
+public class A002337 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A002337() {
-    super(1, 0, 0, 0, 14, 0, 0, 0, 1);
+    super(2, 8, 4, 4, 1, Mode.FULL);
   }
 }
-

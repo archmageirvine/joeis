@@ -1,17 +1,22 @@
 package irvine.oeis.a007;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007379 Earliest sequence with a(a(n)) = 4n.
  * @author Sean A. Irvine
  */
-public class A007379 extends MemorySequence {
+public class A007379 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A007379() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     switch (n & 7) {
       case 0:
         return n == 0 ? Z.ZERO : a(2 * (n / 8)).multiply(4);

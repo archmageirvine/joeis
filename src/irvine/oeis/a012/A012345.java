@@ -1,25 +1,15 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.ShiftedEgfSequence;
 
 /**
  * A012345 Coefficients in the expansion sinh(arcsin(x)*arcsin(x)) = 2*x^2/2!+8*x^4/4!+248*x^6/6!+11328*x^8/8!+...
  * @author Sean A. Irvine
  */
-public class A012345 extends Sequence0 {
+public class A012345 extends ShiftedEgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = 0;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.sinh(RING.pow(RING.asin(RING.x(), mN), 2, mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012345() {
+    super(0, 2, 2, "sinh((asin(x)^2))");
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a030;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a024.A024881;
 
 /**
  * A030645 Weight enumerator of [ 40,19,10 ] shortened QR code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A030645 extends FiniteSequence {
+public class A030645 extends A024881 {
 
   /** Construct the sequence. */
   public A030645() {
-    super(1, 0, 0, 0, 0, 992, 5365, 21870, 59475, 109480, 130746, 107540, 60690, 21960, 5265, 814, 90);
+    super(41, Code.SHORTENED);
   }
 }

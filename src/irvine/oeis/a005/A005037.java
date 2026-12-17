@@ -1,12 +1,6 @@
 package irvine.oeis.a005;
 
-import java.util.ArrayList;
-
-import irvine.math.group.CyclicGroup;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.CycleIndex;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.a002.A002293;
 
@@ -21,15 +15,28 @@ public class A005037 extends A002293 {
     super(1);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final CycleIndex mC4 = new CyclicGroup(5).cycleIndex();
-  private final ArrayList<Q> mU = new ArrayList<>();
-  private int mN = -1;
+  // Lagrange inversion for T = 1 + x T^4: coefficient of x^n in T^r.
+  static Z trees(final long n, final int r) {
+    return n < 0 ? Z.ZERO : Binomial.binomial(4 * n + r, n).multiply(r).divide(4 * n + r);
+  }
+
+  private long mN = 0;
+
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z a(final long n) {
+    final long k = n - 1;
+    final Z a = trees(k, 5);
+    final Z b = k % 5 == 0 ? trees(k / 5, 1).multiply(4) : Z.ZERO;
+    return a.add(b).divide(5);
+  }
 
   @Override
   public Z next() {
-    mU.add(new Q(super.next()));
-    return mC4.apply(RING.create(mU), ++mN).coeff(mN).toZ();
+    return a(++mN);
   }
 }
-

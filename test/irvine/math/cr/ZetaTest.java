@@ -18,4 +18,25 @@ public class ZetaTest extends TestCase {
     assertEquals("1.00200839282608221441785276923241206048560585139489", Zeta.zeta(9).toString(50));
     assertEquals("1.00049418860411946455870228252646993646860643575821", Zeta.zeta(11).toString(50));
   }
+
+  public void testEulerProduct() {
+    final int[] one = {1};
+    final int[] square = {1, 0, -1};
+    assertEquals(Zeta.zeta(2).toString(45), RationalEulerProduct.product(2, one, square).toString(45));
+    assertEquals(Zeta.zeta(2).inverse().toString(45), RationalEulerProduct.product(2, square, one).toString(45));
+    // Twin prime constant: (1 - 2/p) / (1 - 1/p)^2 for p > 2.
+    final int[] a = {1, -2};
+    final int[] b = {1, -2, 1};
+    assertEquals("0.660161815846869573927812110014555778432623360284733413", RationalEulerProduct.product(3, a, b).toString(60).substring(0, 56));
+    assertEquals(CR.ZERO, RationalEulerProduct.product(2, a, b));
+  }
+
+  public void testDivergentProduct() {
+    try {
+      RationalEulerProduct.product(2, new int[] {1}, new int[] {1, -1});
+      fail();
+    } catch (final IllegalArgumentException e) {
+      // The linear terms do not cancel.
+    }
+  }
 }

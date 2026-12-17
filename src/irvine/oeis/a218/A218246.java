@@ -1,15 +1,15 @@
 package irvine.oeis.a218;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitPowerCycles;
 
 /**
  * A218246 Recurring digital invariants of order 5.
  * @author Georg Fischer
  */
-public class A218246 extends FiniteSequence {
+public class A218246 extends DigitPowerCycles {
 
   /** Construct the sequence. */
   public A218246() {
-    super(1, FINITE, 244, 8294, 8299, 9044, 9045, 10933, 24584, 58618, 89883);
+    super(1, 5, Selection.MIN);
   }
 }

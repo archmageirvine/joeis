@@ -1,5 +1,8 @@
 package irvine.oeis.a003;
 
+import java.time.LocalDate;
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +13,6 @@ public class A003786 extends FiniteSequence {
 
   /** Construct the sequence, */
   public A003786() {
-    super(1, FINITE, "1,8,15,22,29,5,12,19,26,4,11,18,25,1,8,15,22,29,6,13,20,27,3,10,17,24,1,8,15,22,29,5,12,19,26,2,9,16,23,30,7,14,21,28,4,11,18,25,2,9,16,23,30");
+    super(1, FINITE, IntStream.rangeClosed(0, 52).map(k -> LocalDate.ofYearDay(2000, 7 * k + 1).getDayOfMonth()).toArray());
   }
 }

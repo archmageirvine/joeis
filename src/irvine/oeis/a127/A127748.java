@@ -1,15 +1,16 @@
 package irvine.oeis.a127;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.predicate.Predicates;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A127748 Largest n-digit emirp (A006567) with strictly decreasing (distinct) digits.
  * @author Georg Fischer
  */
-public class A127748 extends FiniteSequence {
+public class A127748 extends MonotoneDigitSequence {
 
   /** Construct the sequence. */
   public A127748() {
-    super(2, FINITE, 97, 983, 9871, 98731, 986543, 9875321);
+    super(2, false, n -> Predicates.EMIRP.is(10, n), Selection.GREATEST);
   }
 }

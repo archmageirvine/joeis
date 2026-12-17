@@ -1,15 +1,13 @@
 package irvine.oeis.a154;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A154302 Primes of the form (1+2+...+m)/87 = A000217(m)/87.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A154302 extends FiniteSequence {
+public class A154302 extends A154296 {
 
   /** Construct the sequence. */
   public A154302() {
-    super(1, FINITE, 5, 19, 43, 173);
+    super(87);
   }
 }

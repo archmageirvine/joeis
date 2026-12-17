@@ -1,5 +1,7 @@
 package irvine.oeis.a259;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,13 @@ public class A259028 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A259028() {
-    super(1, FINITE, 25, 29, 12, 26, 131, 42, 106, 8, 63);
+    super(1, FINITE, new Z[0]);
+    for (int n = 1; n <= 9; ++n) {
+      long k = 1;
+      while (Functions.DIGIT_SUM_ROOT.i(k) != n * Functions.DIGIT_SUM_ROOT.i(Functions.PRIME.z(k))) {
+        ++k;
+      }
+      add(Z.valueOf(k));
+    }
   }
 }

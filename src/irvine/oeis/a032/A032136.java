@@ -1,7 +1,6 @@
 package irvine.oeis.a032;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
+import irvine.math.z.Z;
 
 /**
  * A032136 "CFJ" (necklace, size, labeled) transform of 1,2,3,4...
@@ -9,15 +8,8 @@ import irvine.math.q.Q;
  */
 public class A032136 extends A032134 {
 
-  @Override
-  protected Polynomial<Polynomial<Q>> product(final int n) {
-    Polynomial<Polynomial<Q>> prod = RING.one();
-    Q kf = Q.ONE;
-    for (int k = 1; k <= n; kf = kf.divide(k++)) {
-      final Polynomial<Q> t1 = Y_RING.monomial(kf, 1);
-      final Polynomial<Polynomial<Q>> u = RING.onePlusXToTheN(t1, k);
-      prod = RING.multiply(prod, u, n);
-    }
-    return prod;
+  /** Construct the sequence. */
+  public A032136() {
+    super(Z::valueOf);
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a055;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitSumPowers;
 
 /**
  * A055571 Sum of digits of a(n)^5 is greater than or equal to a(n).
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A055571 extends FiniteSequence {
+public class A055571 extends DigitSumPowers {
 
   /** Construct the sequence. */
   public A055571() {
-    super(1, FINITE, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 27, 28, 31, 33, 35, 36, 37, 38, 46);
+    super(1, 5, Output.AT_LEAST);
   }
 }

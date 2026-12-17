@@ -1,17 +1,13 @@
 package irvine.oeis.a005;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-
 /**
  * A005376 a(n) = n - a(a(a(a(a(n-1))))).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A005376 extends MemorySequence {
+public class A005376 extends A005375 {
 
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    return n == 0 ? Z.ZERO : Z.valueOf(n - a(a(a(a(a(n - 1).intValueExact()).intValueExact()).intValueExact()).intValueExact()).intValueExact());
+  /** Construct the sequence. */
+  public A005376() {
+    super(5);
   }
 }

@@ -1,5 +1,7 @@
 package irvine.oeis.a069;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,23 @@ public class A069172 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A069172() {
-    super(1, FINITE, 1, 105, 3, 435, 28, 6, 5995, 589598998999878L);
+    super(1, FINITE, new Z[0]);
+    // Mean 9 would require all nines, hence a triangular number congruent to 9 modulo 10.
+    for (int n = 1; n <= 8; ++n) {
+      long t = 0;
+      long limit = 10;
+      int target = n;
+      for (long k = 1; ; ++k) {
+        t += k;
+        if (t >= limit) {
+          limit *= 10;
+          target += n;
+        }
+        if (Functions.DIGIT_SUM.i(t) == target) {
+          add(Z.valueOf(t));
+          break;
+        }
+      }
+    }
   }
 }

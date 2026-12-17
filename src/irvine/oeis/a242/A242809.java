@@ -1,15 +1,16 @@
 package irvine.oeis.a242;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.base.DivisiblePrefixes;
 
 /**
  * A242809 a(n) is the largest n-digit number whose truncation after its first k digits is divisible by the k-th Fibonacci number for k = 1..n.
  * @author Georg Fischer
  */
-public class A242809 extends FiniteSequence {
+public class A242809 extends DivisiblePrefixes {
 
   /** Construct the sequence. */
   public A242809() {
-    super(1, FINITE, 9, 99, 998, 9987, 99875, 998752, 9987523, 99840006, 994552020L, 9945520200L, 95880078250L);
+    super(Functions.FIBONACCI::z, Mode.MAX);
   }
 }

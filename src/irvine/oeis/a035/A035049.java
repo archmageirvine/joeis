@@ -3,20 +3,15 @@ package irvine.oeis.a035;
 import irvine.math.MemoryFunction2;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A035049 E.g.f. satisfies A(x) = x*(1+A(A(x))), A(0)=0.
  * @author Sean A. Irvine
  */
-public class A035049 extends MemorySequence {
+public class A035049 extends CachedSequence {
 
   // After Alois P. Heinz
-
-  {
-    setOffset(1);
-    add(Z.ZERO); // a(0)=0 is not in OEIS
-  }
 
   private final MemoryFunction2<Integer, Z> mF = new MemoryFunction2<>() {
     @Override
@@ -32,8 +27,14 @@ public class A035049 extends MemorySequence {
     }
   };
 
+  /** Construct the sequence. */
+  public A035049() {
+    super(1);
+  }
+
   @Override
-  protected Z computeNext() {
-    return mF.get(size() - 1, size());
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    return mF.get(n - 1, n);
   }
 }

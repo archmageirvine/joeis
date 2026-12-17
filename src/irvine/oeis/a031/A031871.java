@@ -1,15 +1,15 @@
 package irvine.oeis.a031;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.OptimalGolombRuler;
 
 /**
  * A031871 Lexically first 8-mark Golomb ruler.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A031871 extends FiniteSequence {
+public class A031871 extends OptimalGolombRuler {
 
   /** Construct the sequence. */
   public A031871() {
-    super(1, FINITE, 1, 2, 5, 10, 16, 23, 33, 35);
+    super(1, 8, 1, 1, false);
   }
 }

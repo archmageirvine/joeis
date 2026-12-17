@@ -2,22 +2,25 @@ package irvine.oeis.a038;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A038046 Shifts left under transform T where Ta is (identity) DCONV a.
  * @author Sean A. Irvine
  */
-public class A038046 extends MemorySequence {
+public class A038046 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0th
+  /** Construct the sequence. */
+  public A038046() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    for (int k = values().size() + 1; k < n; ++k) {
+      a(k);
+    }
     if (n == 1) {
       return Z.ONE;
     }
@@ -27,6 +30,5 @@ public class A038046 extends MemorySequence {
       sum = sum.add(a(d).multiply((n - 1) / d));
     }
     return sum;
-
   }
 }

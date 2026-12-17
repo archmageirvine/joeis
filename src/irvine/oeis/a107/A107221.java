@@ -1,5 +1,7 @@
 package irvine.oeis.a107;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,12 @@ public class A107221 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A107221() {
-    super(1, FINITE, 124, 142, 214, 241, 412, 421, 1222, 2122, 2212, 2221);
+    super(1, FINITE, new Z[0]);
+    // Both 2+4 and 2+2+2 leave room for just one 1.
+    for (int k = 1; k < 10000; ++k) {
+      if (Functions.DIGIT_SUM.i(k) == 7 && Functions.DIGIT_PRODUCT.l(k) == 8) {
+        add(Z.valueOf(k));
+      }
+    }
   }
 }

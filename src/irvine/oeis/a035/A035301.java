@@ -1,32 +1,16 @@
 package irvine.oeis.a035;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.PartitionProductSum;
 
 /**
  * A035301 Expansion of Sum_{n&gt;=0} (q^n / Product_{k=1..n+5} (1 - q^k)).
  * @author Sean A. Irvine
  */
-public class A035301 extends Sequence0 {
+public class A035301 extends PartitionProductSum {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    Z sum = Z.ZERO;
-    for (int j = 0; j <= mN; ++j) {
-      Polynomial<Z> prod = RING.one();
-      for (int k = 1; k <= j + 5 && k <= mN; ++k) {
-        prod = RING.multiply(prod, RING.oneMinusXToTheN(k), mN);
-      }
-      sum = sum.add(RING.coeff(RING.monomial(Z.ONE, j), prod, mN));
-    }
-    return sum;
+  /** Construct the sequence. */
+  public A035301() {
+    super(Factor.UNRESTRICTED, j -> 1, k -> k, k -> k + 5, k -> Z.ONE);
   }
 }
-

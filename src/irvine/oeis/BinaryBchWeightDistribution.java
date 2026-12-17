@@ -131,7 +131,7 @@ public class BinaryBchWeightDistribution extends Sequence0 {
     }
   }
 
-  private static Z[] macWilliams(final Z[] weights, final int rank) {
+  static Z[] macWilliams(final Z[] weights, final int rank) {
     final int n = weights.length - 1;
     final Z[] result = new Z[weights.length];
     Arrays.fill(result, Z.ZERO);

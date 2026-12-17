@@ -1,28 +1,20 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.AbstractSequence;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A002206 Numerators of logarithmic numbers (also of Gregory coefficients G(n)).
  * @author Sean A. Irvine
  */
-public class A002206 extends AbstractSequence {
+public class A002206 extends GfSequence {
 
   /** Construct the sequence. */
   public A002206() {
-    super(-1);
+    super(-1, "1/(log(1+x)/x)");
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-
   @Override
-  public Z next() {
-    ++mN;
-    return RING.coeff(RING.x(), RING.log1p(RING.x(), mN + 1), mN).num();
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) + 1;
   }
 }

@@ -1,27 +1,15 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013289 Expansion of e.g.f. tanh(log(x+1) - tanh(x)).
  * @author Sean A. Irvine
  */
-public class A013289 extends Sequence0 {
+public class A013289 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN);
-    return RING.tanh(RING.subtract(RING.log1p(RING.x(), mN), RING.tanh(RING.x(), mN)), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013289() {
+    super(0, "tanh((log(1+x)-tanh(x)))");
   }
 }

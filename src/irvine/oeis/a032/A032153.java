@@ -1,43 +1,69 @@
 package irvine.oeis.a032;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A032153 Number of ways to partition n elements into pie slices of different sizes.
  * @author Sean A. Irvine
  */
-public class A032153 extends MemorySequence {
+public class A032153 extends Sequence0 {
 
-  protected static final PolynomialRingField<Q> Y_RING = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  protected static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(Y_RING);
-  private static final Polynomial<Polynomial<Q>> C = RING.monomial(Y_RING.create(Arrays.asList(Q.NEG_ONE, Q.ONE)), 0);
+  private final int mFirst;
+  private final int mStep;
+  private final ArrayList<Z[]> mRows = new ArrayList<>();
 
-  {
-    add(null); // seq starts at 1
+  /**
+   * Construct the sequence.
+   * @param first smallest permitted size
+   * @param step spacing between permitted sizes
+   */
+  protected A032153(final int first, final int step) {
+    mFirst = first;
+    mStep = step;
   }
 
-  protected Polynomial<Polynomial<Q>> product() {
-    Polynomial<Polynomial<Q>> prod = RING.one();
-    for (int k = 1; k < size(); ++k) {
-      final Polynomial<Polynomial<Q>> u = RING.onePlusXToTheN(Y_RING.x(), k);
-      prod = RING.multiply(prod, u, size());
+  /** Construct the sequence. */
+  public A032153() {
+    this(1, 1);
+  }
+
+  protected Z count(final int n, final int parts) {
+    if (n < 0 || parts >= mRows.get(n).length) {
+      return Z.ZERO;
     }
-    return prod;
+    return mRows.get(n)[parts];
+  }
+
+  protected int maxParts(final int n) {
+    int k = 0;
+    while ((long) (k + 1) * (2L * mFirst + (long) k * mStep) <= 2L * n) {
+      ++k;
+    }
+    return k;
+  }
+
+  protected Z partitions(final int n, final int k) {
+    // Subtract one step from each part, first removing the smallest size if present.
+    return count(n - k * mStep, k).add(count(n - mFirst - (k - 1) * mStep, k - 1));
   }
 
   @Override
-  protected Z computeNext() {
-    if (size() < 1) {
-      return Z.ONE;
+  public Z next() {
+    final int n = mRows.size();
+    final Z[] row = new Z[maxParts(n) + 1];
+    row[0] = n == 0 ? Z.ONE : Z.ZERO;
+    Z sum = row[0];
+    Z factorial = Z.ONE;
+    for (int k = 1; k < row.length; ++k) {
+      row[k] = partitions(n, k);
+      // The k distinct slices have (k-1)! circular orders.
+      sum = sum.add(row[k].multiply(factorial));
+      factorial = factorial.multiply(k);
     }
-    final Polynomial<Polynomial<Q>> v = RING.add(C, product());
-    return Y_RING.eval(Y_RING.serlaplace(v.coeff(size() - 1).shift(-1)), Q.ONE).toZ();
+    mRows.add(row);
+    return sum;
   }
 }

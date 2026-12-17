@@ -1,15 +1,16 @@
 package irvine.oeis.a267;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.AutobiographicalNumbers;
 
 /**
  * A267492 Autobiographical numbers in base 4: numbers which are fixed or belong to a cycle under the operator T.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A267492 extends FiniteSequence {
+public class A267492 extends AutobiographicalNumbers {
 
   /** Construct the sequence. */
   public A267492() {
-    super(1, FINITE, 22, 1011112, 1011113, 1111213, 10311233, 101112213L);
+    super(4, false);
   }
 }

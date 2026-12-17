@@ -1,17 +1,22 @@
 package irvine.oeis.a292;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A292778 INVERT transform of double factorials.
  * @author Georg Fischer
  */
-public class A292778 extends MemorySequence {
+public class A292778 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A292778() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

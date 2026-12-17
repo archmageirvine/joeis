@@ -1,5 +1,6 @@
 package irvine.math.series;
 
+import irvine.math.q.Q;
 import junit.framework.TestCase;
 
 /**
@@ -14,5 +15,21 @@ public class RationalSeriesEnumTest extends TestCase {
 
   public void testEta() {
     assertEquals("1-x-x^2+x^5+x^7", SeriesRing.SQ.toString(RationalSeriesEnum.ETA.s(), 10));
+  }
+
+  public void testComposition() {
+    final SeriesRing<Q> ring = SeriesRing.SQ;
+    final Series<Q> arg = SeriesParser.parse("x/2-x^2/3+x^4");
+    for (final RationalSeriesEnum fun : new RationalSeriesEnum[] {
+      RationalSeriesEnum.EXP, RationalSeriesEnum.SIN, RationalSeriesEnum.COS, RationalSeriesEnum.SINH,
+      RationalSeriesEnum.COSH, RationalSeriesEnum.TAN, RationalSeriesEnum.TANH, RationalSeriesEnum.SEC, RationalSeriesEnum.SECH,
+      RationalSeriesEnum.ATAN, RationalSeriesEnum.ATANH, RationalSeriesEnum.ASIN, RationalSeriesEnum.ASINH
+    }) {
+      final Series<Q> actual = fun.s(arg);
+      final Series<Q> expected = ring.substitute(fun.s(), arg);
+      for (int k = 12; k >= 0; --k) {
+        assertEquals(fun.name(), expected.coeff(k), actual.coeff(k));
+      }
+    }
   }
 }

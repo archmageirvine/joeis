@@ -1,5 +1,7 @@
 package irvine.oeis.a020;
 
+import java.util.TreeSet;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -8,8 +10,23 @@ import irvine.oeis.FiniteSequence;
  */
 public class A020993 extends FiniteSequence {
 
+  private static int[] scores() {
+    final TreeSet<Integer> totals = new TreeSet<>();
+    final int[] regions = {1, 5, 10, 25};
+    for (final int i : regions) {
+      for (final int j : regions) {
+        for (final int k : regions) {
+          for (final int l : regions) {
+            totals.add(i + j + k + l);
+          }
+        }
+      }
+    }
+    return totals.descendingSet().stream().mapToInt(Integer::intValue).toArray();
+  }
+
   /** Construct the sequence. */
   public A020993() {
-    super(100, 85, 80, 76, 70, 65, 61, 60, 56, 55, 52, 50, 46, 45, 41, 40, 37, 36, 35, 32, 31, 30, 28, 26, 25, 22, 21, 20, 17, 16, 13, 12, 8, 4);
+    super(0, FINITE, scores());
   }
 }

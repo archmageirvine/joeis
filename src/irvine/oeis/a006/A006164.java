@@ -1,22 +1,22 @@
 package irvine.oeis.a006;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006164 a(n)=a(a(n-1)-4)+a(n+4-a(n-1)).
  * @author Sean A. Irvine
  */
-public class A006164 extends MemorySequence {
+public class A006164 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A006164() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     switch (n) {
       case 1:
       case 2:
@@ -34,4 +34,3 @@ public class A006164 extends MemorySequence {
     }
   }
 }
-

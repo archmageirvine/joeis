@@ -1,5 +1,8 @@
 package irvine.oeis.a198;
 
+import irvine.factor.prime.Fast;
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +13,14 @@ public class A198378 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A198378() {
-    super(59, 11, 2, 3, 41, 5, 23, 7, 29, 19);
+    super(0, FINITE, new Z[0]);
+    final Fast prime = new Fast();
+    for (int n = 0; n <= 9; ++n) {
+      long k = 2;
+      while (!prime.isPrime(k) || Functions.DIGIT_PRODUCT_ROOT.i(k) != n) {
+        ++k;
+      }
+      add(Z.valueOf(k));
+    }
   }
 }

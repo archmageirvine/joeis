@@ -1,5 +1,8 @@
 package irvine.oeis.a073;
 
+import java.time.Month;
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +13,6 @@ public class A073305 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A073305() {
-    super(366, 335, 306, 275, 245, 214, 184, 153, 122, 92, 61, 31, 0);
+    super(0, FINITE, IntStream.rangeClosed(0, 12).map(m -> m == 12 ? 0 : 367 - Month.of(m + 1).firstDayOfYear(true)).toArray());
   }
 }

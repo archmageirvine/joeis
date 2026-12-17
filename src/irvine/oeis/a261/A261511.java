@@ -1,15 +1,20 @@
 package irvine.oeis.a261;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A261511 Twin primes with both terms having distinct digits in descending order.
  * @author Georg Fischer
  */
-public class A261511 extends FiniteSequence {
+public class A261511 extends MonotoneDigitSequence {
+
+  private static boolean isTwin(final Z n) {
+    return n.isProbablePrime() && ordered(n, 10, false);
+  }
 
   /** Construct the sequence. */
   public A261511() {
-    super(1, FINITE, 3, 5, 7, 41, 43, 71, 73, 641, 643, 76541, 76543, 87641, 87643);
+    super(1, false, n -> n.isProbablePrime() && (isTwin(n.add(2)) || isTwin(n.subtract(2))), Selection.ALL);
   }
 }

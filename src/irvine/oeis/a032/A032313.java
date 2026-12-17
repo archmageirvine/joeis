@@ -1,7 +1,6 @@
 package irvine.oeis.a032;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
+import irvine.math.z.Z;
 
 /**
  * A032313 "EGJ" (unordered, element, labeled) transform of 2,1,1,1...
@@ -9,14 +8,8 @@ import irvine.math.q.Q;
  */
 public class A032313 extends A032312 {
 
-  @Override
-  protected Polynomial<Q> egj(final int n) {
-    Q f = Q.ONE;
-    Polynomial<Q> efk = RING.onePlusXToTheN(1);
-    for (int k = 1; k <= n; ++k) {
-      f = f.divide(k);
-      efk = RING.multiply(efk, RING.onePlusXToTheN(f, k), n);
-    }
-    return efk;
+  /** Construct the sequence. */
+  public A032313() {
+    super(k -> k == 1 ? Z.TWO : Z.ONE);
   }
 }

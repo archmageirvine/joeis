@@ -2,22 +2,22 @@ package irvine.oeis.a057;
 
 import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A057873 a(1) = 1; a(n+1) = sum of terms in continued fraction for sum{k=1 to n}[a(n+1-k)/a(k)].
  * @author Sean A. Irvine
  */
-public class A057873 extends MemorySequence {
+public class A057873 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A057873() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     } else {

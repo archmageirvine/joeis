@@ -35,7 +35,16 @@ public class FiniteBinomialProduct extends FiniteSequence {
    * @param exponents exponents of the factors
    */
   public FiniteBinomialProduct(final int[] exponents) {
-    super(product(exponents));
+    this(0, exponents);
+  }
+
+  /**
+   * Construct the coefficient sequence.
+   * @param offset first index
+   * @param exponents exponents of the factors
+   */
+  public FiniteBinomialProduct(final int offset, final int[] exponents) {
+    super(offset, FINITE, product(exponents));
   }
 
   /**
@@ -46,6 +55,18 @@ public class FiniteBinomialProduct extends FiniteSequence {
    * @param extra exponent of one additional factor, or zero for none
    */
   public FiniteBinomialProduct(final int start, final int step, final int count, final int extra) {
-    super(product(start, step, count, extra));
+    this(0, start, step, count, extra);
+  }
+
+  /**
+   * Construct the coefficient sequence.
+   * @param offset first index
+   * @param start first exponent
+   * @param step increment between exponents
+   * @param count number of exponents in the progression
+   * @param extra exponent of one additional factor, or zero for none
+   */
+  public FiniteBinomialProduct(final int offset, final int start, final int step, final int count, final int extra) {
+    super(offset, FINITE, product(start, step, count, extra));
   }
 }

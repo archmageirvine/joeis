@@ -1,27 +1,15 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A012718 cosh(arctanh(x)*exp(x))=1+1/2!*x^2+6/3!*x^3+33/4!*x^4+180/5!*x^5...
  * @author Sean A. Irvine
  */
-public class A012718 extends Sequence0 {
+public class A012718 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN);
-    return RING.cosh(RING.multiply(RING.atanh(RING.x(), mN), RING.exp(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012718() {
+    super(0, "cosh((atanh(x)*exp(x)))");
   }
 }

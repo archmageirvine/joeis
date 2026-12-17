@@ -2,7 +2,6 @@ package irvine.math.cr;
 
 import java.util.HashMap;
 
-import irvine.math.MemoryFunction;
 import irvine.math.function.Functions;
 import irvine.math.q.BernoulliSequence;
 import irvine.math.q.Q;
@@ -19,109 +18,37 @@ public final class Zeta {
 
   private static final ComputableReals REALS = ComputableReals.SINGLETON;
   private static final BernoulliSequence BERNOULLI = new BernoulliSequence(0);
-  private static final CR EXP_PI = REALS.exp(CR.PI);
   private static final HashMap<Integer, CR> ZETA_CACHE = new HashMap<>();
 
-  // See "Computational strategies for the Riemann zeta function",
-  // Jonathan M. Borwein, David M. Bradley, Richard E. Crandall,
-  // J Comp. Applied Math. 121, (2000), 247-296.
-
-  private static final MemoryFunction<Long, CR> EXP_PI_CACHE = new MemoryFunction<>() {
-    @Override
-    protected CR compute(final Long key) {
-      return EXP_PI.pow(key);
-    }
-  };
-
-  /* 2 * Sum_{k>0} (k^(-4p-1)/(exp(2*Pi*k)-1)) * (p + (Pi* k / (1-exp(-2*Pi*k))). */
-  private static final class PrescaledZeta4p1 extends CR {
-
-    private static final int EXTRA_PRECISION = 5;
-
-    private final int mP;
-
-    private PrescaledZeta4p1(final int p) {
-      mP = p;
-    }
-
-    @Override
-    protected Z approximate(final int precision) {
-      if (precision >= 0) {
-        return Z.ZERO;
-      }
-      final int opPrec = EXTRA_PRECISION - precision;
-      final Z scale = Z.ONE.shiftLeft(opPrec);
-      final Z ps = Z.valueOf(mP).shiftLeft(2L * opPrec);
-      Z sum = Z.ZERO;
-      long k = 0;
-      while (true) {
-        final Z term = CR.PI.getApprox(-3 * opPrec).multiply(++k)
-          .divide(scale.subtract(EXP_PI_CACHE.getValue(-2 * k).getApprox(-opPrec)))
-          .add(ps)
-          .divide(Z.valueOf(k).pow(4L * mP + 1))
-          .divide(EXP_PI_CACHE.getValue(2 * k).getApprox(-opPrec).subtract(scale));
-        if (term.isZero()) {
-          break;
+  // Euler's transformation of eta(s). After n differences the remainder
+  // is bounded by 2^-n: the differences of 1/k^s are moments on [0,1].
+  // Collect the coefficient of each 1/k^s before doing any divisions.
+  static CR acceleratedZeta(final int s) {
+    return new CR() {
+      @Override
+      protected Z approximate(final int precision) {
+        if (precision > 0) {
+          return Z.ZERO;
         }
-        sum = sum.add(term);
-      }
-      return sum.shiftRight(EXTRA_PRECISION - 1);
-    }
-  }
-
-  /* 2 * Sum_{k>0} (k^(-4p+1)/(exp(2*Pi*k)-1)). */
-  private static final class PrescaledZeta4m1 extends CR {
-
-    private static final int EXTRA_PRECISION = 5;
-
-    private final int mP;
-
-    private PrescaledZeta4m1(final int p) {
-      mP = p;
-    }
-
-    @Override
-    protected Z approximate(final int precision) {
-      if (precision >= 0) {
-        return Z.ZERO;
-      }
-      final int opPrec = EXTRA_PRECISION - precision;
-      final Z scale = Z.ONE.shiftLeft(opPrec);
-      final Z scale2 = Z.ONE.shiftLeft(2L * opPrec);
-      Z sum = Z.ZERO;
-      long k = 0;
-      while (true) {
-        final Z term = scale2.divide(Z.valueOf(++k).pow(4L * mP - 1))
-          .divide(EXP_PI_CACHE.getValue(2 * k).getApprox(-opPrec).subtract(scale));
-        if (term.isZero()) {
-          break;
+        // zeta(s) - 1 <= 2^-s * (1 + 2/(s-1)).
+        if (s > 2L - precision) {
+          return Z.ONE.shiftLeft(-precision);
         }
-        sum = sum.add(term);
+        // Allow one unit of truncation per summand and eta's scale factor.
+        final int guard = 40 - Integer.numberOfLeadingZeros(-precision + 1);
+        final int n = guard - precision;
+        Z weight = Z.ONE.shiftLeft(n);
+        Z choose = Z.ONE;
+        Z sum = Z.ZERO;
+        for (int k = 1; k <= n; ++k) {
+          weight = weight.subtract(choose);
+          sum = sum.signedAdd((k & 1) != 0, weight.divide(Z.valueOf(k).pow(s)));
+          choose = choose.multiply(n - k + 1).divide(k);
+        }
+        // Divide eta(s) by 1 - 2^(1-s).
+        return scale(sum.add(sum.divide(Z.ONE.shiftLeft(s - 1).subtract(1))), -guard);
       }
-      return sum.shiftRight(EXTRA_PRECISION - 1);
-    }
-  }
-
-  // Compute zeta(4*p-1)
-  private static CR zeta4m(final int p) {
-    CR sum = CR.ZERO;
-    for (int n = 0; n <= 2 * p; ++n) {
-      sum = REALS.signedAdd((n & 1) == 1, sum, zeta(2L * n).multiply(zeta(4L * p - 2L * n)));
-    }
-    return sum.divide(CR.PI).subtract(new PrescaledZeta4m1(p));
-  }
-
-  // Compute zeta(4*p+1)
-  private static CR zeta4p(final int p) {
-    CR sum = CR.ZERO;
-    for (int n = 0; n <= 2 * p + 1; ++n) {
-      sum = REALS.signedAdd((n & 1) == 0, sum, zeta(2L * n).multiply(zeta(4L * p + 2 - 2L * n)).multiply(CR.valueOf(n).subtract(CR.HALF)));
-    }
-    sum = sum.divide(CR.PI);
-
-    sum = sum.subtract(new PrescaledZeta4p1(p));
-    final CR crp = CR.valueOf(p);
-    return sum.divide(crp);
+    };
   }
 
   private static final CR ZETA3 = new CR() {
@@ -154,7 +81,7 @@ public final class Zeta {
 
   /**
    * Zeta function.
-   * @param n argument
+   * @param nn argument
    * @return zeta function
    */
   public static CR zeta(final long nn) {
@@ -167,10 +94,10 @@ public final class Zeta {
     if ((n & 1) == 1) {
       if (n == 3) {
         r = ZETA3; // we have a comparatively "fast" implementation for this
-      } else if ((n & 3) == 3) {
-        r = zeta4m((n + 1) / 4);
+      } else if (n <= 1) {
+        throw new ArithmeticException("Expected an integer greater than one");
       } else {
-        r = zeta4p(n / 4);
+        r = acceleratedZeta(n);
       }
     } else {
       final Q q = BERNOULLI.get(n).divide(2).divide(Functions.FACTORIAL.z(n));

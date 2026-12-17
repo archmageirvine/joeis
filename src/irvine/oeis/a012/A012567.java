@@ -1,28 +1,16 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A012567 E.g.f.: arctan(sinh(x)*cos(x)) = x - 4/3!*x^3 + 60/5!*x^5 - 2784/7!*x^7 + 225680/9!*x^9...
  * @author Sean A. Irvine
  */
-public class A012567 extends Sequence1 {
+public class A012567 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    if (mN == 1) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.atan(RING.multiply(RING.sinh(RING.x(), mN), RING.cos(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012567() {
+    super(1, 2, SQ.integrate(SeriesParser.parse("atan((sinh(x)*cos(x)))")));
   }
 }

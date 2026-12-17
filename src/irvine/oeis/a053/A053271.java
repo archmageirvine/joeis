@@ -1,36 +1,20 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053271 Coefficients of the '6th-order' mock theta function sigma(q).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A053271 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053271 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int t, k = 0; (t = (k + 1) * (k + 2) / 2) <= mN; ++k) {
-      Polynomial<Z> num = RING.one();
-      Polynomial<Z> den = RING.one();
-      for (int j = 0; j <= k; ++j) {
-        if (j > 0) {
-          num = RING.multiply(num, RING.onePlusXToTheN(j), mN - t);
-        }
-        den = RING.multiply(den, RING.oneMinusXToTheN(2 * j + 1), mN - t);
-      }
-      sum = RING.add(sum, RING.series(num, den, mN - t).shift(t));
+  protected void expand(final Expansion series) {
+    series.divide(1, false);
+    for (int k = 0; series.shift((k + 1L) * (k + 2) / 2); ++k) {
+      series.add();
+      series.multiply(k + 1, true);
+      series.divide(2 * k + 3, false);
     }
-    return sum.coeff(mN);
   }
 }
-

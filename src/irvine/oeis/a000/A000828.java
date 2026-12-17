@@ -1,32 +1,15 @@
 package irvine.oeis.a000;
 
-import java.util.Arrays;
-
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A000828 E.g.f. cos(x)/(cos(x) - sin(x)).
  * @author Sean A. Irvine
  */
-public class A000828 extends Sequence0 {
+public class A000828 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> TWO = RING.create(Arrays.asList(Q.ZERO, Q.TWO));
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    final Polynomial<Q> sin = RING.sin(RING.x(), mN);
-    final Polynomial<Q> cos = RING.cos(RING.x(), mN);
-    final Polynomial<Q> cos2 = RING.cos(TWO, mN);
-    final Polynomial<Q> egf = RING.series(RING.multiply(cos, RING.add(cos, sin), mN), cos2, mN);
-    return egf.coeff(mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
+  /** Construct the sequence. */
+  public A000828() {
+    super(0, "1/(1-tan(x))");
   }
 }

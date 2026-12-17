@@ -1,20 +1,16 @@
 package irvine.oeis.a006;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006997 Partitioning integers to avoid arithmetic progressions of length 3.
  * @author Sean A. Irvine
  */
-public class A006997 extends MemorySequence {
+public class A006997 extends CachedSequence {
 
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 0) {
-      return Z.ZERO;
-    }
-    return a(n / 3).multiply(3).add(n % 3).divide2();
+  /** Construct the sequence. */
+  public A006997() {
+    super(0, Long.class, (self, n) -> n == 0 ? Z.ZERO : self.a(n / 3).multiply(3).add(n % 3).divide2());
   }
 }

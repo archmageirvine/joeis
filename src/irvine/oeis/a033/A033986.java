@@ -1,5 +1,8 @@
 package irvine.oeis.a033;
 
+import java.time.Month;
+import java.util.Arrays;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +13,6 @@ public class A033986 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A033986() {
-    super(1, FINITE, 10, 6, 13, 1, 13, 10, 10, 1, 19, 15, 14, 4);
+    super(1, FINITE, Arrays.stream(Month.values()).mapToInt(m -> m.name().charAt(0) - 'A' + 1).toArray());
   }
 }

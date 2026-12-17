@@ -1,30 +1,15 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A002742 Logarithmic numbers.
  * @author Sean A. Irvine
  */
-public class A002742 extends Sequence1 {
+public class A002742 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NEG_X2 = RING.monomial(Q.NEG_ONE, 2);
-  private static final Polynomial<Q> NEG_X = RING.negate(RING.x());
-  private int mN = 1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    final Polynomial<Q> egf = RING.multiply(RING.log1p(NEG_X2, mN), RING.exp(NEG_X, mN), mN);
-    return egf.coeff(mN).multiply(mF).toZ().negate();
+  /** Construct the sequence. */
+  public A002742() {
+    super(1, "(2*x/(1-x^2)+log(1-x^2))*exp(-x)");
   }
 }

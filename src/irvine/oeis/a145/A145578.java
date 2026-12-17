@@ -1,15 +1,15 @@
 package irvine.oeis.a145;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a024.A024881;
 
 /**
  * A145578 Weight distribution of [18,9,6] binary extended quadratic-residue (or QR) code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A145578 extends FiniteSequence {
+public class A145578 extends A024881 {
 
   /** Construct the sequence. */
   public A145578() {
-    super(1, 0, 0, 102, 153, 153, 102, 0, 0, 1);
+    super(17, Code.EXTENDED);
   }
 }

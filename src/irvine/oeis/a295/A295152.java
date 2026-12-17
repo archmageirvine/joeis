@@ -1,15 +1,15 @@
 package irvine.oeis.a295;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.partition.SquarePartitionMultiplicity;
 
 /**
  * A295152 Numbers that have exactly four representations as a sum of five nonnegative squares.
  * @author Georg Fischer
  */
-public class A295152 extends FiniteSequence {
+public class A295152 extends SquarePartitionMultiplicity {
 
   /** Construct the sequence. */
   public A295152() {
-    super(1, FINITE, 20, 25, 26, 27, 28, 32, 47, 48, 60);
+    super(5, 4);
   }
 }

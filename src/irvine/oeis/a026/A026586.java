@@ -2,17 +2,22 @@ package irvine.oeis.a026;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A026586 Number of labeled essential directed acyclic graphs (DAGs).
  * @author Sean A. Irvine
  */
-public class A026586 extends MemorySequence {
+public class A026586 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A026586() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

@@ -1,15 +1,15 @@
 package irvine.oeis.a171;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.RepeatedOperandSequence;
 
 /**
  * A171826 Nonnegative integers that can be made using exactly three threes (3 3's) and the four basic operators {+, -, *, /}.
  * @author Georg Fischer
  */
-public class A171826 extends FiniteSequence {
+public class A171826 extends RepeatedOperandSequence {
 
   /** Construct the sequence. */
   public A171826() {
-    super(1, FINITE, 0, 2, 3, 4, 6, 9, 12, 18, 27);
+    super(3, 3);
   }
 }

@@ -1,5 +1,7 @@
 package irvine.oeis.a399;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -8,8 +10,34 @@ import irvine.oeis.FiniteSequence;
  */
 public class A399308 extends FiniteSequence {
 
+  private static long step(final long n) {
+    // Shift the greedy Lucas digits right, replacing each L(k) by L(k-1).
+    long r = n;
+    long shifted = 0;
+    while (r > 2) {
+      // The suffix L(3)+L(1) would shift to the forbidden L(2)+L(0).
+      if (r == 5) {
+        return 2 * n;
+      }
+      int k = 2;
+      while (Functions.LUCAS.l(k + 1) <= r) {
+        ++k;
+      }
+      r -= Functions.LUCAS.l(k);
+      shifted += Functions.LUCAS.l(k - 1);
+    }
+    // A final L(0) cannot shift. A final L(1) becomes L(0).
+    return r == 2 ? 2 * n : shifted + 2 * r;
+  }
+
   /** Construct the sequence. */
   public A399308() {
-    super(0, FINITE, 70, 140, 280, 560, 345, 690, 1380, 2760, 1705, 1055, 2110, 1305, 2610, 5220, 3225, 6450, 3985, 7970, 4925, 3045, 6090, 3765, 7530, 4655, 9310, 5755, 11510, 7115, 14230, 8795, 5435, 3360, 6720, 13440, 8305, 16610, 10265, 6345, 12690, 25380, 15685, 9695, 19390, 11985, 23970, 14815, 9155, 18310, 11315, 22630, 13985, 27970, 55940, 111880, 69145, 42735, 85470, 52825, 105650, 65295, 40355, 24940, 15415, 30830, 19055, 38110, 76220, 152440, 304880, 188425, 376850, 232905, 465810, 931620, 1863240, 1151545, 711695, 1423390, 879705, 1759410, 1087375, 672035, 415340, 256695, 158645, 317290, 196095, 121195, 242390, 149805, 92585, 57220, 35365, 70730, 43715, 87430, 54035, 33395, 20640, 12755, 25510, 15765, 9745, 19490, 12045, 7445, 4600, 9200, 5685, 3515, 7030, 4345, 2685, 1660, 1025, 635, 1270, 785, 485, 300, 185, 115, 70);
+    super(0, FINITE, new Z[0]);
+    long n = 70;
+    do {
+      add(Z.valueOf(n));
+      n = step(n);
+    } while (n != 70);
+    add(Z.valueOf(n));
   }
 }

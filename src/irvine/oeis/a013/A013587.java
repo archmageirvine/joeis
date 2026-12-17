@@ -2,22 +2,22 @@ package irvine.oeis.a013;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A013587 Number of rational plane curves of degree d passing through 3d-1 general points.
  * @author Sean A. Irvine
  */
-public class A013587 extends MemorySequence {
+public class A013587 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0th term
+  /** Construct the sequence. */
+  public A013587() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       return Z.ONE;
     }

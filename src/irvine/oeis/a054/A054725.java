@@ -3,22 +3,22 @@ package irvine.oeis.a054;
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A054725 a(1)=1; a(n) = Sum_{p | n} e * a(p-1), where sum is over all primes p that divide n, and e is the multiplicity of p in n.
  * @author Sean A. Irvine
  */
-public class A054725 extends MemorySequence {
+public class A054725 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0 unused
+  /** Construct the sequence. */
+  public A054725() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

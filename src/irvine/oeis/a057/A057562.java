@@ -1,9 +1,8 @@
 package irvine.oeis.a057;
 
+import java.util.Arrays;
+
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,19 +12,20 @@ import irvine.oeis.Sequence1;
  */
 public class A057562 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
 
   @Override
   public Z next() {
     ++mN;
-    Polynomial<Z> prod = RING.one();
-    for (int k = 1; k <= mN; ++k) {
+    final Z[] counts = new Z[mN + 1];
+    Arrays.fill(counts, Z.ONE); // Ones are always allowed.
+    for (int k = 2; k <= mN; ++k) {
       if (Functions.GCD.i(k, mN) == 1) {
-        prod = RING.multiply(prod, RING.oneMinusXToTheN(k), mN);
+        for (int j = k; j <= mN; ++j) {
+          counts[j] = counts[j].add(counts[j - k]);
+        }
       }
     }
-    return RING.coeff(RING.one(), prod, mN);
+    return counts[mN];
   }
 }
-

@@ -1,25 +1,20 @@
 package irvine.oeis.a049;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A049217 E.g.f.: (arctanh(x))^6/6! (even powers only).
  * @author Sean A. Irvine
  */
-public class A049217 extends Sequence0 {
+public class A049217 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = 4;
-  private Z mF = Z.ONE;
+  /** Construct the sequence. */
+  public A049217() {
+    super(0, 2, "atanh(x)^6/720");
+  }
 
   @Override
-  public Z next() {
-    mN += 2;
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.pow(RING.atanh(RING.x(), mN), 6, mN).coeff(mN).multiply(mF).toZ().divide(30);
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) + 6;
   }
 }

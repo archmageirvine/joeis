@@ -5,6 +5,9 @@ import irvine.math.q.Q;
 import irvine.math.series.SeriesRing;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
+import irvine.oeis.gf.EgfSequence;
+import irvine.oeis.gf.GfSequence;
 import irvine.oeis.gf.ImplicitSeriesSum;
 import irvine.oeis.gf.IntegerGfSequence;
 import junit.framework.TestCase;
@@ -73,5 +76,16 @@ public class IntegerGfSequenceTest extends TestCase {
       final Z c = Functions.CATALAN.z(n - 1);
       assertEquals((n & 1) == 1 ? c : c.negate(), seq.next());
     }
+  }
+
+  public void testStep() {
+    final GfSequence s = new EgfSequence(1, 2, "exp(2*x)");
+    assertEquals(Z.valueOf(16), s.a(Z.TWO));
+    assertEquals(Z.FOUR, s.next());
+    assertEquals(s.a(2), s.next());
+    final GfSequence d = new DenominatorGfSequence(0, 3, "exp(x)");
+    assertEquals(Z.ONE, d.next());
+    assertEquals(Z.SIX, d.a(1));
+    assertEquals(d.a(1), d.next());
   }
 }

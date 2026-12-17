@@ -1,15 +1,16 @@
 package irvine.oeis.a247;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.a054.A054039;
 
 /**
  * A247794 a(n)^3 is the least cube to contain exactly n distinct digits.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A247794 extends FiniteSequence {
+public class A247794 extends A054039 {
 
   /** Construct the sequence. */
   public A247794() {
-    super(1, FINITE, 0, 3, 5, 12, 22, 59, 135, 289, 1018, 2326);
+    super(0, n -> Z.valueOf(n).pow(3));
   }
 }

@@ -1,27 +1,15 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013206 E.g.f.: log(sech(x)+sinh(x))=x-2/2!*x^2+6/3!*x^3-20/4!*x^4+120/5!*x^5...
  * @author Sean A. Irvine
  */
-public class A013206 extends Sequence0 {
+public class A013206 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN);
-    return RING.log(RING.add(RING.sech(RING.x(), mN), RING.sinh(RING.x(), mN)), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013206() {
+    super(0, "log((sech(x)+sinh(x)))");
   }
 }

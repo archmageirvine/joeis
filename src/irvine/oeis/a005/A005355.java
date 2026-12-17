@@ -1,17 +1,22 @@
 package irvine.oeis.a005;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005355 Number of asymmetric permutation rooted trees with n nodes.
  * @author Sean A. Irvine
  */
-public class A005355 extends MemorySequence {
+public class A005355 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A005355() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 1) {
       return Z.valueOf(n);
     }
@@ -25,4 +30,3 @@ public class A005355 extends MemorySequence {
     return sum;
   }
 }
-

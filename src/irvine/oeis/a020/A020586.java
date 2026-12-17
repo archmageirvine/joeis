@@ -1,6 +1,6 @@
 package irvine.oeis.a020;
 
-import irvine.oeis.PrimeDivisorClosure;
+import irvine.oeis.prime.PrimeDivisorClosure;
 
 /**
  * A020586 Smallest nonempty set S containing prime divisors of 3k+8 for each k in S.

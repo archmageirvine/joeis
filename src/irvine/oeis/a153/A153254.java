@@ -1,5 +1,7 @@
 package irvine.oeis.a153;
 
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,7 @@ public class A153254 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A153254() {
-    super(1, FINITE, 123, 210, 234, 321, 345, 432, 456, 543, 654);
+    super(1, FINITE, IntStream.range(100, 1000)
+      .filter(t -> t % 100 < 60 && Math.abs(t / 100 - t % 10) == 2 && t / 100 + t % 10 == 2 * (t / 10 % 10)).toArray());
   }
 }

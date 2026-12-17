@@ -1,39 +1,20 @@
 package irvine.oeis.a058;
 
-import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.predicate.Predicates;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.LambdaSequence;
+import irvine.oeis.gf.SeriesQuotientSequence;
 
 /**
  * A058354 Coefficients in the series (1 + x - x^4 - x^6 - x^8 - x^9 - x^10 - x^12 - x^14 ...)/(1 - x^2 - x^3 - x^5 - x^7 - x^11 - x^13 ...).
  * @author Sean A. Irvine
  */
-public class A058354 extends Sequence0 {
+public class A058354 extends SeriesQuotientSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final Fast mPrime = new Fast();
-  private final Polynomial<Z> mNum = RING.onePlusXToTheN(1);
-  private final Polynomial<Z> mDen = RING.oneMinusXToTheN(2);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    if (++mN >= 3) {
-      if (mPrime.isPrime(mN)) {
-        while (mDen.size() < mN) {
-          mDen.add(Z.ZERO);
-        }
-        mDen.add(Z.NEG_ONE);
-      } else {
-        while (mNum.size() < mN) {
-          mNum.add(Z.ZERO);
-        }
-        mNum.add(Z.NEG_ONE);
-      }
-    }
-    return RING.coeff(mNum, mDen, mN);
+  /** Construct the sequence. */
+  public A058354() {
+    super(0,
+      new LambdaSequence(n -> n < 2 ? Z.ONE : Predicates.PRIME.is(n) ? Z.ZERO : Z.NEG_ONE),
+      new LambdaSequence(n -> n == 0 ? Z.ONE : Predicates.PRIME.is(n) ? Z.NEG_ONE : Z.ZERO));
   }
 }

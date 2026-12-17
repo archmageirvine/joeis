@@ -99,6 +99,7 @@ public class FiniteSequence extends AbstractSequence implements Serializable, Di
    */
   public FiniteSequence(final int offset, final String attr, final Collection<Z> seq) {
     super(offset);
+    mOffset = offset;
     mAttr = attr;
     mList = new ArrayList<>(seq);
   }

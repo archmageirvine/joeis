@@ -1,6 +1,9 @@
 package irvine.oeis.a114;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a005.A005188;
 
 /**
  * A114904 Sorted numbers of digits of any base-10 narcissistic number.
@@ -10,6 +13,14 @@ public class A114904 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A114904() {
-    super(1, FINITE, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 16, 17, 19, 20, 21, 23, 24, 25, 27, 29, 31, 32, 33, 34, 35, 37, 38, 39);
+    super(1, FINITE, new Z[0]);
+    int length = 0;
+    for (final Z n : new A005188().getInitTerms()) {
+      final int digits = Functions.DIGIT_LENGTH.i(n);
+      if (digits > length) {
+        add(Z.valueOf(digits));
+        length = digits;
+      }
+    }
   }
 }

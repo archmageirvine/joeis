@@ -8,14 +8,8 @@ import irvine.math.z.Z;
  */
 public class A024734 extends A024733 {
 
-  {
-    super.next();
-    super.next();
-    super.next();
-  }
-
   @Override
-  public Z next() {
-    return super.next().divide(7);
+  public Z a(final long n) {
+    return super.a(n + 3).divide(7);
   }
 }

@@ -1,32 +1,21 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053278 A '7th-order' mock theta function.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A053278 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053278 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int t, k = 1; (t = 7 * k * (k - 1)) <= mN; ++k) {
-      Polynomial<Z> den = RING.one();
-      for (int j = -k; j < k; ++j) {
-        den = RING.multiply(den, RING.oneMinusXToTheN(Math.abs(7 * j + 1)), mN - t);
-      }
-      sum = RING.add(sum, RING.series(RING.one(), den, mN - t).shift(t));
+  protected void expand(final Expansion series) {
+    series.divide(1, false);
+    series.divide(6, false);
+    for (int k = 0; series.shift(7L * k * (k + 1)); ++k) {
+      series.add();
+      series.divide(7 * k + 8, false);
+      series.divide(7 * k + 13, false);
     }
-    return sum.coeff(mN);
   }
 }
-

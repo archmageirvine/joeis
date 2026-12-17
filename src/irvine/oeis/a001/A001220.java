@@ -1,26 +1,15 @@
 package irvine.oeis.a001;
 
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.prime.WieferichPrimes;
 
 /**
  * A001220 Wieferich primes: primes p such that p^2 divides 2^(p-1) - 1.
  * @author Sean A. Irvine
  */
-public class A001220 extends Sequence1 {
+public class A001220 extends WieferichPrimes {
 
-  private int mN = 0;
-
-  @Override
-  public Z next() {
-    if (mN == 0) {
-      ++mN;
-      return Z.valueOf(1093);
-    }
-    if (mN == 1) {
-      ++mN;
-      return Z.valueOf(3511);
-    }
-    throw new UnsupportedOperationException("Next term, if if exists, exceeds 6.7*10^15");
+  /** Construct the sequence. */
+  public A001220() {
+    super(2);
   }
 }

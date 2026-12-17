@@ -1,5 +1,7 @@
 package irvine.oeis.a225;
 
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,6 @@ public class A225773 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A225773() {
-    super(1, FINITE, 2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 22, 24, 25, 27, 29, 31, 34, 36, 38, 40, 41, 43, 45, 47, 50, 52, 54, 56, 57, 59, 61, 63);
+    super(1, FINITE, IntStream.range(0, 64).filter(k -> ((k / 8 + k % 8) & 1) == 1).map(k -> k + 1).toArray());
   }
 }

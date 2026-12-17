@@ -1,15 +1,16 @@
 package irvine.oeis.a105;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a008.A008777;
 
 /**
  * A105387 Morse code alphabet where "-" = 0 and "." = 1, binary converted to decimal.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A105387 extends FiniteSequence {
+public class A105387 extends A008777 {
 
   /** Construct the sequence. */
   public A105387() {
-    super(1, FINITE, 2, 7, 5, 3, 1, 13, 1, 15, 3, 8, 2, 11, 0, 1, 0, 9, 2, 5, 7, 0, 6, 14, 4, 6, 4, 3);
+    super(2, 1, 0);
   }
 }

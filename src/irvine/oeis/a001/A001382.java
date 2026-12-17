@@ -1,16 +1,15 @@
 package irvine.oeis.a001;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A001382 Weight distribution of ternary [ 24,12,9 ] quadratic residue code (also of Pless symmetry code).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A001382 extends FiniteSequence {
+public class A001382 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A001382() {
-    super(1, 0, 0, 4048, 61824, 242880, 198352, 24288, 48);
+    super(3, 24, 9, 3, 3, Mode.FULL);
   }
 }
-

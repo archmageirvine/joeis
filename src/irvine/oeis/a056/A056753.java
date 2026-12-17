@@ -1,29 +1,37 @@
 package irvine.oeis.a056;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A056753 Only odd numbers occur and for all k there are k numbers between any two successive occurrences of k.
  * @author Sean A. Irvine
  */
-public class A056753 extends MemorySequence {
+public class A056753 extends CachedSequence {
 
-  // After Reinhard Zumkeller
-
-  private Z f(final int i, final int x, final int y, final int z) {
-    final int n = size();
-    if (i == n) {
-      return x == 1 ? a(n - z).add(2) : a(n - z);
-    } else if (x == 1) {
-      return y == 1 ? f(i + 1, 2 * z, z, 2 * z) : f(i + 1, z, y - 1, z);
-    } else {
-      return f(i + 1, x - 1, y, z);
-    }
+  /** Construct the sequence. */
+  public A056753() {
+    super(0);
   }
 
   @Override
-  protected Z computeNext() {
-    return size() == 0 ? Z.ONE : f(1, 1, 1, 1);
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    // After Reinhard Zumkeller. Group the steps of size z into
+    // blocks of z/2 repetitions, doubling z after each block.
+    if (n == 0) {
+      return Z.ONE;
+    }
+    if (n == 1) {
+      return Z.THREE;
+    }
+    long start = 1;
+    long z = 2;
+    while (start + z * z / 2 < n) {
+      start += z * z / 2;
+      z *= 2;
+    }
+    final long r = (n - start) % z;
+    return r == 0 ? a(start).add(2 * ((n - start) / z)) : a(start + r - z);
   }
 }

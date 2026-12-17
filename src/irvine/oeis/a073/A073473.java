@@ -1,15 +1,15 @@
 package irvine.oeis.a073;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a024.A024351;
 
 /**
  * A073473 Primes (including 1) forming 3 X 3 magic square with prime entries and minimal constant 111 = A073502(3).
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A073473 extends FiniteSequence {
+public class A073473 extends A024351 {
 
   /** Construct the sequence. */
   public A073473() {
-    super(1, FINITE, 1, 7, 13, 31, 37, 43, 61, 67, 73);
+    super(true, true);
   }
 }

@@ -1,21 +1,15 @@
 package irvine.oeis.a010;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.InverseBinomialTransformSequence;
+import irvine.oeis.transform.BinomialShiftSequence;
 
 /**
  * A010743 Shifts 4 places left under inverse binomial transform.
  * @author Sean A. Irvine
  */
-public class A010743 extends MemorySequence {
+public class A010743 extends BinomialShiftSequence {
 
-  @Override
-  protected Z computeNext() {
-    if (size() < 4) {
-      return Z.valueOf(1L << size());
-    } else {
-      return InverseBinomialTransformSequence.inverseBinomial(toList(), size() - 3);
-    }
+  /** Construct the sequence. */
+  public A010743() {
+    super(-1, false, 1, 2, 4, 8);
   }
 }

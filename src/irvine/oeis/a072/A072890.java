@@ -1,5 +1,7 @@
 package irvine.oeis.a072;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -8,8 +10,23 @@ import irvine.oeis.FiniteSequence;
  */
 public class A072890 extends FiniteSequence {
 
+  /**
+   * Construct an aliquot cycle, repeating the initial member at the end.
+   * @param start a member of the cycle
+   */
+  protected A072890(final long start) {
+    super(1, FINITE, new Z[0]);
+    final Z first = Z.valueOf(start);
+    Z n = first;
+    do {
+      add(n);
+      n = Functions.SIGMA1.z(n).subtract(n);
+    } while (!n.equals(first));
+    add(first);
+  }
+
   /** Construct the sequence. */
   public A072890() {
-    super(1, FINITE, 14316, 19116, 31704, 47616, 83328, 177792, 295488, 629072, 589786, 294896, 358336, 418904, 366556, 274924, 275444, 243760, 376736, 381028, 285778, 152990, 122410, 97946, 48976, 45946, 22976, 22744, 19916, 17716, 14316);
+    this(14316);
   }
 }

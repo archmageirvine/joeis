@@ -1,36 +1,30 @@
 package irvine.oeis.a086;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.FussCatalanTable;
 
 /**
  * A086636 Triangle of coefficients, read by rows, where T(n,k) is the coefficient of x^n*y^k in f(x,y) that satisfies f(x,y) = (3-sqrt(1-4x))/2 + xy*f(x,y)^3.
  * @author Sean A. Irvine
  */
-public class A086636 extends Sequence0 {
+public class A086636 extends FussCatalanTable {
 
-  private static final PolynomialRingField<Polynomial<Z>> RING = new PolynomialRingField<>(new PolynomialRingField<>(IntegerField.SINGLETON));
-  private static final Polynomial<Polynomial<Z>> C2 = RING.monomial(Polynomial.create(2), 0);
-  private static final Polynomial<Polynomial<Z>> C3 = RING.monomial(Polynomial.create(3), 0);
-  private static final Polynomial<Polynomial<Z>> C4X = RING.monomial(Polynomial.create(4), 1);
-  private Polynomial<Polynomial<Z>> mF = RING.one();
-  private int mN = 0;
-  private int mM = -1;
+  /** Construct the sequence. */
+  public A086636() {
+    super(3, Order.ROWS);
+  }
 
   @Override
-  public Z next() {
-    if (++mM > mN) {
-      ++mN;
-      mM = 0;
-      final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>(IntegerField.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(inner);
-      mF = ring.add(ring.divide(ring.subtract(C3, ring.sqrt1m(C4X, mN)), C2),
-        ring.multiply(ring.pow(mF, 3, mN), inner.x()).shift(1));
+  protected Z basePower(final long n, final long k, final long r) {
+    // B = 1 + x C(x), with C the Catalan generating function.
+    if (n == 0) {
+      return Z.ONE;
     }
-    return mF.coeff(mN).coeff(mM);
+    Z sum = Z.ZERO;
+    for (long i = 1; i <= Math.min(r, n); ++i) {
+      sum = sum.add(Binomial.binomial(r, i).multiply(Binomial.binomial(2 * n - i, n)).multiply(i).divide(2 * n - i));
+    }
+    return sum;
   }
 }

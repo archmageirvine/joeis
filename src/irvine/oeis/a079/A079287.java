@@ -1,15 +1,15 @@
 package irvine.oeis.a079;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.OptimalGolombRuler;
 
 /**
  * A079287 Marks on lexicographically earliest 7-mark optimal Golomb ruler.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A079287 extends FiniteSequence {
+public class A079287 extends OptimalGolombRuler {
 
   /** Construct the sequence. */
   public A079287() {
-    super(1, FINITE, 0, 1, 4, 10, 18, 23, 25);
+    super(1, 7, 1, 0, false);
   }
 }

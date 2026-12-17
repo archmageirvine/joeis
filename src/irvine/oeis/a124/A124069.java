@@ -1,15 +1,15 @@
 package irvine.oeis.a124;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitPowerCycles;
 
 /**
  * A124069 Fixed points for operation of repeatedly replacing a number with the sum of the eighth power of its digits.
  * @author Georg Fischer
  */
-public class A124069 extends FiniteSequence {
+public class A124069 extends DigitPowerCycles {
 
   /** Construct the sequence. */
   public A124069() {
-    super(1, FINITE, 0, 1, 24678050, 24678051, 88593477);
+    super(1, 8, Selection.FIXED);
   }
 }

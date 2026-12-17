@@ -1,15 +1,15 @@
 package irvine.oeis.a202;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.PrimeSubstringSequence;
 
 /**
  * A202263 Primes in which all substrings and reversal substrings are primes.
  * @author Georg Fischer
  */
-public class A202263 extends FiniteSequence {
+public class A202263 extends PrimeSubstringSequence {
 
   /** Construct the sequence. */
   public A202263() {
-    super(1, FINITE, 2, 3, 5, 7, 37, 73, 373);
+    super(1, 1, false, true);
   }
 }

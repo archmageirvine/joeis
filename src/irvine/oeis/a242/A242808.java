@@ -1,15 +1,16 @@
 package irvine.oeis.a242;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.base.DivisiblePrefixes;
 
 /**
  * A242808 The smallest n-digit number where first k digits are divisible by k-th Fibonacci number for k = 1..n.
  * @author Georg Fischer
  */
-public class A242808 extends FiniteSequence {
+public class A242808 extends DivisiblePrefixes {
 
   /** Construct the sequence. */
   public A242808() {
-    super(1, FINITE, 1, 10, 100, 1002, 10020, 100200, 1002001, 10050432, 100552416L, 1023529540L, 15035286200L);
+    super(Functions.FIBONACCI::z, Mode.MIN);
   }
 }

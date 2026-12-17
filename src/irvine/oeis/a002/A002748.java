@@ -1,11 +1,7 @@
 package irvine.oeis.a002;
 
-import java.util.ArrayList;
+import java.util.function.LongFunction;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000203;
 
@@ -20,19 +16,28 @@ public class A002748 extends A000203 {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  // n! [x^n] exp(+/-x) sum_{k>=0} f(k+1) x^k, evaluated by Horner's rule.
+  static Z coefficient(final long n, final LongFunction<Z> f, final boolean alternating) {
+    Z sum = f.apply(n + 1);
+    for (long j = 1; j <= n; ++j) {
+      final Z t = f.apply(n + 1 - j);
+      sum = sum.multiply(j).add(alternating && (j & 1) != 0 ? t.negate() : t);
+    }
+    return sum;
+  }
 
-  private int mN = -1;
-  private Z mF = Z.ONE;
-  private final ArrayList<Q> mSeq = new ArrayList<>();
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z a(final long n) {
+    return coefficient(n, super::a, true);
+  }
 
   @Override
   public Z next() {
-    mSeq.add(new Q(super.next()));
-    final Polynomial<Q> egf = RING.series(RING.create(mSeq), RING.exp(RING.x(), ++mN), mN);
-    if (mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    return egf.coeff(mN).multiply(mF).toZ();
+    return a(mN++);
   }
 }

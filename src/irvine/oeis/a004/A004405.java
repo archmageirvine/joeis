@@ -1,23 +1,15 @@
 package irvine.oeis.a004;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.ThetaPowerSequence;
 
 /**
  * A004405 Expansion of 1 / (Sum_{n=-oo..oo} x^(n^2))^4.
  * @author Sean A. Irvine
  */
-public class A004405 extends Sequence0 {
+public class A004405 extends ThetaPowerSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    return RING.coeff(RING.one(), RING.pow(ThetaFunctions.theta3z(++mN), 4, mN), mN);
+  /** Construct the sequence. */
+  public A004405() {
+    super(-4, SeriesType.POWER, 1);
   }
 }
-

@@ -1,24 +1,15 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence2;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A012403 E.g.f. tanh(arctan(x)*log(x+1)).
  * @author Sean A. Irvine
  */
-public class A012403 extends Sequence2 {
+public class A012403 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = 1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mF = mF.multiply(++mN);
-    return RING.tanh(RING.multiply(RING.atan(RING.x(), mN), RING.log1p(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012403() {
+    super(2, "tanh((atan(x)*log(1+x)))");
   }
 }

@@ -1,5 +1,7 @@
 package irvine.oeis.a183;
 
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,6 @@ public class A183033 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A183033() {
-    super(0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8);
+    super(0, FINITE, IntStream.range(0, 11).map(k -> 3600 * k % 11).toArray());
   }
 }

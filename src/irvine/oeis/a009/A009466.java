@@ -1,27 +1,15 @@
 package irvine.oeis.a009;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A009466 Expansion of sin(log(1+x)/cosh(x)).
  * @author Sean A. Irvine
  */
-public class A009466 extends Sequence0 {
+public class A009466 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN);
-    return RING.sin(RING.series(RING.log1p(RING.x(), mN), RING.cosh(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A009466() {
+    super(0, "sin((log(1+x)/cosh(x)))");
   }
 }

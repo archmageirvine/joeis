@@ -1,19 +1,16 @@
 package irvine.oeis.a004;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.LambdaSequence;
 
 /**
  * A004006 a(n) = C(n,1) + C(n,2) + C(n,3), or n*(n^2 + 5)/6.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A004006 extends MemorySequence {
+public class A004006 extends LambdaSequence {
 
-  private Z mN = Z.NEG_ONE;
-
-  @Override
-  protected Z computeNext() {
-    mN = mN.add(1);
-    return mN.square().add(Z.FIVE).multiply(mN).divide(6);
+  /** Construct the sequence. */
+  public A004006() {
+    super(0, n -> Z.valueOf(n).square().add(5).multiply(n).divide(6));
   }
 }

@@ -1,15 +1,38 @@
 package irvine.oeis.a081;
 
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
  * A081031 Positions of white keys on piano keyboard, starting with A0 = the 1st key.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A081031 extends FiniteSequence {
 
+  // The seven naturals are successive fifths starting at F (key 9).
+  private static boolean isWhite(final int key) {
+    return Math.floorMod(7 * (key - 9), 12) < 7;
+  }
+
+  // Within a group, successive black keys are a whole tone apart.
+  private static int blackRun(final int key) {
+    int end = key;
+    while (end <= 88 && !isWhite(end)) {
+      end += 2;
+    }
+    return (end - key) / 2;
+  }
+
+  protected A081031(final boolean groups) {
+    super(1, FINITE, groups
+      ? IntStream.rangeClosed(2, 88).filter(k -> !isWhite(k) && (k == 2 || isWhite(k - 2))).map(A081031::blackRun).toArray()
+      : IntStream.rangeClosed(1, 88).filter(A081031::isWhite).toArray());
+  }
+
   /** Construct the sequence. */
   public A081031() {
-    super(1, FINITE, 1, 3, 4, 6, 8, 9, 11, 13, 15, 16, 18, 20, 21, 23, 25, 27, 28, 30, 32, 33, 35, 37, 39, 40, 42, 44, 45, 47, 49, 51, 52, 54, 56, 57, 59, 61, 63, 64, 66, 68, 69, 71, 73, 75, 76, 78, 80, 81, 83, 85, 87, 88);
+    this(false);
   }
 }

@@ -1,32 +1,19 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053282 Coefficients of the '10th-order' mock theta function psi(q).
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A053282 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053282 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int t, k = 0; (t = (k + 1) * (k + 2) / 2) <= mN; ++k) {
-      Polynomial<Z> den = RING.one();
-      for (int j = 1; j <= 2 * k + 1; j += 2) {
-        den = RING.multiply(den, RING.oneMinusXToTheN(j), mN - t);
-      }
-      sum = RING.add(sum, RING.series(RING.one(), den, mN - t).shift(t));
+  protected void expand(final Expansion series) {
+    series.divide(1, false);
+    for (int k = 0; series.shift((k + 1L) * (k + 2) / 2); ++k) {
+      series.add();
+      series.divide(2 * k + 3, false);
     }
-    return sum.coeff(mN);
   }
 }
-

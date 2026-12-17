@@ -1,40 +1,39 @@
 package irvine.oeis.a007;
 
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.Stirling2TransformSequence;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 
 /**
  * A007470 Shifts left when Stirling2 transform is applied twice.
  * @author Sean A. Irvine
  */
-public class A007470 extends MemorySequence {
+public class A007470 extends CachedSequence {
 
-  {
-    setOffset(1);
+  /** Construct the sequence. */
+  public A007470() {
+    super(1);
   }
 
-  private class InnerSequence extends MemorySequence {
-
-  {
-    setOffset(1);
-  }
-    @Override
-    protected Z computeNext() {
-      return size() == 0 ? Z.ONE : Stirling2TransformSequence.stirling2(A007470.this.toList());
+  private final DirectSequence mInner = new CachedSequence(1, Integer.class, n -> {
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      sum = sum.add(Functions.STIRLING2.z(n, k).multiply(a(k)));
     }
-  }
-
-  private final InnerSequence mInnerSequence = new InnerSequence();
+    return sum;
+  });
 
   @Override
-  protected Z computeNext() {
-    mInnerSequence.next();
-    if (size() == 0) {
-      add(Z.ONE);
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact() - 1;
+    if (n <= 0) {
       return Z.ONE;
-    } else {
-      return Stirling2TransformSequence.stirling2(mInnerSequence.toList());
     }
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      sum = sum.add(Functions.STIRLING2.z(n, k).multiply(mInner.a(k)));
+    }
+    return sum;
   }
 }

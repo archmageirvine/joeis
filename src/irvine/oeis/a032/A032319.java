@@ -8,15 +8,13 @@ import irvine.math.z.Z;
  */
 public class A032319 extends A032318 {
 
-  private Z mF = Z.ONE;
-
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n <= 3) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(n - 2);
-    return egj(toList()).coeff(n - 2).multiply(mF).toZ();
+  protected Z initial() {
+    return Z.ONE;
+  }
+
+  /** Construct the sequence. */
+  public A032319() {
+    super(2);
   }
 }

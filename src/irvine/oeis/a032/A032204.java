@@ -1,31 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.CycleTransformSequence;
+import irvine.oeis.transform.WindmillSequence;
 
 /**
  * A032204 Number of series-reduced planted compound windmills with n leaves of 2 colors.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032204 extends MemorySequence {
+public class A032204 extends WindmillSequence {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n < 1) {
-      return Z.TWO;
-    }
-    add(Z.ZERO); // placeholder
-    final CycleTransformSequence cts = new CycleTransformSequence(toFiniteSequence(), 0);
-    remove(n);
-    for (int k = 0; k <= n; ++k) {
-      cts.next();
-    }
-    return cts.next();
+  /** Construct the sequence. */
+  public A032204() {
+    super(0, 2, false);
   }
 }

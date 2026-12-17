@@ -1,15 +1,15 @@
 package irvine.oeis.a317;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.games.TicTacToe;
 
 /**
  * A317402 Number of distinct (up to rotation and reflection) tic-tac-toe positions with n tokens which allow a winning strategy for O.
  * @author Georg Fischer
  */
-public class A317402 extends FiniteSequence {
+public class A317402 extends TicTacToe {
 
   /** Construct the sequence. */
   public A317402() {
-    super(0, 0, 0, 8, 5, 72, 38, 56, 23, 0);
+    super(Count.O_WINS);
   }
 }

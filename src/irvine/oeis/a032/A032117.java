@@ -1,36 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.transform.IndistinctLabeledTransform;
 
 /**
  * A032117 Shifts left under "BIJ" (reversible, indistinct, labeled) transform.
  * @author Sean A. Irvine
  */
-public class A032117 extends Sequence1 {
+public class A032117 extends IndistinctLabeledTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.empty();
-  private Z mF = Z.ONE;
-  private int mN = 0;
-  {
-    mA.add(Q.ZERO);
-  }
-
-  @Override
-  public Z next() {
-    final Z f = mF;
-    mF = mF.multiply(++mN);
-    if (mN < 3) {
-      mA.add(new Q(Z.TWO, mF));
-      return Z.TWO;
-    }
-    final Q c = A032113.bij(mA, mN).coeff(mN - 1);
-    mA.add(c.divide(mN));
-    return c.multiply(f).toZ();
+  /** Construct the sequence. */
+  public A032117() {
+    super(Type.BIJ, 1, 2);
   }
 }

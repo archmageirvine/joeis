@@ -1,6 +1,8 @@
 package irvine.oeis.a087;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
@@ -17,51 +19,62 @@ public class A087725 extends Sequence1 {
 
   private int mN = 0;
 
-  private int bfs(final int n) {
-    final int cells = n * n;
-
-    // Precompute the possible moves for each blank position.
-    final int[][] adj = new int[cells][4];
+  /**
+   * Count configurations by minimum distance from the given start.
+   * @param hole initial zero-based position of the blank in row order
+   * @param sides lengths of the axes, fastest varying first
+   * @return counts starting at distance zero
+   */
+  public static List<Z> distances(final int hole, final int... sides) {
+    int cells = 1;
+    for (final int side : sides) {
+      cells = Math.multiplyExact(cells, side);
+    }
+    if (cells > 16 || hole < 0 || hole >= cells) {
+      throw new IllegalArgumentException();
+    }
+    final int[][] adj = new int[cells][2 * sides.length];
     final int[] degree = new int[cells];
-
     for (int p = 0; p < cells; ++p) {
-      final int r = p / n;
-      final int c = p % n;
-      if (r > 0) {
-        adj[p][degree[p]++] = p - n;
-      }
-      if (r + 1 < n) {
-        adj[p][degree[p]++] = p + n;
-      }
-      if (c > 0) {
-        adj[p][degree[p]++] = p - 1;
-      }
-      if (c + 1 < n) {
-        adj[p][degree[p]++] = p + 1;
+      int stride = 1;
+      for (final int side : sides) {
+        final int pos = (p / stride) % side;
+        if (pos > 0) {
+          adj[p][degree[p]++] = p - stride;
+        }
+        if (pos + 1 < side) {
+          adj[p][degree[p]++] = p + stride;
+        }
+        stride *= side;
       }
     }
 
-    // Encode the solved board: 1, 2, ..., cells-1, 0.
+    // Only the position of the blank matters up to relabeling.
     long start = 0;
-    for (int k = 0; k < cells - 1; ++k) {
-      start |= (long) (k + 1) << (4 * k);
+    for (int k = 0; k < cells; ++k) {
+      if (k != hole) {
+        start |= (long) (k < hole ? k + 1 : k) << (4 * k);
+      }
     }
 
     // BFS queue.
     final LongDynamicLongArray queue = new LongDynamicLongArray();
     final LongDynamicByteArray blanks = new LongDynamicByteArray();
-    final LongDynamicByteArray depths = new LongDynamicByteArray();
+    final ArrayList<Z> counts = new ArrayList<>();
     final HashSet<Long> seen = new HashSet<>();
     queue.set(0, start);
-    blanks.set(0, (byte) (cells - 1));
+    blanks.set(0, (byte) hole);
     seen.add(start);
     int head = 0;
     int tail = 1;
-    int maxDepth = 0;
+    int end = 0;
     while (head < tail) {
       final long state = queue.get(head);
       final int blank = blanks.get(head) & 0xFF;
-      final int depth = depths.get(head) & 0xFF;
+      if (head == end) {
+        counts.add(Z.valueOf(tail - head));
+        end = tail;
+      }
       ++head;
       final int shiftBlank = 4 * blank;
       final long blankValue = (state >>> shiftBlank) & 15;
@@ -73,20 +86,18 @@ public class A087725 extends Sequence1 {
         final long diff = blankValue ^ tile;
         final long next = state ^ (diff << shiftBlank) ^ (diff << shiftTarget);
         if (seen.add(next)) {
-          final int newDepth = depth + 1;
           queue.set(tail, next);
           blanks.set(tail, (byte) target);
-          depths.set(tail, (byte) newDepth);
           ++tail;
-          maxDepth = Math.max(maxDepth, newDepth);
         }
       }
     }
-    return maxDepth;
+    return counts;
   }
 
   @Override
   public Z next() {
-    return ++mN == 1 ? Z.ZERO : Z.valueOf(bfs(mN));
+    ++mN;
+    return Z.valueOf(distances(mN * mN - 1, mN, mN).size() - 1);
   }
 }

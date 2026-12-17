@@ -1,15 +1,15 @@
 package irvine.oeis.a052;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A052017 Primes with digits in ascending order that differ exactly by 1.
  * @author Georg Fischer
  */
-public class A052017 extends FiniteSequence {
+public class A052017 extends MonotoneDigitSequence {
 
   /** Construct the sequence. */
   public A052017() {
-    super(1, FINITE, 2, 3, 5, 7, 23, 67, 89, 4567, 23456789);
+    super(1, true, n -> spaced(n, 1) && n.isProbablePrime(), Selection.ALL);
   }
 }

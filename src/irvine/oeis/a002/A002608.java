@@ -3,13 +3,13 @@ package irvine.oeis.a002;
 import java.util.ArrayList;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A002608 Glaisher's function T(2n+1).
  * @author Sean A. Irvine
  */
-public class A002608 extends MemorySequence {
+public class A002608 extends CachedSequence {
 
   private final A002607 mChi8 = new A002607();
   private final ArrayList<Z> mChi8Seq = new ArrayList<>();
@@ -24,9 +24,14 @@ public class A002608 extends MemorySequence {
     return mChi8Seq.get(n);
   }
 
+  /** Construct the sequence. */
+  public A002608() {
+    super(0);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = 2 * size() + 1;
+  protected Z compute(final Z index) {
+    final int n = 2 * index.intValueExact() + 1;
     final int m = 4 * n + 1;
     Z sum = Z.ZERO;
     for (int k = 0; m - k * k >= 0; k += 2) {

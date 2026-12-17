@@ -1,15 +1,15 @@
 package irvine.oeis.a106;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.OptimalGolombRuler;
 
 /**
  * A106676 Marks on 9-mark optimal Golomb ruler.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A106676 extends FiniteSequence {
+public class A106676 extends OptimalGolombRuler {
 
   /** Construct the sequence. */
   public A106676() {
-    super(0, 3, 9, 17, 19, 32, 39, 43, 44);
+    super(0, 9, 1, 0, true);
   }
 }

@@ -1,27 +1,20 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013209 Expansion of e.g.f. log(sech(x) + arctanh(x)).
  * @author Sean A. Irvine
  */
-public class A013209 extends Sequence1 {
+public class A013209 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
+  /** Construct the sequence. */
+  public A013209() {
+    super(1, "log(1/cosh(x)+atanh(x))");
+  }
 
   @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN);
-    return RING.log(RING.add(RING.sech(RING.x(), mN), RING.atanh(RING.x(), mN)), mN).coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return super.coefficientIndex(n) - 1;
   }
 }

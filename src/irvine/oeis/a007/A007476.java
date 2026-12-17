@@ -1,21 +1,15 @@
 package irvine.oeis.a007;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.BinomialTransformSequence;
+import irvine.oeis.transform.BinomialShiftSequence;
 
 /**
  * A007476 Shifts 2 places left under binomial transform.
  * @author Sean A. Irvine
  */
-public class A007476 extends MemorySequence {
+public class A007476 extends BinomialShiftSequence {
 
-  @Override
-  protected Z computeNext() {
-    if (size() < 2) {
-      return Z.ONE;
-    } else {
-      return BinomialTransformSequence.binomial(toList(), size() - 1);
-    }
+  /** Construct the sequence. */
+  public A007476() {
+    super(1, false, 1, 1);
   }
 }

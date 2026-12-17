@@ -21,7 +21,9 @@ public class A079212 extends FiniteSequence {
   }
 
   private static void search(final TreeSet<Z> res, final long v, final long m, final long q) {
-    if (m > 10000000) {
+    // Once the next prime exceeds 9, an all-zero suffix can only
+    // be extended by another zero, since the prime is coprime to 10.
+    if (v == 0 && q >= 7) {
       return;
     }
     final long p = Functions.NEXT_PRIME.l(q);

@@ -1,28 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.ChjTransformSequence;
+import irvine.oeis.transform.LabeledTransformFixedPoint;
 
 /**
  * A032336 Doubles (index 2+) under "CHJ" (necklace, identity, labeled) transform.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032336 extends MemorySequence {
+public class A032336 extends LabeledTransformFixedPoint {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n < 2) {
-      return Z.TWO;
-    }
-    add(Z.ZERO);
-    final Z t = ChjTransformSequence.chj(toList()).get(n);
-    remove(n);
-    return t;
+  /** Construct the sequence. */
+  public A032336() {
+    super(0, 2, false);
   }
 }

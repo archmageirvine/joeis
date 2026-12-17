@@ -1,28 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.CycleTransformSequence;
+import irvine.oeis.transform.WindmillSequence;
 
 /**
  * A032200 Number of rooted compound windmills (mobiles) of n nodes.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A032200 extends MemorySequence {
+public class A032200 extends WindmillSequence {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  protected Z computeNext() {
-    if (size() < 2) {
-      return Z.ONE;
-    }
-    final CycleTransformSequence cts = new CycleTransformSequence(toFiniteSequence(), 0);
-    for (int k = 0; k < size(); ++k) {
-      cts.next();
-    }
-    return cts.next();
+  /** Construct the sequence. */
+  public A032200() {
+    super(1, 1, false);
   }
 }

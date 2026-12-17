@@ -1,30 +1,23 @@
 package irvine.oeis.a007;
 
-import java.util.ArrayList;
-
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.EulerTransformUtils;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A007562 Number of planted trees where non-root, non-leaf nodes an even distance from root are of degree 2.
  * @author Sean A. Irvine
  */
-public class A007562 extends MemorySequence {
+public class A007562 extends EulerTransform {
 
-  private final ArrayList<Z> mInner = new ArrayList<>();
-  {
-    setOffset(1);
-    mInner.add(Z.ONE);
+  /** Construct the sequence. */
+  public A007562() {
+    super(1);
+    mPreTerms = new Z[] {Z.ONE, Z.ONE};
   }
 
+  // The two alternating transforms have the same initial terms, so coincide.
   @Override
-  protected Z computeNext() {
-    if (size() < 1) {
-      return Z.ONE;
-    } else {
-      mInner.add(EulerTransformUtils.eulerTransform(toList(), size() - 1));
-      return EulerTransformUtils.eulerTransform(mInner, mInner.size() - 2);
-    }
+  protected Z advance() {
+    return mN <= 2 ? Z.ONE : mBs.get(mN - 2);
   }
 }

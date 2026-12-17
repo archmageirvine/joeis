@@ -1,15 +1,20 @@
 package irvine.oeis.a093;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.RomanNumeralSequence;
+import irvine.util.string.Roman;
 
 /**
  * A093703 Numbers whose Roman numeral representation, reversed, is a Roman numeral.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A093703 extends FiniteSequence {
+public class A093703 extends RomanNumeralSequence {
+
+  private static boolean isRoman(final String s) {
+    return Roman.roman(Roman.parse(s)).equals(s);
+  }
 
   /** Construct the sequence. */
   public A093703() {
-    super(1, FINITE, 1, 2, 3, 4, 5, 6, 9, 10, 11, 19, 20, 30, 40, 50, 60, 90, 100, 110, 190, 200, 300, 400, 500, 600, 900, 1000, 1100, 1900, 2000, 3000);
+    super((k, s) -> isRoman(new StringBuilder(s).reverse().toString()));
   }
 }

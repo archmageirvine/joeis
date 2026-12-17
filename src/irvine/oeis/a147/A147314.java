@@ -1,15 +1,15 @@
 package irvine.oeis.a147;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a141.A141085;
 
 /**
  * A147314 Weight distribution of [512,46,128] Reed-Muller (or RM) code.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A147314 extends FiniteSequence {
+public class A147314 extends A141085 {
 
   /** Construct the sequence. */
   public A147314() {
-    super(1, 0, 0, 0, 0, 0, 0, 0, 173740, 0, 0, 0, 1482766656L, 0, 700430725120L, 14766727757824L, 39431461330982L, 14766727757824L, 700430725120L, 0, 1482766656L, 0, 0, 0, 173740, 0, 0, 0, 0, 0, 0, 0, 1);
+    super(9);
   }
 }

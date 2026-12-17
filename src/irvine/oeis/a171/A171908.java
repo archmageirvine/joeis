@@ -1,15 +1,13 @@
 package irvine.oeis.a171;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A171908 a(n)= Number of 5 X 5 permutation matrices with trace n and determinant -1.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A171908 extends FiniteSequence {
+public class A171908 extends A171806 {
 
   /** Construct the sequence. */
   public A171908() {
-    super(20, 30, 0, 10, 0, 0);
+    super(-1, true);
   }
 }

@@ -1,24 +1,15 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013565 E.g.f. arctanh(log(x+1)/exp(x)).
  * @author Sean A. Irvine
  */
-public class A013565 extends Sequence1 {
+public class A013565 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = 0;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mF = mF.multiply(++mN);
-    return RING.atanh(RING.series(RING.log1p(RING.x(), mN), RING.exp(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013565() {
+    super(1, "atanh((log(1+x)/exp(x)))");
   }
 }

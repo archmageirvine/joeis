@@ -6,8 +6,8 @@ package irvine.oeis.a032;
  */
 public class A032029 extends A032027 {
 
-  @Override
-  protected int shift() {
-    return 2;
+  /** Construct the sequence. */
+  public A032029() {
+    super(2);
   }
 }

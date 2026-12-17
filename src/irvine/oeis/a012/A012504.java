@@ -1,28 +1,16 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A012504 tanh(cos(x)*arctan(x))=x-7/3!*x^3+165/5!*x^5-9931/7!*x^7...
  * @author Sean A. Irvine
  */
-public class A012504 extends Sequence0 {
+public class A012504 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    if (mN == 1) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.tanh(RING.multiply(RING.cos(RING.x(), mN), RING.atan(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012504() {
+    super(0, 2, SQ.diff(SeriesParser.parse("tanh((cos(x)*atan(x)))")));
   }
 }

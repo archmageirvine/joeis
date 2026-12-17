@@ -1,15 +1,22 @@
 package irvine.oeis.a204;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A204691 Numbers n such that n contains exactly 5 digits, all distinct, and n^2 contains exactly 9 distinct digits.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A204691 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A204691() {
-    super(1, FINITE, 10278, 12543, 12586, 13268, 13278, 13698, 14098, 15963, 16549, 16854, 17529, 18072, 19023, 20316, 20513, 20754, 21397, 21439, 23019, 23178, 24807, 25941, 26351, 26409, 27105, 27984, 28346, 28731, 29034, 29106);
+    super(1, FINITE, new Z[0]);
+    for (long n = 10000; n * n < 1000000000; ++n) {
+      if (Functions.DISTINCT_DIGIT_COUNT.i(n) == 5 && Functions.DISTINCT_DIGIT_COUNT.i(n * n) == 9) {
+        add(Z.valueOf(n));
+      }
+    }
   }
 }

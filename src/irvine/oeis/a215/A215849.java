@@ -1,15 +1,15 @@
 package irvine.oeis.a215;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.Factorions;
 
 /**
  * A215849 Numbers that are 1 more or less than the sum of the factorials of their digits.
  * @author Georg Fischer
  */
-public class A215849 extends FiniteSequence {
+public class A215849 extends Factorions {
 
   /** Construct the sequence. */
   public A215849() {
-    super(1, FINITE, 1466, 81368, 372970, 372973);
+    super(n -> Math.abs(sum(n) - n) == 1);
   }
 }

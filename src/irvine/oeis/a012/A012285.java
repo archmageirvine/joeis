@@ -1,27 +1,15 @@
 package irvine.oeis.a012;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A012285 Expansion of e.g.f. arcsinh(sin(x)*log(x+1)).
  * @author Sean A. Irvine
  */
-public class A012285 extends Sequence0 {
+public class A012285 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN <= 1) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN);
-    return RING.asinh(RING.multiply(RING.sin(RING.x(), mN), RING.log1p(RING.x(), mN), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A012285() {
+    super(0, "asinh((sin(x)*log(1+x)))");
   }
 }

@@ -1,5 +1,7 @@
 package irvine.oeis.a120;
 
+import java.util.stream.IntStream;
+
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,7 @@ public class A120500 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A120500() {
-    super(0, 10527, 21055, 31622, 42149, 52716, 63244, 73811, 84338, 94905, 105433, 120000);
+    // The minute hand gains 11 revolutions in 43200 seconds.
+    super(0, FINITE, IntStream.range(0, 12).map(k -> (43200 * k + 5) / 11).map(s -> 10000 * (s / 3600) + 100 * (s / 60 % 60) + s % 60).toArray());
   }
 }

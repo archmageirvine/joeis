@@ -2,24 +2,24 @@ package irvine.oeis.a006;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006241 Number of minimal plane trees with n terminal nodes.
  * @author Sean A. Irvine
  */
-public class A006241 extends MemorySequence {
+public class A006241 extends CachedSequence {
 
   // The formula a(p^3)=3+3^p in (4.4) should be a(p^2)=2+2^p.
 
-  {
-    setOffset(1);
-    add(null); // 0th term
+  /** Construct the sequence. */
+  public A006241() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     switch (n) {
       case 1:
       case 2:
@@ -43,4 +43,3 @@ public class A006241 extends MemorySequence {
     }
   }
 }
-

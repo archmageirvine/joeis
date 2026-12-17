@@ -1,15 +1,13 @@
 package irvine.oeis.a135;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A135637 Values of y in positive solutions to the Diophantine equation 43x+7y+17z=400.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A135637 extends FiniteSequence {
+public class A135637 extends A135636 {
 
   /** Construct the sequence. */
   public A135637() {
-    super(1, FINITE, 17, 34, 6, 23, 40, 12, 29, 1, 18, 7, 24, 13, 2);
+    super(1);
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a131;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a024.A024351;
 
 /**
  * A131633 A 3 X 3 magic square read by rows.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A131633 extends FiniteSequence {
+public class A131633 extends A024351 {
 
   /** Construct the sequence. */
   public A131633() {
-    super(1, FINITE, 31, 73, 7, 13, 37, 61, 67, 1, 43);
+    super(true, false);
   }
 }

@@ -11,6 +11,6 @@ public class A178692 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A178692() {
-    super(3, 2, 7, 0);
+    super(0, 3, 2, 7, 0);
   }
 }

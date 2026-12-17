@@ -1,15 +1,13 @@
 package irvine.oeis.a008;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A008832 Discrete logarithm of n to the base 2 modulo 19.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A008832 extends FiniteSequence {
+public class A008832 extends A008830 {
 
   /** Construct the sequence. */
   public A008832() {
-    super(1, FINITE, 0, 1, 13, 2, 16, 14, 6, 3, 8, 17, 12, 15, 5, 7, 11, 4, 10, 9);
+    super(19);
   }
 }

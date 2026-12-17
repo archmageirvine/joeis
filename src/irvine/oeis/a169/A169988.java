@@ -10,6 +10,6 @@ public class A169988 extends FiniteBinomialProduct {
 
   /** Construct the sequence. */
   public A169988() {
-    super(1, 2, 5, 0);
+    super(0, 1, 2, 5, 0);
   }
 }

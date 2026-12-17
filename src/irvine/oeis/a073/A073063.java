@@ -1,28 +1,49 @@
 package irvine.oeis.a073;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.CachedSequence;
 
 /**
  * A073063 G.f. satisfies: A(x) = exp( Sum_{n&gt;=1} L(n)*A(x^n)*x^n/n ) where L(n) = n-th Lucas number.
  * @author Sean A. Irvine
  */
-public class A073063 extends Sequence0 {
+public class A073063 extends CachedSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Polynomial<Q> mA = RING.one();
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A073063() {
+    super(0);
+  }
+
+  protected Z weight(final int k) {
+    return Functions.LUCAS.z(k);
+  }
+
+  // Coefficients of x*A'(x)/A(x).
+  private final CachedSequence mLog = new CachedSequence(1) {
+    @Override
+    protected Z compute(final Z index) {
+      final int n = index.intValueExact();
+      Z sum = Z.ZERO;
+      for (int k = 1; k <= n; ++k) {
+        if (n % k == 0) {
+          sum = sum.add(A073063.this.a(n / k - 1).multiply(n / k).multiply(weight(k)));
+        }
+      }
+      return sum;
+    }
+  };
 
   @Override
-  public Z next() {
-    if (++mN > 0) {
-      mA = RING.exp(RING.sum(1, mN, k -> RING.multiply(mA.substitutePower(k.intValue(), (int) (mN - k)), new Q(Functions.LUCAS.z(k), k)).shift(k.intValue())), mN);
+  protected Z compute(final Z index) {
+    if (index.isZero()) {
+      return Z.ONE;
     }
-    return mA.coeff(mN).toZ();
+    final int n = index.intValueExact();
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      sum = sum.add(mLog.a(k).multiply(a(n - k)));
+    }
+    return sum.divide(n);
   }
 }

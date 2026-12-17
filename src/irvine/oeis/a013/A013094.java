@@ -1,28 +1,16 @@
 package irvine.oeis.a013;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013094 tan(arcsinh(x)+tan(x))=2*x+17/3!*x^3+617/5!*x^5+48303/7!*x^7...
  * @author Sean A. Irvine
  */
-public class A013094 extends Sequence0 {
+public class A013094 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    if (mN == 1) {
-      return Z.TWO;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.tan(RING.add(RING.asinh(RING.x(), mN), RING.tan(RING.x(), mN)), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013094() {
+    super(0, 2, SQ.diff(SeriesParser.parse("tan((asinh(x)+tan(x)))")));
   }
 }

@@ -1,15 +1,15 @@
 package irvine.oeis.a254;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.Factorions;
 
 /**
  * A254499 Amicable factorions.
  * @author Georg Fischer
  */
-public class A254499 extends FiniteSequence {
+public class A254499 extends Factorions {
 
   /** Construct the sequence. */
   public A254499() {
-    super(1, FINITE, 1, 2, 145, 871, 872, 40585, 45361, 45362);
+    super(n -> sum(sum(n)) == n);
   }
 }

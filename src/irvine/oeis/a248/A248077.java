@@ -1,15 +1,16 @@
 package irvine.oeis.a248;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.a054.A054039;
 
 /**
  * A248077 Least number k &gt; 0 such that k^k contains exactly n distinct digits.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A248077 extends FiniteSequence {
+public class A248077 extends A054039 {
 
   /** Construct the sequence. */
   public A248077() {
-    super(1, FINITE, 1, 3, 4, 5, 7, 14, 9, 11, 13, 19);
+    super(1, n -> Z.valueOf(n).pow(n));
   }
 }

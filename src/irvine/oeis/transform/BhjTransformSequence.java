@@ -25,7 +25,7 @@ public class BhjTransformSequence extends Sequence1 {
     mA = MemorySequence.cachedSequence(seq);
   }
 
-  private static Z t(final List<Z> a, final int n) {
+  static Z t(final List<Z> a, final int n) {
     final IntegerPartition part = new IntegerPartition(n);
     Z sum = a.get(n - 1).multiply2();
     int[] p;

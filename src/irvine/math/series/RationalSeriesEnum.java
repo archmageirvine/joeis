@@ -174,6 +174,35 @@ public enum RationalSeriesEnum {
    * @return series
    */
   public Series<Q> s(final Series<Q> t) {
-    return SeriesRing.SQ.substitute(mSeries, t);
+    final SeriesRing<Q> ring = SeriesRing.SQ;
+    if (t != ring.x() && t.coeff(0).isZero()) {
+      switch (this) {
+        case EXP:
+        case SIN:
+        case COS:
+        case SINH:
+        case COSH:
+          return new TaylorComposition(this, t);
+        case TAN:
+          return ring.divide(SIN.s(t), COS.s(t));
+        case TANH:
+          return ring.divide(SINH.s(t), COSH.s(t));
+        case SEC:
+          return ring.divide(ring.one(), COS.s(t));
+        case SECH:
+          return ring.divide(ring.one(), COSH.s(t));
+        case ATAN:
+        case ATANH:
+        case ASIN:
+        case ASINH:
+          // Integrate t'/(1 +/- t^2), taking the square root of the denominator for asin and asinh.
+          final Series<Q> square = ring.square(t);
+          final Series<Q> d = this == ATAN || this == ASINH ? ring.add(ring.one(), square) : ring.subtract(ring.one(), square);
+          return ring.integrate(ring.divide(ring.diff(t), this == ASIN || this == ASINH ? ring.sqrt(d) : d));
+        default:
+          break;
+      }
+    }
+    return ring.substitute(mSeries, t);
   }
 }

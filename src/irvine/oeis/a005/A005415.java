@@ -3,16 +3,15 @@ package irvine.oeis.a005;
 import irvine.math.function.Functions;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005415 Number of simple tensors with n external gluons.
  * @author Sean A. Irvine
  */
-public class A005415 extends MemorySequence {
+public class A005415 extends CachedSequence {
 
-
-  private Z alphaBar(final int r) {
+  private static Z alphaBar(final int r) {
     if (r == 1) {
       return Z.ZERO;
     }
@@ -22,9 +21,14 @@ public class A005415 extends MemorySequence {
     return Functions.FACTORIAL.z(2 * r - 4).divide(Functions.FACTORIAL.z(r - 2));
   }
 
+  /** Construct the sequence. */
+  public A005415() {
+    super(0);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

@@ -1,23 +1,15 @@
 package irvine.oeis.a022;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.ThetaPowerSequence;
 
 /**
  * A022042 Theta series of D_11 lattice.
  * @author Sean A. Irvine
  */
-public class A022042 extends Sequence0 {
+public class A022042 extends ThetaPowerSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -2;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    return RING.pow(ThetaFunctions.theta3z(mN), 11, mN).coeff(mN).add(RING.pow(ThetaFunctions.theta4z(mN), 11, mN).coeff(mN)).divide2();
+  /** Construct the sequence. */
+  public A022042() {
+    super(11, SeriesType.POWER, 2);
   }
 }

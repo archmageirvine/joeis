@@ -1,22 +1,22 @@
 package irvine.oeis.a054;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A054253 a(n) = n + max{ a(i)*a(n-i) ; 1 &lt;= i &lt;= n-1 }, a(n) = n for n &lt;= 2.
  * @author Sean A. Irvine
  */
-public class A054253 extends MemorySequence {
+public class A054253 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0 unused
+  /** Construct the sequence. */
+  public A054253() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       return Z.valueOf(n);
     }
@@ -27,4 +27,3 @@ public class A054253 extends MemorySequence {
     return max.add(n);
   }
 }
-

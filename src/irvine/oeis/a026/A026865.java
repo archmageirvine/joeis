@@ -3,18 +3,13 @@ package irvine.oeis.a026;
 import irvine.math.MemoryFunction;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A026865 Number of labeled chain graphs.
  * @author Sean A. Irvine
  */
-public class A026865 extends MemorySequence {
-
-  {
-    setOffset(1);
-    next(); // skip 0th
-  }
+public class A026865 extends CachedSequence {
 
   private static final class KFunction extends MemoryFunction<Integer, Z> {
     @Override
@@ -32,9 +27,14 @@ public class A026865 extends MemorySequence {
 
   private final KFunction mK = new KFunction();
 
+  /** Construct the sequence. */
+  public A026865() {
+    super(1);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

@@ -1,15 +1,15 @@
 package irvine.oeis.a055;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitSumPowers;
 
 /**
  * A055568 Numbers not greater than the sum of digits of their squares.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A055568 extends FiniteSequence {
+public class A055568 extends DigitSumPowers {
 
   /** Construct the sequence. */
   public A055568() {
-    super(1, FINITE, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14, 17);
+    super(1, 2, Output.AT_LEAST);
   }
 }

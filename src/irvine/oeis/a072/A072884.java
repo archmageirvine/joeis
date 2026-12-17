@@ -1,15 +1,15 @@
 package irvine.oeis.a072;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.base.DigitPowerCycles;
 
 /**
  * A072884 3rd-order digital invariants: the sum of the cubes of the digits of n equals some number k and the sum of the cubes of the digits of k equals n.
  * @author Georg Fischer
  */
-public class A072884 extends FiniteSequence {
+public class A072884 extends DigitPowerCycles {
 
   /** Construct the sequence. */
   public A072884() {
-    super(1, FINITE, 1, 136, 153, 244, 370, 371, 407, 919, 1459);
+    super(1, 3, Selection.PAIR);
   }
 }

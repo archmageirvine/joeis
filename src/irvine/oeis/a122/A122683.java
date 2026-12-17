@@ -1,15 +1,16 @@
 package irvine.oeis.a122;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.base.MonotoneDigitSequence;
 
 /**
  * A122683 Squares with strictly increasing digits.
  * @author Georg Fischer
  */
-public class A122683 extends FiniteSequence {
+public class A122683 extends MonotoneDigitSequence {
 
   /** Construct the sequence. */
   public A122683() {
-    super(1, FINITE, 0, 1, 4, 9, 16, 25, 36, 49, 169, 256, 289, 1369, 13456, 13689, 134689);
+    super(1, true, Z::isSquare, Selection.ALL);
   }
 }

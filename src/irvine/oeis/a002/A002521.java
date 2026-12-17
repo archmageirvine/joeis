@@ -1,16 +1,15 @@
 package irvine.oeis.a002;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.SelfDualWeightDistribution;
 
 /**
  * A002521 Weight distribution of [ 28,14,9 ] ternary self-dual code.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A002521 extends FiniteSequence {
+public class A002521 extends SelfDualWeightDistribution {
 
   /** Construct the sequence. */
   public A002521() {
-    super(1, 0, 0, 2184, 78624, 768096, 2159976, 1555632, 216216, 2240);
+    super(3, 28, 9, 3, 3, Mode.FULL);
   }
 }
-

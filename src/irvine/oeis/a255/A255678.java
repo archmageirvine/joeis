@@ -1,15 +1,16 @@
 package irvine.oeis.a255;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.a054.A054039;
 
 /**
  * A255678 Smallest number m needing exactly n distinct digits in decimal representation of m*(m+1)/2.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A255678 extends FiniteSequence {
+public class A255678 extends A054039 {
 
   /** Construct the sequence. */
   public A255678() {
-    super(1, FINITE, 0, 4, 14, 45, 143, 452, 1431, 4549, 14334, 46097);
+    super(0, Functions.TRIANGULAR::z);
   }
 }

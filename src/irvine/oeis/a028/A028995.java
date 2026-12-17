@@ -1,9 +1,9 @@
 package irvine.oeis.a028;
 
-import irvine.math.group.PolynomialRing;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Integers;
+import java.util.ArrayList;
+
 import irvine.math.z.Z;
+import irvine.oeis.a006.A006571;
 
 /**
  * A028995 Theta series of 10-d 11-modular Craig lattice A_10^(3).
@@ -11,18 +11,30 @@ import irvine.math.z.Z;
  */
 public class A028995 extends A028609 {
 
-  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
-  private int mN = -1;
-  private final Polynomial<Z> mA028609 = RING.empty();
+  private final A006571 mEta = new A006571();
+  private final ArrayList<Z> mCoefficients = new ArrayList<>();
+  private final A028609 mCube = new A028609() {
+    @Override
+    protected int power() {
+      return 3;
+    }
+  };
 
   @Override
-  public Z next() {
-    ++mN;
-    mA028609.add(super.next());
-    final Polynomial<Z> eta = RING.eta(RING.x(), mN);
-    final Polynomial<Z> eta11 = eta.substitutePower(11, mN);
-    final Polynomial<Z> t = RING.pow(RING.multiply(eta, eta11, mN), 2, mN).shift(1);
-    return RING.subtract(RING.pow(mA028609, 5, mN),
-      RING.multiply(RING.multiply(RING.pow(mA028609, 3, mN), t, mN), Z.TEN)).coeff(mN);
+  protected int power() {
+    return 5;
+  }
+
+  @Override
+  public Z a(final long n) {
+    // F^5 - 10 F^3 eta(q)^2 eta(q^11)^2, with the eta product starting at q.
+    while (mCoefficients.size() < n) {
+      mCoefficients.add(mEta.next());
+    }
+    Z sum = Z.ZERO;
+    for (int k = 0; k < n; ++k) {
+      sum = sum.add(mCoefficients.get(k).multiply(mCube.a(n - k - 1)));
+    }
+    return super.a(n).subtract(sum.multiply(10));
   }
 }

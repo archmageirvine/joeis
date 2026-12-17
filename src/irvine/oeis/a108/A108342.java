@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108342 Numbers n such that 1009*n - 997 is prime.
+ * A108342 Numbers k such that 1009*k - 997 is prime.
  * @author Georg Fischer
  */
 public class A108342 extends PrimePositionSubsequence {

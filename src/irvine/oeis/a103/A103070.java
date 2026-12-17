@@ -5,7 +5,7 @@ package irvine.oeis.a103;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A103070 Numbers n such that 8*10^n + 9 is prime.
+ * A103070 Numbers k such that 8*10^k + 9 is prime.
  * @author Georg Fischer
  */
 public class A103070 extends PowerFactorPrimeSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A073574 Numbers n such that n^3 + 6 is prime.
+ * A073574 Numbers k such that k^3 + 6 is prime.
  * @author Georg Fischer
  */
 public class A073574 extends PrimePositionSubsequence {

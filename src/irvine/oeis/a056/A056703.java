@@ -5,7 +5,7 @@ package irvine.oeis.a056;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A056703 Numbers n such that 3*10^n - 1 is prime.
+ * A056703 Numbers k such that 3*10^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A056703 extends PowerFactorPrimeSequence {

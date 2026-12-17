@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A087779 a(n)=prime(x) is the smallest prime such that 1+(2^(12n+9))*prime(x) is divisible by prime(x+1).
+ * A087779 a(n) = prime(x) is the smallest prime such that 1+(2^(12n+9))*prime(x) is divisible by prime(x+1).
  * @author Sean A. Irvine
  */
 public class A087779 extends Sequence0 {

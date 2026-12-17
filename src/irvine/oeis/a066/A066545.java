@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A066545 Number of spanning trees in the line graph of the product of two complete graph, each of order n, L(K_n x K_n).
+ * A066545 Number of spanning trees in the line graph of the product of two complete graphs, each of order n, L(K_n x K_n).
  * @author Sean A. Irvine
  */
 public class A066545 extends Sequence2 {

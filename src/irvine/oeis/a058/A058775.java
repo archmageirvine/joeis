@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A058775 Numbers n such that n * 2^(n/2) - 1 is prime.
+ * A058775 Numbers k such that k * 2^(k/2) - 1 is prime.
  * @author Sean A. Irvine
  */
 public class A058775 extends Sequence1 {

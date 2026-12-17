@@ -5,7 +5,7 @@ package irvine.oeis.a056;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A056806 Numbers n such that 4*10^n + 1 is prime.
+ * A056806 Numbers k such that 4*10^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A056806 extends PowerFactorPrimeSequence {

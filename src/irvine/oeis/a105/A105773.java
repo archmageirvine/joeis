@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105773 Numbers n such that 11*n + 97 is prime.
+ * A105773 Numbers k such that 11*k + 97 is prime.
  * @author Georg Fischer
  */
 public class A105773 extends PrimePositionSubsequence {

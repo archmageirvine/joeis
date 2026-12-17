@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403531 allocated for Vladeta Jovovic.
+ * A403531 Number of connected labeled planar geodetic graphs on n vertices.
  * @author Gregory Morse
  */
 public class A403531 extends Sequence1 {

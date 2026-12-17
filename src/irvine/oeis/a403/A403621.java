@@ -5,7 +5,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A400898
+ * A403621 Decimal expansion of the lesser of two values of x satisfying 5*x^2 = tan(x) and 0 &lt; x &lt; Pi/2.
  * @author Sean A. Irvine
  */
 public class A403621 extends DecimalExpansionSequence {

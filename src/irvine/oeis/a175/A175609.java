@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000040;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A175609 The difference between maximal run length and minimal run length in binary representation of n-th prime.
+ * A175609 a(n) is the difference between the maximum run length and the minimum run length in the binary representation of the n-th prime.
  * @author Gregory Morse
  */
 public class A175609 extends DirectTransformSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A119721 Numbers n such that 4*n^4 + 7 is prime.
+ * A119721 Numbers k such that 4*k^4 + 7 is prime.
  * @author Georg Fischer
  */
 public class A119721 extends PrimePositionSubsequence {

@@ -5,7 +5,7 @@ package irvine.oeis.a216;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A216890 Numbers n such that 14*3^n + 1 is prime.
+ * A216890 Numbers k such that 14*3^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A216890 extends PowerFactorPrimeSequence {

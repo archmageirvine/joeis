@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A247959 Numbers n such that 39^n + 2 is prime.
+ * A247959 Numbers k such that 39^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A247959 extends PrimePositionSubsequence {

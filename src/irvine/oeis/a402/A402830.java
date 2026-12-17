@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402830 allocated for Alper Ferudun.
+ * A402830 Positive integers k for which the product of the cyclotomic polynomials of orders 2 through k has only nonnegative coefficients.
  * @author Sean A. Irvine
  */
 public class A402830 extends Sequence1 {

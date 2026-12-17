@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A111040 Numbers n such that 2*n^2 + 9 is prime.
+ * A111040 Numbers k such that 2*k^2 + 9 is prime.
  * @author Georg Fischer
  */
 public class A111040 extends PrimePositionSubsequence {

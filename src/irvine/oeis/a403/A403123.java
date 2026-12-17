@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a001.A001651;
 
 /**
- * A403123 allocated for Zhicheng Wei.
+ * A403123 Numbers which are not divisible by 3 with a record number of divisors.
  * @author Sean A. Irvine
  */
 public class A403123 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A215432 Numbers n such that n^256+(n+1)^256 is a prime.
+ * A215432 Numbers k such that k^256 + (k+1)^256 is prime.
  * @author Georg Fischer
  */
 public class A215432 extends FilterNumberSequence {

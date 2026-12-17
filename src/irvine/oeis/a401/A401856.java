@@ -9,7 +9,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.transform.EulerTransform;
 
 /**
- * A401856 allocated for Vladeta Jovovic.
+ * A401856 Number of connected unlabeled block graphs on 2n+1 vertices in which every vertex has even degree.
  * @author Gregory Morse
  */
 public class A401856 extends Sequence0 {

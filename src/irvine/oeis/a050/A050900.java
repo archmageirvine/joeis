@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050900 Numbers n such that 283*2^n-1 is prime.
+ * A050900 Numbers k such that 283*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050900 extends PowerFactorPrimeSequence {

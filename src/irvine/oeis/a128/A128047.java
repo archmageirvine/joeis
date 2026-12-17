@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A128047 Binomial transform of A128046.
+ * A128047 Triangle read by rows: product of the lower triangular Pascal matrix A007318 and A128046, in that order.
  * @author Gregory Morse
  */
 public class A128047 extends Triangle {

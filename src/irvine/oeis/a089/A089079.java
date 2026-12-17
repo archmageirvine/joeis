@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A089079 Numbers n such that 7*n - 23 is prime.
+ * A089079 Numbers k such that 7*k - 23 is prime.
  * @author Georg Fischer
  */
 public class A089079 extends PrimePositionSubsequence {

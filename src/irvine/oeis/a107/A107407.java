@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A107407 Numbers n such that 109*n - 107 is prime.
+ * A107407 Numbers k such that 109*k - 107 is prime.
  * @author Georg Fischer
  */
 public class A107407 extends PrimePositionSubsequence {

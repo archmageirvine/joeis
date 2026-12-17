@@ -4,7 +4,7 @@ import irvine.oeis.InverseSequence;
 import irvine.oeis.a402.A402410;
 
 /**
- * A403335 allocated for Igor Zhuk.
+ * A403724 allocated for Sean A. Irvine.
  * @author Sean A. Irvine
  */
 public class A403724 extends InverseSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A033868 Numbers n such that 7*n-11 is prime.
+ * A033868 Numbers k such that 7*k - 11 is prime.
  * @author Sean A. Irvine
  */
 public class A033868 extends Sequence1 {

@@ -5,7 +5,7 @@ package irvine.oeis.a057;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A057462 Numbers n such that 10*11^n + 1 is prime.
+ * A057462 Numbers k such that 10*11^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A057462 extends PowerFactorPrimeSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A111292 Numbers n such that 6*n^2 + 6*n + 1 is prime.
+ * A111292 Numbers k such that 6*k^2 + 6*k + 1 is prime.
  * @author Georg Fischer
  */
 public class A111292 extends PrimePositionSubsequence {

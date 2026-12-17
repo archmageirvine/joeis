@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A215431 Numbers n such that n^128+(n+1)^128 is a prime.
+ * A215431 Numbers k such that k^128 + (k+1)^128 is prime.
  * @author Georg Fischer
  */
 public class A215431 extends FilterNumberSequence {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403525 allocated for Vladeta Jovovic.
+ * A403525 Number of connected labeled Eulerian cactus graphs on 2n+1 vertices in which every cycle has odd length.
  * @author Gregory Morse
  */
 public class A403525 extends Sequence0 {

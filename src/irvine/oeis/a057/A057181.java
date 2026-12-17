@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057181 Numbers n such that (15^n + 1)/16 is a prime.
+ * A057181 Numbers k such that (15^k + 1)/16 is prime.
  * @author Georg Fischer
  */
 public class A057181 extends PrimePositionSubsequence {

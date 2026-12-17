@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A087774 a[1] = 1, a[2] = a[3] = 2; a[n] = 3*a[a[n-1]] - 3*a[n-a[n-1]]+a[n-3].
+ * A087774 a(1) = 1, a(2) = a(3) = 2; a(n) = 3*a(a(n-1)) - 3*a(n-a(n-1)) + a(n-3).
  * @author Sean A. Irvine
  */
 public class A087774 extends CachedSequence {

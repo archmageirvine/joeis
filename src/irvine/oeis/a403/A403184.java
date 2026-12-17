@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A403184 allocated for Clark Kimberling.
+ * A403184 Least prime factor of (5^n - 2^n)/3.
  * @author Sean A. Irvine
  */
 public class A403184 extends Sequence2 {

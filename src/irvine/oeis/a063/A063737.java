@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A063737 Numbers n such that sum of digits of n is equal to the sum of the prime factors of n, counted with multiplicity.
+ * A063737 Numbers k such that sum of digits of k is equal to the sum of the prime factors of k, counted with multiplicity.
  * @author Sean A. Irvine
  */
 public class A063737 extends Sequence1 {

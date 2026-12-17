@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A006315 Numbers n such that n^32 + 1 is prime.
+ * A006315 Numbers k such that k^32 + 1 is prime.
  * @author Sean A. Irvine
  */
 public class A006315 extends Sequence1 {

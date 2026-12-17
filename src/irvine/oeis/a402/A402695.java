@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402695 allocated for Yifan Xie.
+ * A402695 a(n) is the maximum number of subsets of an n-element set of positive integers that can be written in the form {x, 2x, 3x, 5x} for some positive integer x.
  * @author Sean A. Irvine
  */
 public class A402695 extends Sequence1 {

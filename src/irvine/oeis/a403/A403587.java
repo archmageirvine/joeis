@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402912
+ * A403587 Number of numbers k in [1..n] such that n/gcd(n,k) is semiprime.
  * @author Sean A. Irvine
  */
 public class A403587 extends Sequence1 {

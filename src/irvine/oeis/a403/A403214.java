@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A403214 allocated for Maher El Hmissi.
+ * A403214 Numerators of the convergents of the generalized continued fraction 7 + 2/(31 + 72/(69 + ...)), with partial denominators 7*n^2 + 17*n + 7 and partial numerators 2*n^2*(2*n-1)^2, whose limit is 1/(Pi-3).
  * @author Gregory Morse
  */
 public class A403214 extends HolonomicRecurrence {

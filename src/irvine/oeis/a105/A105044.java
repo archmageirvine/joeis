@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105044 Numbers n such that 1000*n - 1 is prime.
+ * A105044 Numbers k such that 1000*k - 1 is prime.
  * @author Georg Fischer
  */
 public class A105044 extends PrimePositionSubsequence {

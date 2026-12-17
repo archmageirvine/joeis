@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402989 allocated for Alper Ferudun.
+ * A402989 Least common denominator of the probabilities of the number of piles after n moves from one pile of two counters, where each move adds a counter to the pile of a uniformly chosen counter and splits any resulting pile of four into two pairs.
  * @author Sean A. Irvine
  */
 public class A402989 extends Sequence0 {

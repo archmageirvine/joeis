@@ -5,7 +5,7 @@ import irvine.math.z.ZUtils;
 import irvine.oeis.a065.A065091;
 
 /**
- * A403264 allocated for Li Jingtao.
+ * A403264 Primes p in the odd Ulam spiral such that the numbers at the four diagonal positions around p are also prime.
  * @author Sean A. Irvine
  */
 public class A403264 extends A065091 {

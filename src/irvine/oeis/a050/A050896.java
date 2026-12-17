@@ -5,7 +5,7 @@ package irvine.oeis.a050;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A050896 Numbers n such that 275*2^n-1 is prime.
+ * A050896 Numbers k such that 275*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050896 extends PowerFactorPrimeSequence {

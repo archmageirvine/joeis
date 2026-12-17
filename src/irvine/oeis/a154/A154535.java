@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A154535 Numbers n such that n^16+(n+1)^16 is a prime.
+ * A154535 Numbers k such that k^16 + (k+1)^16 is prime.
  * @author Georg Fischer
  */
 public class A154535 extends FilterNumberSequence {

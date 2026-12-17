@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemorySequence;
 
 /**
- * A061984 a(n) = 1 + a([n/2]) + a([n/3]) with a(0) = 0.
+ * A061984 a(n) = 1 + a(floor(n/2)) + a(floor(n/3)) with a(0) = 0.
  * @author Sean A. Irvine
  */
 public class A061984 extends MemorySequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402860 allocated for Tu\u011fba Co\u015fkun.
+ * A402860 a(n) = (n - binomial(t+4,5))*2^t + Sum_{k=0..t-1} binomial(k+4,4)*2^k, where t is the largest integer such that binomial(t+4,5) &lt;= n.
  * @author Sean A. Irvine
  */
 public class A402860 extends Sequence1 {

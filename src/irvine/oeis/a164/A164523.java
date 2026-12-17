@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002235;
 
 /**
- * A164523 Nonnegative numbers n such that 6*2^n-1 is prime.
+ * A164523 Nonnegative numbers k such that 6*2^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A164523 extends A002235 {

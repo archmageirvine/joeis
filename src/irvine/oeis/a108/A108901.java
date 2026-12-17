@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108901 Numbers n such that 2357*n + 23 is prime.
+ * A108901 Numbers k such that 2357*k + 23 is prime.
  * @author Georg Fischer
  */
 public class A108901 extends PrimePositionSubsequence {

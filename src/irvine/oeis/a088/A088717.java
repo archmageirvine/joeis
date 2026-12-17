@@ -4,7 +4,7 @@ package irvine.oeis.a088;
 import irvine.oeis.PolynomialFieldSequence;
 
 /**
- * A088717 G.f. satisfies: A(x) = 1 + x*A(x)^2*A(x*A(x)^2).
+ * A088717 G.f. A(x) satisfies A(x) = 1 + x*A(x)^2*A(x*A(x)^2).
  * 1+x*A(x)^2*A(x*A(x)^2)
  * @author Georg Fischer
  */

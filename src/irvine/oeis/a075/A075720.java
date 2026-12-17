@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A075720 Numbers n such that n^9 + n + 1 is a prime.
+ * A075720 Numbers k such that k^9 + k + 1 is prime.
  * @author Georg Fischer
  */
 public class A075720 extends PrimePositionSubsequence {

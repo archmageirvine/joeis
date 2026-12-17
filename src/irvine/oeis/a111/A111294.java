@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A111294 Numbers n such that 23*n + 2 is prime.
+ * A111294 Numbers k such that 23*k + 2 is prime.
  * @author Georg Fischer
  */
 public class A111294 extends PrimePositionSubsequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A103871 Numbers n such that 100n + 69 is prime.
+ * A103871 Numbers k such that 100*k + 69 is prime.
  * @author Georg Fischer
  */
 public class A103871 extends PrimePositionSubsequence {

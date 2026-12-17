@@ -4,12 +4,12 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A403235 allocated for Ctibor O. Zizka.
+ * A403235 Numbers k &gt;= 1 such that (F_(i+k-1)*F_(i+k) - F_(i-1)*F_i)/k is an integer for some i in [1..A001175(k)], where F_j = A000045(j).
  * @author Sean A. Irvine
  */
 public class A403235 extends FilterNumberSequence {
 
-  private static long pisano(final long k) {
+  static long pisano(final long k) {
     long a = 0;
     long b = 1;
     long n = 0;

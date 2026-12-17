@@ -4,7 +4,7 @@ package irvine.oeis.a059;
 import irvine.oeis.a006.A006553;
 
 /**
- * A059675 Numbers n such that n*6^n - 1 is prime.
+ * A059675 Numbers k such that k*6^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A059675 extends A006553 {

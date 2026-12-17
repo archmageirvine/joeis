@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A109604 Numbers n such that 41*n - 43 is prime.
+ * A109604 Numbers k such that 41*k - 43 is prime.
  * @author Georg Fischer
  */
 public class A109604 extends PrimePositionSubsequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.BriefSequence;
 
 /**
- * A215632 Numbers n such that 44^n - 43^n is prime or PRP.
+ * A215632 Numbers k such that 44^k - 43^k is prime.
  *
  * @author Georg Fischer
  */

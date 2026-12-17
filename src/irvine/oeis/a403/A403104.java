@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A403104 allocated for Rubens Vilhena Fonseca.
+ * A403104 Smallest composite squarefree number k with n distinct prime factors whose prime factors have prime arithmetic mean.
  * @author Sean A. Irvine
  */
 public class A403104 extends Sequence2 {

@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403213 allocated for Francisco J. Mu\u00f1oz.
+ * A403213 Sum over all partitions of n of the number of distinct hook lengths in the Young diagram of the partition.
  * @author Sean A. Irvine
  */
 public class A403213 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A059325 Numbers n such that 6n + 5 is prime.
+ * A059325 Numbers k such that 6*k + 5 is prime.
  * @author Georg Fischer
  */
 public class A059325 extends PrimePositionSubsequence {

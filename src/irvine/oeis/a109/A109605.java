@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A109605 Numbers n such that 100000n + 91111 is prime.
+ * A109605 Numbers k such that 100000*k + 91111 is prime.
  * @author Georg Fischer
  */
 public class A109605 extends PrimePositionSubsequence {

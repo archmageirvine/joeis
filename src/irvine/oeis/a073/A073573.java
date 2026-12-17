@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A073573 Numbers n such that n^3 + 4 is prime.
+ * A073573 Numbers k such that k^3 + 4 is prime.
  * @author Georg Fischer
  */
 public class A073573 extends PrimePositionSubsequence {

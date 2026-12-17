@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000045;
 
 /**
- * A032440 Sum_{i=0..3} binomial(Fibonacci(n),i).
+ * A032440 a(n) = Sum_{i=0..3} binomial(Fibonacci(n),i).
  * @author Sean A. Irvine
  */
 public class A032440 extends A000045 {

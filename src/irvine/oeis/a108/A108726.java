@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108726 Numbers n such that 11*n + 29 is prime.
+ * A108726 Numbers k such that 11*k + 29 is prime.
  * @author Georg Fischer
  */
 public class A108726 extends PrimePositionSubsequence {

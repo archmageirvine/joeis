@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105138 Numbers n such that 256n+129 is prime.
+ * A105138 Numbers k such that 256*k + 129 is prime.
  * @author Georg Fischer
  */
 public class A105138 extends PrimePositionSubsequence {

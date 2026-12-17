@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000931;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A403487 allocated for Amiram Eldar.
+ * A403487 Exponent of the highest power of 2 dividing P(n) - 1, where P(n) = A000931(n+5) is the (n+5)-th Padovan number.
  * @author Gregory Morse
  */
 public class A403487 extends SimpleTransformSequence {

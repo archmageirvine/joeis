@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000727;
 import irvine.oeis.a058.A058550;
 
 /**
- * A403432 allocated for Karan Sharma.
+ * A403432 Expansion of Product_{k&gt;=1} (1 - x^k)^4 * E_4(x)^2 * E_6(x).
  * @author Gregory Morse
  */
 public class A403432 extends ConvolutionSequence {

@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A403335 allocated for Igor Zhuk.
+ * A403335 Primes p &gt;= 7 for which the iteration of K_4(u) = (u^3 - 21*u)/20 on GF(p) collapses every element into {-1, 0, 1}.
  * @author Sean A. Irvine
  */
 public class A403335 extends Sequence1 {

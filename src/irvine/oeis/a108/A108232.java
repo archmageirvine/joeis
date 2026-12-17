@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108232 Numbers n such that 11*n - 7 is prime.
+ * A108232 Numbers k such that 11*k - 7 is prime.
  * @author Georg Fischer
  */
 public class A108232 extends PrimePositionSubsequence {

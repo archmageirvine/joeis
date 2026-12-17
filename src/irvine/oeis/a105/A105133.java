@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105133 Numbers n such that 8n + 5 is prime.
+ * A105133 Numbers k such that 8*k + 5 is prime.
  * @author Georg Fischer
  */
 public class A105133 extends PrimePositionSubsequence {

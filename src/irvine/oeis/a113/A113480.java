@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A113480 Numbers n such that 17^n + 2 is prime.
+ * A113480 Numbers k such that 17^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A113480 extends PrimePositionSubsequence {

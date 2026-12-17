@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402534 allocated for Scott M. Foltz.
+ * A402534 Number of billiard (light) paths in a regular hexagon from a fixed corner to a corner, meeting no corner in between, with exactly n reflections.
  * @author Sean A. Irvine
  */
 public class A402534 extends Sequence0 {

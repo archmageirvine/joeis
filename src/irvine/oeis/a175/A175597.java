@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A175597 Minimal run length in binary representation of n.
+ * A175597 Minimum run length in the binary representation of n.
  * @author Gregory Morse
  */
 public class A175597 extends Sequence1 {

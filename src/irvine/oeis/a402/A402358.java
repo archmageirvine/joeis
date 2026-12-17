@@ -9,7 +9,7 @@ import irvine.math.z.ZUtils;
 import irvine.oeis.a005.A005101;
 
 /**
- * A402358 allocated for Felix Huber.
+ * A402358 Irregular triangle read by rows: T(n, k) is the number of k-element subsets of the proper divisors of m(n) whose sum is divisible by m(n), for 0 &lt;= k &lt; tau(m(n)), where m = A005101 and tau = A000005.
  * @author Sean A. Irvine
  */
 public class A402358 extends A005101 {

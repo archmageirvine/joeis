@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402912
+ * A403589 Number of numbers k &lt; n not dividing n such that n/gcd(n,k) is semiprime.
  * @author Sean A. Irvine
  */
 public class A403589 extends Sequence1 {

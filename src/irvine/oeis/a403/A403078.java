@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403078 allocated for Silviya Ivanova.
+ * A403078 Number of integers k with n^2 &lt;= k &lt; (n+1)^2 such that k has at least 5 divisors.
  * @author Sean A. Irvine
  */
 public class A403078 extends Sequence1 {

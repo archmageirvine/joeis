@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402833 allocated for \u017diga Pirc.
+ * A402833 a(n) = (Sum_{d|k} PrimePi(d)) / PrimePi(k), where k = A402832(n) and PrimePi = A000720.
  * @author Sean A. Irvine
  */
 public class A402833 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A403212 allocated for Francisco J. Mu\u00f1oz.
+ * A403212 Number of ordered pairs (p,q) with p, q &gt;= 3 such that the Schl\u00e4fli symbol {p,q} denotes a regular tiling of the hyperbolic plane and p*q &lt;= n.
  * @author Sean A. Irvine
  */
 public class A403212 extends AbstractSequence {

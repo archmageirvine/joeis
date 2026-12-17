@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057184 Numbers n such that (18^n + 1)/19 is a prime.
+ * A057184 Numbers k such that (18^k + 1)/19 is prime.
  * @author Georg Fischer
  */
 public class A057184 extends PrimePositionSubsequence {

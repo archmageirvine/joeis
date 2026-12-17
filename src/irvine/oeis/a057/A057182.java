@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057182 Numbers n such that (16^n + 1)/17 is a prime.
+ * A057182 Numbers k such that (16^k + 1)/17 is prime.
  * @author Georg Fischer
  */
 public class A057182 extends PrimePositionSubsequence {

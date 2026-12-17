@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A217132 Numbers n such that 7^n + 10 is prime.
+ * A217132 Numbers k such that 7^k + 10 is prime.
  * @author Georg Fischer
  */
 public class A217132 extends PrimePositionSubsequence {

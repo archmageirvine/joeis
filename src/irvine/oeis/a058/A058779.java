@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A058779 Even numbers n such that n^2*2^n + 1 is prime.
+ * A058779 Even numbers k such that k^2*2^k + 1 is prime.
  * @author Sean A. Irvine
  */
 public class A058779 extends Sequence1 {

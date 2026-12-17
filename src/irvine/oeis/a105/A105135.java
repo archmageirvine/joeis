@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105135 Numbers n such that 32n+17 is prime.
+ * A105135 Numbers k such that 32*k + 17 is prime.
  * @author Georg Fischer
  */
 public class A105135 extends PrimePositionSubsequence {

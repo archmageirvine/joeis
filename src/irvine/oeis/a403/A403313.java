@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a002.A002808;
 
 /**
- * A403313 allocated for Jos\u00e9 Mar\u00eda Grau Ribas.
+ * A403313 Composite numbers k such that k divides (Sum_{p prime, p|k} (k/p)^2) - 1.
  * @author Sean A. Irvine
  */
 public class A403313 extends FilterSequence {

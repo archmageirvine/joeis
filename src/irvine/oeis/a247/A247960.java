@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A247960 Numbers n such that 41^n + 2 is prime.
+ * A247960 Numbers k such that 41^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A247960 extends PrimePositionSubsequence {

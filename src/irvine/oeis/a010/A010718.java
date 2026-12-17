@@ -3,7 +3,7 @@ package irvine.oeis.a010;
 import irvine.oeis.recur.PeriodicSequence;
 
 /**
- * A010718 Periodic sequence: repeat [5, 7].
+ * A010718 Periodic sequence: repeat (5,7).
  * @author Sean A. Irvine
  */
 public class A010718 extends PeriodicSequence {

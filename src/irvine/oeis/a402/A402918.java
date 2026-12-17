@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402918 allocated for Brooklyn Appling.
+ * A402918 a(n) is the area enclosed by the spirolateral of order k with turn angle 90 degrees, where k is the n-th positive integer not divisible by 4.
  * @author Sean A. Irvine
  */
 public class A402918 extends Sequence1 {

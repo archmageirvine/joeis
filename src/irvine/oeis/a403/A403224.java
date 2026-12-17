@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002144;
 
 /**
- * A403224 allocated for Edward Schmidt.
+ * A403224 Square roots of the central entries in a six-square 3 X 3 magic-square construction from Pythagorean primes using a generalized Lucas recurrence step on the legs.
  * @author Sean A. Irvine
  */
 public class A403224 extends A002144 {

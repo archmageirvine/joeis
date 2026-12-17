@@ -5,7 +5,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A099650 Solutions to x+phi(x) = sigma(x)/2.
+ * A099650 Solutions to x + phi(x) = sigma(x)/2.
  * @author Georg Fischer
  */
 public class A099650 extends FilterNumberSequence {

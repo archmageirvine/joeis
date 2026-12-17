@@ -10,7 +10,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.transform.EulerTransform;
 
 /**
- * A401788 allocated for Vladeta Jovovic.
+ * A401788 Number of connected unlabeled Eulerian cactus graphs on 2n+1 vertices in which every cycle has odd length.
  * @author Gregory Morse
  */
 public class A401788 extends Sequence0 {

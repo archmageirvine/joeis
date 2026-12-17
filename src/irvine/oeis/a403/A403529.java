@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403529 allocated for Jianing Song.
+ * A403529 a(n) is the least number such that x has maximum order modulo n if and only if x has maximum order modulo a(n).
  * @author Gregory Morse
  */
 public class A403529 extends Sequence1 {

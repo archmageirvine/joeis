@@ -5,7 +5,7 @@ package irvine.oeis.a032;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A032460 Numbers n such that 167*2^n+1 is prime.
+ * A032460 Numbers k such that 167*2^k+1 is prime.
  * @author Georg Fischer
  */
 public class A032460 extends PowerFactorPrimeSequence {

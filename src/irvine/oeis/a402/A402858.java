@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a053.A053767;
 
 /**
- * A402858 allocated for Vincenzo Manto.
+ * A402858 Smallest k &gt;= 1 such that the sum of the first k composite numbers is divisible by n.
  * @author Sean A. Irvine
  */
 public class A402858 extends Sequence1 {

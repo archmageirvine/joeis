@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A088958 Numbers n such that 60*n+1 is prime.
+ * A088958 Numbers k such that 60*k + 1 is prime.
  * @author Georg Fischer
  */
 public class A088958 extends PrimePositionSubsequence {

@@ -4,7 +4,7 @@ import irvine.oeis.a043.A043276;
 import irvine.oeis.transform.PairTransformSequence;
 
 /**
- * A175665 The product of maximal run and minimal run lengths in the binary representation of n.
+ * A175665 a(n) is the product of the maximum run length and the minimum run length in the binary representation of n.
  * @author Gregory Morse
  */
 public class A175665 extends PairTransformSequence {

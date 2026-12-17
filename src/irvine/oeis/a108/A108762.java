@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108762 Numbers n such that 911*n + 13 is prime.
+ * A108762 Numbers k such that 911*k + 13 is prime.
  * @author Georg Fischer
  */
 public class A108762 extends PrimePositionSubsequence {

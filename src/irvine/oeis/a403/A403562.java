@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A403562
+ * A403562 Least positive integer k such that sigma(k) &gt;= n*k, sigma(k) is divisible by n, and the divisors of k cannot be partitioned into n sets of equal sum.
  * @author Gregory Morse
  */
 public class A403562 extends AbstractSequence {

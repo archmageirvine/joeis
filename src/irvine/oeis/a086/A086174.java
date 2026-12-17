@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A086174 Numbers n such that n*prime(n)+2 is a prime.
+ * A086174 Numbers k such that k*prime(k) + 2 is prime.
  * @author Georg Fischer
  */
 public class A086174 extends FilterNumberSequence {

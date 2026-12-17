@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A087738 Square array: T(n,k) gives n-th number a such that a^(2^k)+1 is prime (a generalized Fermat).
+ * A087738 Square array: T(n,k) gives n-th number b such that b^(2^k)+1 is prime (a generalized Fermat).
  * @author Sean A. Irvine
  */
 public class A087738 extends Sequence0 {

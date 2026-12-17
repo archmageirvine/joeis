@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A132398 Numbers n such that 11*n^2 + 1 is prime.
+ * A132398 Numbers k such that 11*k^2 + 1 is prime.
  * @author Georg Fischer
  */
 public class A132398 extends PrimePositionSubsequence {

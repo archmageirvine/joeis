@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A007700 Numbers n such that n, 2n+1, and 4n+3 all prime.
+ * A007700 Numbers k such that k, 2*k+1, and 4*k+3 are all prime.
  * @author Sean A. Irvine
  */
 public class A007700 extends Sequence1 {

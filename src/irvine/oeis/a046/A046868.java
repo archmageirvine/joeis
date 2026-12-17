@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A046868 Numbers n such that prime(n)^2 &gt; prime(n-1)*prime(n+1).
+ * A046868 Numbers k such that prime(k)^2 &gt; prime(k-1)*prime(k+1).
  * @author Sean A. Irvine
  */
 public class A046868 extends A000040 {

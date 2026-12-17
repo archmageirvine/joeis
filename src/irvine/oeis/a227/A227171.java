@@ -4,7 +4,7 @@ package irvine.oeis.a227;
 import irvine.oeis.a082.A082182;
 
 /**
- * A227171 Numbers n such that (18^n + 17^n)/35 is prime.
+ * A227171 Numbers k such that (18^k + 17^k)/35 is prime.
  * @author Georg Fischer
  */
 public class A227171 extends A082182 {

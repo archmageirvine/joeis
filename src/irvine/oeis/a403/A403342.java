@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403342 allocated for Kritsada Moomuang.
+ * A403342 Number of distinct sums of GCDs of n with two consecutive integers.
  * @author Sean A. Irvine
  */
 public class A403342 extends Sequence1 {

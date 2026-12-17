@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A075722 Numbers n such that 1 + n + n^s is a prime, s = 7.
+ * A075722 Numbers k such that 1 + k + k^7 is prime.
  * @author Sean A. Irvine
  */
 public class A075722 extends FilterNumberSequence {

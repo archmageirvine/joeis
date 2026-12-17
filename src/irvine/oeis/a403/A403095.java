@@ -5,7 +5,7 @@ import irvine.oeis.a033.A033308;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A403095 allocated for Nicol\u00e1s Le\u00f3n.
+ * A403095 Engel expansion of the Copeland-Erd\u0151s constant.
  * @author Sean A. Irvine
  */
 public class A403095 extends EngelExpansionSequence {

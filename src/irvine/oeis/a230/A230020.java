@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A230020 Composite numbers n such that sigma(n) - reversal(n) = 1.
+ * A230020 Composite numbers k such that sigma(k) - reversal(k) = 1.
  * @author Georg Fischer
  */
 public class A230020 extends FilterNumberSequence {

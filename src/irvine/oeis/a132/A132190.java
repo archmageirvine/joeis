@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A132190 Numbers n such that 7*n^2 + 1 is prime.
+ * A132190 Numbers k such that 7*k^2 + 1 is prime.
  * @author Georg Fischer
  */
 public class A132190 extends PrimePositionSubsequence {

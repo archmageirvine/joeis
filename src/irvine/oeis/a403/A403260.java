@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403260 allocated for Wang Yixiang.
+ * A403260 Irregular triangle read by rows: row n lists the positions of 0 in the palindromic word B(n) of length n, where B(1) = 0 and B(n) = B(floor(n/2)) 1^(n mod 2) B(floor(n/2)) for n &gt;= 2.
  * @author Sean A. Irvine
  */
 public class A403260 extends Sequence1 {

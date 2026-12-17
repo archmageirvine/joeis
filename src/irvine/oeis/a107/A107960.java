@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A107960 Numbers n such that 11*n - 1 is prime.
+ * A107960 Numbers k such that 11*k - 1 is prime.
  * @author Georg Fischer
  */
 public class A107960 extends PrimePositionSubsequence {

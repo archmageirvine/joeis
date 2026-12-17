@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A174156 Numbers n such that n^32+(n+1)^32 is a prime.
+ * A174156 Numbers k such that k^32 + (k+1)^32 is prime.
  * @author Georg Fischer
  */
 public class A174156 extends FilterNumberSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057179 Numbers n such that (13^n + 1)/14 is a prime.
+ * A057179 Numbers k such that (13^k + 1)/14 is prime.
  * @author Georg Fischer
  */
 public class A057179 extends PrimePositionSubsequence {

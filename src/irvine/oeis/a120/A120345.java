@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A120345 Numbers n such that 2357*n + 1 is prime.
+ * A120345 Numbers k such that 2357*k + 1 is prime.
  * @author Georg Fischer
  */
 public class A120345 extends PrimePositionSubsequence {

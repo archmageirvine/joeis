@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a005.A005574;
 
 /**
- * A090693 Positive numbers n such that n^2 - 2n + 2 is a prime.
+ * A090693 Positive numbers k such that k^2 - 2*k + 2 is prime.
  * @author Georg Fischer
  */
 public class A090693 extends Sequence1 {

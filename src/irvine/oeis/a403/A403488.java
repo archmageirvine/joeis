@@ -6,7 +6,7 @@ import irvine.oeis.a000.A000930;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A403488 allocated for Amiram Eldar.
+ * A403488 Exponent of the highest power of 3 dividing A000930(n-1) - 1.
  * @author Gregory Morse
  */
 public class A403488 extends SimpleTransformSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057177 Numbers n such that (11^n + 1)/12 is a prime.
+ * A057177 Numbers k such that (11^k + 1)/12 is prime.
  * @author Georg Fischer
  */
 public class A057177 extends PrimePositionSubsequence {

@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a095.A095278;
 
 /**
- * A089986 Numbers n such that 4n + 7 is prime.
+ * A089986 Numbers k such that 4*k + 7 is prime.
  * @author Georg Fischer
  */
 public class A089986 extends Sequence1 {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400093 allocated for Buyun Shentu.
+ * A400093 a(n) = n for 1 &lt;= n &lt;= 3. For n &gt;= 4, a(n) is the number of subsets S of {1, ..., n-1} for which the sum of a(k) over k in S equals n.
  * @author Sean A. Irvine
  */
 public class A400093 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A155037 Numbers n such that n^3+2*n^2+1 is prime.
+ * A155037 Numbers k such that k^3 + 2*k^2 + 1 is prime.
  * @author Georg Fischer
  */
 public class A155037 extends PrimePositionSubsequence {

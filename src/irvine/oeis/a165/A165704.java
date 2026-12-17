@@ -4,7 +4,7 @@ package irvine.oeis.a165;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A165704 a(n) = a([n/2]) + a([n/3]) + a([n/5]).
+ * A165704 a(n) = a(floor(n/2)) + a(floor(n/3)) + a(floor(n/5)), with a(0) = 1.
  * @author Georg Fischer
  */
 public class A165704 extends MultiTransformSequence {

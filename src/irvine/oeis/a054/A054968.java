@@ -3,7 +3,7 @@ package irvine.oeis.a054;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A054968 3*Fibonacci(n) - 11.
+ * A054968 a(n) = 3*Fibonacci(n) - 11.
  * @author Sean A. Irvine
  */
 public class A054968 extends LinearRecurrence {

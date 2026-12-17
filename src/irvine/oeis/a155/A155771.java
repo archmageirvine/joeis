@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A155771 Numbers n such that 2*n^2+2*n-41 is a prime.
+ * A155771 Numbers k such that 2*k^2 + 2*k - 41 is prime.
  * @author Georg Fischer
  */
 public class A155771 extends PrimePositionSubsequence {

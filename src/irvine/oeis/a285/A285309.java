@@ -8,7 +8,7 @@ import irvine.oeis.a000.A000203;
 import irvine.oeis.a035.A035316;
 
 /**
- * A285309 Sum of nonsquare divisors of n.
+ * A285309 Sum of the nonsquare divisors of n.
  * @author Georg Fischer
  */
 public class A285309 extends Sequence1 {

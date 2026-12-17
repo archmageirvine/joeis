@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A153504 Numbers n such that n^8+(n+1)^8 is a prime.
+ * A153504 Numbers k such that k^8 + (k+1)^8 is prime.
  * @author Georg Fischer
  */
 public class A153504 extends FilterNumberSequence {

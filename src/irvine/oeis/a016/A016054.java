@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A016054 Numbers n such that (13^n - 1)/12 is prime.
+ * A016054 Numbers k such that (13^k - 1)/12 is prime.
  * @author Sean A. Irvine
  */
 public class A016054 extends Sequence1 {

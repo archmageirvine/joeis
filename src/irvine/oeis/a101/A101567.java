@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A101567 Numbers n such that 1009*n + 10007 is prime.
+ * A101567 Numbers k such that 1009*k + 10007 is prime.
  * @author Georg Fischer
  */
 public class A101567 extends PrimePositionSubsequence {

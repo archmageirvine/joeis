@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A217134 Numbers n such that 5^n - 8 is prime.
+ * A217134 Numbers k such that 5^k - 8 is prime.
  * @author Georg Fischer
  */
 public class A217134 extends PrimePositionSubsequence {

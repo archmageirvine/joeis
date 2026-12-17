@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108725 Numbers n such that 11*n + 19 is prime.
+ * A108725 Numbers k such that 11*k + 19 is prime.
  * @author Georg Fischer
  */
 public class A108725 extends PrimePositionSubsequence {

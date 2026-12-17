@@ -4,7 +4,7 @@ import irvine.oeis.a043.A043276;
 import irvine.oeis.transform.PairTransformSequence;
 
 /**
- * A175599 The difference between maximal run length and minimal run length in binary representation of n.
+ * A175599 a(n) is the difference between the maximum run length and the minimum run length in the binary representation of n.
  * @author Gregory Morse
  */
 public class A175599 extends PairTransformSequence {

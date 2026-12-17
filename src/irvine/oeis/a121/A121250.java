@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A121250 Numbers n such that n^2 + 14 is prime.
+ * A121250 Numbers k such that k^2 + 14 is prime.
  * @author Georg Fischer
  */
 public class A121250 extends PrimePositionSubsequence {

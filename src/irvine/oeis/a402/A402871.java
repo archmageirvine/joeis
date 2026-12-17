@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402871 allocated for Andrew J. Morris.
+ * A402871 Number of integer lattice points (x,y) satisfying (2*x*(4*n + 1))^2 + (2*y*(4*n - 1))^2 &lt;= ((4*n - 1)*(4*n + 1))^2.
  * @author Sean A. Irvine
  */
 public class A402871 extends Sequence1 {

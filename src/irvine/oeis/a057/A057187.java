@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057187 Numbers n such that (21^n+1)/22 is a prime.
+ * A057187 Numbers k such that (21^k + 1)/22 is prime.
  * @author Georg Fischer
  */
 public class A057187 extends PrimePositionSubsequence {

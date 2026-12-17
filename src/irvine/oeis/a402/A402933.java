@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402933 allocated for Alper Ferudun.
+ * A402933 Minimum number of roots to remove from the set of all complex roots of unity of order at most n so that the remaining roots sum to zero.
  * @author Sean A. Irvine
  */
 public class A402933 extends Sequence1 {

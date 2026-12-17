@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A403124 allocated for Arnav Krishnan.
+ * A403124 Zero forcing number of the generalized Petersen graph P(n,3).
  * @author Sean A. Irvine
  */
 public class A403124 extends AbstractSequence {

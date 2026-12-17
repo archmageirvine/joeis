@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A083022 Numbers n such that 4*n^2 - 3 is prime.
+ * A083022 Numbers k such that 4*k^2 - 3 is prime.
  * @author Georg Fischer
  */
 public class A083022 extends PrimePositionSubsequence {

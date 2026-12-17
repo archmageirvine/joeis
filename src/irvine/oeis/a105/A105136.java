@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105136 Numbers n such that 64n+33 is prime.
+ * A105136 Numbers k such that 64*k + 33 is prime.
  * @author Georg Fischer
  */
 public class A105136 extends PrimePositionSubsequence {

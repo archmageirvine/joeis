@@ -5,7 +5,7 @@ package irvine.oeis.a097;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A097970 Numbers n such that 7*10^n + 3 is prime.
+ * A097970 Numbers k such that 7*10^k + 3 is prime.
  * @author Georg Fischer
  */
 public class A097970 extends PowerFactorPrimeSequence {

@@ -5,7 +5,7 @@ package irvine.oeis.a190;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A190942 Numbers n such that 2*71^n + 1 is prime.
+ * A190942 Numbers k such that 2*71^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A190942 extends PowerFactorPrimeSequence {

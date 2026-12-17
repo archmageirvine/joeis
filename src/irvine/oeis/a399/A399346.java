@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a028.A028444;
 
 /**
- * A399346 Placid Platypus function PP(n): Minimal number of states of all 2-symbol Turing machines that print exactly n ones then halt.
+ * A399346 Placid Platypus function PP(n): Minimum number of states of all 2-symbol Turing machines that print exactly n ones then halt.
  * @author Gregory Morse
  */
 public class A399346 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A086298 Numbers n such that 1-2n+3n^2 is prime.
+ * A086298 Numbers k such that 1 - 2*k + 3*k^2 is prime.
  * @author Georg Fischer
  */
 public class A086298 extends PrimePositionSubsequence {

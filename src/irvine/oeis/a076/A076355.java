@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A076355 Numbers n such that 210*n + 11 is prime.
+ * A076355 Numbers k such that 210*k + 11 is prime.
  * @author Georg Fischer
  */
 public class A076355 extends PrimePositionSubsequence {

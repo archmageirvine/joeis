@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A058137 Triangle read by rows: monoids of order n with k idempotents.
+ * A058137 Triangle read by rows: T(n,k) is the number of nonisomorphic monoids of order n with exactly k idempotents (1 &lt;= k &lt;= n).
  * @author Sean A. Irvine
  */
 public class A058137 extends Sequence1 {

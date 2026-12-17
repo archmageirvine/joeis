@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108977 Numbers n such that 19*n + 17 is prime.
+ * A108977 Numbers k such that 19*k + 17 is prime.
  * @author Georg Fischer
  */
 public class A108977 extends PrimePositionSubsequence {

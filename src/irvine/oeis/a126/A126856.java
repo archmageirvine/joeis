@@ -5,7 +5,7 @@ package irvine.oeis.a126;
 import irvine.oeis.prime.PrimePositionSubsequence;
 
 /**
- * A126856 Numbers n such that (31^n + 1)/32 is prime.
+ * A126856 Numbers k such that (31^k + 1)/32 is prime.
  * @author Georg Fischer
  */
 public class A126856 extends PrimePositionSubsequence {

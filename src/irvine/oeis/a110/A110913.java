@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A110913 Numbers n such that 23*n^2 - 49 is prime.
+ * A110913 Numbers k such that 23*k^2 - 49 is prime.
  * @author Georg Fischer
  */
 public class A110913 extends PrimePositionSubsequence {

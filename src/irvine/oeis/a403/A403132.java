@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403132 allocated for Bartlomiej Pawlik.
+ * A403132 Number of nonisomorphic simple graphs G such that G is word-representable by a word of length n.
  * @author Sean A. Irvine
  */
 public class A403132 extends Sequence1 {

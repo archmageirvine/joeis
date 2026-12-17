@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A127997 Numbers n such that (22^n - 1)/21 is prime.
+ * A127997 Numbers k such that (22^k - 1)/21 is prime.
  * @author Georg Fischer
  */
 public class A127997 extends PrimePositionSubsequence {

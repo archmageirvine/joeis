@@ -3,7 +3,7 @@ package irvine.oeis.a402;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A402344 allocated for Roberto Stenio A. C. de Albuquerque.
+ * A402344 Numbers k such that 10*k+6 or 10*k+4 is the square of a number ending in 4 or 8, respectively.
  * @author Sean A. Irvine
  */
 public class A402344 extends GfSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.a255.A255704;
 import irvine.oeis.triangle.DirectArray;
 
 /**
- * A318899 Number of n-node rooted trees in which three equals the maximal number of nodes in paths starting at a leaf and ending at the first branching node or at the root.
+ * A318899 Number of n-node rooted trees in which three equals the maximum number of nodes in paths starting at a leaf and ending at the first branching node or at the root.
  * @author Georg Fischer
  */
 public class A318899 extends LambdaSequence {

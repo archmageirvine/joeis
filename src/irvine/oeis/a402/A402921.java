@@ -3,7 +3,7 @@ package irvine.oeis.a402;
 import irvine.oeis.InverseSequence;
 
 /**
- * A402921 allocated for Zilong He.
+ * A402921 Inverse permutation to A402920.
  * @author Sean A. Irvine
  */
 public class A402921 extends InverseSequence {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A400033 allocated for Shengjie Zhou.
+ * A400033 Number of feedback vertex sets in the n-triangular grid graph; equivalently, number of acyclic induced subgraphs (induced forests) in the n-triangular grid graph.
  * @author Sean A. Irvine
  */
 public class A400033 extends Sequence0 {

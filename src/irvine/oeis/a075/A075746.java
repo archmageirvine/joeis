@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A075746 Numbers n such that 210*n-13 is prime.
+ * A075746 Numbers k such that 210*k - 13 is prime.
  * @author Georg Fischer
  */
 public class A075746 extends PrimePositionSubsequence {

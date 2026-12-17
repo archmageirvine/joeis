@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A113481 Numbers n such that 59^n + 2 is prime.
+ * A113481 Numbers k such that 59^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A113481 extends PrimePositionSubsequence {

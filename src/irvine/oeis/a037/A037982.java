@@ -1,7 +1,7 @@
 package irvine.oeis.a037;
 
 /**
- * A037982 Numbers whose maximal base 5 run length is 3.
+ * A037982 Numbers whose maximum base-5 run length is 3.
  * @author Sean A. Irvine
  */
 public class A037982 extends A037981 {

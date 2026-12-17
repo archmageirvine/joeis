@@ -9,7 +9,7 @@ import irvine.oeis.EratosthenesFactorization;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A278524 a(n) = A046523(A250246(n)).
+ * A278524 a(n) = A046523(A250246(n)), where A046523(n) is the smallest number with same prime signature as n, and A250246 is permutation of natural numbers that maps the quasi-factorization based on the sieve of Eratosthenes to the ordinary one.
  * @author Gregory Morse
  */
 public class A278524 extends LambdaSequence {

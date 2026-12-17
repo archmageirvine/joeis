@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A107369 Numbers n such that 103*n + 101 is prime.
+ * A107369 Numbers k such that 103*k + 101 is prime.
  * @author Georg Fischer
  */
 public class A107369 extends PrimePositionSubsequence {

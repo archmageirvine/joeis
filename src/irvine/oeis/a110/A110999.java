@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A110999 Numbers n such that 23*n^2 - 16 is prime.
+ * A110999 Numbers k such that 23*k^2 - 16 is prime.
  * @author Georg Fischer
  */
 public class A110999 extends PrimePositionSubsequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a162;
 import irvine.oeis.prime.PrimeConditionListSequence;
 
 /**
- * A162410 Numbers n such that 10*n + 3 and 10*n + 7 are prime.
+ * A162410 Numbers k such that 10*k + 3 and 10*k + 7 are prime.
  * @author Georg Fischer
  */
 public class A162410 extends PrimeConditionListSequence {

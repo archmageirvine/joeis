@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A402912 allocated for Sajid Khan Hussain.
+ * A402912 Triangle read by rows: T(n,m) is the number of n-bit primes p of the form 2^i +- 2^j + 1 with i &gt; j &gt;= 2 such that p == 1 (mod 2^m), for n &gt;= 3 and 2 &lt;= m &lt;= n-1.
  * @author Sean A. Irvine
  */
 public class A402912 extends Sequence3 {

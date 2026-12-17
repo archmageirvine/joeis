@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A050885 Numbers n such that 253*2^n-1 is prime.
+ * A050885 Numbers k such that 253*2^k-1 is prime.
  * @author Georg Fischer
  */
 public class A050885 extends PowerFactorPrimeSequence {

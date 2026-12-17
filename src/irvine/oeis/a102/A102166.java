@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A102166 Numbers n such that 2*n^2 + 11*n + 101 is prime.
+ * A102166 Numbers k such that 2*k^2 + 11*k + 101 is prime.
  * @author Georg Fischer
  */
 public class A102166 extends PrimePositionSubsequence {

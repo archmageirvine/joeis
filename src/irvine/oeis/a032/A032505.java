@@ -3,7 +3,7 @@ package irvine.oeis.a032;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A032505 Numbers n such that 257*2^n+1 is prime.
+ * A032505 Numbers k such that 257*2^k+1 is prime.
  * @author Sean A. Irvine
  */
 public class A032505 extends PowerFactorPrimeSequence {

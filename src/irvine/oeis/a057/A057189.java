@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057189 Numbers n such that (23^n+1)/24 is a prime.
+ * A057189 Numbers k such that (23^k + 1)/24 is prime.
  * @author Georg Fischer
  */
 public class A057189 extends PrimePositionSubsequence {

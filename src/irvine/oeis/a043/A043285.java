@@ -1,7 +1,7 @@
 package irvine.oeis.a043;
 
 /**
- * A043285 Maximal run length in base 11 representation of n.
+ * A043285 Maximum run length in the base-11 representation of n.
  * @author Sean A. Irvine
  */
 public class A043285 extends A043277 {

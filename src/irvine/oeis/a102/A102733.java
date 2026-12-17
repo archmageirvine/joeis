@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A102733 Numbers n such that 2*n + 101 is prime.
+ * A102733 Numbers k such that 2*k + 101 is prime.
  * @author Georg Fischer
  */
 public class A102733 extends PrimePositionSubsequence {

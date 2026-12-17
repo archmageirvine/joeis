@@ -4,7 +4,7 @@ import irvine.oeis.Combiner;
 import irvine.oeis.a010.A010846;
 
 /**
- * A400719 allocated for Michael De Vlieger.
+ * A400719 a(n) = A010846(n) - A400536(n).
  * @author Sean A. Irvine
  */
 public class A400719 extends Combiner {

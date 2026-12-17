@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105059 Numbers n such that 100000n - 1 is prime.
+ * A105059 Numbers k such that 100000*k - 1 is prime.
  * @author Georg Fischer
  */
 public class A105059 extends PrimePositionSubsequence {

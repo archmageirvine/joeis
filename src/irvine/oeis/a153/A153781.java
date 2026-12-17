@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A153781 Numbers n such that n^2+13n+23 is prime.
+ * A153781 Numbers k such that k^2 + 13*k + 23 is prime.
  * @author Georg Fischer
  */
 public class A153781 extends PrimePositionSubsequence {

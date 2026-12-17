@@ -11,7 +11,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a001.A001223;
 
 /**
- * A402879 allocated for Freddy Barrera.
+ * A402879 Number of simple graphs on n unlabeled vertices whose degree sequence consists of 1 and the first n-1 prime gaps.
  * @author Sean A. Irvine
  */
 public class A402879 extends ParallelGenerateGraphsSequence {

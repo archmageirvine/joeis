@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400898 allocated for David L. Condrey.
+ * A400898 Weight of the wedge-restricted middle cell of Rule 30 at time n.
  * @author Sean A. Irvine
  */
 public class A400898 extends Sequence1 {

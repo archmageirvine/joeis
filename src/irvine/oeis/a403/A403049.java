@@ -6,7 +6,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a098.A098777;
 
 /**
- * A403049 allocated for Alper Ferudun.
+ * A403049 Number of permutations of 1,...,n with an even number of nonempty contiguous blocks (singletons included) whose smallest element is at one end of the block.
  * @author Sean A. Irvine
  */
 public class A403049 extends Sequence0 {

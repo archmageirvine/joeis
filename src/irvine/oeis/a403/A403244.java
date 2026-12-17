@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a059.A059441;
 
 /**
- * A403244 allocated for Jishnu Babu Ranitha.
+ * A403244 Number of acyclic orientations of the complete multipartite graph K_{e_1, e_2, ..., e_k}, where n = Product_{i=1..k} p_i^{e_i} is the prime factorization of n.
  * @author Sean A. Irvine
  */
 public class A403244 extends A059441 {

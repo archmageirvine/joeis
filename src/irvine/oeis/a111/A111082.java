@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A111082 Numbers n such that 3*n^2 + 49 is prime.
+ * A111082 Numbers k such that 3*k^2 + 49 is prime.
  * @author Georg Fischer
  */
 public class A111082 extends PrimePositionSubsequence {

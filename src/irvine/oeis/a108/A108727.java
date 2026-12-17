@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108727 Numbers n such that 11*n + 31 is prime.
+ * A108727 Numbers k such that 11*k + 31 is prime.
  * @author Georg Fischer
  */
 public class A108727 extends PrimePositionSubsequence {

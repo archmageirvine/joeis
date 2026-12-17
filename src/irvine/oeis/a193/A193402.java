@@ -8,7 +8,7 @@ import irvine.oeis.FilterNumberSequence;
 import irvine.oeis.a184.A184187;
 
 /**
- * A193402 The Matula-Göbel numbers of the rooted trees such that 2 is an eigenvalue of the Laplacian matrix.
+ * A193402 The Matula-G\u00f6bel numbers of the rooted trees such that 2 is an eigenvalue of the Laplacian matrix.
  * @author Gregory Morse
  */
 public class A193402 extends FilterNumberSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403182 allocated for Clark Kimberling.
+ * A403182 Number of divisors of (5^n - 2^n)/3.
  * @author Sean A. Irvine
  */
 public class A403182 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A043277 Maximal run length in base 3 representation of n.
+ * A043277 Maximum run length in the base-3 representation of n.
  * @author Sean A. Irvine
  */
 public class A043277 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A097475 Numbers n such that n^12 - n^6 + 1 is prime.
+ * A097475 Numbers k such that k^12 - k^6 + 1 is prime.
  * @author Georg Fischer
  */
 public class A097475 extends PrimePositionSubsequence {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A119599 Numbers n such that 5*n^5 + 3 is prime.
+ * A119599 Numbers k such that 5*k^5 + 3 is prime.
  * @author Georg Fischer
  */
 public class A119599 extends PrimePositionSubsequence {

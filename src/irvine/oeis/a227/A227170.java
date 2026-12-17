@@ -4,7 +4,7 @@ package irvine.oeis.a227;
 import irvine.oeis.a082.A082182;
 
 /**
- * A227170 Numbers n such that (16^n + 15^n)/31 is prime.
+ * A227170 Numbers k such that (16^k + 15^k)/31 is prime.
  * @author Georg Fischer
  */
 public class A227170 extends A082182 {

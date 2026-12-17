@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A075715 Numbers n such that n^16 + n + 1 is prime.
+ * A075715 Numbers k such that k^16 + k + 1 is prime.
  * @author Georg Fischer
  */
 public class A075715 extends PrimePositionSubsequence {

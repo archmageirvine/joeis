@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.transform.EulerTransform;
 
 /**
- * A403523 allocated for Vladeta Jovovic.
+ * A403523 Number of connected unlabeled block graphs on 2n vertices in which every vertex has odd degree.
  * @author Gregory Morse
  */
 public class A403523 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A154610 Numbers n such that 13n + 5 is prime.
+ * A154610 Numbers k such that 13*k + 5 is prime.
  * @author Georg Fischer
  */
 public class A154610 extends PrimePositionSubsequence {

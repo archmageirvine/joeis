@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A089623 Numbers n such that n^2 + 2n - 1 is prime.
+ * A089623 Numbers k such that k^2 + 2*k - 1 is prime.
  * @author Georg Fischer
  */
 public class A089623 extends PrimePositionSubsequence {

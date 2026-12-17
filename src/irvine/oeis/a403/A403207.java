@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A403207 allocated for Gaurang Kumar.
+ * A403207 Expansion of Sum_{n&gt;=0} q^(4*(2*n+1)) * Product_{j&gt;=1} ((1 - q^(2*n+2*j))*(1 - q^(2*n+2*j+2)) / (1 - q^(2*n+2*j-1))^2).
  * @author Sean A. Irvine
  */
 public class A403207 extends GfSequence {

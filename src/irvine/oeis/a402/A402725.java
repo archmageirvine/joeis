@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.DynamicIntArray;
 
 /**
- * A402725 allocated for Alper Ferudun.
+ * A402725 a(1) = 1; if a(n) = x has occurred c times in a(1), ..., a(n), then a(n+1) = x+1 if a(c) is the largest term so far, and a(c) otherwise.
  * @author Sean A. Irvine
  */
 public class A402725 extends Sequence0 {

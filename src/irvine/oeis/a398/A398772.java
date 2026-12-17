@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A398772 allocated for Ruud H.G. van Tol.
+ * A398772 Irregular triangle read by rows: row n is the continued fraction of the n-th record low of g(x) = (x - y)/x, where y is the first value below x in the trajectory of x under T(x) = x/2 (x even), (3x+1)/2 (x odd).
  * @author Sean A. Irvine
  */
 public class A398772 extends Sequence1 {

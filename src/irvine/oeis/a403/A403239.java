@@ -7,7 +7,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a402.A402498;
 
 /**
- * A403239 allocated for Jishnu Babu Ranitha.
+ * A403239 Number of S_4-symmetric strictly distinct 4-dimensional vector partitions of (n, n, n, n).
  * @author Sean A. Irvine
  */
 public class A403239 extends CachedSequence {

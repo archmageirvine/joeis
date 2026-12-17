@@ -13,7 +13,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403308 allocated for Jens Ahlstr\u00f6m.
+ * A403308 Sum of the two squares covered by a 1 X 2 domino moving on a square spirally numbered infinite board by rotating 90 or 180 degrees around the center of one of its occupied squares, always to the unvisited position with the smallest sum.
  * @author Sean A. Irvine
  */
 public class A403308 extends Sequence1 {

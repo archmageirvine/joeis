@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A247963 Numbers n such that 57^n + 2 is prime.
+ * A247963 Numbers k such that 57^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A247963 extends PrimePositionSubsequence {

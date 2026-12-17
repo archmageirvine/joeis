@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A217131 Numbers n such that 7^n - 8 is prime.
+ * A217131 Numbers k such that 7^k - 8 is prime.
  * @author Georg Fischer
  */
 public class A217131 extends PrimePositionSubsequence {

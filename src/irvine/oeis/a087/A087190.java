@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A087190 Numbers n such that n^4-(n+1)^3 is prime.
+ * A087190 Numbers k such that k^4 - (k+1)^3 is prime.
  * @author Georg Fischer
  */
 public class A087190 extends FilterNumberSequence {

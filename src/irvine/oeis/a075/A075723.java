@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A075723 Numbers n such that 1 + n + n^6 is a prime.
+ * A075723 Numbers k such that 1 + k + k^6 is prime.
  * @author Georg Fischer
  */
 public class A075723 extends PrimePositionSubsequence {

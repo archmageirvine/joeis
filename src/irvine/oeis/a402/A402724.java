@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402724 allocated for Alper Ferudun.
+ * A402724 a(1) = 1; if a(n) = x has occurred c times in a(1), ..., a(n), then a(n+1) = x+1 if a(c) is the largest term so far, and min(a(c), x+1) otherwise.
  * @author Sean A. Irvine
  */
 public class A402724 extends Sequence1 {

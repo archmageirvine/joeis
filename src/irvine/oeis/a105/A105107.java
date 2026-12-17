@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105107 Numbers n such that 10000n + 1001 is prime.
+ * A105107 Numbers k such that 10000*k + 1001 is prime.
  * @author Georg Fischer
  */
 public class A105107 extends PrimePositionSubsequence {

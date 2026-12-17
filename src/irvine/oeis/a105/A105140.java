@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105140 Numbers n such that 1024n+513 is prime.
+ * A105140 Numbers k such that 1024*k + 513 is prime.
  * @author Georg Fischer
  */
 public class A105140 extends PrimePositionSubsequence {

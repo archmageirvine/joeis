@@ -7,7 +7,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000290;
 
 /**
- * A167724 Squares that becomes a prime number when prefixed with a 9.
+ * A167724 Squares that become a prime number when prefixed with a 9.
  * @author Georg Fischer
  */
 public class A167724 extends FilterSequence {

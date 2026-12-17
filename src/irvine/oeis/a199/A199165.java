@@ -5,7 +5,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A199165 Numbers n such that (6^n-11)/5 is prime.
+ * A199165 Numbers k such that (6^k - 11)/5 is prime.
  * @author Georg Fischer
  */
 public class A199165 extends PrimePositionSubsequence {

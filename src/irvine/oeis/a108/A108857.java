@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A108857 Numbers n such that 10*n + 131 is prime.
+ * A108857 Numbers k such that 10*k + 131 is prime.
  * @author Georg Fischer
  */
 public class A108857 extends PrimePositionSubsequence {

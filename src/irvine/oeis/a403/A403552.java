@@ -5,7 +5,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.transform.RootSequence;
 
 /**
- * A403552
+ * A403552 Expansion of (Sum_{k&gt;=0} binomial(2*k,k)^4 * x^k)^(1/4).
  * @author Gregory Morse
  */
 public class A403552 extends RootSequence {

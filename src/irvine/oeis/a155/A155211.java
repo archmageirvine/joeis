@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A155211 Numbers n such that n^4+(n+1)^4 is a prime.
+ * A155211 Numbers k such that k^4 + (k+1)^4 is prime.
  * @author Georg Fischer
  */
 public class A155211 extends FilterNumberSequence {

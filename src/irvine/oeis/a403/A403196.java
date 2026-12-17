@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403196 allocated for Bartlomiej Pawlik.
+ * A403196 Number of nonisomorphic disconnected simple graphs G such that G is word-representable by a word of length n with no two adjacent letters equal.
  * @author Sean A. Irvine
  */
 public class A403196 extends Sequence1 {

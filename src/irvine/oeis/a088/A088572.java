@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a028.A028870;
 
 /**
- * A088572 Numbers n such that (2n+1)^2 - 2 is prime.
+ * A088572 Numbers k such that (2*k+1)^2 - 2 is prime.
  * @author Georg Fischer
  */
 public class A088572 extends AbstractSequence {

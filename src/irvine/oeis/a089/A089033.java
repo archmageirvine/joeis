@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A089033 Numbers n such that 7*n+3 is prime.
+ * A089033 Numbers k such that 7*k + 3 is prime.
  * @author Georg Fischer
  */
 public class A089033 extends PrimePositionSubsequence {

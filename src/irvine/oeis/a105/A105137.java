@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A105137 Numbers n such that 128n+65 is prime.
+ * A105137 Numbers k such that 128*k + 65 is prime.
  * @author Georg Fischer
  */
 public class A105137 extends PrimePositionSubsequence {

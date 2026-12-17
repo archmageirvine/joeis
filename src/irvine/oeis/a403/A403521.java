@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403521 allocated for Vladeta Jovovic.
+ * A403521 Number of connected labeled block graphs on 2n vertices in which every vertex has odd degree.
  * @author Gregory Morse
  */
 public class A403521 extends Sequence1 {

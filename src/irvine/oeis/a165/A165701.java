@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A165701 Numbers n such that 5^n-6 is prime.
+ * A165701 Numbers k such that 5^k - 6 is prime.
  * @author Georg Fischer
  */
 public class A165701 extends PrimePositionSubsequence {

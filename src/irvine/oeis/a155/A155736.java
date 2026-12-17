@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A155736 Numbers n such that 4*n^2+2*n-1 is a prime.
+ * A155736 Numbers k kuch that 4*k^2 + 2*k - 1 is prime.
  * @author Georg Fischer
  */
 public class A155736 extends PrimePositionSubsequence {

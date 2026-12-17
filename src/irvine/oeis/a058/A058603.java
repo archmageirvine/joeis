@@ -5,7 +5,7 @@ package irvine.oeis.a058;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A058603 Numbers n such that 7*3^n + 2 is prime.
+ * A058603 Numbers k such that 7*3^k + 2 is prime.
  * @author Georg Fischer
  */
 public class A058603 extends PowerFactorPrimeSequence {

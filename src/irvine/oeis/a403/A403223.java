@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002144;
 
 /**
- * A403223 allocated for Edward Schmidt.
+ * A403223 Sum of two squares obtained by one generalized Lucas recurrence step on Pythagorean legs: a(n) = (4*v^2 + 9*(u+v)^2)/gcd(3,v)^2, where u and v are the longer and shorter legs of the primitive Pythagorean triangle with hypotenuse A002144(n).
  * @author Sean A. Irvine
  */
 public class A403223 extends A002144 {

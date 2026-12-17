@@ -3,7 +3,7 @@ package irvine.oeis.a043;
 // DO NOT EDIT here!
 
 /**
- * A043017 Base-7 palindromes that start with 3.
+ * A043017 Base-7 palindromes that start with 3 in base 7.
  * @author Georg Fischer
  */
 public class A043017 extends A043001 {

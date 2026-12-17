@@ -251,10 +251,8 @@ A004028 Geometric n-dimensional crystal classes
 A004029 Number of n-dimensional space groups
 A004031 Number of n-dimensional crystal systems
 A004032 Number of n-dimensional crystal families
-A004034 Theta series of Leech lattice with respect to deep hole of type A_1, insufficient detail
 A004044 Size of minimal covering code in {Z_3}^n with covering radius 1
 A004045 Minimal size of binary code of length n such that every vector is within distance 1 of at least 2 codewords
-A004048 Theta series, not in Rains/Sloane paper?
 A004066 Bicolored, regular, trivalent (see note I added to seq, cf. A008325)
 A004069 Numbers of points in nontrivial partial geometries, insufficient detail
 A004075 Number of Skolem sequences of order n, hard to be competitive
@@ -575,7 +573,6 @@ A007364 Maximal tight voting schemes on n points, insufficient detail
 A007375 Number of translation planes of order q, q = prime power (1347 of order 49)
 A007402 No-3-in-line problem for equilateral triangle array of side n, cf. A000769, hard?
 A007411 Number of matrices with n columns whose rows do not cover each other. Also antichain covers of an unlabeled n-set, simple dependency of A006602
-A007458 Order of group of n X n X n Rubik cube (unknown def)
 A007473 Dimension of space of Vassiliev knot invariants of order n, hard
 A007475 Depends A001032
 A007478 Dimension of primitive Vassiliev knot invariants of order n, conj. g.f. exists
@@ -876,8 +873,6 @@ A027623 a(0) = 1; for n > 0, a(n) = number of rings with n elements
 A027627 Maximal cardinality of 2-distance set in R^n
 A027673 Number of nonisomorphic prime metrics on n points, insufficient detail
 A027763 Smallest k such that 2^^n is not congruent to 2^^(n-1) mod k, where 2^^n denotes the power tower 2^2^...^2 (in which 2 appears n times), doable but fair amount of effort
-A027824 If there were a unimodular 25-dimensional lattice with minimal norm 3, it would have this as its theta series. Unfortunately, no such lattice exists
-A027825 If there were a unimodular 25-dimensional lattice with minimal norm 3, it would have this as the theta series of its shadow. Unfortunately, no such lattice exists.
 A027832 Number of symmetric {-1, +1} matrices of order n with nonnegative row and column sums.
 A027845 Number of subgroups of index n in fundamental group of a certain fiber space, not in paper, possibly erroneous
 A027846 Number of subgroups of index n in fundamental group of a certain fiber space, not in paper, possibly erroneous
@@ -923,24 +918,8 @@ A029723 Trace of Frobenius of the reduction mod 2 of the elliptic curve C / L, L
 A029725 Number of distinct subgroups of alternating group A_n, counting conjugates as distinct
 A029726 Number of conjugacy classes of subgroups of the alternating group A_n
 A029729 Degree of the variety of pairs of commuting n X n matrices
-A029752 Theta series of any of the 5 extremal odd unimodular 32-dimensional lattices (with minimal norm 4)
-A029753 Theta series of shadow of any of the 5 extremal odd unimodular 32-dimensional lattices (with minimal norm 4)
-A029754 Theta series of shadow of shorter Leech lattice
 A029755 Smallest dimension in which a unimodular lattice of minimal norm n occurs
 A029756 Smallest dimension in which a strictly odd unimodular lattice of minimal norm n occurs
-A029811 Average theta series of odd unimodular lattices of dimension 9 (multiplied by 17)
-A029812 Average theta series of odd unimodular lattices of dimension 10 (multiplied by 5).
-A029813 Average theta series of odd unimodular lattices of dimension 11 (multiplied by 31).
-A029814 Average theta series of odd unimodular lattices of dimension 13 (multiplied by 691).
-A029815 Average theta series of odd unimodular lattices of dimension 14 (multiplied by 61).
-A029816 Average theta series of odd unimodular lattices of dimension 15 (multiplied by 43).
-A029818 Average theta series of odd unimodular lattices of dimension 17 (multiplied by 929569).
-A029819 Average theta series of odd unimodular lattices of dimension 18 (multiplied by 1385).
-A029820 Average theta series of odd unimodular lattices of dimension 19 (multiplied by 3202291).
-A029822 Average theta series of odd unimodular lattices of dimension 21 (multiplied by 5412941).
-A029823 Average theta series of odd unimodular lattices of dimension 22 (multiplied by 50521).
-A029824 Average theta series of odd unimodular lattices of dimension 23 (multiplied by 53057489).
-A029825 Average theta series of odd unimodular lattices of dimension 24 (multiplied by 691).
 A029851 Number of self-converse semigroups of order n, depends A001423
 A029865 Smallest covering radius of [ n,6 ] binary code, hard
 A029866 Size of minimal covering code of length n and covering radius 2
@@ -1021,8 +1000,6 @@ A032259 Number of series-reduced dyslexic planted compound windmills with n leav
 A032355 Number of connected transitive trivalent (or cubic) graphs with 2n nodes
 A032435 Triangle of second-to-last man to survive in Josephus problem of n men in a circle with every k-th killed, with k<=n, data doesn't match definition?
 A032436 Triangle of third-to-last man to survive in the Josephus problem of n men in a circle with every k-th killed, with k<=n, data doesn't match definition?
-A032800 If there were a 9-dimensional unimodular lattice with minimal norm 2, this would be its theta series; however, no such lattice exists
-A032802 Theta series of extremal odd unimodular lattice D_8^{+2} with minimal norm 2 in dimension 16
 A033188 Minimal difference of any increasing arithmetic progression of n primes
 A033189 Smallest first term of arithmetic progression of n primes with difference A033188(n)
 A033288 Theta series of 20-dimensional lattice L_20 with group 2.M_22.2
@@ -1111,7 +1088,6 @@ A035307 a(n) is the least integer such that every even unimodular lattice in dim
 A035481 Number of n X n symmetric matrices whose first row is 1..n and whose rows and columns are all permutations of 1..n
 A035482 Number of n X n symmetric matrices each of whose rows is a permutation of 1..n.
 A035483 2n X 2n symmetric matrices whose first row is 1..2n and whose rows and columns are all permutations of 1..2n.
-A036235 Found on a quiz long ago.
 A036297 Number of Hadamard matrices of order n
 A036300 Number of binary abstract 2-D configurations.
 A036392 Coefficients of cluster series, sim A03202?
@@ -1246,10 +1222,7 @@ A045652 Simple dependency A030126.
 A045673 Curvatures in diagram constructed by inscribing 2 circles of curvature 0 and 1 inside circle of curvature 0, continuing indefinitely to inscribe circles wherever possible
 A045679 Numbers congruent to 0,1,4,9 mod 12 missing from A045673 (conjectured to be finite).
 A045736 Smallest positive integer requiring n syllables to pronounce in American English
-A045779 Number of factorizations of n into distinct factors for some n (image of A045778).
-A045782 Number of factorizations of n for some n (image of A001055)
 A045790 Three-dimensional simplices of determinant n
-A045824 a(n) = A004034(n)/16
 A045872 Simple dependency on A006792
 A045903 Number of nonisomorphic systems of catafusenes in an example in Cyvin et al. (1994) with two appendages to the core indexed by the total number of hexagons in the appendages.
 A045904 Nonisomorphic catacondensed monoheptafusenes (see reference for precise definition).
@@ -1369,7 +1342,6 @@ A051393 Numbers whose square is expressible as the difference of positive cubes 
 A051460 Number of asymmetric types of Boolean functions of n variables under action of symmetric group.
 A051465 Order of group G_{1,n}
 A051483 Order of group H_{1,n}
-A051485 Number of double nodes (exactly two nodes on that level) for all Motzkin paths of length n [insufficient detail]
 A051526 Order of group G_{1,n}^{8}
 A051527 Order of group H_{1,n}^{8}
 A051571 Consider problem of placing N queens on an n X n board so that each queen attacks precisely k others. Here k=4 and sequence gives number of different solutions when N takes its maximal value [probably erroneous]
@@ -1491,7 +1463,6 @@ A055878 Least positive sequence with Hankel transform {1,1,1,1,1,...}
 A055907 Triangle: number of directed site animals on a hexagonal lattice with n total sites and k sites supported in one particular way
 A055911 Column 5 of triangle A055907 [given g.f. is broken]
 A055919 Number of directed site animals on a hexagonal lattice with n sites
-A056063 Coefficients in power series of autocorrelation function of a spin s=1/2 particle in Heisenberg chain at infinite temperature
 A056065 Order of certain group related to alternating sign matrices
 A056096 Maximum value in the distribution by first value of Prufer code of noncrossing spanning trees on a circle of n+2 points; perhaps the number whose Prufer code starts with 2
 A056098 Minimum value in the distribution by first value of Prufer code of noncrossing spanning trees on a circle of n+2 points
@@ -1687,8 +1658,6 @@ A058889 Arrange binary trees in natural sequential order (see examples); sequenc
 A058893 Triangle arising in enumeration of maps on projective plane.
 A058917 Number of elements required for synthesis of rational function of degree n by "half-n" Miyata method.
 A058918 Number of elements required for synthesis of rational function of degree n by modified Bott and Duffin method.
-A058948 Coefficients of monic irreducible polynomials over GF(4) listed in lexicographic order.
-A058952 Coefficients of monic primitive irreducible polynomials over GF(4) listed in lexicographic order.
 A058963 Modular form of Level 4 and weight 5/2 [hard to verify intermediate components correct]
 A058964 Decimal expansion of series-parallel constant [too slow to converge with CR?]
 A058965 Continued fraction expansion of series-parallel constant
@@ -1740,7 +1709,6 @@ A060148 Number of forest meanders with 2n crossings
 A060159 Initial term of a series of exactly n consecutive Harshad or Niven numbers (a Harshad number is such that is divided by the sum of its digits).
 A060174 Dimensions of graded algebra associated with forest meanders
 A060198 Dimensions of graded algebra associated with forest meanders
-A060241 Triangle T(n,k) in which n-th row gives degrees of irreducible representations of alternating group A_n
 A060246 Triangle whose rows are the degrees of the irreducible representations of the groups PSL(2,p) as p runs through the primes.
 A060247 Triangle whose rows are the degrees of the irreducible representations of the groups PSL(2,q) as q runs through the primes and prime powers.
 A060387 Numbers k such that x^4 + y^4 = k * z^4 is solvable in nonzero integers x,y,z.
@@ -2013,48 +1981,6 @@ A069243 Denominators of coefficients in Airy-type asymptotic expansion.
 A069244	Numerators of coefficients in Airy-type asymptotic expansion.
 A069245 Denominators of coefficients in Airy-type asymptotic expansion.
 A069261 Denominators of the Egyptian fraction for the fractional part of Feigenbaum's constant, 4.6692...
-A069397 Half the number of 4 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069398 Half the number of 5 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069399 Half the number of 6 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069400 Half the number of 7 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069401 Half the number of 8 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069402 Half the number of 9 X n binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069406 Half the number of n X 6 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069407 Half the number of n X 7 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069408 Half the number of n X 8 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069409 Half the number of n X 9 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069410 Half the number of n X 10 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069411 Half the number of n X 11 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069412 Half the number of n X 12 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069413 Half the number of n X 13 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069414 Half the number of n X 14 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069415 Half the number of n X 15 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069416 Half the number of n X 16 binary arrays with a path of adjacent 1's and a path of adjacent 0's from top row to bottom row
-A069418 Number of 4 X n binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069419 Number of 5 X n binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069420 Number of 6 X n binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069421 Number of 7 X n binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069422 Number of 8 X n binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069426 Number of n X 6 binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069427 Number of n X 7 binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069428 Number of n X 8 binary arrays with a path of adjacent 1's and no path of adjacent 0's from top row to bottom row.
-A069431 Half the number of 5 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069432 Half the number of 6 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069433 Half the number of 7 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069434 Half the number of 8 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069435 Half the number of 9 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069436 Half the number of 10 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069437 Half the number of 11 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069438 Half the number of 12 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069439 Half the number of 13 X n binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069444 Half the number of n X 6 binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069445 Half the number of n X 7 binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069446 Half the number of n X 8 binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069447 Half the number of n X 9 binary arrays with no path of adjacent 1's or adjacent 0's from top row to bottom row.
-A069449 Half the number of 4 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
-A069450 Half the number of 5 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
-A069451 Half the number of 6 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
-A069452 Half the number of 7 X n binary arrays with no path of adjacent 1's or adjacent 0's from top to bottom or side to side.
 A069544 Continued fraction for Feigenbaum's constant - 4 = 0.6692...
 A069738 Number of isomorphism classes of minimal n-extensions of a kind of homeomorphism of the circle.
 A069818 Let x = 1.757739951145463... be smallest real number that satisfies gcd(floor(x^m),m)=1 for all integers m>0; sequence gives floor(x^n).
@@ -2137,7 +2063,6 @@ A073204 Array of LCMs-of-cycle-lengths sequences for the table A073200.
 A073502 The smallest magic constant for n X n magic square with prime entries (regarding 1 as a prime).
 A073520 Smallest magic constant for any n X n magic square made from consecutive primes, or 0 if no such magic square exists
 A073726 Primitive irreducible trinomials: x^n + x^k + 1 is a primitive irreducible polynomial (mod 2) for some k with 0 < k < n.
-A074025 Numbers k such that a triplewhist tournament TWh(k) exists.
 A074178 Records of the coefficients of the continued fraction for the Product_{p prime} (1 - 2/p^2). [A065474 too slow]
 A074234 Number of nodes of integer unit lattice covered by integer right triangles.
 A074446 Number of 4-ary Lyndon words of length n over GF(4) with trace 0 and subtrace 0.
@@ -2433,15 +2358,9 @@ A081086 Smallest partial quotients of an infinite simple continued fraction such
 A081087 Decimal expansion of the number whose simple continued fraction (A081086) has the smallest partial quotients such that the fractional remainders sum to unity.
 A081153 Number of odd cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
 A081154 Number of odd cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
-A081155 Number of odd cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with fixed-points of both A057163 and A057164.
-A081156 Number of odd cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with fixed-points of both A057163 and A057164.
 A081157 Number of even cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
 A081158 Number of even cycles in range [A014137(2n-1)..A014138(2n-1)] of permutation A057505/A057506, with no fixed points of A057164.
 A081159 Number of even cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
-A081160 Number of even cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with two fixed-points of A057164.
-A081161 Number of even cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with two fixed-points of A057164.
-A081162 Number of even cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with two fixed-points of A057163.
-A081163 Number of even cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with two fixed-points of A057163.
 A081174 Numerators of constants arising in calculation of higher correlations of short divisor sums.
 A081176 Loony stack sizes in Top Entails.
 A081198 Smallest stack size with an unentailed Grundy value of 2^n in Top Entails.

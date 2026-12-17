@@ -3,7 +3,6 @@ package irvine.oeis.a100;
 
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a006.A006997;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A100480 a(1)=1 and, for n&gt;1, a(n) is the smallest positive integer such that the subset S(c) of {1,2,3,...,n} defined by S(c)={k|1&lt;=k&lt;=n; a(k)=c} does not contain a 3-term arithmetic progression for any integer c.
@@ -11,7 +10,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A100480 extends LambdaSequence {
 
-  private static final MemorySequence A006997 = new A006997();
+  private static final A006997 A006997 = new A006997();
 
   /** Construct the sequence. */
   public A100480() {

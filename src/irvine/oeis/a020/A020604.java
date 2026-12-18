@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.prime.PrimeDivisorClosure;
 
 /**
- * A020604 Primes reachable from every vertex in the orbit of the least prime not dividing 7 under the map k -&gt; prime divisors of 6*k+7.
+ * A020604 Smallest nonempty set S containing prime divisors of 6k+7 for each k in S.
  * @author Georg Fischer
  */
 public class A020604 extends PrimeDivisorClosure {

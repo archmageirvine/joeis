@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.prime.PrimeDivisorClosure;
 
 /**
- * A020617 Primes reachable from every vertex in the orbit of the least prime not dividing 3 under the map k -&gt; prime divisors of 8*k+3.
+ * A020617 Smallest nonempty set S containing prime divisors of 8k+3 for each k in S.
  * @author Sean A. Irvine
  */
 public class A020617 extends PrimeDivisorClosure {

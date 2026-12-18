@@ -15,7 +15,7 @@ public class A076980 extends Sequence1 {
   {
     mA.add(Z.THREE);
   }
-  private long mN = 2;
+  private int mN = 2;
   private Z mS = Z.FOUR;
 
   @Override
@@ -26,7 +26,8 @@ public class A076980 extends Sequence1 {
         mA.add(n.pow(k).add(Z.valueOf(k).pow(mN)));
       }
       ++mN;
-      mS = Z.valueOf(mN).square();
+      // The smallest new sum has k = 2.
+      mS = Z.valueOf(mN).square().add(Z.ONE.shiftLeft(mN));
     }
     return mA.pollFirst();
   }

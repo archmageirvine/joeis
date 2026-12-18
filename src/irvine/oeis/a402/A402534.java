@@ -82,7 +82,7 @@ public class A402534 extends Sequence0 {
     if (dv >= -du || center(1L + du, dv)) {
       return;
     }
-    final int g = Functions.GCD.i(du, dv);
+    final int g = Math.abs(Functions.GCD.i(du, dv));
     if (!valid(du, dv, g)) {
       return;
     }

@@ -94,8 +94,6 @@ public final class Zeta {
     if ((n & 1) == 1) {
       if (n == 3) {
         r = ZETA3; // we have a comparatively "fast" implementation for this
-      } else if (n <= 1) {
-        throw new ArithmeticException("Expected an integer greater than one");
       } else {
         r = acceleratedZeta(n);
       }

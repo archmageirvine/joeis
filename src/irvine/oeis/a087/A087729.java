@@ -28,7 +28,7 @@ public class A087729 extends Sequence0 {
     }
   }
 
-  private Map<String, State> mStates = new HashMap<>();
+  private Map<String, State> mStates = null;
 
   private static String key(final long[] faces, final int v) {
     return v + ":" + Arrays.toString(faces);
@@ -88,6 +88,10 @@ public class A087729 extends Sequence0 {
 
   @Override
   public Z next() {
+    if (mStates == null) {
+      mStates = new HashMap<>();
+      return Z.ONE;
+    }
     if (mStates.isEmpty()) {
       final Set<Long> initial = new HashSet<>();
       initial.add(0L);

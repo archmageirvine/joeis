@@ -2,8 +2,8 @@ package irvine.oeis.a027;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence1;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A027839 Number of subgroups of index n in fundamental group of a certain fiber space.
@@ -11,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A027839 extends Sequence1 {
 
-  private final MemorySequence mA = new A027837();
+  private final DirectSequence mA = new A027837();
   private int mN = 0;
 
   @Override

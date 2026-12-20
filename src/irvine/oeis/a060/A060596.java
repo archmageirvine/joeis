@@ -2,6 +2,7 @@ package irvine.oeis.a060;
 
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Map;
 
 import irvine.math.IntegerUtils;
 import irvine.math.z.Z;
@@ -68,6 +69,15 @@ public class A060596 extends AbstractSequence {
     return true;
   }
 
+  /**
+   * Contribution of a completed tiling to the count.
+   * @param signs current sign assignment
+   * @return weight of this tiling
+   */
+  protected long weight(final Map<String, Integer> signs) {
+    return 1;
+  }
+
   private void recFill2(final int n, final int... v) {
     for (int k = 1; k < v.length; ++k) {
       if (v[k - 1] == v[k]) {
@@ -78,7 +88,7 @@ public class A060596 extends AbstractSequence {
       }
     }
     if (v[v.length - 1] == n) {
-      ++mCnt;
+      mCnt = Math.addExact(mCnt, weight(mX));
     } else {
       for (int u = -1; u <= 1; u += 2) {
         final String key = Arrays.toString(v);

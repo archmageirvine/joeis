@@ -1,10 +1,11 @@
 package irvine.oeis.a000;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,32 +15,21 @@ import irvine.oeis.Sequence0;
  */
 public class A000998 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ArrayList<Polynomial<Z>> mProducts = new ArrayList<>();
-  {
-    mProducts.add(RING.one());
-  }
+  private static final SeriesRing<Q> SQ = SeriesRing.SQ;
+  private final List<Series<Q>> mProducts = new ArrayList<>();
   private int mN = -1;
-
-  private Polynomial<Z> prod(final int k) {
-    while (k >= mProducts.size()) {
-      final long s = mProducts.size();
-      final Polynomial<Z> t = Polynomial.create(1, -3 * s, 3 * s * s, -s * s * s);
-      mProducts.add(RING.multiply(mProducts.get(mProducts.size() - 1), t));
-    }
-    return mProducts.get(k);
-  }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
+    if (++mN % 3 == 0) {
+      final int k = mProducts.size();
+      final Series<Q> prev = k == 0 ? SQ.one() : mProducts.get(k - 1);
+      mProducts.add(SQ.divide(prev, SQ.pow(SQ.oneMinusXToTheN(new Q(k + 1), 1), 3)));
     }
-    Z c = Z.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      c = c.add(RING.coeff(RING.monomial(Z.ONE, 3 * k - 3), prod(k), mN));
+    Z sum = Z.ZERO;
+    for (int k = 0; k < mProducts.size(); ++k) {
+      sum = sum.add(mProducts.get(k).coeff(mN - 3L * k).toZ());
     }
-    return c;
+    return sum;
   }
 }
-

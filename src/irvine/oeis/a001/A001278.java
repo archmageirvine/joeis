@@ -5,9 +5,10 @@ import java.util.Collections;
 
 import irvine.math.group.IntegerField;
 import irvine.math.group.MultivariatePolynomialField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.MultivariatePolynomial;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -31,7 +32,7 @@ public class A001278 extends AbstractSequence {
   }
 
   private static final MultivariatePolynomialField<Z> RING1 = new MultivariatePolynomialField<>(IntegerField.SINGLETON, 2);
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final MultivariatePolynomial<Z> NUM = new MultivariatePolynomial<>(IntegerField.SINGLETON, 2, new int[][]{{2, 0}, {2, 1}, {1, 0}}, Arrays.asList(Z.ONE, Z.NEG_ONE, Z.NEG_ONE));
   private static final MultivariatePolynomial<Z> DEN = new MultivariatePolynomial<>(IntegerField.SINGLETON, 2, new int[][]{{2, 0}, {2, 1}, {0, 0}}, Arrays.asList(Z.ONE, Z.NEG_ONE, Z.NEG_ONE));
   private int mN = 2 * order() - 1;

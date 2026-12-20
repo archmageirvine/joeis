@@ -1,21 +1,22 @@
 package irvine.oeis.a055;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A055748 A chaotic cousin of the Hofstadter-Conway sequence A004001.
  * @author Sean A. Irvine
  */
-public class A055748 extends MemorySequence {
+public class A055748 extends CachedSequence {
 
-  {
-    setOffset(1);
+  /** Construct the sequence. */
+  public A055748() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    return n <= 1 ? Z.ONE : a(a(n - 1).intValueExact() - 1).add(a(n - 1 - a(n - 2).intValueExact()));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    return n <= 2 ? Z.ONE : a(a(n - 1)).add(a(n - 1 - a(n - 2).intValueExact()));
   }
 }

@@ -3,7 +3,7 @@ package irvine.oeis.a005;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -20,7 +20,7 @@ public class A005263 extends A005264 {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
 
   private final List<Q> mB = new ArrayList<>();
   private Z mF = Z.ONE;

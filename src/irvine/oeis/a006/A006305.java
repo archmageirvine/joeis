@@ -1,8 +1,5 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,27 +9,31 @@ import irvine.oeis.Sequence0;
  */
 public class A006305 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> C = RING.pow(RING.oneMinusXToTheN(1), 2);
   private int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int n = 0; n <= mN; ++n) {
-      Polynomial<Z> num = RING.monomial(Z.ONE, n * n + n);
-      for (int k = 2; k <= 2 * n; k += 2) {
-        num = RING.multiply(num, RING.onePlusXToTheN(k), mN);
-      }
-      Polynomial<Z> den = C;
-      for (int k = 1; k <= n; ++k) {
-        den = RING.multiply(den, RING.oneMinusXToTheN(2 * k), mN);
-        den = RING.multiply(den, RING.pow(RING.oneMinusXToTheN(2 * k + 1), 2, mN), mN);
-      }
-      sum = RING.add(sum, RING.series(num, den, mN));
+    final int n = ++mN;
+    final Z[] counts = new Z[n + 1];
+    counts[0] = Z.ONE;
+    // Start with 1/(1-x)^2 and accumulate the factors for each summand.
+    for (int j = 1; j <= n; ++j) {
+      counts[j] = Z.valueOf(j + 1);
     }
-    return sum.coeff(mN);
+    Z sum = counts[n];
+    for (int k = 1; k * (k + 1L) <= n; ++k) {
+      for (int j = n; j >= 2 * k; --j) {
+        counts[j] = counts[j].add(counts[j - 2 * k]);
+      }
+      for (int d = 2 * k; d <= 2 * k + 1; ++d) {
+        for (int r = 0; r <= (d & 1); ++r) {
+          for (int j = d; j <= n; ++j) {
+            counts[j] = counts[j].add(counts[j - d]);
+          }
+        }
+      }
+      sum = sum.add(counts[n - k * (k + 1)]);
+    }
+    return sum;
   }
 }
-

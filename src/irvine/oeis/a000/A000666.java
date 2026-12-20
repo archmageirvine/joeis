@@ -1,6 +1,6 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.SymmetricGroup;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.MultivariateMonomial;
@@ -30,7 +30,7 @@ public class A000666 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
 
   @Override

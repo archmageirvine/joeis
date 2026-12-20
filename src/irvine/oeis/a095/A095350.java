@@ -3,7 +3,6 @@ package irvine.oeis.a095;
 
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A095350 Total number of edges in all rooted trees on n nodes.
@@ -11,7 +10,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A095350 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A095350() {

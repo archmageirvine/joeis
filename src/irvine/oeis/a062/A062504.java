@@ -1,10 +1,10 @@
 package irvine.oeis.a062;
 
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
 import irvine.oeis.a061.A061396;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A062504 Triangle in which k-th row lists natural number values for the collection of riffs with k nodes.
@@ -12,7 +12,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A062504 extends Sequence0 {
 
-  protected final MemorySequence mA = new A062537();
+  protected final DirectSequence mA = new A062537();
   private final Sequence mLengths = new A061396();
   protected Z mN = Z.NEG_ONE;
   private long mRowLength = 0;

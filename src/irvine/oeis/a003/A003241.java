@@ -4,12 +4,15 @@ import irvine.math.group.IntegerField;
 import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 
 /**
  * A003241 Number of achiral rooted trees.
  * @author Sean A. Irvine
  */
-public class A003241 extends A003238 {
+public class A003241 extends Sequence1 {
+
+  protected final A003238 mSource = new A003238();
 
   private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
 
@@ -39,7 +42,7 @@ public class A003241 extends A003238 {
 
   @Override
   public Z next() {
-    mP = RING.add(mP, RING.monomial(super.next(), ++mN + 1));
+    mP = RING.add(mP, RING.monomial(mSource.next(), ++mN + 1));
     Polynomial<Z> r = RING.zero();
     for (int k = 0; k < mN + 5; ++k) {
       r = RING.add(r, rn(k));

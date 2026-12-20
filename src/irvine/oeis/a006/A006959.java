@@ -1,9 +1,10 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.function.Functions;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,21 +14,28 @@ import irvine.oeis.Sequence1;
  */
 public class A006959 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NEG_X = RING.negate(RING.x());
-  private Z mF = Z.ONE;
-  private int mN = 0;
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Z> mB = new ArrayList<>();
+
+  {
+    mA.add(Z.ZERO);
+    mB.add(Z.ONE);
+  }
 
   @Override
   public Z next() {
-    mF = mF.multiply(++mN);
-    Polynomial<Q> a = RING.zero();
-    for (int k = 1; k <= mN; ++k) {
-      a = RING.subtract(RING.subtract(RING.exp(RING.add(RING.x(), a), mN),
-        RING.one()),
-        RING.multiply(a,
-          RING.add(RING.one(), RING.log1p(NEG_X, mN)), mN));
+    // B = exp(x+A) = 1 + (2+log(1-x))*A. Use B' = (1+A')*B
+    // to compute the part of b(n) that does not contain a(n).
+    final int n = mA.size();
+    Z sum = mB.get(n - 1);
+    Z correction = Z.ZERO;
+    for (int k = 1; k < n; ++k) {
+      sum = sum.add(Binomial.binomial(n - 1, k - 1).multiply(mA.get(k)).multiply(mB.get(n - k)));
+      correction = correction.add(Binomial.binomial(n, k).multiply(mA.get(k)).multiply(Functions.FACTORIAL.z(n - k - 1)));
     }
-    return a.coeff(mN).multiply(mF).toZ();
+    final Z t = sum.add(correction);
+    mA.add(t);
+    mB.add(sum.add(t));
+    return t;
   }
 }

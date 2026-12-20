@@ -3,20 +3,20 @@ package irvine.oeis.a036;
 import java.util.Arrays;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 import irvine.util.string.StringUtils;
 
 /**
  * A036444 Integer-sided squares, no more than a(n) of any size, can tile the square with side n.
  * @author Sean A. Irvine
  */
-public class A036444 extends MemorySequence {
+public class A036444 extends CachedSequence {
 
-  {
-    setOffset(2);
-    add(null); // 0
-    add(null); // 1
+  /** Construct the sequence. */
+  public A036444() {
+    super(2);
   }
+
   private final boolean mVerbose = "true".equals(System.getProperty("oeis.verbose"));
   private int mN;
 
@@ -127,17 +127,18 @@ public class A036444 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    mN = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
 
     // Upper bound can save a lot of searching
     // a(n) = m => a(kn) <= m
-    int upperBound = mN * mN;
-    for (int k = 2; k < mN; ++k) {
-      if (mN % k == 0) {
-        upperBound = Math.min(upperBound, a(mN / k).intValue());
+    int upperBound = n * n;
+    for (int k = 2; k < n; ++k) {
+      if (n % k == 0) {
+        upperBound = Math.min(upperBound, a(n / k).intValue());
       }
     }
+    mN = n;
     if (mVerbose) {
       StringUtils.message("a(" + mN + ") <= " + upperBound);
     }

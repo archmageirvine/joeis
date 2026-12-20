@@ -1,24 +1,15 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A054873 Number of (S_5 67)-avoiding permutations.
  * @author Sean A. Irvine
  */
-public class A054873 extends Sequence1 {
+public class A054873 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> C = Polynomial.create(0, 1, 2, 6, 24, 480, -2160);
-  private static final Polynomial<Z> S = Polynomial.create(0, -16, 36);
-  private int mN = 0;
-
-  @Override
-  public Z next() {
-    return C.coeff(++mN).subtract(RING.sqrt1p(S, mN).shift(5).coeff(mN).multiply(360));
+  /** Construct the sequence. */
+  public A054873() {
+    super(1, "x+2*x^2+6*x^3+24*x^4+480*x^5-2160*x^6-360*x^5*sqrt(1-16*x+36*x^2)");
   }
 }

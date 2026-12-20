@@ -1,16 +1,15 @@
 package irvine.oeis.a051;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A051781 Denominators of Taylor series expansion of (exp(1-exp(x))-1)/(1-exp(x)).
  * @author Sean A. Irvine
  */
-public class A051781 extends A051780 {
+public class A051781 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q coeff) {
-    return coeff.den();
+  /** Construct the sequence. */
+  public A051781() {
+    super(0, new A051780().s());
   }
 }

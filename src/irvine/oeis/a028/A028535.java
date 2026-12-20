@@ -6,8 +6,8 @@ package irvine.oeis.a028;
  */
 public class A028535 extends A028533 {
 
-  @Override
-  protected int twiceRank() {
-    return 27;
+  /** Construct the sequence. */
+  public A028535() {
+    super(27);
   }
 }

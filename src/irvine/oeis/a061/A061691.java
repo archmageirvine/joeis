@@ -2,7 +2,7 @@ package irvine.oeis.a061;
 
 import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -18,7 +18,7 @@ public class A061691 extends Sequence1 {
 
   // After Alois P. Heinz
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = 0;
   private int mM = 0;
 
@@ -47,4 +47,3 @@ public class A061691 extends Sequence1 {
     return t(mN, mM);
   }
 }
-

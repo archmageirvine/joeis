@@ -1,32 +1,28 @@
 package irvine.oeis.a060;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.a000.A000984;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A060691 Expansion of AGM(1,1-8x) (where AGM denotes the arithmetic-geometric mean).
  * @author Sean A. Irvine
  */
-public class A060691 extends Sequence0 {
+public class A060691 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
+  private static Series<Q> gf() {
+    // One Landen step gives 1/AGM = Sum binomial(2k,k)^2 t^(2k)/(1-4x),
+    // where t = x/(1-4x).
+    final Series<Q> central = Series.create(new A000984());
+    final Series<Q> squares = SQ.hadamardMultiply(central, central);
+    final Series<Q> a = SeriesParser.parse("1-4*x");
+    return SQ.divide(a, SQ.substitute(squares, SQ.pow(SQ.divide(SQ.x(), a), 2)));
+  }
 
-  @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Q> a = RING.one();
-    Polynomial<Q> g = RING.oneMinusXToTheN(Q.EIGHT, 1);
-    for (int k = 1; k <= mN; ++k) {
-      final Polynomial<Q> ap = RING.multiply(RING.add(a, g), Q.HALF);
-      final Polynomial<Q> gp = RING.sqrt(RING.multiply(a, g, mN), mN);
-      a = ap;
-      g = gp;
-    }
-    return g.coeff(mN).toZ();
+  /** Construct the sequence. */
+  public A060691() {
+    super(0, gf());
   }
 }

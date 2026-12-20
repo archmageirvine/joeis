@@ -1,22 +1,22 @@
 package irvine.oeis.a003;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A003071 Sorting numbers: maximum number of comparisons for sorting n elements by list merging.
  * @author Sean A. Irvine
  */
-public class A003071 extends MemorySequence {
+public class A003071 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A003071() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int s = size() - 1;
+  protected Z compute(final Z index) {
+    final int s = index.intValueExact() - 1;
     if (s == 0) {
       return Z.ZERO;
     }

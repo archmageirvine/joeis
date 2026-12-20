@@ -1,17 +1,20 @@
 package irvine.oeis.a096;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
-import irvine.oeis.a013.A013517;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A096664 Numerators of terms in series expansion of sin(tan(x)).
  * @author Sean A. Irvine
  */
-public class A096664 extends A013517 {
+public class A096664 extends GfSequence {
+
+  /** Construct the sequence. */
+  public A096664() {
+    super(0, 2, "sin(tan(x))");
+  }
 
   @Override
-  protected Z select(final Q n) {
-    return n.num();
+  protected long coefficientIndex(final long n) {
+    return Math.addExact(super.coefficientIndex(n), 1);
   }
 }

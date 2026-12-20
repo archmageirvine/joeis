@@ -6,7 +6,6 @@ import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A298537 Number of unlabeled rooted trees with n nodes such that every branch of the root has the same number of nodes.
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A298537 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A298537() {

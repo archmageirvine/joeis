@@ -4,7 +4,6 @@ import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 import irvine.oeis.a001.A001187;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A059166 Number of n-node connected labeled graphs without endpoints.
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A059166 extends Sequence0 {
 
-  private final MemorySequence mC = MemorySequence.cachedSequence(new A001187());
+  private final A001187 mC = new A001187();
   private int mN = -1;
 
   @Override

@@ -1,35 +1,16 @@
 package irvine.oeis.a025;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.GreedyPairSequence;
+import irvine.oeis.a001.A001477;
 
 /**
  * A025043 a(n) is not of the form prime + a(k), k &lt; n.
  * @author Sean A. Irvine
  */
-public class A025043 extends MemorySequence {
+public class A025043 extends GreedyPairSequence {
 
-  {
-    setOffset(1);
-  }
-
-  private Z mN = Z.NEG_ONE;
-
-  @Override
-  protected Z computeNext() {
-    while (true) {
-      mN = mN.add(1);
-      boolean ok = true;
-      for (final Z t : this) {
-        if (mN.subtract(t).isProbablePrime()) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) {
-        return mN;
-      }
-    }
+  /** Construct the sequence. */
+  public A025043() {
+    super(1, new A001477(), (n, t) -> !n.subtract(t).isProbablePrime());
   }
 }
-

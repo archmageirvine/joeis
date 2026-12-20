@@ -1,17 +1,15 @@
 package irvine.oeis.a047;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
-import irvine.oeis.a013.A013516;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A047692 Denominators of coefficients in Taylor series for exp(tan(x)).
  * @author Sean A. Irvine
  */
-public class A047692 extends A013516 {
+public class A047692 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q n) {
-    return n.den();
+  /** Construct the sequence. */
+  public A047692() {
+    super(0, "exp(tan(x))");
   }
 }

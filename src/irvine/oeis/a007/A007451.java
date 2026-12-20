@@ -1,16 +1,15 @@
 package irvine.oeis.a007;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A007451 Denominators of expansion of exp x / sin x.
  * @author Sean A. Irvine
  */
-public class A007451 extends A007418 {
+public class A007451 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q coeff) {
-    return coeff.den();
+  /** Construct the sequence. */
+  public A007451() {
+    super(0, new A007418().s());
   }
 }

@@ -1,8 +1,8 @@
 package irvine.oeis.a394;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a237.A237271;
 
@@ -12,7 +12,7 @@ import irvine.oeis.a237.A237271;
  */
 public class A394054 extends A237271 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mM = 0;
   private Polynomial<Z> mP = RING.zero();
 
@@ -25,4 +25,3 @@ public class A394054 extends A237271 {
     return mP.coeff(mM);
   }
 }
-

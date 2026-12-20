@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a052.A052330;
 import irvine.oeis.a156.A156552;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A302023 Permutation of natural numbers mapping ordinary factorization to "Fermi-Dirac factorization": a(1) = 1, a(2n) = 2*A300841(a(n)), a(A003961(n)) = A300841(a(n)).
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A302023 extends LambdaSequence {
 
   private static final DirectSequence A156552 = new A156552();
-  private static final MemorySequence A052330 = new A052330();
+  private static final A052330 A052330 = new A052330();
 
   /** Construct the sequence. */
   public A302023() {

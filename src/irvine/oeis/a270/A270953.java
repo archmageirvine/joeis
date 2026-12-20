@@ -2,21 +2,20 @@ package irvine.oeis.a270;
 // manually 2026-10-31/mtripol
 
 import irvine.math.MemoryFunctionInt3;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.DirectArray;
 import irvine.oeis.triangle.LambdaTable;
 
 /**
  * A270953 Number T(n,k) of set partitions of [n] having exactly k pairs (m,m+1) such that m+1 is in some block b and m is in block b+1; triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n-floor((1+sqrt(max(0,8n-7)))/2), read by rows.
- * triangle T(n,k), n&gt;=0, 0&lt;=k&lt;=n-floor((1+sqrt(max(0,8n-7)))/2), read by rows.
  * @author Georg Fischer
  */
 public class A270953 extends LambdaTable implements DirectArray {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   protected Polynomial<Z> mT; // coefficients yield the row
   private int mColMax; // ending column index
   private int mRow; // current row index
@@ -44,7 +43,7 @@ public class A270953 extends LambdaTable implements DirectArray {
       Polynomial<Z> sum = RING.zero();
       for (int j = 1; j <= m + 1; ++j) {
         final Polynomial<Z> temp = get(n - 1, j, m > j ? m : j);
-        sum = RING.add(sum, j == i - 1 ? RING.shift(temp, 1) : temp);
+        sum = RING.add(sum, j == i - 1 ? temp.shift(1) : temp);
       }
       return sum;
     }

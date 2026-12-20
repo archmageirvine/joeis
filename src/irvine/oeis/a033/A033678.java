@@ -2,22 +2,22 @@ package irvine.oeis.a033;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A033678 Number of labeled Eulerian graphs with n nodes.
  * @author Sean A. Irvine
  */
-public class A033678 extends MemorySequence {
+public class A033678 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0th
+  /** Construct the sequence. */
+  public A033678() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

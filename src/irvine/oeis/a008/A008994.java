@@ -1,17 +1,15 @@
 package irvine.oeis.a008;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A008994 Denominators of coefficients in expansion of cube root of sin(x).
  * @author Sean A. Irvine
  */
-public class A008994 extends A008993 {
+public class A008994 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q n) {
-    return n.den();
+  /** Construct the sequence. */
+  public A008994() {
+    super(0, 2, new A008993().s());
   }
 }
-

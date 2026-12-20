@@ -1,35 +1,34 @@
 package irvine.oeis.a077;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.a074.A074586;
+import irvine.oeis.Sequence1;
 
 /**
  * A077599 Sequence of n such that -1 is a "double" root for M(n,x) (i.e., M(n,x)=(x+1)^2*Q(n,x)).
  * @author Sean A. Irvine
  */
-public class A077599 extends A074586 {
+public class A077599 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C = Polynomial.create(Q.ONE, Q.ONE);
-  private int mN = 0;
+  private final List<Z> mValues = new ArrayList<>();
 
   @Override
   public Z next() {
     while (true) {
-      ++mN;
-      final Polynomial<Q> p = RING.empty();
-      for (int k = 0; k < mN; ++k) {
-        p.add(new Q(super.next()));
+      final int n = mValues.size() + 1;
+      // Apply x*d/dx to M(n,x) = 1 + x*Sum_{k<n} floor(n/k)*M(k,x).
+      // Store M(k,-1) - M'(k,-1); M(k,-1) is the Moebius function.
+      Z derivative = Z.ZERO;
+      for (int k = 1; k < n; ++k) {
+        derivative = derivative.add(mValues.get(k - 1).multiply(n / k));
       }
-      if (RING.eval(p, Q.NEG_ONE).isZero()) {
-        final Polynomial<Q> q = RING.divide(p, C);
-        if (RING.eval(q, Q.NEG_ONE).isZero()) {
-          return Z.valueOf(mN);
-        }
+      final int mu = Functions.MOBIUS.i(n);
+      mValues.add(Z.valueOf(mu).subtract(derivative));
+      if (mu == 0 && derivative.isZero()) {
+        return Z.valueOf(n);
       }
     }
   }

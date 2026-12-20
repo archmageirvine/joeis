@@ -1,17 +1,22 @@
 package irvine.oeis.a004;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A004148 Generalized Catalan numbers: a(n+1) = a(n) + Sum_{k=1..n-1} a(k)*a(n-1-k).
  * @author Sean A. Irvine
  */
-public class A004148 extends MemorySequence {
+public class A004148 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A004148() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n < 2) {
       return Z.ONE;
     }

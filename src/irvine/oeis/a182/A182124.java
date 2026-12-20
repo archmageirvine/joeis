@@ -4,7 +4,6 @@ package irvine.oeis.a182;
 import irvine.math.function.Functions;
 import irvine.math.q.Q;
 import irvine.oeis.a001.A001187;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.transform.RationalProductTransform;
 
 /**
@@ -13,7 +12,7 @@ import irvine.oeis.transform.RationalProductTransform;
  */
 public class A182124 extends RationalProductTransform {
 
-  private static final MemorySequence A001187 = new A001187();
+  private static final A001187 A001187 = new A001187();
 
   /** Construct the sequence. */
   public A182124() {

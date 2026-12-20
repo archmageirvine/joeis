@@ -4,7 +4,6 @@ package irvine.oeis.a377;
 import irvine.math.z.Z;
 import irvine.oeis.a001.A001187;
 import irvine.oeis.a006.A006125;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
@@ -13,7 +12,7 @@ import irvine.oeis.transform.SingleTransformSequence;
  */
 public class A377639 extends SingleTransformSequence {
 
-  private static final MemorySequence A001187 = new A001187();
+  private static final A001187 A001187 = new A001187();
 
   /** Construct the sequence. */
   public A377639() {

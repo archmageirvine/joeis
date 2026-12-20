@@ -1,66 +1,46 @@
 package irvine.oeis.a062;
 
-import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.HashSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A062065 a(1) = 1; for n &gt;= 1, a(n+1) is smallest number such that the sums of any one, two or three of a(1), ..., a(n) are distinct (repetitions not allowed).
  * @author Sean A. Irvine
  */
-public class A062065 extends MemorySequence {
+public class A062065 extends Sequence1 {
 
-  private final TreeSet<Z> mSums = new TreeSet<>();
+  private final ArrayList<Z> mTerms = new ArrayList<>();
+  private final ArrayList<Z> mPairs = new ArrayList<>();
+  private final HashSet<Z> mSums = new HashSet<>();
+  private Z mN = Z.ZERO;
 
-  {
-    setOffset(1);
-  }
-
-  private boolean isOk(final Z n) {
-    if (mSums.contains(n)) {
-      return false;
-    }
-    for (final Z a : this) {
-      final Z an = a.add(n);
-      if (mSums.contains(an)) {
-        return false;
-      }
-      for (final Z b : this) {
-        if (b.equals(a)) {
-          break;
-        }
-        if (mSums.contains(an.add(b))) {
-          return false;
-        }
+  private boolean conflicts(final ArrayList<Z> sums) {
+    for (final Z s : sums) {
+      if (mSums.contains(mN.add(s))) {
+        return true;
       }
     }
-    return true;
+    return false;
   }
 
   @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      mSums.add(Z.ONE);
-      return Z.ONE;
+  public Z next() {
+    do {
+      mN = mN.add(1);
+    } while (mSums.contains(mN) || conflicts(mTerms) || conflicts(mPairs));
+    for (final Z pair : mPairs) {
+      mSums.add(mN.add(pair));
     }
-    Z n = a(size() - 1);
-    while (true) {
-      n = n.add(1);
-      if (isOk(n)) {
-        for (final Z a : this) {
-          final Z an = a.add(n);
-          for (final Z b : this) {
-            if (b.equals(a)) {
-              break;
-            }
-            mSums.add(an.add(b));
-          }
-          mSums.add(an); // a + n
-        }
-        mSums.add(n);
-        return n;
-      }
+    for (final Z t : mTerms) {
+      final Z pair = mN.add(t);
+      mPairs.add(pair);
+      mSums.add(pair);
     }
+    mTerms.add(mN);
+    mSums.add(mN);
+    return mN;
   }
 }

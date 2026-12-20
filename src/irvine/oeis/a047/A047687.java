@@ -1,26 +1,15 @@
 package irvine.oeis.a047;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A047687 Numerators of coefficients in Taylor series for exp(sin(x)).
  * @author Sean A. Irvine
  */
-public class A047687 extends Sequence0 {
+public class A047687 extends GfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-
-  protected Z select(final Q n) {
-    return n.num();
-  }
-
-  @Override
-  public Z next() {
-    return select(RING.exp(RING.sin(RING.x(), ++mN), mN).coeff(mN));
+  /** Construct the sequence. */
+  public A047687() {
+    super(0, "exp(sin(x))");
   }
 }

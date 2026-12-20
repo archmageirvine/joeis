@@ -4,10 +4,10 @@ package irvine.oeis.a222;
 import irvine.math.MemoryFunction1;
 import irvine.math.MemoryFunctionInt2;
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTable;
 
@@ -18,7 +18,7 @@ import irvine.oeis.triangle.LambdaTable;
 public class A222029 extends LambdaTable {
 
   private boolean mFirst;
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A222029() {

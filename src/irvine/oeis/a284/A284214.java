@@ -3,9 +3,9 @@ package irvine.oeis.a284;
 
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a006.A006949;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A284214 Remainder when sum of first n terms of A006949 is divided by n.
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A284214 extends LambdaSequence {
 
-  private static final MemorySequence A006949 = new A006949();
+  private static final DirectSequence A006949 = new A006949();
 
   /** Construct the sequence. */
   public A284214() {

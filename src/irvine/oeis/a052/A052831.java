@@ -1,12 +1,14 @@
 package irvine.oeis.a052;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
+import irvine.oeis.LambdaSequence;
+import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.transform.CycleTransformSequence;
+import irvine.oeis.transform.WeighTransformSequence;
 
 /**
  * A052831 A simple grammar.
@@ -14,26 +16,15 @@ import irvine.oeis.Sequence0;
  */
 public class A052831 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mS = RING.x();
+  private final List<Z> mTerms = new ArrayList<>();
+  private final Sequence mInput = new WeighTransformSequence(0, new LambdaSequence(0, n -> mTerms.get(n.intValue())));
+  // The factor x shifts the transform, so only already computed terms are needed.
+  private final Sequence mCycles = new CycleTransformSequence(0, mInput, 0, Z.ZERO);
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      Polynomial<Q> b = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        b = RING.signedAdd((k & 1) == 1, b, RING.divide(mS.substitutePower(k, mN), new Q(k)));
-      }
-      b = RING.exp(b, mN);
-      final Polynomial<Q> c = b.shift(1);
-      mS = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        final Polynomial<Q> log = RING.log(RING.series(RING.one(), RING.subtract(RING.one(), c.substitutePower(k, mN)), mN), mN);
-        mS = RING.add(mS, RING.multiply(log, new Q(Functions.PHI.l(k), k)));
-      }
-    }
-    return mS.coeff(mN).toZ();
+    final Z t = mCycles.next();
+    mTerms.add(t);
+    return t;
   }
 }
-

@@ -1,39 +1,36 @@
 package irvine.oeis.a022;
 
+import java.util.ArrayList;
+
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A022906 a(n) = M(n) - m(n) for n &gt;= 2, where M(n) = max{ a(i) + a(n-i): i = 1..n-1 }, m(n) = min{ a(i) + a(n-i): i = 1..n-1 }.
  * @author Sean A. Irvine
  */
-public class A022906 extends MemorySequence {
+public class A022906 extends Sequence1 {
 
-  {
-    setOffset(1);
-  }
-
+  private final ArrayList<Z> mTerms = new ArrayList<>();
   protected Z mMin = Z.ZERO;
   protected Z mMax = Z.ZERO;
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 0) {
+  public Z next() {
+    final int n = mTerms.size() + 1;
+    if (n == 1) {
+      mTerms.add(Z.ONE);
       return Z.ONE;
     }
-    if (n == 1) {
-      mMin = Z.TWO; // needed for A022909
-      mMax = Z.TWO; // needed for A022909
-      return Z.ZERO;
+    mMin = mTerms.get(n - 2).add(1);
+    mMax = mMin;
+    for (int k = 2; k <= n / 2; ++k) {
+      final Z t = mTerms.get(k - 1).add(mTerms.get(n - k - 1));
+      mMax = mMax.max(t);
+      mMin = mMin.min(t);
     }
-    mMax = Z.ZERO;
-    mMin = Z.valueOf(n);
-    for (int k = 0; k < n - 1; ++k) {
-      final Z ak = a(n - k - 1).add(a(k));
-      mMax = mMax.max(ak);
-      mMin = mMin.min(ak);
-    }
-    return mMax.subtract(mMin);
+    final Z t = mMax.subtract(mMin);
+    mTerms.add(t);
+    return t;
   }
 }

@@ -2,9 +2,9 @@ package irvine.oeis.a004;
 
 import java.util.ArrayList;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -19,7 +19,7 @@ public class A004307 extends AbstractSequence {
     super(4);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final ArrayList<Polynomial<Z>> Y = new ArrayList<>();
 
   static {
@@ -74,4 +74,3 @@ public class A004307 extends AbstractSequence {
     return hitPolynomial(++mN).coeff(0);
   }
 }
-

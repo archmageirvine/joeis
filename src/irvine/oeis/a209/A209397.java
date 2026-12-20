@@ -5,7 +5,6 @@ import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A209397 L.g.f.: Sum_{n&gt;=1} a(n)*x^n/n  =  Sum_{n&gt;=1} x^n/n * exp( Sum_{k&gt;=1} a(k)*x^(n*k)/k ).
@@ -13,7 +12,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A209397 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A209397() {

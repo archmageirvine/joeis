@@ -2,13 +2,13 @@ package irvine.oeis.a191;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A191150 Hypersigma(n), definition 1: sum of the divisors of n plus the recursive sum of the divisors of the restricted divisors.
  * @author Gregory Morse
  */
-public class A191150 extends MemorySequence {
+public class A191150 extends CachedSequence {
 
   /** Construct the sequence. */
   public A191150() {
@@ -16,8 +16,8 @@ public class A191150 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size() + 1;
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

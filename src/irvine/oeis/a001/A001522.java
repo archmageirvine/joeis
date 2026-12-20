@@ -1,10 +1,12 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a000.A000041;
 
 /**
  * A001522 Number of n-stacks with strictly receding walls, or the number of Type A partitions of n in the sense of Auluck (1951).
@@ -12,29 +14,16 @@ import irvine.oeis.Sequence0;
  */
 public class A001522 extends Sequence0 {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  protected int mN = -1;
+  private final Series<Q> mPartitions;
+  private long mN = -1;
 
-  protected Polynomial<Z> prod(final int n) {
-    Polynomial<Z> p = RING.one();
-    for (int k = 1; k <= n; ++k) {
-      p = RING.multiply(p, RING.oneMinusXToTheN(k), n);
-    }
-    return p;
+  protected A001522(final int power) {
+    mPartitions = SeriesRing.SQ.pow(Series.create((Sequence) new A000041()), power);
   }
 
-  protected Polynomial<Z> sum(final int n) {
-    Polynomial<Z> s = RING.zero();
-    int k = 1;
-    while (true) {
-      final int u = k * (k + 1) / 2;
-      if (u > n) {
-        break;
-      }
-      s = RING.add(s, RING.monomial((k & 1) == 0 ? Z.NEG_ONE : Z.ONE, u));
-      ++k;
-    }
-    return s;
+  /** Construct the sequence. */
+  public A001522() {
+    this(1);
   }
 
   @Override
@@ -42,6 +31,10 @@ public class A001522 extends Sequence0 {
     if (++mN == 0) {
       return Z.ONE;
     }
-    return RING.coeff(sum(mN), prod(mN), mN);
+    Z sum = Z.ZERO;
+    for (long k = 1, t = 1; t <= mN; t += ++k) {
+      sum = sum.signedAdd((k & 1) != 0, mPartitions.coeff(mN - t).toZ());
+    }
+    return sum;
   }
 }

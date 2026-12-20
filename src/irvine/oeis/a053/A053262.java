@@ -1,31 +1,24 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053262 Coefficients of the 5th-order mock theta function chi_0(q).
  * @author Sean A. Irvine
  */
-public class A053262 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053262 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.one();
-    for (int k = 0; 2 * k < mN; ++k) {
-      Polynomial<Z> prod = RING.one();
-      for (int j = k + 1; j <= 2 * k + 1; ++j) {
-        prod = RING.multiply(prod, RING.oneMinusXToTheN(j), mN);
-      }
-      sum = RING.add(sum, RING.series(RING.one(), prod, mN - 2 * k).shift(2 * k + 1));
+  protected void expand(final Expansion series) {
+    series.addConstant(1);
+    series.shift(1);
+    series.divide(1, false);
+    series.add();
+    for (int k = 1; series.shift(2L * k + 1); ++k) {
+      series.multiply(k, false);
+      series.divide(2 * k, false);
+      series.divide(2 * k + 1, false);
+      series.add();
     }
-    return sum.coeff(mN);
   }
 }

@@ -1,17 +1,22 @@
 package irvine.oeis.a019;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A019308 Number of "bifix-free" words of length n over a three-letter alphabet.
  * @author Sean A. Irvine
  */
-public class A019308 extends MemorySequence {
+public class A019308 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A019308() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

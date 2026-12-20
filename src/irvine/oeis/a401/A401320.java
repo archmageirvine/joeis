@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,7 +16,7 @@ import irvine.oeis.Sequence0;
  */
 public class A401320 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> Y1 = RING.onePlusXToTheN(1);
 
   // mG[n][k] is the Gaussian binomial polynomial [n choose k]_q, evaluated at q = 1+y.

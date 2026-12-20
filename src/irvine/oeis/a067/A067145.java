@@ -1,9 +1,12 @@
 package irvine.oeis.a067;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.AbstractInfiniteSeries;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,13 +16,38 @@ import irvine.oeis.Sequence1;
  */
 public class A067145 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Polynomial<Q> mGf = RING.x();
+  private final List<Q> mTerms = new ArrayList<>();
+  private final Series<Q> mInverse;
+
+  /** Construct the sequence. */
+  public A067145() {
+    mTerms.add(Q.ZERO);
+    mTerms.add(Q.ONE);
+    mInverse = SeriesRing.SQ.reversion(new AbstractInfiniteSeries<>() {
+      @Override
+      public Q coeff(final long n) {
+        return mTerms.get((int) n);
+      }
+    });
+  }
+
+  protected Q coefficient(final int n, final Q prev) {
+    return prev;
+  }
+
+  protected Z scale(final int n, final Q term) {
+    return term.toZ();
+  }
+
   private int mN = 0;
 
   @Override
   public Z next() {
-    mGf = RING.add(RING.one(), RING.reversion(mGf, ++mN)).shift(1);
-    return mGf.coeff(mN).toZ();
+    if (++mN == 1) {
+      return Z.ONE;
+    }
+    final Q term = coefficient(mN, mInverse.coeff(mN - 1));
+    mTerms.add(term);
+    return scale(mN, term);
   }
 }

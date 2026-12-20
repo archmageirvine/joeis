@@ -4,13 +4,16 @@ import irvine.math.group.IntegerField;
 import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence3;
 import irvine.oeis.a045.A045648;
 
 /**
  * A036365 Number of chiral n-ominoes in n-2 space.
  * @author Sean A. Irvine
  */
-public class A036365 extends A045648 {
+public class A036365 extends Sequence3 {
+
+  private final A045648 mSource = new A045648();
 
   /*
                                                                                        5
@@ -24,17 +27,16 @@ public class A036365 extends A045648 {
   private static final Polynomial<Z> NEG_X4 = RING.negate(RING.x()).shift(3);
   private final Polynomial<Z> mC = RING.empty();
   {
-    setOffset(3);
     mC.add(Z.ZERO);
     for (int k = 1; k < 3; ++k) {
-      mC.add(super.next());
+      mC.add(mSource.next());
     }
   }
   private int mN = 2;
 
   @Override
   public Z next() {
-    mC.add(super.next());
+    mC.add(mSource.next());
     ++mN;
     final Polynomial<Z> c2 = RING.substitute(mC, NEG_X2, mN);
     final Polynomial<Z> c4 = RING.substitute(mC, NEG_X4, mN);

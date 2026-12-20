@@ -1,8 +1,9 @@
 package irvine.oeis.a048;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,20 +13,19 @@ import irvine.oeis.Sequence0;
  */
 public class A048286 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> C1 = RING.oneMinusXToTheN(1);
-  private static final Polynomial<Z> C2 = RING.pow(C1, 2);
-  private static final Polynomial<Z> C3 = RING.onePlusXToTheN(1);
-  private Polynomial<Z> mA = RING.one();
-  private int mN = -1;
+  private final List<Z> mA = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN > 0) {
-      final Polynomial<Z> subs = RING.substitute(mA, RING.series(RING.x(), C2, mN), mN);
-      mA = RING.subtract(RING.add(RING.one(), RING.series(RING.multiply(subs, C3, mN), C1, mN)), mA);
+    // Extract the coefficient of (1+x)/(1-x) * A(x/(1-x)^2),
+    // omitting the diagonal term.
+    final int n = mA.size();
+    Z sum = n == 0 ? Z.ONE : Z.ZERO;
+    for (int k = 0; k < n; ++k) {
+      final Z c = Binomial.binomial(n + k, n - k).add(Binomial.binomial(n + k - 1, n - k - 1));
+      sum = sum.add(mA.get(k).multiply(c));
     }
-    return mA.coeff(mN);
+    mA.add(sum);
+    return sum;
   }
 }
-

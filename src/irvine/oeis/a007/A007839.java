@@ -1,11 +1,11 @@
 package irvine.oeis.a007;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.Sequence;
 import irvine.oeis.a001.A001037;
 
 /**
@@ -14,7 +14,7 @@ import irvine.oeis.a001.A001037;
  */
 public class A007839 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
 
   @Override

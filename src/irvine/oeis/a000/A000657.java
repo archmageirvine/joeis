@@ -1,8 +1,5 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,17 +9,26 @@ import irvine.oeis.Sequence0;
  */
 public class A000657 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private Z[] mRow = null;
+
+  // Weighted Dyck paths: a down-step from height k has weight ceil(k/2)*(2k-1).
+  private void step() {
+    final Z[] next = new Z[mRow.length + 1];
+    for (int k = 0; k < next.length; ++k) {
+      final Z up = k == 0 ? Z.ZERO : mRow[k - 1];
+      next[k] = k + 1 < mRow.length ? up.add(mRow[k + 1].multiply((k / 2 + 1L) * (2L * k + 1))) : up;
+    }
+    mRow = next;
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> den = RING.zero();
-    for (int k = mN; k > 0; --k) {
-      den = RING.series(Polynomial.create(0, ((k + 1) / 2) * (2L * k - 1)), RING.subtract(RING.one(), den), mN);
+    if (mRow == null) {
+      mRow = new Z[] {Z.ONE};
+    } else {
+      step();
+      step();
     }
-    //    System.out.println("D=" + den);
-    return RING.coeff(RING.one(), RING.subtract(RING.one(), den), mN);
+    return mRow[0];
   }
 }

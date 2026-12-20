@@ -1,39 +1,19 @@
 package irvine.oeis.a053;
 
-import java.util.Arrays;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053255 Coefficients of the '3rd-order' mock theta function rho(q).
  * @author Sean A. Irvine
  */
-public class A053255 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053255 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int k = 0; k * k <= mN; ++k) {
-      Polynomial<Z> prod = RING.one();
-      for (int j = 0; j <= k; ++j) {
-        final Z[] t = new Z[4 * j + 3];
-        Arrays.fill(t, Z.ZERO);
-        t[0] = Z.ONE;
-        t[2 * j + 1] = Z.ONE;
-        t[4 * j + 2] = Z.ONE;
-        prod = RING.multiply(prod, Polynomial.create(t), mN);
-      }
-      final int sh = 2 * k * (k + 1);
-      sum = RING.add(sum, RING.series(RING.one(), prod, mN - sh).shift(sh));
+  protected void expand(final Expansion series) {
+    for (int k = 0; series.shift(2L * k * (k + 1)); ++k) {
+      series.multiply(2 * k + 1, false);
+      series.divide(6 * k + 3, false);
+      series.add();
     }
-    return sum.coeff(mN);
   }
 }

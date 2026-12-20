@@ -1,7 +1,7 @@
 package irvine.oeis.a058;
 
 import irvine.math.group.DihedralGroup;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -14,7 +14,7 @@ import irvine.oeis.a000.A000081;
  */
 public class A058879 extends A000081 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final Polynomial<Q> mT = RING.empty();
   {
     setOffset(3);

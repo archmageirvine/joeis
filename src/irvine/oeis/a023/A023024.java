@@ -1,11 +1,9 @@
 package irvine.oeis.a023;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
+import irvine.oeis.a008.A008284;
 
 /**
  * A023024 Number of partitions of n into 4 unordered relatively prime parts.
@@ -26,30 +24,23 @@ public class A023024 extends AbstractSequence {
     super(4);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private final A008284 mPartitions = new A008284();
   private int mN = parts() - 1;
 
   protected int parts() {
     return 4;
   }
 
-  private Polynomial<Z> den(final int k, final int n) {
-    Polynomial<Z> prod = RING.one();
-    for (int i = 1; i <= parts(); ++i) {
-      prod = RING.multiply(prod, RING.oneMinusXToTheN(i * k), n);
-    }
-    return prod;
-  }
-
   @Override
   public Z next() {
     ++mN;
     Z sum = Z.ZERO;
-    for (int k = 1; parts() * k <= mN; ++k) {
-      final int m = Functions.MOBIUS.i(k);
-      if (m != 0) {
-        final int t = mN - parts() * k;
-        sum = sum.signedAdd(m > 0, RING.coeff(RING.one(), den(k, t), t));
+    for (int k = 1; k <= mN / parts(); ++k) {
+      if (mN % k == 0) {
+        final int mu = Functions.MOBIUS.i(k);
+        if (mu != 0) {
+          sum = sum.signedAdd(mu > 0, mPartitions.get((long) mN / k, (long) parts()));
+        }
       }
     }
     return sum;

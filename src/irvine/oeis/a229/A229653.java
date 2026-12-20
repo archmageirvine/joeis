@@ -2,13 +2,13 @@ package irvine.oeis.a229;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A229653 Trisection a(3n+k) gives k-th differences of a for k=0..2 with a(n)=0 for n&lt;2 and a(2)=1.
  * @author Georg Fischer
  */
-public class A229653 extends MemorySequence {
+public class A229653 extends CachedSequence {
 
   private final int mSect;
 
@@ -22,6 +22,7 @@ public class A229653 extends MemorySequence {
    * @param sect parameter section
    */
   public A229653(final int sect) {
+    super(0);
     mSect = sect;
   }
 
@@ -33,8 +34,8 @@ public class A229653 extends MemorySequence {
     seq(a(n), n=0..100);
   */
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     final int m = n % mSect;
     final int q = n / mSect;
     if (n < mSect) {

@@ -1,19 +1,24 @@
 package irvine.oeis.a007;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007400 Continued fraction for Sum_{n&gt;=0} 1/2^(2^n) = 0.8164215090218931...
  * @author Sean A. Irvine
  */
-public class A007400 extends MemorySequence {
+public class A007400 extends CachedSequence {
 
   // After Robert Israel
 
+  /** Construct the sequence. */
+  public A007400() {
+    super(0);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     switch (n) {
       case 0:
         return Z.ZERO;

@@ -2,18 +2,22 @@ package irvine.oeis.a003;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A003319 Number of connected permutations of [1..n] (those not fixing [1..j] for 0 &lt; j &lt; n). Also called indecomposable permutations, or irreducible permutations.
  * @author Sean A. Irvine
  */
-public class A003319 extends MemorySequence {
+public class A003319 extends CachedSequence {
 
+  /** Construct the sequence. */
+  public A003319() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size() - 1;
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact() - 1;
     if (n <= 1) {
       return Z.ONE;
     }
@@ -24,4 +28,3 @@ public class A003319 extends MemorySequence {
     return Functions.FACTORIAL.z(n).multiply(n).subtract(s);
   }
 }
-

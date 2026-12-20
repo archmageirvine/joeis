@@ -1,17 +1,22 @@
 package irvine.oeis.a004;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A004200 Continued fraction for Sum_{k&gt;=0} 1/3^(2^k).
  * @author Sean A. Irvine
  */
-public class A004200 extends MemorySequence {
+public class A004200 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A004200() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       if (n == 0) {
         return Z.ZERO;

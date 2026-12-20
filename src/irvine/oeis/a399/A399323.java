@@ -1,8 +1,8 @@
 package irvine.oeis.a399;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,7 +13,7 @@ import irvine.oeis.Sequence1;
 public class A399323 extends Sequence1 {
 
   // Current polynomial, coefficients in ascending degree order.
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private Polynomial<Z> mP = RING.one();
   private int mN = 0;
   private int mM = 0;

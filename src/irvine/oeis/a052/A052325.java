@@ -3,20 +3,15 @@ package irvine.oeis.a052;
 import irvine.math.MemoryFunction2;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A052325 Number of asymmetric rooted trees with a forbidden limb of length 3.
  * @author Sean A. Irvine
  */
-public class A052325 extends MemorySequence {
+public class A052325 extends CachedSequence {
 
   // After Alois P. Heinz
-
-  {
-    setOffset(1);
-    add(Z.ONE);
-  }
 
   private final MemoryFunction2<Integer, Z> mB = new MemoryFunction2<>() {
     @Override
@@ -36,9 +31,14 @@ public class A052325 extends MemorySequence {
     }
   };
 
+  /** Construct the sequence. */
+  public A052325() {
+    super(1);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     return mB.get(n - 1, n - 1);
   }
 }

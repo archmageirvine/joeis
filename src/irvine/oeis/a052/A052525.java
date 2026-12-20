@@ -1,34 +1,40 @@
 package irvine.oeis.a052;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A052525 Number of unlabeled rooted trees with n leaves in which the degrees of the root and all internal nodes are &gt;= 3.
  * @author Sean A. Irvine
  */
-public class A052525 extends Sequence0 {
+public class A052525 extends EulerTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mS = RING.zero();
+  /** Construct the sequence. */
+  public A052525() {
+    super(0, 0);
+  }
+
+  @Override
+  protected Z advance() {
+    return mN == 1 ? Z.ONE : Z.ZERO;
+  }
 
   @Override
   public Z next() {
-    if (++mN > 0) {
-      final Polynomial<Q> b = RING.add(mS, RING.x());
-      mS = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        mS = RING.add(mS, RING.divide(b.substitutePower(k, mN), new Q(k)));
-      }
-      final Polynomial<Q> b2 = RING.divide(RING.add(b.substitutePower(2, mN), RING.pow(b, 2, mN)), Q.TWO);
-      mS = RING.subtract(RING.subtract(RING.subtract(RING.exp(mS, mN), RING.one()), b), b2);
+    final Z total = super.next();
+    if (mN <= 1) {
+      return Z.ZERO;
     }
-    return mS.coeff(mN).toZ();
+    // Remove multisets of size two. The singleton of weight n has
+    // not yet been included in the Euler transform.
+    Z pairs = (mN & 1) == 0 ? mAs.get(mN / 2) : Z.ZERO;
+    for (int k = 1; k < mN; ++k) {
+      pairs = pairs.add(mAs.get(k).multiply(mAs.get(mN - k)));
+    }
+    final Z t = total.subtract(pairs.divide2());
+    mAs.set(mN, t);
+    mCs.set(mN, mCs.get(mN).add(t.multiply(mN)));
+    mBs.set(mN, total.add(t));
+    return t;
   }
 }
-

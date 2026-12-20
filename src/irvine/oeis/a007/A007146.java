@@ -2,7 +2,7 @@ package irvine.oeis.a007;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.GraphCycleIndex;
 import irvine.math.polynomial.Polynomial;
@@ -17,7 +17,7 @@ import irvine.oeis.Sequence1;
  */
 public class A007146 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private Polynomial<Q> mD = RING.zero();
   private Polynomial<Q> mV = RING.zero();
   private Polynomial<Q> mU = RING.zero();
@@ -48,7 +48,7 @@ public class A007146 extends Sequence1 {
     // Form A(x), eqn (4.4)
     Polynomial<Q> a = RING.x();
     for (int k = 1; k <= mD.degree(); ++k) {
-      a = RING.multiply(a, RING.pow(RING.oneMinusXToTheN(k), mD.coeff(k), mN), mN);
+      a = RING.multiply(a, RING.powz(RING.oneMinusXToTheN(k), mD.coeff(k).toZ(), mN), mN);
     }
     final CycleIndex zh = GraphCycleIndex.cycleIndexUpTo(mN);
     final Polynomial<Q> f = zh.apply(a, mN);

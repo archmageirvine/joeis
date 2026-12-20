@@ -1,26 +1,15 @@
 package irvine.oeis.a008;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A008444 Theta series of A_4 lattice.
  * @author Sean A. Irvine
  */
-public class A008444 extends Sequence0 {
+public class A008444 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> X5 = RING.monomial(Z.ONE, 5);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    final Polynomial<Z> eta = RING.eta(RING.x(), mN);
-    final Polynomial<Z> eta5 = RING.eta(X5, mN);
-    return RING.coeff(RING.pow(eta, 5, mN), eta5, mN).add(RING.coeff(RING.pow(eta5, 5, mN).shift(1), eta, mN).multiply(25));
+  /** Construct the sequence. */
+  public A008444() {
+    super(0, "A010815(x)^5/A010815(x^5)+25*x*A010815(x^5)^5/A010815(x)");
   }
 }

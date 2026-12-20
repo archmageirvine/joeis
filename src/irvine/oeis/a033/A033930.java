@@ -6,8 +6,9 @@ package irvine.oeis.a033;
  */
 public class A033930 extends A033923 {
 
-  {
-    setOffset(0);
+  /** Construct the sequence. */
+  public A033930() {
+    super(0);
   }
 
   @Override

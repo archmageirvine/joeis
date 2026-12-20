@@ -1,15 +1,15 @@
 package irvine.oeis.a002;
 
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A002550 Denominators of coefficients of log(1+x)/sqrt(1+x).
  * @author Sean A. Irvine
  */
-public class A002550 extends A002549 {
+public class A002550 extends DenominatorGfSequence {
 
-  @Override
-  public Z next() {
-    return step().den();
+  /** Construct the sequence. */
+  public A002550() {
+    super(1, "log(1+x)/sqrt(1+x)");
   }
 }

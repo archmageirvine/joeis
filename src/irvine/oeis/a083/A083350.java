@@ -1,6 +1,5 @@
 package irvine.oeis.a083;
 
-import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.z.Z;
 
 /**
@@ -10,8 +9,7 @@ import irvine.math.z.Z;
 public class A083350 extends A083349 {
 
   @Override
-  public Z next() {
-    super.next();
-    return PolynomialUtils.cubeRootP(RING.subtract(mA, RING.one()), mN).coeff(mN).toZ();
+  protected Z select(final Z cube, final Z root) {
+    return root;
   }
 }

@@ -1,9 +1,9 @@
 package irvine.oeis.a058;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,20 +13,17 @@ import irvine.oeis.Sequence0;
  */
 public class A058315 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private final Fast mPrime = new Fast();
-  private final Polynomial<Z> mA = RING.empty();
-  private int mN = -1;
+  private final List<Z> mTerms = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      mA.add(Z.ONE);
-    } else if (mPrime.isPrime(mN)) {
-      mA.add(Z.valueOf(mN));
-    } else {
-      mA.add(Z.ZERO);
+    final int n = mTerms.size();
+    Z t = n == 0 ? Z.ONE : Z.ZERO;
+    for (long p = 2; p <= n; p = mPrime.nextPrime(p)) {
+      t = t.subtract(mTerms.get(n - (int) p).multiply(p));
     }
-    return RING.coeff(RING.one(), mA, mN);
+    mTerms.add(t);
+    return t;
   }
 }

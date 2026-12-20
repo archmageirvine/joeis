@@ -1,23 +1,15 @@
 package irvine.oeis.a025;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A025065 Number of palindromic partitions of n.
  * @author Sean A. Irvine
  */
-public class A025065 extends Sequence0 {
+public class A025065 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> X2 = Polynomial.create(0, 0, 1);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    return RING.coeff(RING.one(), RING.multiply(RING.oneMinusXToTheN(1), RING.eta(X2, ++mN)), mN);
+  /** Construct the sequence. */
+  public A025065() {
+    super(0, "1/((1-x)*A010815(x^2))");
   }
 }

@@ -1,8 +1,9 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,19 +13,23 @@ import irvine.oeis.Sequence0;
  */
 public class A006789 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> X1 = Polynomial.create(1, 1);
-  private static final Polynomial<Z> X2 = RING.oneMinusXToTheN(1);
-  private int mN = -1;
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Z> mB = new ArrayList<>();
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> a = RING.zero();
-    for (int k = 0; k <= mN / 2; ++k) {
-      final Polynomial<Z> s = RING.series(RING.x(), X2, mN);
-      a = RING.substitute(RING.series(X1, RING.subtract(RING.one(), a.shift(2)), mN), s, mN);
+    // B = (x/(1-x))^2 A(x/(1-x)) and A = 1/(1-x) + A*B.
+    final int n = mA.size();
+    Z b = Z.ZERO;
+    for (int k = 0; k + 1 < n; ++k) {
+      b = b.add(Binomial.binomial(n - 1, k + 1).multiply(mA.get(k)));
     }
-    return a.coeff(mN);
+    mB.add(b);
+    Z sum = Z.ONE;
+    for (int j = 2; j <= n; ++j) {
+      sum = sum.add(mB.get(j).multiply(mA.get(n - j)));
+    }
+    mA.add(sum);
+    return sum;
   }
 }

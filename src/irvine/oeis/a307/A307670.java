@@ -23,7 +23,12 @@ public class A307670 extends Sequence1 {
   private boolean[] mUsedVertices = null;
   private final HashSet<Pair<Integer, Integer>> mUsedEdges = new HashSet<>();
 
-  private static int[][] antelopeGraph(final int n) {
+  /**
+   * Construct the antelope graph.
+   * @param n side of the board
+   * @return adjacency lists
+   */
+  protected static int[][] antelopeGraph(final int n) {
     final int[][] g = new int[n * n][];
     for (int x = 0; x < n; ++x) {
       for (int y = 0; y < n; ++y) {

@@ -1,8 +1,8 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,7 +14,7 @@ public class A006265 extends Sequence1 {
 
   // After Alois P. Heinz
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 0;
 
   private Polynomial<Z> b(final Polynomial<Z> x, final Polynomial<Z> y, final int d, final int a, final int b) {
@@ -30,4 +30,3 @@ public class A006265 extends Sequence1 {
     return b(RING.x(), RING.zero(), ++mN, 1, 1).coeff(mN);
   }
 }
-

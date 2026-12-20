@@ -1,11 +1,9 @@
 package irvine.oeis.a050;
 
-import java.util.ArrayList;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,21 +13,10 @@ import irvine.oeis.Sequence0;
  */
 public class A050994 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final SeriesRing<Q> SQ = SeriesRing.SQ;
+  // The integrand is exp(2 * integral((exp(-x)-1)/x)).
+  private final Series<Q> mSeries = RationalSeriesEnum.EXP.s(SQ.multiply(SQ.integrate(SQ.shift(SQ.subtract(RationalSeriesEnum.EXP.s(SQ.negate(SQ.x())), SQ.one()), -1)), Q.TWO));
   private int mN = -1;
-
-  private Polynomial<Q> pseudoEi(final int n) {
-    // Ei(z) = gamma + ln z + sum_{k>=1} (1/k*k!)z^k
-    // Here we ignore gamma and ln z contribution and our z = -x
-    final ArrayList<Q> t = new ArrayList<>();
-    t.add(Q.ZERO); // z^0
-    Z f = Z.ONE;
-    for (int k = 1; k <= n; ++k) {
-      f = f.multiply(-k);
-      t.add(new Q(Z.ONE, f.multiply(k)));
-    }
-    return RING.create(t);
-  }
 
   protected Z select(final Q n) {
     return n.num();
@@ -37,6 +24,6 @@ public class A050994 extends Sequence0 {
 
   @Override
   public Z next() {
-    return select(RING.exp(RING.multiply(pseudoEi(++mN), Q.TWO), mN).coeff(mN));
+    return select(mSeries.coeff(++mN));
   }
 }

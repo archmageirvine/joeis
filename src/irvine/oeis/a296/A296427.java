@@ -10,7 +10,7 @@ public class A296427 extends ComplementaryRatioSumSequence {
 
   /** Construct the sequence. */
   public A296427() {
-    super(2, 1, 1, 2, new int[] {3},
+    super(1, 1, 1, 2, new int[] {3},
       (n, b) -> b.apply(n - 2).square());
   }
 }

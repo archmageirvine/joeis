@@ -1,9 +1,7 @@
 package irvine.oeis.a403;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.ProxySeries;
 import irvine.math.series.Series;
 import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
@@ -16,19 +14,24 @@ import irvine.oeis.Sequence1;
 public class A403136 extends Sequence1 {
 
   private static final SeriesRing<Q> SQ = SeriesRing.SQ;
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Series<Q> mB = SQ.shift(Series.create(new A403137()), 1);
-  private final Series<Q> mI = SQ.add(SQ.x(), SQ.divide(SQ.add(SQ.square(mB), SQ.substitute(mB, 2)), Q.TWO));
-  private final Series<Q> mJ = SQ.divide(SQ.x(), SQ.subtract(SQ.one(), mI));
-  private Polynomial<Q> mR = RING.x();
+  private final Series<Q> mGf = gf();
   private int mN = 0;
+
+  /** Construct the sequence. */
+  public A403136() {
+    mGf.coeff(0);
+  }
+
+  private static Series<Q> gf() {
+    final ProxySeries<Q> a = Series.createProxy();
+    final Series<Q> b = SQ.shift(Series.create(new A403137()), 1);
+    final Series<Q> i = SQ.add(SQ.x(), SQ.divide(SQ.add(SQ.square(b), SQ.substitute(b, 2)), Q.TWO));
+    final Series<Q> pairs = SQ.divide(SQ.add(SQ.square(a), SQ.substitute(a, 2)), Q.TWO);
+    return a.set(SQ.add(b, SQ.shift(SQ.multiply(pairs, SQ.divide(SQ.one(), SQ.subtract(SQ.one(), i))), 1)));
+  }
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      final Polynomial<Q> t = RING.divide(RING.add(RING.pow(mR, 2, mN), mR.substitutePower(2, mN)), Q.TWO);
-      mR = RING.add(SQ.toPolynomial(mB, mN), RING.multiply(t, SQ.toPolynomial(mJ, mN), mN));
-    }
-    return mR.coeff(mN).toZ();
+    return mGf.coeff(++mN).toZ();
   }
 }

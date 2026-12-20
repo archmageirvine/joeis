@@ -1,6 +1,6 @@
 package irvine.oeis.a063;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.SymmetricGroup;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.Polynomial;
@@ -18,7 +18,7 @@ public class A063832 extends A000598 {
   private static final CycleIndex S2 = SymmetricGroup.create(2).cycleIndex();
   private static final CycleIndex S3 = SymmetricGroup.create(3).cycleIndex();
   private static final CycleIndex S3_S2 = S3.plethysm(S2);
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final Polynomial<Q> mB = RING.empty();
   private int mN = -1;
 
@@ -28,4 +28,3 @@ public class A063832 extends A000598 {
     return S3_S2.apply(mB, ++mN).coeff(mN).toZ();
   }
 }
-

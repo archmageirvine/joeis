@@ -13,12 +13,11 @@ public class A081742 extends A068915 {
   /** Construct the sequence */
   public A081742() {
     super(1, 3, 1);
-    setOffset(1);
   }
 
   @Override
-  public Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n - mOffset < mILen) {
       return Z.valueOf(mInits[n - mOffset]);
     }

@@ -1,27 +1,25 @@
 package irvine.oeis.a087;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A087808 a(0) = 0; a(2n) = 2a(n), a(2n+1) = a(n) + 1.
  * @author Georg Fischer
  */
-public class A087808 extends MemorySequence {
-
-  private int mN;
+public class A087808 extends CachedSequence {
 
   /** Construct the sequence. */
   public A087808() {
-    mN = -1;
+    super(0);
   }
 
   @Override
-  public Z computeNext() {
-    ++mN;
-    final int n = mN / 2;
-    return mN == 0 ? Z.ZERO : (((mN & 1) == 0)
-      ? a(n).multiply2()
-      : a(n).add(1));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    final int half = n / 2;
+    return n == 0 ? Z.ZERO : (((n & 1) == 0)
+      ? a(half).multiply2()
+      : a(half).add(1));
   }
 }

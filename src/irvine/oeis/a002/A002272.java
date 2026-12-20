@@ -1,6 +1,8 @@
 package irvine.oeis.a002;
 
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.a004.A004011;
@@ -11,6 +13,7 @@ import irvine.oeis.a004.A004011;
  */
 public class A002272 extends A002288 {
 
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Sequence mL1Seq = new A004011();
   private final Polynomial<Z> mDelta = RING.empty();
   private final Polynomial<Z> mL1 = RING.empty();

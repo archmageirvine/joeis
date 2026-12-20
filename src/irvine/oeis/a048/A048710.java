@@ -1,8 +1,6 @@
 package irvine.oeis.a048;
 
 import irvine.math.z.Z;
-import irvine.oeis.ca.Cellular1DAutomaton;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.UpperLeftTriangle;
 
 /**
@@ -11,25 +9,21 @@ import irvine.oeis.triangle.UpperLeftTriangle;
  */
 public class A048710 extends UpperLeftTriangle {
 
-  private final MemorySequence mSeq;
-  
   /** Construct the sequence. */
   public A048710() {
     super(0, 0, -1);
-    mSeq = new MemorySequence() {
-      private final Cellular1DAutomaton mCa = new Cellular1DAutomaton(150);
-      @Override
-      protected Z computeNext() {
-        return mCa.nextStageD();
-      }
-    };
   }
 
   @Override
   public Z matrixElement(final int n, final int k) {
-    Z term = mSeq.a(n);
-    for (int i = 0; i < k; ++i) {
-      term = term.xor(term.multiply(4));
+    // (1+x+x^2)^n (1+x^2)^k over GF(2); squaring doubles the exponents.
+    Z term = Z.ONE;
+    for (int i = n; i != 0; i &= i - 1) {
+      final int shift = Integer.lowestOneBit(i);
+      term = term.xor(term.shiftLeft(shift)).xor(term.shiftLeft(2 * shift));
+    }
+    for (int i = k; i != 0; i &= i - 1) {
+      term = term.xor(term.shiftLeft(2 * Integer.lowestOneBit(i)));
     }
     return term;
   }

@@ -2,7 +2,6 @@ package irvine.oeis.a000;
 
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A000055 Number of trees with n unlabeled nodes.
@@ -23,7 +22,7 @@ public class A000055 extends AbstractSequence {
     super(0);
   }
 
-  private final MemorySequence mB = new A000081(0);
+  private final A000081 mB = new A000081(0);
 
   @Override
   public Z next() {
@@ -43,4 +42,3 @@ public class A000055 extends AbstractSequence {
   }
 
 }
-

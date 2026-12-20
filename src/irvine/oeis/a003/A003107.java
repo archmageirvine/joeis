@@ -1,32 +1,22 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.predicate.Predicates;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A003107 Number of partitions of n into Fibonacci parts (with a single type of 1).
  * @author Sean A. Irvine
  */
-public class A003107 extends Sequence0 {
+public class A003107 extends EulerTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private int mA = 0;
-  private int mB = 1;
-  private Polynomial<Q> mDen = RING.one();
+  /** Construct the sequence. */
+  public A003107() {
+    super(0, 1);
+  }
 
   @Override
-  public Z next() {
-    if (++mN >= mB) {
-      final int t = mA + mB;
-      mA = mB;
-      mB = t;
-      mDen = RING.multiply(mDen, RING.oneMinusXToTheN(t));
-    }
-    return RING.coeff(RING.one(), mDen, mN).toZ();
+  protected Z advance() {
+    return Predicates.FIBONACCI.is(mN) ? Z.ONE : Z.ZERO;
   }
 }

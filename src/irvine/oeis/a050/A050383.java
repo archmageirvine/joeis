@@ -1,8 +1,8 @@
 package irvine.oeis.a050;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -12,33 +12,41 @@ import irvine.oeis.AbstractSequence;
  */
 public class A050383 extends AbstractSequence {
 
-  /**
-   * Constructor with offset.
-   * @param offset first index
-   */
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Z> mLog = new ArrayList<>(List.of(Z.ZERO));
+
   protected A050383(final int offset) {
     super(offset);
   }
 
   /** Construct the sequence. */
   public A050383() {
-    super(1);
+    this(1);
   }
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  protected int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> a = RING.onePlusXToTheN(1);
-    for (int i = 1; i <= mN; ++i) {
-      Polynomial<Z> b = RING.one();
-      for (int k = 1; k <= mN; ++k) {
-        b = RING.multiply(b, RING.subtract(RING.one(), a.substitutePower(k, mN).shift(k)), mN);
-      }
-      a = RING.series(RING.one(), b, mN);
+    final int n = mA.size();
+    if (n == 0) {
+      mA.add(Z.ONE);
+      return Z.ONE;
     }
-    return a.coeff(mN);
+    // A(x) = Product_{k>=1} 1/(1-B(x^k)), with B(x) = x*A(x).
+    // First compute [x^n] x*B'(x)/(1-B(x)).
+    Z t = mA.get(n - 1).multiply(n);
+    for (int k = 1; k < n; ++k) {
+      t = t.add(mLog.get(k).multiply(mA.get(n - k - 1)));
+    }
+    mLog.add(t);
+    // Logarithmic differentiation of the product.
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      for (int j = 1; j <= n / k; ++j) {
+        sum = sum.add(mLog.get(j).multiply(k).multiply(mA.get(n - k * j)));
+      }
+    }
+    final Z a = sum.divide(n);
+    mA.add(a);
+    return a;
   }
 }

@@ -1,9 +1,9 @@
 package irvine.oeis.a208;
 // manually 2021-09-04
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -13,7 +13,7 @@ import irvine.oeis.AbstractSequence;
  */
 public class A208508 extends AbstractSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   protected int mVariant; // 1 = normal, 2 = add mRow to mD
   protected Polynomial<Z> mA; // factor of u(n-1)
   protected Polynomial<Z> mB; // factor of v(n-1)

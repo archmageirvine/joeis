@@ -1,9 +1,9 @@
 package irvine.oeis.a085;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,17 +13,38 @@ import irvine.oeis.Sequence0;
  */
 public class A085022 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.empty();
-  private int mN = -1;
+  private final List<Q> mExp = new ArrayList<>();
+  private final List<Z> mRounded = new ArrayList<>();
+  private final boolean mCeiling;
+  private final boolean mScaled;
+  private Z mFactorial = Z.ONE;
+
+  protected A085022(final boolean ceiling, final boolean scaled) {
+    mCeiling = ceiling;
+    mScaled = scaled;
+  }
+
+  /** Construct the sequence. */
+  public A085022() {
+    this(false, false);
+  }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      mA.add(Q.ONE);
-      return Z.ONE;
+    // E = exp(x A), so E' = (x A)' E, with A obtained by rounding E.
+    final int n = mExp.size();
+    Q t = Q.ONE;
+    if (n > 0) {
+      t = Q.ZERO;
+      for (int k = 1; k <= n; ++k) {
+        t = t.add(mExp.get(n - k).multiply(mRounded.get(k - 1)).multiply(k));
+      }
+      t = t.divide(n);
+      mFactorial = mFactorial.multiply(n);
     }
-    mA.add(Q.valueOf(RING.exp(mA.shift(1), mN).coeff(mN).floor()));
-    return mA.coeff(mN).floor();
+    mExp.add(t);
+    final Z r = mCeiling ? t.ceiling() : t.floor();
+    mRounded.add(r);
+    return mScaled ? t.multiply(mFactorial).toZ() : r;
   }
 }

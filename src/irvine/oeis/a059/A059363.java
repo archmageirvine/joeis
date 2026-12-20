@@ -1,49 +1,18 @@
 package irvine.oeis.a059;
 
-import java.util.ArrayList;
-
-import irvine.math.function.Functions;
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-
 /**
  * A059363 Lexicographically earliest increasing sequence of positive integers such that A001222(a(i)+a(j)) = A001222(a(i)) + A001222(a(j)) for all 1&lt;=i&lt;j.
  * @author Sean A. Irvine
  */
-public class A059363 extends MemorySequence {
+public class A059363 extends A059391 {
 
-  {
-    setOffset(1);
-  }
-
-  private final ArrayList<Long> mOmegas = new ArrayList<>(); // precomputed omega for sequence values
-
-  private boolean isOk(final long m, final long omegaM) {
-    for (int k = size() - 1; k >= 0; --k) {
-      final long v = a(k).longValueExact();
-      final long a = mOmegas.get(k);
-      final long b = Functions.BIG_OMEGA.l(m + v);
-      if (a + omegaM != b) {
-        return false;
-      }
-    }
-    return true;
+  /** Construct the sequence. */
+  public A059363() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 0) {
-      mOmegas.add(0L);
-      return Z.ONE;
-    }
-    long m = a(n - 1).longValueExact();
-    while (true) {
-      final long omegaM = Functions.BIG_OMEGA.l(++m);
-      if (isOk(m, omegaM)) {
-        mOmegas.add(omegaM);
-        return Z.valueOf(m);
-      }
-    }
+  protected int required(final int omega, final int previous) {
+    return omega + previous;
   }
 }

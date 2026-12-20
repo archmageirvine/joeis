@@ -1,8 +1,9 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesParser;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -25,17 +26,12 @@ public class A002455 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private final Series<Q> mSeries = SeriesParser.parse("asin(x)^4/24");
   private int mN = 0;
-  private Z mF = Z.TWO;
 
   @Override
   public Z next() {
     mN += 2;
-    if (mN > 2) {
-      mF = mF.multiply(mN).multiply(mN - 1);
-    }
-    final Q c = RING.pow(RING.asin(RING.x(), mN), 4, mN).coeff(mN);
-    return c.multiply(mF).toZ().divide(24);
+    return mSeries.coeff(mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
   }
 }

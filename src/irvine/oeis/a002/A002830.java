@@ -1,9 +1,7 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.function.Functions;
+import irvine.math.partition.IntegerPartition;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,21 +11,44 @@ import irvine.oeis.Sequence0;
  */
 public class A002830 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Polynomial<Q> mGF = RING.zero();
-  private int mN = -1;
-  private final A002831 mSeq = new A002831();
+  private int mN = -2;
+
+  // A cycle can match internally at opposite points (even length only),
+  // or match another cycle of equal length with any cyclic shift.
+  private Z fixed(final int[] p) {
+    Z count = Z.ONE;
+    for (int i = 0; i < p.length;) {
+      final int len = p[i];
+      Z prev = Z.ZERO;
+      Z ways = Z.ONE;
+      final int start = i;
+      while (i < p.length && p[i] == len) {
+        final Z paired = prev.multiply((long) (i - start) * len);
+        prev = ways;
+        ways = (len & 1) == 0 ? ways.add(paired) : paired;
+        ++i;
+      }
+      count = count.multiply(ways);
+    }
+    return count;
+  }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
+    mN += 2;
+    if (mN == 0) {
       return Z.ONE;
     }
-    mGF = RING.add(mGF, RING.monomial(new Q(mSeq.next()), mN));
-    Polynomial<Q> sum = RING.zero();
-    for (int k = 1; k <= mN; ++k) {
-      sum = RING.add(sum, RING.divide(mGF.substitutePower(k, mN), new Q(k)));
+    // Burnside on ordered triples of perfect matchings, one per color.
+    final IntegerPartition part = new IntegerPartition(mN);
+    Z sum = Z.ZERO;
+    int[] p;
+    while ((p = part.next()) != null) {
+      final Z f = fixed(p);
+      if (!f.isZero()) {
+        sum = sum.add(IntegerPartition.permCount(p).multiply(f.pow(3)));
+      }
     }
-    return RING.exp(sum, mN).coeff(mN).toZ();
+    return sum.divide(Functions.FACTORIAL.z(mN));
   }
 }

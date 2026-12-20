@@ -2,7 +2,7 @@ package irvine.oeis.a053;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -48,7 +48,7 @@ public class A053849 extends Sequence1 {
   }
 
   private Z f(final int n, final long q) {
-    final PolynomialRingField<Q> rat = new PolynomialRingField<>(Rationals.SINGLETON);
+    final PolynomialRing<Q> rat = new PolynomialRing<>(Rationals.SINGLETON);
     Polynomial<Q> p = rat.one();
     for (final int v : mDegrees) {
       p = rat.multiply(p, b(n, q, v));

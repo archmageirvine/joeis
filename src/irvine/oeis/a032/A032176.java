@@ -1,32 +1,24 @@
 package irvine.oeis.a032;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.oeis.Sequence;
 import irvine.oeis.a004.A004111;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A032176 Functions of n points with no symmetries.
  * @author Sean A. Irvine
  */
-public class A032176 extends A004111 {
+public class A032176 extends IntegerGfSequence {
 
-  // WEIGH transform
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final Polynomial<Z> mA = RING.empty();
-  private int mN = -1;
-  {
-    setOffset(1);
-    next();
+  private static Series<Q> gf() {
+    final Series<Q> a = Series.create((Sequence) new A004111());
+    return SQ.divide(SQ.subtract(SQ.one(), SQ.substitute(a, 2)), SQ.subtract(SQ.one(), a));
   }
 
-  @Override
-  public Z next() {
-    mA.add(super.next());
-    return RING.series(RING.subtract(RING.one(), mA.substitutePower(2, ++mN)),
-      RING.subtract(RING.one(), mA), mN)
-      .coeff(mN);
+  /** Construct the sequence. */
+  public A032176() {
+    super(1, gf());
   }
 }

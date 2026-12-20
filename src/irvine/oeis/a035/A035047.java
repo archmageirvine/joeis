@@ -1,31 +1,26 @@
 package irvine.oeis.a035;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A035047 Denominators of alternating sum transform (PSumSIGN) of Harmonic numbers H(n) = A001008/A002805.
  * @author Sean A. Irvine
  */
-public class A035047 extends Sequence1 {
+public class A035047 extends GfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NUM = RING.oneMinusXToTheN(1);
-  private static final Polynomial<Q> DEN = RING.create(Arrays.asList(Q.NEG_ONE, Q.ZERO, Q.ONE)); // x^2-1
-  private int mN = 0;
+  /** Construct the sequence. */
+  public A035047() {
+    super(1, "log(1-x)/(x^2-1)");
+  }
 
   protected Z select(final Q n) {
     return n.den();
   }
 
   @Override
-  public Z next() {
-    return select(RING.coeff(RING.log(NUM, ++mN), DEN, mN));
+  public Z a(final long n) {
+    return select(q(n));
   }
 }

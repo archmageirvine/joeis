@@ -1,6 +1,6 @@
 package irvine.oeis.a020;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.EulerPolynomials;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
@@ -14,7 +14,7 @@ import irvine.oeis.Sequence0;
  */
 public class A020548 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> E3 = EulerPolynomials.eulerPolynomial(3);
   private int mN = -1;
   private Z mF = Z.ONE;

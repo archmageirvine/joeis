@@ -3,9 +3,7 @@ package irvine.oeis.a007;
 import java.util.Arrays;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,8 +13,6 @@ import irvine.oeis.Sequence1;
  */
 public class A007896 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> X1 = Polynomial.create(1, -1);
   private int mN = 0;
 
   static Z[] dirmul(final Z[] f, final Z[] g) {
@@ -50,11 +46,11 @@ public class A007896 extends Sequence1 {
     v[0] = Z.ONE;
     for (int k = 2; k <= mN; ++k) {
       final int m = baseLength(mN, k) - 1;
-      final Polynomial<Z> a = RING.series(RING.one(), RING.pow(X1, power(k), m), m);
+      final int exponent = power(k);
       final Z[] w = new Z[mN];
       Arrays.fill(w, Z.ZERO);
       for (int i = 0, j = 1; i <= m; ++i, j *= k) {
-        w[j - 1] = a.coeff(i);
+        w[j - 1] = Binomial.binomial(exponent + i - 1L, i);
       }
       v = dirmul(v, w);
     }

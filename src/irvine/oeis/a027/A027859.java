@@ -1,36 +1,27 @@
 package irvine.oeis.a027;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.oeis.a010.A010815;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A027859 Theta series of odd Leech lattice (the unique unimodular 24-dimensional lattice with minimal norm 3).
  * @author Sean A. Irvine
  */
-public class A027859 extends Sequence0 {
+public class A027859 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> X2 = RING.monomial(Z.ONE, 2);
-  private static final Polynomial<Z> X4 = RING.monomial(Z.ONE, 4);
-  private static final Z Z48 = Z.valueOf(48);
-  private int mN = -1;
+  private static Series<Q> gf() {
+    final Series<Q> eta = Series.create(new A010815());
+    final Series<Q> eta2 = SQ.substitute(eta, 2);
+    final Series<Q> t = SQ.multiply(eta, SQ.substitute(eta, 4));
+    final Series<Q> u = SQ.divide(SQ.pow(eta2, 40), SQ.pow(t, 16));
+    final Series<Q> v = SQ.shift(SQ.pow(SQ.divide(t, eta2), 8), 1);
+    return SQ.multiply(u, SQ.add(SQ.square(u), SQ.multiply(SQ.multiply(v, SQ.subtract(v, u)), new Q(48))));
+  }
 
-  @Override
-  public Z next() {
-    ++mN;
-    final Polynomial<Z> eta = RING.eta(RING.x(), mN);
-    final Polynomial<Z> eta2 = RING.eta(X2, mN);
-    final Polynomial<Z> eta4 = RING.eta(X4, mN);
-    final Polynomial<Z> t = RING.multiply(eta, eta4, mN);
-    final Polynomial<Z> u = RING.series(RING.pow(eta2, 40, mN), RING.pow(t, 16, mN), mN);
-    final Polynomial<Z> v = RING.series(RING.pow(t, 8, mN).shift(1), RING.pow(eta2, 8, mN), mN);
-    return RING.multiply(u,
-      RING.add(RING.subtract(RING.pow(u, 2, mN),
-        RING.multiply(RING.multiply(u, v, mN), Z48)),
-        RING.multiply(RING.pow(v, 2, mN), Z48)), mN)
-      .coeff(mN);
+  /** Construct the sequence. */
+  public A027859() {
+    super(0, gf());
   }
 }

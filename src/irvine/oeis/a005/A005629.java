@@ -1,30 +1,22 @@
 package irvine.oeis.a005;
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 
 /**
  * A005629 Number of achiral trees with n nodes.
  * @author Sean A. Irvine
  */
-public class A005629 extends A005627 {
+public class A005629 extends Sequence1 {
 
+  private final A005627 mAchiral = new A005627();
   private int mN = 0;
-  {
-    setOffset(1);
-    super.next();
-  }
-
-  private Z s2(final int n) {
-    return (n & 1) == 0 ? getS(n / 2) : Z.ZERO;
-  }
-
-  private Z s4(final int n) {
-    return (n & 3) == 0 ? getS(n / 4) : Z.ZERO;
-  }
 
   @Override
   public Z next() {
     ++mN;
-    return super.next().add(s2(mN)).add(s4(mN - 1)).divide2();
+    final Z s2 = (mN & 1) == 0 ? mAchiral.getS(mN / 2) : Z.ZERO;
+    final Z s4 = (mN & 3) == 1 ? mAchiral.getS((mN - 1) / 4) : Z.ZERO;
+    return mAchiral.a(mN).add(s2).add(s4).divide2();
   }
 }

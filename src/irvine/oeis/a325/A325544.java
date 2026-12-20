@@ -3,9 +3,9 @@ package irvine.oeis.a325;
 
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a061.A061775;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A325544 Number of nodes in the rooted tree with Matula-Goebel number n!.
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A325544 extends LambdaSequence {
 
-  private static final MemorySequence A061775 = new A061775();
+  private static final DirectSequence A061775 = new A061775();
 
   /** Construct the sequence. */
   public A325544() {

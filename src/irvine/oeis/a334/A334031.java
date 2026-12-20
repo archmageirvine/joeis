@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a057.A057335;
 import irvine.oeis.a059.A059893;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A334031 The smallest number whose unsorted prime signature is the reversed n-th composition in standard order.
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A334031 extends LambdaSequence {
 
   private static final DirectSequence A059893 = new A059893();
-  private static final MemorySequence A057335 = new A057335();
+  private static final A057335 A057335 = new A057335();
 
   /** Construct the sequence. */
   public A334031() {

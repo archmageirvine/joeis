@@ -3,7 +3,6 @@ package irvine.oeis.a163;
 
 import irvine.oeis.a057.A057335;
 import irvine.oeis.a341.A341915;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
@@ -12,7 +11,7 @@ import irvine.oeis.transform.SingleTransformSequence;
  */
 public class A163755 extends SingleTransformSequence {
 
-  private static final MemorySequence A057335 = new A057335();
+  private static final A057335 A057335 = new A057335();
 
   /** Construct the sequence. */
   public A163755() {

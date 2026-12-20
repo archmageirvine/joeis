@@ -1,10 +1,8 @@
 package irvine.oeis.a006;
 
 import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -27,23 +25,19 @@ public class A006932 extends AbstractSequence {
     super(1);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ArrayList<Z> mCoeff = new ArrayList<>();
-
-  {
-    mCoeff.add(Z.ONE);
-  }
-
+  private final List<Z> mAvoid = new ArrayList<>(List.of(Z.ONE));
   protected Z mF = Z.ONE;
-  private int mN = 0;
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
+    // Split at the first strong fixed point; the suffix is unrestricted.
+    final int n = mAvoid.size();
+    Z count = Z.ZERO;
+    for (int k = 0; k < n; ++k) {
+      count = count.multiply(n - k).add(mAvoid.get(k));
     }
-    mCoeff.add(mF);
-    final Polynomial<Z> t = RING.create(mCoeff);
-    return mF.subtract(RING.coeff(t, RING.add(RING.one(), t.shift(1)), mN));
+    mF = mF.multiply(n);
+    mAvoid.add(mF.subtract(count));
+    return count;
   }
 }

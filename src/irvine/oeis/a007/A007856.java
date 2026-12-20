@@ -1,34 +1,15 @@
 package irvine.oeis.a007;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A007856 Subtrees in rooted plane trees on n nodes.
  * @author Sean A. Irvine
  */
-public class A007856 extends Sequence1 {
+public class A007856 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> X4 = RING.monomial(Q.FOUR, 1);
-  private static final Polynomial<Q> C1 = RING.create(Arrays.asList(Q.ONE, new Q(-10)));
-
-  private int mN = 0;
-
-  @Override
-  public Z next() {
-    ++mN;
-    final Polynomial<Q> s = RING.sqrt1m(X4, mN);
-    final Polynomial<Q> a = RING.add(RING.one(), RING.series(RING.one(), s, mN));
-    final Polynomial<Q> b = RING.multiply(RING.sqrt(RING.divide(RING.add(C1, s), Q.TWO), mN), Q.TWO);
-    final Polynomial<Q> c = RING.subtract(RING.add(RING.one(), s), b);
-    final Polynomial<Q> gf = RING.multiply(a, c, mN);
-    return gf.coeff(mN).toZ().divide(8);
+  /** Construct the sequence. */
+  public A007856() {
+    super(1, "(1+1/sqrt(1-4*x))*(1+sqrt(1-4*x)-2*sqrt((1-10*x+sqrt(1-4*x))/2))/8");
   }
 }

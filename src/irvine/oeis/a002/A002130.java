@@ -1,8 +1,10 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
@@ -12,21 +14,19 @@ import irvine.oeis.Sequence3;
  */
 public class A002130 extends Sequence3 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = 2;
-
-  private Polynomial<Z> t(final int i, final int n) {
-    Polynomial<Z> s = RING.zero();
-    for (int k = 1; k <= n; ++k) {
-      final Polynomial<Z> t = RING.series(RING.monomial(Z.ONE, k * i), RING.pow(RING.onePlusXToTheN(k), 2L * i, n), n);
-      s = RING.add(s, t);
-    }
-    return s;
-  }
+  private final List<Z> mT = new ArrayList<>(List.of(Z.ZERO));
 
   @Override
   public Z next() {
-    ++mN;
-    return RING.pow(t(1, mN), 2, mN).coeff(mN).subtract(t(2, mN).coeff(mN)).divide2();
+    // [x^d] x/(1+x)^2 = (-1)^(d-1)*d; the square gives (-1)^d*binomial(d+1,3).
+    final int n = Math.max(3, mT.size() + 1);
+    while (mT.size() < n) {
+      mT.add(Integers.SINGLETON.sumdiv(mT.size(), d -> Z.valueOf((d & 1) == 1 ? d : -d)));
+    }
+    Z sum = Integers.SINGLETON.sumdiv(n, d -> Binomial.binomial(d + 1, 3).multiply((d & 1) == 1 ? 1 : -1));
+    for (int k = 1; k < n; ++k) {
+      sum = sum.add(mT.get(k).multiply(mT.get(n - k)));
+    }
+    return sum.divide2();
   }
 }

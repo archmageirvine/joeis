@@ -1,40 +1,31 @@
 package irvine.oeis.a007;
 
-import java.util.ArrayList;
-
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.a000.A000088;
 import irvine.oeis.a002.A002854;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A007126 Number of connected rooted strength 1 Eulerian graphs with n nodes.
  * @author Sean A. Irvine
  */
-public class A007126 extends MemorySequence {
+public class A007126 extends CachedSequence {
 
-  {
-    setOffset(1);
-  }
+  private final DirectSequence mGraphs = DirectSequence.create(0, new A000088());
+  private final DirectSequence mRooted = DirectSequence.create(1, new A002854());
 
-  private final Sequence mA88 = new A000088();
-  private final Sequence mA2854 = new A002854();
-  private final ArrayList<Z> mT = new ArrayList<>();
-
-  private Z t(final int n) {
-    while (n >= mT.size()) {
-      mT.add(mA2854.next());
-    }
-    return mT.get(n - 1);
+  /** Construct the sequence. */
+  public A007126() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    Z sum = mA88.next();
-    for (int k = 0; k < n; ++k) {
-      sum = sum.subtract(a(k).multiply(t(n - k)));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    Z sum = mGraphs.a(n - 1);
+    for (int k = 1; k < n; ++k) {
+      sum = sum.subtract(a(k).multiply(mRooted.a(n - k)));
     }
     return sum;
   }

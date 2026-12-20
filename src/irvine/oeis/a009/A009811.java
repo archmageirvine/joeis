@@ -1,28 +1,15 @@
 package irvine.oeis.a009;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A009811 Expansion of tanh(tan(x))*sin(x).
  * @author Sean A. Irvine
  */
-public class A009811 extends Sequence0 {
+public class A009811 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -2;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    if (mN == 0) {
-      return Z.ZERO;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1);
-    return RING.multiply(RING.tanh(RING.tan(RING.x(), mN), mN), RING.sin(RING.x(), mN), mN).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A009811() {
+    super(0, 2, "tanh(tan(x))*sin(x)");
   }
 }

@@ -1,29 +1,17 @@
 package irvine.oeis.a058;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.a014.A014535;
+import irvine.oeis.transform.CycleTransformSequence;
 
 /**
  * A058519 Number of directed cycles of B-trees of order 3 with n labeled leaves.
  * @author Sean A. Irvine
  */
-public class A058519 extends Sequence0 {
+public class A058519 extends CycleTransformSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> M = Polynomial.create(Q.ZERO, Q.ZERO, Q.ONE, Q.ONE);
-  private int mN = -1;
-  private Polynomial<Q> mB = RING.x();
-
-  @Override
-  public Z next() {
-    ++mN;
-    mB = RING.add(RING.x(), RING.substitute(mB, M, mN));
-    final Polynomial<Q> c = RING.sum(1, mN, k -> RING.multiply(RING.log1p(RING.negate(mB.substitutePower(k.intValue(), mN)), mN), new Q(-Functions.PHI.l(k), k)));
-    return c.coeff(mN).toZ();
+  /** Construct the sequence. */
+  public A058519() {
+    super(0, new A014535(), 1, Z.ZERO);
   }
 }

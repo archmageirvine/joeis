@@ -3,10 +3,10 @@ package irvine.oeis.a035;
 import java.util.Collections;
 import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 import irvine.oeis.transform.BhjTransformSequence;
@@ -17,7 +17,7 @@ import irvine.oeis.transform.BhjTransformSequence;
  */
 public class A035357 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Polynomial<Z> mA = RING.empty();
   {
     mA.add(Z.ZERO);
@@ -41,4 +41,3 @@ public class A035357 extends Sequence1 {
     return mA.coeff(mN);
   }
 }
-

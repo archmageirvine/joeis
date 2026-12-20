@@ -1,31 +1,18 @@
 package irvine.oeis.a004;
 
-import java.util.ArrayList;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.LambdaSequence;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A004121 Generalized weak orders on n points.
  * @author Sean A. Irvine
  */
-public class A004121 extends Sequence1 {
+public class A004121 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final ArrayList<Q> mT = new ArrayList<>();
-  {
-    mT.add(Q.ONE);
-  }
-  private Z mF = Z.ONE;
-  private int mN = 0;
-
-  @Override
-  public Z next() {
-    mF = mF.multiply(++mN);
-    mT.add(new Q(Z.ONE.shiftLeft((long) mN * (mN + 1) / 2), mF).negate());
-    return RING.coeff(RING.one(), RING.create(mT), mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A004121() {
+    super(1, SQ.divide(SQ.one(), SQ.subtract(SQ.add(SQ.one(), SQ.one()), Series.createEgf(new LambdaSequence(0, n -> Z.ONE.shiftLeft(n * (n + 1L) / 2))))));
   }
 }

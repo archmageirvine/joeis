@@ -1,7 +1,5 @@
 package irvine.oeis.a079;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -11,7 +9,6 @@ import irvine.oeis.Sequence1;
  */
 public class A079581 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mS = 3;
   private int mR = 0;
 
@@ -26,7 +23,8 @@ public class A079581 extends Sequence1 {
         ++mS;
         mR = 1;
       }
-      if (mS % mR == 0 && ((mS / mR) & 1) == 1 && RING.isZero(RING.mod(RING.onePlusXToTheN(mS), RING.onePlusXToTheN(mR)))) {
+      // x^r + 1 divides x^s + 1 exactly when s/r is an odd integer.
+      if (mS % mR == 0 && ((mS / mR) & 1) == 1) {
         return select(mR, mS);
       }
     }

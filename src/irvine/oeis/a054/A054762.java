@@ -2,49 +2,28 @@ package irvine.oeis.a054;
 
 import irvine.math.LongUtils;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.GreedyPairSequence;
+import irvine.oeis.a000.A000027;
 
 /**
  * A054762 a(n) is a cube mod a(i) for all i &lt; n.
  * @author Sean A. Irvine
  */
-public class A054762 extends MemorySequence {
+public class A054762 extends GreedyPairSequence {
 
-  {
-    setOffset(1);
-  }
-
-  private  boolean test(final long u, final long m) {
+  private static boolean isCube(final Z n, final Z t) {
+    final long m = t.longValueExact();
+    final long r = n.mod(m);
     for (long k = 0; k < m; ++k) {
-      if (LongUtils.modPow(k, 3, m) == u) {
+      if (LongUtils.modPow(k, 3, m) == r) {
         return true;
       }
     }
     return false;
   }
 
-  private boolean isCubes(final Z n) {
-    final long t = n.longValueExact();
-    for (final Z a : this) {
-      final long m = a.longValueExact();
-      if (!test(t % m, m)) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      return Z.ONE;
-    }
-    Z t = a(size() - 1);
-    while (true) {
-      t = t.add(1);
-      if (isCubes(t)) {
-        return t;
-      }
-    }
+  /** Construct the sequence. */
+  public A054762() {
+    super(1, new A000027(), (n, t) -> isCube(n, t));
   }
 }

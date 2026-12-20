@@ -1,8 +1,7 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.Arrays;
+
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
@@ -13,24 +12,35 @@ import irvine.oeis.Sequence0;
  */
 public class A054669 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private Polynomial<Z> mA = RING.one();
-  private int mN = 0;
-  private int mM = -1;
+  private int mN = -1;
+  private int mK = -1;
+  private Z[] mRow = new Z[0];
 
-  private int limit(final int n) {
-    return n * (n - 2 + (n & 1)) / 2;
+  private void buildRow(final int n) {
+    final long edges = (long) n * (n - 1) / 2;
+    mRow = new Z[n * (n - 2 + (n & 1)) / 2 + 1];
+    Arrays.fill(mRow, Z.ZERO);
+    // Average over signs on vertices. Edges across the cut have weight -1.
+    for (int s = 0; s <= n; ++s) {
+      final long cut = (long) s * (n - s);
+      // Coefficients of (1-x)^cut (1+x)^(edges-cut) by logarithmic differentiation.
+      Z prev = Z.ZERO;
+      Z t = Binomial.binomial(n, s);
+      for (int k = 0; k < mRow.length; ++k) {
+        mRow[k] = mRow[k].add(t);
+        final Z next = t.multiply(edges - 2 * cut).subtract(prev.multiply(edges - k + 1)).divide(k + 1);
+        prev = t;
+        t = next;
+      }
+    }
   }
 
   @Override
   public Z next() {
-    if (++mM > limit(mN)) {
-      final int lim = limit(++mN);
-      mM = 0;
-      final Polynomial<Z> t = RING.series(RING.oneMinusXToTheN(1), RING.onePlusXToTheN(1), lim);
-      final Polynomial<Z> sum = RING.sum(0, mN, s -> RING.multiply(RING.pow(t, s * (mN - s), lim), Binomial.binomial(mN, s)));
-      mA = RING.multiply(sum, RING.pow(RING.onePlusXToTheN(1), (long) mN * (mN - 1) / 2, lim), lim);
+    if (++mK >= mRow.length) {
+      buildRow(++mN);
+      mK = 0;
     }
-    return mA.coeff(mM).shiftRight(mN);
+    return mRow[mK].shiftRight(mN);
   }
 }

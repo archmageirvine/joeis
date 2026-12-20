@@ -1,32 +1,30 @@
 package irvine.oeis.a088;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A088512 Number of partitions of n into two parts whose xor-sum is n.
- * a(2*n) = a(n), a(2*n + 1) = 2*a(n) + 1.
  * @author Georg Fischer
  */
-public class A088512 extends MemorySequence {
+public class A088512 extends CachedSequence {
 
-  private int mN;
-  private static final Z[] INITS = {Z.ZERO, Z.ZERO};
+  // a(2*n) = a(n), a(2*n + 1) = 2*a(n) + 1.
 
   /** Construct the sequence. */
   public A088512() {
-    mN = -1;
+    super(0);
   }
 
   @Override
-  public Z computeNext() {
-    ++mN;
-    final int n = mN / 2;
-    if (mN < INITS.length) {
-      return INITS[mN];
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    final int half = n / 2;
+    if (n < 2) {
+      return Z.ZERO;
     }
-    return ((mN & 1) == 0)
-      ? a(n)
-      : a(n).multiply2().add(1);
+    return ((n & 1) == 0)
+      ? a(half)
+      : a(half).multiply2().add(1);
   }
 }

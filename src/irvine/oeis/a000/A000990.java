@@ -1,29 +1,17 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.LambdaSequence;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A000990 Number of plane partitions of n with at most two rows.
  * @author Sean A. Irvine
  */
-public class A000990 extends Sequence0 {
+public class A000990 extends EulerTransform {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> prod = Polynomial.create(1, -1);
-    for (int m = 2; m <= mN; ++m) {
-      final Polynomial<Z> p = RING.oneMinusXToTheN(m);
-      prod = RING.multiply(prod, RING.multiply(p, p, mN), mN);
-    }
-    return RING.coeff(RING.one(), prod, mN);
+  /** Construct the sequence. */
+  public A000990() {
+    super(0, new LambdaSequence(1, k -> Z.valueOf(Math.min(k, 2))), 1);
   }
 }
-

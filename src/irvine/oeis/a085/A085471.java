@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -17,7 +17,7 @@ import irvine.oeis.Sequence0;
  */
 public class A085471 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
 
   private static final Polynomial<Q> X_PLUS_ONE = Polynomial.create(Q.ONE, Q.ONE);
   private static final Polynomial<Q> ONE_MINUS_X = Polynomial.create(Q.ONE, Q.NEG_ONE);

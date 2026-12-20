@@ -5,13 +5,13 @@ import java.util.Map;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A284571 Permutation of natural numbers: a(1) = 1, a(A005117(1+n)) = 2*a(n), a(A065642(1+n)) = 1 + 2*a(n).
  * @author Gregory Morse
  */
-public class A284571 extends MemorySequence {
+public class A284571 extends CachedSequence {
 
   private final Map<Integer, Integer> mLast = new HashMap<>();
   private final int mShift;
@@ -32,8 +32,12 @@ public class A284571 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size() + 1;
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    // Update the prefix state in order even when terms are requested out of order.
+    while (values().size() < n - 1) {
+      a(values().size() + 1);
+    }
     if (n == 1) {
       return Z.valueOf(mShift);
     }

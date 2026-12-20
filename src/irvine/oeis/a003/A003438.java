@@ -1,8 +1,8 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
@@ -12,7 +12,7 @@ import irvine.oeis.recur.GeneratingFunctionSequence;
  */
 public class A003438 extends GeneratingFunctionSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A003438() {
@@ -20,4 +20,3 @@ public class A003438 extends GeneratingFunctionSequence {
       RING.pow(RING.oneMinusXToTheN(1), 17));
   }
 }
-

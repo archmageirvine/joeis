@@ -1,21 +1,17 @@
 package irvine.oeis.a058;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.math.series.Series;
+import irvine.oeis.Sequence;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A058406 Total number of interior nodes in all series-parallel networks with n labeled edges, multiple edges not allowed.
  * @author Sean A. Irvine
  */
-public class A058406 extends A058475 {
+public class A058406 extends EgfSequence {
 
-  private final Polynomial<Q> mEV = RING.empty();
-
-  @Override
-  public Z next() {
-    mEV.add(new Q(super.next(), mF));
-    return RING.coeff(mEV, RING.add(RING.one(), mV), mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A058406() {
+    super(0, SQ.divide(new A058475().s(), SQ.add(SQ.one(), Series.createEgf((Sequence) new A058381()))));
   }
 }
-

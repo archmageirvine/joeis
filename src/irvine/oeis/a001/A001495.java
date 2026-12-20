@@ -1,42 +1,17 @@
 package irvine.oeis.a001;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A001495 Number of symmetric 0-1 (n+1) X (n+1) matrices with row sums 2 and first row starting 1,1 for n &gt; 0, a(0)=1.
  * @author Sean A. Irvine
  */
-public class A001495 extends Sequence0 {
+public class A001495 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NUM = RING.create(Arrays.asList(Q.ZERO, new Q(-2), Q.THREE, Q.ONE));
-  private static final Polynomial<Q> DEN = RING.create(Arrays.asList(Q.FOUR, new Q(-4)));
-  private static final Polynomial<Q> D = RING.create(Arrays.asList(Q.ZERO, new Q(-3), Q.THREE, Q.NEG_ONE));
-
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN < 2) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN);
-    final Polynomial<Q> exp = RING.exp(RING.series(NUM, DEN, mN), mN);
-    //System.out.println(exp);
-    final Polynomial<Q> sqrt = RING.sqrt1p(D, mN);
-    //System.out.println(sqrt);
-    final Polynomial<Q> integrand = RING.series(exp, sqrt, mN);
-    //System.out.println(integrand);
-    final Polynomial<Q> egf = RING.integrate(integrand);
-    //System.out.println(egf);
-    return egf.coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A001495() {
+    super(0, SQ.integrate(SeriesParser.parse("exp((-2*x+3*x^2+x^3)/(4-4*x))/sqrt((1-x)^3)"), Q.ONE));
   }
 }

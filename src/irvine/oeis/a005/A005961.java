@@ -1,23 +1,15 @@
 package irvine.oeis.a005;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A005961 Number of acyclic disubstituted alkanes with n carbon atoms and identical substituents.
  * @author Sean A. Irvine
  */
-public class A005961 extends A005960 {
+public class A005961 extends IntegerGfSequence {
 
-  {
-    setOffset(1);
-  }
-
-  @Override
-  public Z next() {
-    final Z xy = super.next();
-    final Polynomial<Z> a = RING.create(mT);
-    final Polynomial<Z> b = RING.subtract(RING.one(), a.substitutePower(2, mN).shift(1));
-    return xy.add(RING.coeff(RING.one(), b, mN)).divide2();
+  /** Construct the sequence. */
+  public A005961() {
+    super(1, "(1/(1-x*A000625(x)^2)+1/(1-x*A000625(x^2)))/2");
   }
 }

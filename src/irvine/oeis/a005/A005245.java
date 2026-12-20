@@ -3,24 +3,24 @@ package irvine.oeis.a005;
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005245 The (Mahler-Popken) complexity of n: minimum number of 1's required to build n using + and *.
  * @author Sean A. Irvine
  */
-public class A005245 extends MemorySequence {
+public class A005245 extends CachedSequence {
 
   // After Alois P. Heinz
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A005245() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

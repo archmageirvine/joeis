@@ -1,17 +1,22 @@
 package irvine.oeis.a007;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007464 Shifts left under GCD-convolution with itself.
  * @author Sean A. Irvine
  */
-public class A007464 extends MemorySequence {
+public class A007464 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A007464() {
+    super(0);
+  }
 
   @Override
-  public Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n < 2) {
       return Z.ONE;
     }
@@ -22,4 +27,3 @@ public class A007464 extends MemorySequence {
     return sum;
   }
 }
-

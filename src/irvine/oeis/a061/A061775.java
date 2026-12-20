@@ -5,23 +5,24 @@ import irvine.factor.prime.Fast;
 import irvine.factor.util.FactorSequence;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A061775 Number of nodes in rooted tree with Matula-Goebel number n.
  * @author Sean A. Irvine
  */
-public class A061775 extends MemorySequence {
+public class A061775 extends CachedSequence {
 
   private final Fast mPrime = new Fast();
-  {
-    setOffset(1);
-    add(null); // 0th unused
+
+  /** Construct the sequence. */
+  public A061775() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

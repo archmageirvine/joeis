@@ -1,10 +1,8 @@
 package irvine.oeis.a010;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a001.A001318;
 
 /**
  * A010815 From Euler's Pentagonal Theorem: coefficient of q^n in Product_{m&gt;=1} (1 - q^m).
@@ -12,17 +10,18 @@ import irvine.oeis.Sequence0;
  */
 public class A010815 extends Sequence0 {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  protected int mN = -1;
-  private int mM = 1;
-  protected Polynomial<Z> mGf = RING.eta(RING.x(), mM);
+  private final A001318 mPentagonal = new A001318();
+  private Z mNext = mPentagonal.next();
+  private Z mN = Z.NEG_ONE;
+  private int mIndex = 0;
 
   @Override
   public Z next() {
-    if (++mN > mM) {
-      mM <<= 1;
-      mGf = RING.eta(RING.x(), mM);
+    mN = mN.add(1);
+    if (!mN.equals(mNext)) {
+      return Z.ZERO;
     }
-    return mGf.coeff(mN);
+    mNext = mPentagonal.next();
+    return (++mIndex & 2) == 0 ? Z.ONE : Z.NEG_ONE;
   }
 }

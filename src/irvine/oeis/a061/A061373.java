@@ -2,24 +2,24 @@ package irvine.oeis.a061;
 
 import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A061373 "Natural" logarithm, defined inductively by a(1)=1, a(p) = 1 + a(p-1) if p is prime and a(n*m) = a(n) + a(m) if n, m&gt;1.
  * @author Sean A. Irvine
  */
-public class A061373 extends MemorySequence {
+public class A061373 extends CachedSequence {
 
   private final Fast mPrime = new Fast();
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A061373() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }
@@ -33,4 +33,3 @@ public class A061373 extends MemorySequence {
     }
   }
 }
-

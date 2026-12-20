@@ -3,24 +3,26 @@ package irvine.oeis.a272;
 // DO NOT EDIT here!
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a003.A003319;
-
 
 /**
  * A272657 Bisection of A003319: a(n) = A003319(2n+1).
  * @author Georg Fischer
  */
-public class A272657 extends A003319 {
+public class A272657 extends Sequence0 {
+
+  private final A003319 mSource = new A003319();
 
   /** Construct the sequence. */
   public A272657() {
-    super.next();
+    mSource.next();
   }
-  
+
   @Override
   public Z next() {
-    final Z result = super.next();
-    super.next();
+    final Z result = mSource.next();
+    mSource.next();
     return result;
   }
 }

@@ -2,25 +2,25 @@ package irvine.oeis.a006;
 
 import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006690 Number of deterministic, completely-defined, initially-connected finite automata with 3 inputs and n unlabeled states.
  * @author Sean A. Irvine
  */
-public class A006690 extends MemorySequence {
+public class A006690 extends CachedSequence {
 
-  {
-    setOffset(1);
+  /** Construct the sequence. */
+  public A006690() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      add(null);
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 1) {
       return Z.ONE;
     }
-    final int n = size();
     final Z zn = Z.valueOf(n);
     Q sum = Q.ZERO;
     Z f = Z.ONE;

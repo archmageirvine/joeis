@@ -3,7 +3,7 @@ package irvine.oeis.a005;
 import java.util.ArrayList;
 
 import irvine.math.group.CyclicGroup;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
@@ -22,7 +22,7 @@ public class A005038 extends A002293 {
     super(1);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final CycleIndex mC5 = new CyclicGroup(5).cycleIndex();
   private final ArrayList<Q> mU = new ArrayList<>();
   private int mN = 0;
@@ -37,4 +37,3 @@ public class A005038 extends A002293 {
     return mC5.apply(u, mN).coeff(mN - 1).toZ().subtract(a);
   }
 }
-

@@ -5,7 +5,6 @@ import irvine.math.z.Binomial;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.a001.A001187;
 import irvine.oeis.a006.A006125;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
@@ -15,7 +14,7 @@ import irvine.oeis.triangle.LambdaTriangle;
 public class A228315 extends LambdaTriangle {
 
   private static final DirectSequence A006125 = new A006125();
-  private static final MemorySequence A001187 = new A001187();
+  private static final A001187 A001187 = new A001187();
 
   /** Construct the sequence. */
   public A228315() {

@@ -4,9 +4,9 @@ package irvine.oeis.a261;
 import irvine.math.function.Functions;
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a007.A007837;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A261599 Number of primitive (aperiodic, or Lyndon) necklaces with n beads of unlabeled colors such that the numbers of beads per color are distinct.
@@ -14,7 +14,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A261599 extends LambdaSequence {
 
-  private static final MemorySequence A007837 = new A007837();
+  private static final DirectSequence A007837 = new A007837();
 
   /** Construct the sequence. */
   public A261599() {

@@ -2,10 +2,10 @@ package irvine.oeis.a001;
 
 import java.util.ArrayList;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -19,7 +19,7 @@ public class A001500 extends Sequence0 {
   // this formula works for higher terms, but it is listed as correct on
   // the corresponding OEIS page.
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final ArrayList<Polynomial<Z>> PSEQ = new ArrayList<>();
   static {
     PSEQ.add(Polynomial.create(3456, -5760, 2880));

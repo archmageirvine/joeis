@@ -1,5 +1,6 @@
 package irvine.oeis.a005;
 
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.a121.A121355;
 
@@ -10,7 +11,7 @@ import irvine.oeis.a121.A121355;
 public class A005133 extends A121355 {
 
   @Override
-  public Z next() {
-    return super.next().divide(mF.divide(mN));
+  public Z a(final long n) {
+    return super.a(n).divide(Functions.FACTORIAL.z(n - 1));
   }
 }

@@ -1,27 +1,26 @@
 package irvine.oeis.a036;
 
-import irvine.math.group.PolynomialRing;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 
 /**
  * A036250 Number of trees of nonempty sets with n points. (Each node is a set of 1 or more points.).
  * @author Sean A. Irvine
  */
-public class A036250 extends A036249 {
+public class A036250 extends Sequence0 {
 
-  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
-  private final Polynomial<Z> mB = RING.empty();
+  private final A036249 mRooted = new A036249();
   private int mN = -1;
 
   @Override
   public Z next() {
-    mB.add(super.next());
-    return ++mN == 0 ? Z.ONE : mB.substitutePower(2, mN).coeff(mN)
-      .subtract(RING.pow(mB, 2, mN).coeff(mN))
-      .divide2()
-      .add(mB.coeff(mN));
+    if (++mN == 0) {
+      return Z.ONE;
+    }
+    Z sum = (mN & 1) == 0 ? mRooted.a(mN / 2).negate() : Z.ZERO;
+    for (int j = 1; j < mN; ++j) {
+      sum = sum.add(mRooted.a(j).multiply(mRooted.a(mN - j)));
+    }
+    return mRooted.a(mN).subtract(sum.divide2());
   }
 }
-

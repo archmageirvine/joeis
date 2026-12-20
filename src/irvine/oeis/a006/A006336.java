@@ -1,26 +1,23 @@
 package irvine.oeis.a006;
 
+import irvine.math.cr.CR;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
-import irvine.oeis.a060.A060143;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006336 a(n) = a(n-1) + a(n - 1 - number of even terms so far).
  * @author Sean A. Irvine
  */
-public class A006336 extends MemorySequence {
+public class A006336 extends CachedSequence {
 
-  private final Sequence mSeq = new A060143();
-  {
-    setOffset(1);
-    mSeq.next();
-    mSeq.next();
+  /** Construct the sequence. */
+  public A006336() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    return size() == 0 ? Z.ONE : a(size() - 1).add(a(mSeq.next().intValueExact() - 1));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    return n == 1 ? Z.ONE : a(n - 1).add(a(CR.valueOf(n).divide(CR.PHI).floor()));
   }
 }
-

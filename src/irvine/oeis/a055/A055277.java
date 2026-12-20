@@ -1,7 +1,6 @@
 package irvine.oeis.a055;
 
 import irvine.math.group.PolynomialRing;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -27,7 +26,7 @@ public class A055277 extends AbstractSequence {
     super(1);
   }
 
-  protected static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
+  protected static final PolynomialRing<Q> RING_Y = new PolynomialRing<>("y", Rationals.SINGLETON);
   protected static final PolynomialRing<Polynomial<Q>> RING_X = new PolynomialRing<>(RING_Y);
   protected static final Polynomial<Polynomial<Q>> XY = RING_X.monomial(RING_Y.x(), 1);
   private static final Polynomial<Polynomial<Q>> XY_MINUS_X = RING_X.subtract(XY, RING_X.x());

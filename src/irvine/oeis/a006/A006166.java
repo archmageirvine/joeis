@@ -1,17 +1,22 @@
 package irvine.oeis.a006;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006166 a(0)=0, a(1)=a(2)=1; for n &gt;= 1, a(3n+2) = 2a(n+1) + a(n), a(3n+1) = a(n+1) + 2a(n), a(3n) = 3a(n).
  * @author Sean A. Irvine
  */
-public class A006166 extends MemorySequence {
+public class A006166 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A006166() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     switch (n) {
       case 0:
         return Z.ZERO;
@@ -31,4 +36,3 @@ public class A006166 extends MemorySequence {
     }
   }
 }
-

@@ -1,32 +1,25 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A001939 Expansion of (psi(-x) / phi(-x))^5 in powers of x where phi(), psi() are Ramanujan theta functions.
  * @author Sean A. Irvine
  */
-public class A001939 extends Sequence0 {
+public class A001939 extends EulerTransform {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private Polynomial<Z> mNum = RING.one();
-  private Polynomial<Z> mDen = RING.one();
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A001939() {
+    super(0, 1);
+  }
 
   protected int power() {
     return 5;
   }
 
   @Override
-  public Z next() {
-    if (++mN >= 1) {
-      mNum = RING.multiply(mNum, RING.pow(RING.oneMinusXToTheN(4 * mN), power()));
-      mDen = RING.multiply(mDen, RING.pow(RING.oneMinusXToTheN(mN), power()));
-    }
-    return RING.coeff(mNum, mDen, mN);
+  protected Z advance() {
+    return (mN & 3) == 0 ? Z.ZERO : Z.valueOf(power());
   }
 }

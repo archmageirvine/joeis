@@ -1,9 +1,10 @@
 package irvine.oeis.a060;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
 
 /**
@@ -12,20 +13,14 @@ import irvine.oeis.Sequence0;
  */
 public class A060345 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private final A060041 mSeq = new A060041();
+  private final List<Z> mTerms = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.FIVE;
-    }
-    final Sequence s = new A060041();
-    s.next(); // 0
-    Z sum = Z.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      sum = sum.add(RING.coeff(RING.monomial(s.next().multiply(k).multiply(k).multiply(k), k), RING.oneMinusXToTheN(k), mN));
-    }
-    return sum;
+    final int n = mTerms.size();
+    final Z t = mSeq.next();
+    mTerms.add(t.multiply(n).multiply(n).multiply(n));
+    return n == 0 ? t : Integers.SINGLETON.sumdiv(n, d -> mTerms.get(Math.toIntExact(d)));
   }
 }

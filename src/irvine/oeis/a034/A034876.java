@@ -10,24 +10,25 @@ import irvine.oeis.a322.A322583;
  */
 public class A034876 extends A322583 {
 
-  // After Antti Karttunen
-
-  private int mN = 0;
-
-  private long calculate(final Z n, final int m, final int p) {
-    if (Z.ONE.equals(n)) {
-      return 1;
+  @Override
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n < 2) {
+      return Z.ZERO;
     }
-    long sum = 0;
-    for (int k = m; k >= p; --k) {
-      final Z f = Functions.FACTORIAL.z(k);
-      sum += a(n.divide(f).intValueExact()).longValueExact();
+    // The largest factorial must contain the largest prime not exceeding n.
+    final int p = Functions.PREV_PRIME.i(n + 1);
+    Z sum = Z.ZERO;
+    Z rest = Z.ONE;
+    int largest = 1;
+    for (int k = n - 1; k >= p; --k) {
+      rest = rest.multiply(k + 1);
+      // A factorization of the quotient must include a multiple of largest!.
+      largest = Math.max(largest, Functions.GPF.i(k + 1));
+      if (largest <= k && largest <= rest.bitLength() + 1 && rest.mod(Functions.FACTORIAL.z(largest)).isZero()) {
+        sum = sum.add(count(rest, k));
+      }
     }
     return sum;
-  }
-
-  @Override
-  public Z next() {
-    return ++mN == 1 ? Z.ZERO : Z.valueOf(calculate(Functions.FACTORIAL.z(mN), mN - 1, Functions.PREV_PRIME.i(mN + 1)));
   }
 }

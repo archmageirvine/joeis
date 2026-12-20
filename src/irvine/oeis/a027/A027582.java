@@ -6,20 +6,21 @@ import java.util.TreeSet;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Conjectural;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence0;
 import irvine.oeis.transform.PartitionTransformSequence;
 
 /**
  * A027582 Sequence satisfies T(T(a))=a, where T is defined below.
  * @author Sean A. Irvine
  */
-public class A027582 extends MemorySequence implements Conjectural {
+public class A027582 extends Sequence0 implements Conjectural {
 
   // I had a hard time getting this to work and it might
   // contain assumptions which are wrong.
 
   private static final int HEURISTIC_DISTANCE = 10;
 
+  private int mN = -1;
   private int mT = 5;
   private final TreeSet<Integer> mC = new TreeSet<>();
 
@@ -38,8 +39,8 @@ public class A027582 extends MemorySequence implements Conjectural {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  public Z next() {
+    final int n = ++mN;
     if (n == 0) {
       mC.add(1);
       mC.add(3);

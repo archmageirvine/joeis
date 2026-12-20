@@ -10,16 +10,8 @@ import irvine.oeis.a007.A007294;
  */
 public class A073471 extends A007294 {
 
-  /** Construct the sequence. */
-  public A073471() {
-    super.next();
-  }
-
   @Override
-  public Z next() {
-    final Z result = super.next();
-    super.next();
-    super.next();
-    return result;
+  public Z a(final long n) {
+    return super.a(3L * Math.toIntExact(n) + 1);
   }
 }

@@ -1,9 +1,5 @@
 package irvine.oeis.a064;
 
-import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,20 +10,20 @@ import irvine.oeis.Sequence0;
 public class A064053 extends Sequence0 {
 
   // After Michael Somos
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private long mN = -1;
 
   @Override
   public Z next() {
     if (++mN == 0) {
       return Z.ONE;
     }
-    Polynomial<Z> sum = RING.zero();
-    for (int k = 1; k <= (Functions.SQRT.i(24 * mN + 1) - 1) / 6; ++k) {
-      final Polynomial<Z> t = RING.monomial(Z.ONE, (3 * k * k + k) / 2);
-      sum = RING.signedAdd((k & 1) == 0, sum, RING.series(t, RING.onePlusXToTheN(k), mN));
+    long sum = 0;
+    for (long k = 1; k * (3 * k + 1) / 2 <= mN; ++k) {
+      final long r = mN - k * (3 * k + 1) / 2;
+      if (r % k == 0) {
+        sum += ((k + r / k) & 1) == 0 ? 1 : -1;
+      }
     }
-    return sum.coeff(mN).multiply(4);
+    return Z.valueOf(4 * sum);
   }
 }

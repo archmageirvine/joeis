@@ -1,32 +1,28 @@
 package irvine.oeis.a189;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A189820 a(3*k-2) = a(k), a(3*k-1) = a(k), a(3*k) = 1 for k &gt;= 1, starting with a(1) = 0.
  * @author Georg Fischer
  */
-public class A189820 extends MemorySequence {
-
-  protected int mN;
+public class A189820 extends CachedSequence {
 
   /** Construct the sequence. */
   public A189820() {
-    setOffset(1);
-    mN = -1;
-    next(); // skip a(0)
+    super(1);
   }
 
   @Override
-  public Z computeNext() {
-    ++mN;
-    if (mN <= 1) {
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n <= 1) {
       return Z.ZERO;
-    } else if (mN % 3 == 0) {
+    } else if (n % 3 == 0) {
       return Z.ONE;
     } else {
-      return a((mN + 2) / 3);
+      return a((n + 2) / 3);
     }
   }
 }

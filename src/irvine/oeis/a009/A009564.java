@@ -1,30 +1,20 @@
 package irvine.oeis.a009;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A009564 E.g.f. sin(x^2)/2, coefficients of x^(4*n + 2).
  * @author Sean A. Irvine
  */
-public class A009564 extends Sequence0 {
+public class A009564 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> X2 = RING.monomial(Q.ONE, 2);
-  private int mN = -2;
-  private Z mF = Z.ONE;
+  /** Construct the sequence. */
+  public A009564() {
+    super(0, 4, "sin(x^2)/2");
+  }
 
   @Override
-  public Z next() {
-    mN += 4;
-    if (mN == 2) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1).multiply(mN - 2).multiply(mN - 3);
-    return RING.sin(X2, mN).coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return Math.addExact(super.coefficientIndex(n), 2);
   }
 }

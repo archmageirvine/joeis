@@ -1,9 +1,7 @@
 package irvine.oeis.a007;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Binomial;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
@@ -14,7 +12,7 @@ import irvine.oeis.Sequence0;
  */
 public class A007294 extends Sequence0 implements DirectSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private Z[] mCounts = {Z.ONE};
   private int mN = -1;
 
   @Override
@@ -24,13 +22,20 @@ public class A007294 extends Sequence0 implements DirectSequence {
 
   @Override
   public Z a(final long n) {
-    Polynomial<Z> den = RING.one();
-    int p;
-    int k = 1;
-    while ((p = Binomial.binomial(++k, 2).intValueExact()) <= n) {
-      den = RING.multiply(den, RING.oneMinusXToTheN(p), (int) n);
+    final int index = Math.toIntExact(n);
+    if (index >= mCounts.length) {
+      final int size = Math.max(Math.addExact(index, 1), 2 * mCounts.length);
+      mCounts = new Z[size];
+      Arrays.fill(mCounts, Z.ZERO);
+      mCounts[0] = Z.ONE;
+      // Include each positive triangular part with unrestricted multiplicity.
+      for (long k = 1, part = 1; part < size; part += ++k) {
+        for (int j = (int) part; j < size; ++j) {
+          mCounts[j] = mCounts[j].add(mCounts[j - (int) part]);
+        }
+      }
     }
-    return RING.coeff(RING.one(), den, (int) n);
+    return mCounts[index];
   }
 
   @Override

@@ -3,9 +3,9 @@ package irvine.oeis.a371;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Integers;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a007.A007838;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A371389 Expansion of e.g.f. Product_{k&gt;=1} (1 + x^k/k)^2.
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A371389 extends LambdaSequence {
 
-  private static final MemorySequence A007838 = new A007838();
+  private static final DirectSequence A007838 = new A007838();
 
   /** Construct the sequence. */
   public A371389() {

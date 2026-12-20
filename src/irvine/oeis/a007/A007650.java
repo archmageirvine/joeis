@@ -11,6 +11,6 @@ public class A007650 extends A007649 {
   @Override
   public Z next() {
     super.next();
-    return mA.get(mA.size() - 1);
+    return mAs.get(mN);
   }
 }

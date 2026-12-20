@@ -1,62 +1,65 @@
 package irvine.oeis.a051;
 
-import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.HashSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A051912 a(n) is the smallest integer such that the sum of any three ordered terms a(k), k &lt;= n, is unique.
  * @author Sean A. Irvine
  */
-public class A051912 extends MemorySequence {
+public class A051912 extends CachedSequence {
 
-  private final TreeSet<Z> mSums = new TreeSet<>();
+  private final ArrayList<Z> mPairs = new ArrayList<>();
+  private final HashSet<Z> mTriples = new HashSet<>();
 
-  private boolean isOk(final Z n) {
-    if (mSums.contains(n)) {
-      return false;
-    }
-    for (final Z a : this) {
-      final Z an = a.add(n);
-      if (mSums.contains(an.add(n))) {
+  protected A051912(final int offset) {
+    super(offset);
+  }
+
+  /** Construct the sequence. */
+  public A051912() {
+    this(0);
+  }
+
+  protected Z successor(final Z n) {
+    return n.add(1);
+  }
+
+  private boolean isOk(final Z n, final int index) {
+    final Z twice = n.multiply2();
+    for (int k = getOffset(); k < index; ++k) {
+      if (mTriples.contains(twice.add(a(k)))) {
         return false;
       }
-      for (final Z b : this) {
-        if (mSums.contains(an.add(b))) {
-          return false;
-        }
-        if (b.equals(a)) {
-          break;
-        }
+    }
+    for (final Z pair : mPairs) {
+      if (mTriples.contains(n.add(pair))) {
+        return false;
       }
     }
     return true;
   }
 
   @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      mSums.add(Z.ZERO);
-      return Z.ZERO;
+  protected Z compute(final Z index) {
+    final int i = index.intValueExact();
+    while (values().size() < i - getOffset()) {
+      a(getOffset() + values().size());
     }
-    Z n = a(size() - 1);
-    while (true) {
-      n = n.add(1);
-      if (isOk(n)) {
-        mSums.add(n.multiply(3));
-        for (final Z a : this) {
-          final Z an = a.add(n);
-          mSums.add(an.add(n)); // a + 2n
-          for (final Z b : this) {
-            mSums.add(an.add(b));
-            if (b.equals(a)) {
-              break;
-            }
-          }
-        }
-        return n;
-      }
+    Z n = i == getOffset() ? Z.NEG_ONE : a(i - 1);
+    do {
+      n = successor(n);
+    } while (!isOk(n, i));
+    for (int k = getOffset(); k < i; ++k) {
+      mPairs.add(n.add(a(k)));
     }
+    mPairs.add(n.multiply2());
+    for (final Z pair : mPairs) {
+      mTriples.add(n.add(pair));
+    }
+    return n;
   }
 }

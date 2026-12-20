@@ -1,33 +1,19 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.MockThetaSequence;
 
 /**
  * A053253 Coefficients of the '3rd-order' mock theta function omega(q).
  * @author Sean A. Irvine
  */
-public class A053253 extends Sequence0 {
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+public class A053253 extends MockThetaSequence {
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int k = 0; k * k <= mN; ++k) {
-      Polynomial<Z> prod = RING.one();
-      for (int j = 0; j <= k; ++j) {
-        prod = RING.multiply(prod, RING.oneMinusXToTheN(2 * j + 1), mN);
-      }
-      final int t = 2 * k * (k + 1);
-      sum = RING.add(sum, RING.series(RING.one(), RING.multiply(prod, prod, mN), mN - t).shift(t));
+  protected void expand(final Expansion series) {
+    for (int k = 0; series.shift(2L * k * (k + 1)); ++k) {
+      series.divide(2 * k + 1, false);
+      series.divide(2 * k + 1, false);
+      series.add();
     }
-    return sum.coeff(mN);
   }
 }
-

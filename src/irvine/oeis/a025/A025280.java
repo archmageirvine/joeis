@@ -15,12 +15,12 @@ public class A025280 extends A005245 {
   // After Alois P. Heinz
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }
-    Z min = super.computeNext();
+    Z min = super.compute(index);
     final FactorSequence fs = Jaguar.factor(n);
     int gcd = -1;
     for (final Z p : fs.toZArray()) {

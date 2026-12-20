@@ -6,7 +6,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a007.A007814;
 import irvine.oeis.a087.A087808;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A332448 a(n) = A007814(A087808(sigma(n))).
@@ -15,7 +14,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A332448 extends LambdaSequence {
 
   private static final DirectSequence A007814 = new A007814();
-  private static final MemorySequence A087808 = new A087808();
+  private static final DirectSequence A087808 = new A087808();
 
   /** Construct the sequence. */
   public A332448() {

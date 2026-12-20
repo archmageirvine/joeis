@@ -3,13 +3,16 @@ package irvine.oeis.a000;
 import java.util.ArrayList;
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a001.A001190;
 
 /**
  * A000672 Number of 3-valent trees (= boron trees or binary trees) with n nodes.
  * @author Sean A. Irvine
  */
-public class A000672 extends A001190 {
+public class A000672 extends Sequence0 {
+
+  private final A001190 mTrees = new A001190();
 
   private final ArrayList<Z> mS = new ArrayList<>();
 
@@ -35,15 +38,15 @@ public class A000672 extends A001190 {
   }
 
   {
-    mS.add(super.next());
-    mS.add(super.next());
-    mS.add(super.next());
+    mS.add(mTrees.next());
+    mS.add(mTrees.next());
+    mS.add(mTrees.next());
   }
 
   @Override
   public Z next() {
-    mS.add(super.next());
-    final int n = mN - 4;
+    mS.add(mTrees.next());
+    final int n = mS.size() - 5;
     if (n < 3) {
       return Z.ONE;
     }
@@ -64,4 +67,3 @@ public class A000672 extends A001190 {
     return s;
   }
 }
-

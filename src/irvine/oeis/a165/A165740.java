@@ -1,34 +1,22 @@
 package irvine.oeis.a165;
 
-import irvine.math.group.GaloisField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.oeis.a159.A159257;
 
 /**
  * A165740 Positive integers n such that solution to the toric n X n "Lights Out" puzzle is not unique (up to the order of flippings; each flipping appears at most once).
  * @author Sean A. Irvine
  */
-public class A165740 extends Sequence1 {
+public class A165740 extends A159257 {
 
   // Cf. http://www.win.tue.nl/~aeb/preprints/madaart2c.pdf
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(new GaloisField(2));
-  private Polynomial<Z> mA = RING.zero();
-  private Polynomial<Z> mB = RING.one();
   private long mN = 1;
 
   @Override
   public Z next() {
     while (true) {
       ++mN;
-      final Polynomial<Z> t = RING.add(RING.multiply(mB, RING.x()), mA);
-      mA = mB;
-      mB = t;
-      final Polynomial<Z> g = mB.shift(1);
-      final Polynomial<Z> h = RING.substitute(g, RING.onePlusXToTheN(1), g.degree());
-      if (!RING.one().equals(RING.gcd(g, h))) {
+      if (deficiency(true) != 0) {
         return Z.valueOf(mN);
       }
     }

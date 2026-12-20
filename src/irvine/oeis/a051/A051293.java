@@ -1,44 +1,28 @@
 package irvine.oeis.a051;
 
 import irvine.factor.factor.Jaguar;
-import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A051293 Number of nonempty subsets of {1,2,3,...,n} whose elements have an integer average.
  * @author Sean A. Irvine
  */
-public class A051293 extends MemorySequence {
+public class A051293 extends Sequence1 {
 
-  {
-    setOffset(1);
-    next(); // skip 0
-  }
-
-  private final MemoryFunction1<Z> mB = new MemoryFunction1<>() {
-    @Override
-    protected Z compute(final int n) {
-      if (n < 1) {
-        return Z.ZERO;
-      }
-      Z sum = Z.ZERO;
-      for (final Z d : Jaguar.factor(n).divisors()) {
-        if (d.isOdd()) {
-          sum = sum.add(Functions.PHI.z(d).shiftLeft(n / d.longValue()));
-        }
-      }
-      return sum.divide(n);
-    }
-  };
+  private long mN = 0;
+  private Z mSum = Z.ZERO;
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n < 1) {
-      return Z.ZERO;
+  public Z next() {
+    Z sum = Z.ZERO;
+    for (final Z d : Jaguar.factor(++mN).divisors()) {
+      if (d.isOdd()) {
+        sum = sum.add(Functions.PHI.z(d).shiftLeft(mN / d.longValue()));
+      }
     }
-    return a(n - 1).add(mB.get(n)).subtract(1);
+    mSum = mSum.add(sum.divide(mN)).subtract(1);
+    return mSum;
   }
 }

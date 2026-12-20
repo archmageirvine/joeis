@@ -1,38 +1,34 @@
 package irvine.oeis.a004;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A004701 Expansion of e.g.f. 1/(4 - exp(x) - exp(2*x) - exp(3*x)).
  * @author Sean A. Irvine
  */
-public class A004701 extends Sequence0 {
+public class A004701 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.monomial(new Q(terms()), 0);
-
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  protected int terms() {
-    return 4;
+  private static Series<Q> egf(final int terms) {
+    Series<Q> den = SQ.coerce(terms);
+    for (int k = 1; k < terms; ++k) {
+      den = SQ.subtract(den, RationalSeriesEnum.EXP.s(SQ.monomial(Q.valueOf(k), 1)));
+    }
+    return SQ.inverse(den);
   }
 
-  @Override
-  public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    Polynomial<Q> den = mA;
-    for (int k = 1; k < terms(); ++k) {
-      den = RING.subtract(den, RING.exp(RING.monomial(new Q(k), 1), mN));
-    }
-    return RING.coeff(RING.one(), den, mN).multiply(mF).toZ();
+  /**
+   * Construct the sequence for a given denominator.
+   * @param terms number of terms in the denominator
+   */
+  protected A004701(final int terms) {
+    super(0, egf(terms));
+  }
+
+  /** Construct the sequence. */
+  public A004701() {
+    this(4);
   }
 }
-

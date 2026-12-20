@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 public class A014419 extends A014418 {
 
   @Override
-  public Z next() {
-    return new Z(super.next().toString(), 3);
+  protected Z append(final Z value, final Z digit) {
+    return value.multiply(3).add(digit);
   }
 }

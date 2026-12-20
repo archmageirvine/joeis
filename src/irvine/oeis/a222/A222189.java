@@ -1,7 +1,7 @@
 package irvine.oeis.a222;
 
 import irvine.math.group.DihedralGroup;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.SymmetricGroup;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.HararyMultiply;
@@ -16,7 +16,7 @@ import irvine.oeis.Sequence1;
  */
 public class A222189 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final CycleIndex mS = SymmetricGroup.create(3).cycleIndex();
   private int mN = 0;
 

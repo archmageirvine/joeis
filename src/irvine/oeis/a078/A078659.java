@@ -1,30 +1,27 @@
 package irvine.oeis.a078;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.predicate.Predicates;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A078659 Expansion of 1/Product_{ n &gt;= 2, n not of the form 2^k-1 } (1+x^n).
  * @author Sean A. Irvine
  */
-public class A078659 extends Sequence0 {
+public class A078659 extends EulerTransform {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  protected int mN = -1;
+  /** Construct the sequence. */
+  public A078659() {
+    super(0, 1);
+  }
+
+  private int allowed(final int k) {
+    return Predicates.POWER_OF_TWO.is(k + 1L) ? 0 : 1;
+  }
 
   @Override
-  public Z next() {
-    ++mN;
-    Polynomial<Z> prod = RING.one();
-    for (int k = 2; k <= mN; ++k) {
-      if (!Predicates.POWER_OF_TWO.is(k + 1)) {
-        prod = RING.multiply(prod, RING.onePlusXToTheN(k), mN);
-      }
-    }
-    return RING.coeff(RING.one(), prod, mN);
+  protected Z advance() {
+    // 1/(1+x^k) = (1-x^k)/(1-x^(2k)).
+    return Z.valueOf(((mN & 1) == 0 ? allowed(mN / 2) : 0) - allowed(mN));
   }
 }

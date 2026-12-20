@@ -1,30 +1,21 @@
 package irvine.oeis.a075;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A075178 Denominators of expansion of 1/x+1/log(1-x).
  * @author Sean A. Irvine
  */
-public class A075178 extends Sequence0 {
+public class A075178 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NEG_X = RING.negate(RING.x());
-  private int mN = 0;
-
-  protected Z select(final Q n) {
-    return n.den();
+  /** Construct the sequence. */
+  public A075178() {
+    super(0, "(1+x/log(1-x))/x");
   }
 
   @Override
-  public Z next() {
-    ++mN;
-    return select(RING.coeff(RING.x(), RING.log1p(NEG_X, mN + 1), mN).multiply(Functions.FACTORIAL.z(mN - 1)));
+  public Z a(final long n) {
+    return q(n).den();
   }
 }

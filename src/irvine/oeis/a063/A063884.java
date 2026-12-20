@@ -5,13 +5,13 @@ import java.util.TreeSet;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.AbstractSequence;
 
 /**
  * A063884 a(1) = 2, a(2) = 3 and a(k+1) is the least prime not already chosen that divides some a(i)*a(j)+1, where 1&lt;=i&lt;=j&lt;=k.
  * @author Sean A. Irvine
  */
-public class A063884 extends MemorySequence {
+public class A063884 extends AbstractSequence {
 
   /** Construct the sequence. */
   public A063884() {
@@ -43,11 +43,10 @@ public class A063884 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
+  public Z next() {
     final Z t = mA.pollFirst();
     mUsed.add(t);
-    update(t.square().add(1)); // needed because we did not yet add to the sequence
-    for (final Z v : this) {
+    for (final Z v : mUsed) {
       update(v.multiply(t).add(1));
     }
     return t;

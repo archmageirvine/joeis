@@ -2,22 +2,22 @@ package irvine.oeis.a006;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006964 Number of directed rooted trees with n nodes.
  * @author Sean A. Irvine
  */
-public class A006964 extends MemorySequence {
+public class A006964 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null); // 0th term
+  /** Construct the sequence. */
+  public A006964() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n < 2) {
       return Z.valueOf(n);
     }

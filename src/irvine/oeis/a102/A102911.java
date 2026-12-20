@@ -4,7 +4,6 @@ package irvine.oeis.a102;
 import irvine.math.function.Functions;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A102911 Number of unlabeled (and unrooted) trees on 2n nodes with a bicentroid.
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A102911 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A102911() {

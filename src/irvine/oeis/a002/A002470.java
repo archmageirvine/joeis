@@ -1,9 +1,9 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a100.A100130;
 
@@ -13,7 +13,7 @@ import irvine.oeis.a100.A100130;
  */
 public class A002470 extends A100130 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Polynomial<Z> mA100130 = RING.empty();
   private final A100130 mSeq = new A100130();
 

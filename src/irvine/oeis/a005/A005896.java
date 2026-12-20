@@ -1,34 +1,33 @@
 package irvine.oeis.a005;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.a000.A000009;
+import irvine.oeis.Sequence0;
 
 /**
  * A005896 Weighted count of partitions with odd parts.
  * @author Sean A. Irvine
  */
-public class A005896 extends A000009 {
+public class A005896 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ArrayList<Z> mP = new ArrayList<>();
   private int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    mP.add(super.next());
-    final Polynomial<Z> gfp = RING.create(mP);
-    Polynomial<Z> sum = RING.zero();
-    Polynomial<Z> d = RING.one();
-    for (int k = 0; k <= mN; ++k) {
-      d = RING.multiply(d, RING.oneMinusXToTheN(2 * k + 1), mN);
-      sum = RING.add(sum, RING.subtract(gfp, RING.series(RING.one(), d, mN)));
+    final int n = ++mN;
+    final Z[] counts = new Z[n + 1];
+    Arrays.fill(counts, Z.ZERO);
+    counts[0] = Z.ONE;
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n; k += 2) {
+      final Z before = counts[n];
+      for (int j = k; j <= n; ++j) {
+        counts[j] = counts[j].add(counts[j - k]);
+      }
+      // Partitions whose largest part is k have weight (k-1)/2.
+      sum = sum.add(counts[n].subtract(before).multiply(k / 2));
     }
-    return sum.coeff(mN);
+    return sum;
   }
 }

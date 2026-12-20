@@ -20,12 +20,10 @@ public class A026614 extends A026600 {
       mM = 0;
       return Z.ONE;
     }
-    final int n1 = ++mN;
-    final Z target = a(n1);
+    final Z target = letter(++mN);
     while (true) {
-      super.next();
-      final int n = ++mM;
-      if (a(n).equals(target)) {
+      ++mM;
+      if (super.next().equals(target)) {
         return Z.valueOf(mM + 1);
       }
     }

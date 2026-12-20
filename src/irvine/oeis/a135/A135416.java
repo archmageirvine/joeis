@@ -2,7 +2,6 @@ package irvine.oeis.a135;
 
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A135416 a(n) = A036987(n)*(n+1)/2.
@@ -10,41 +9,9 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A135416 extends AbstractSequence {
 
-  private final int mI; // first parameter of GS(i, j)
-  private final int mJ; // second parameter of GS(i, j)
-  private final MemorySequence mSeq = new MemorySequence() {
-    private int mN;
-
-    {
-      add(Z.ZERO);
-      mN = 0;
-    }
-
-    @Override
-    public Z computeNext() {
-      ++mN;
-      if (mN == 1) {
-        return Z.ONE;
-      }
-      final int m = size();
-      final int n = m / 2;
-      switch (((m & 1) == 0) ? mI : mJ) {
-        case 1:
-          return Z.ZERO;
-        case 2:
-          return Z.ONE;
-        case 3:
-          return a(n);
-        case 4:
-          return a(n).add(1);
-        case 5:
-          return a(n).multiply2();
-        case 6:
-        default:
-          return a(n).multiply2().add(1);
-      }
-    }
-  };
+  private final int mI;
+  private final int mJ;
+  private long mN = 0;
 
   /** Construct the sequence. */
   public A135416() {
@@ -74,6 +41,29 @@ public class A135416 extends AbstractSequence {
 
   @Override
   public Z next() {
-    return mSeq.next();
+    Z t = Z.ONE;
+    ++mN;
+    for (long bit = Long.highestOneBit(mN) >>> 1; bit != 0; bit >>>= 1) {
+      switch ((mN & bit) == 0 ? mI : mJ) {
+        case 1:
+          t = Z.ZERO;
+          break;
+        case 2:
+          t = Z.ONE;
+          break;
+        case 3:
+          break;
+        case 4:
+          t = t.add(1);
+          break;
+        case 5:
+          t = t.multiply2();
+          break;
+        default:
+          t = t.multiply2().add(1);
+          break;
+      }
+    }
+    return t;
   }
 }

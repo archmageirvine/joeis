@@ -2,10 +2,10 @@ package irvine.oeis.a275;
 // manually 2026-10-31/mtripol
 
 import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 import irvine.oeis.triangle.DirectArray;
@@ -16,7 +16,7 @@ import irvine.oeis.triangle.DirectArray;
  */
 public class A275281 extends BaseTriangle implements DirectArray {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private Polynomial<Z> mT; // coefficients yield the row
   private int mRow; // current row index
 
@@ -39,9 +39,8 @@ public class A275281 extends BaseTriangle implements DirectArray {
     protected Polynomial<Z> compute(final int n, final int s) {
       Polynomial<Z> sum = (n > s) ? RING.monomial(Binomial.binomial(n - 1, n - s - 1), 1) : RING.one();
       for (int j = 1; j <= (n - s) / 2; ++j) {
-        sum = RING.add(sum,
-          RING.multiply(RING.monomial(Binomial.binomial(n - 1, j - 1).multiply(Binomial.binomial(s + j - 1, j - 1)), 2)
-            , get(n - j, s + j)));
+        final Z ways = Binomial.binomial(n - 1, j - 1).multiply(Binomial.binomial(s + j - 1, j - 1));
+        sum = RING.add(sum, RING.multiply(get(n - j, s + j).shift(2), ways));
       }
       return sum;
     }

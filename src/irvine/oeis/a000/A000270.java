@@ -1,9 +1,6 @@
 package irvine.oeis.a000;
 
-import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,10 +10,6 @@ import irvine.oeis.Sequence0;
  */
 public class A000270 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> DEN = Polynomial.create(1, 2, 1);
-
-  private Polynomial<Z> mOuter = RING.one();
   private int mN = -1;
 
   @Override
@@ -24,17 +17,14 @@ public class A000270 extends Sequence0 {
     if (++mN == 0) {
       return Z.ONE;
     }
-    if ((mN & 1) == 0) {
-      mOuter = RING.add(mOuter, RING.monomial(Z.TWO, mN));
-    } else {
-      mOuter = RING.subtract(mOuter, RING.monomial(Z.TWO, mN));
-    }
-    Polynomial<Z> p = RING.zero();
+    // Expand (1-x)*x^k/(1+x)^(2k+1).
+    Z sum = Z.ZERO;
+    Z fact = Z.ONE;
     for (int k = 1; k <= mN; ++k) {
-      p = RING.add(p, RING.multiply(RING.pow(RING.series(RING.x(), DEN, mN), k, mN), Functions.FACTORIAL.z(k).multiply(k)));
+      fact = fact.multiply(k);
+      final Z coeff = Binomial.binomial(mN + k, 2 * k).add(Binomial.binomial(mN + k - 1, 2 * k));
+      sum = sum.signedAdd(((mN - k) & 1) == 0, coeff.multiply(fact).multiply(k));
     }
-    return RING.multiply(mOuter, p, mN).coeff(mN);
+    return sum;
   }
-
 }
-

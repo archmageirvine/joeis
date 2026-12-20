@@ -1,11 +1,9 @@
 package irvine.oeis.a046;
 
 import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a008.A008284;
 
 /**
  * A046676 Expansion of 1 + Sum_{k&gt;=1} x^(p_1+p_2+...+p_k)/((1-x)*(1-x^2)*(1-x^3)*...*(1-x^k)) (where p_i are the primes).
@@ -13,22 +11,20 @@ import irvine.oeis.Sequence0;
  */
 public class A046676 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private final A008284 mPartitions = new A008284();
   private final Fast mPrime = new Fast();
-  private int mN = -1;
+  private long mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.one();
-    Polynomial<Z> prod = RING.one();
-    int p = 2;
-    int sp = 0;
-    for (int k = 1; p <= mN; ++k, p = (int) mPrime.nextPrime(p)) {
-      sp += p;
-      prod = RING.multiply(prod, RING.oneMinusXToTheN(k), mN);
-      sum = RING.add(sum, RING.series(RING.monomial(Z.ONE, sp), prod, mN));
+    Z sum = Z.ZERO;
+    long remaining = ++mN;
+    long p = 2;
+    for (long k = 1; p <= remaining; ++k, p = mPrime.nextPrime(p)) {
+      remaining -= p;
+      // Partitions into at most k parts, padded to k positive parts.
+      sum = sum.add(mPartitions.get(remaining + k, k));
     }
-    return sum.coeff(mN);
+    return mN == 0 ? Z.ONE : sum;
   }
 }

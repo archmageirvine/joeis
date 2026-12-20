@@ -10,11 +10,8 @@ import irvine.oeis.a007.A007294;
  */
 public class A072964 extends A007294 {
 
-  private int mN = -1;
-
   @Override
-  public Z next() {
-    return a(Functions.TRIANGULAR.i(++mN));
+  public Z a(final long n) {
+    return super.a(Functions.TRIANGULAR.z(n).intValueExact());
   }
 }
-

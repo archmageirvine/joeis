@@ -1,6 +1,5 @@
 package irvine.oeis.a014;
 
-import irvine.math.function.Functions;
 import irvine.math.z.Z;
 
 /**
@@ -10,7 +9,7 @@ import irvine.math.z.Z;
 public class A014420 extends A014418 {
 
   @Override
-  public Z next() {
-    return Functions.DIGIT_SUM.z(super.next());
+  protected Z append(final Z value, final Z digit) {
+    return value.add(digit);
   }
 }

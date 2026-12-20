@@ -2,7 +2,7 @@ package irvine.oeis.a004;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.GraphCycleIndex;
 import irvine.math.polynomial.Polynomial;
@@ -17,7 +17,7 @@ import irvine.oeis.Sequence0;
  */
 public class A004110 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> C = RING.create(Arrays.asList(Q.ZERO, Q.ONE, Q.NEG_ONE));
   private int mN = -1;
 

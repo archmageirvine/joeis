@@ -3,7 +3,6 @@ package irvine.oeis.a096;
 
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a051.A051912;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A096772 A B3-sequence: a(1) = 1; for n&gt;1, a(n) = smallest number &gt; a(n-1) such that the sums of any three terms are all distinct.
@@ -11,7 +10,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A096772 extends LambdaSequence {
 
-  private static final MemorySequence A051912 = new A051912();
+  private static final A051912 A051912 = new A051912();
 
   /** Construct the sequence. */
   public A096772() {

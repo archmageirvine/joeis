@@ -1,8 +1,5 @@
 package irvine.oeis.a031;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,17 +9,17 @@ import irvine.oeis.Sequence0;
  */
 public class A031123 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   protected int mN = -1;
 
   @Override
   public Z next() {
     ++mN;
-    Polynomial<Z> f = RING.zero();
-    for (int k = 1; k * k <= mN; ++k) {
-      f = RING.add(f, RING.series(RING.monomial(Z.ONE, k * k), RING.oneMinusXToTheN((k + 1) * (k + 1)), mN));
+    long count = 0;
+    for (long k = 1; k * k <= mN; ++k) {
+      if ((mN - k * k) % ((k + 1) * (k + 1)) == 0) {
+        ++count;
+      }
     }
-    return f.coeff(mN);
+    return Z.valueOf(count);
   }
 }
-

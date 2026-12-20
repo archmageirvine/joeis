@@ -3,23 +3,21 @@ package irvine.oeis.a259;
 // DO NOT EDIT here!
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a002.A002083;
-
 
 /**
  * A259858 A bisection of A002083.
  * @author Georg Fischer
  */
-public class A259858 extends A002083 {
+public class A259858 extends Sequence0 {
 
-  {
-    setOffset(0);
-  }
-  
+  private final A002083 mSource = new A002083();
+
   @Override
   public Z next() {
-    final Z result = super.next();
-    super.next();
+    final Z result = mSource.next();
+    mSource.next();
     return result;
   }
 }

@@ -1,33 +1,20 @@
 package irvine.oeis.a033;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.a000.A000290;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A033454 Reversion of e.g.f. for squares A000290.
  * @author Sean A. Irvine
  */
-public class A033454 extends A000290 {
+public class A033454 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.empty();
-  private Z mF = Z.ONE;
-  {
-    mA.add(new Q(super.next()));
+  /** Construct the sequence. */
+  public A033454() {
+    super(0, "reversion(x*(1+3*x+x^2)*exp(x))");
   }
 
   @Override
-  public Z next() {
-    final int n = mA.size();
-    mA.add(new Q(super.next(), mF));
-    if (n > 1) {
-      mF = mF.multiply(n);
-    }
-    return RING.reversion(mA, n).coeff(n).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return Math.addExact(super.coefficientIndex(n), 1);
   }
 }
-

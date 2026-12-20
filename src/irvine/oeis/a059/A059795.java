@@ -10,12 +10,12 @@ import irvine.oeis.Sequence1;
  */
 public class A059795 extends Sequence1 {
 
-  private long mN = 0;
+  private long mN = -1;
 
   @Override
   public Z next() {
     while (true) {
-      if (++mN % 10 != 0 && Z.valueOf(mN).square().toString().startsWith(String.valueOf(Functions.REVERSE.l(mN)))) {
+      if (++mN == 0 || (mN % 10 != 0 && Z.valueOf(mN).square().toString().startsWith(String.valueOf(Functions.REVERSE.l(mN))))) {
         return Z.valueOf(mN);
       }
     }

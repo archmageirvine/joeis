@@ -13,7 +13,7 @@ import irvine.oeis.a221.A221976;
  */
 public class A364206 extends LambdaSequence {
 
-  private static final DirectSequence A221976 = new A221976();
+  private static final DirectSequence A221976 = DirectSequence.create(new A221976());
 
   /** Construct the sequence. */
   public A364206() {

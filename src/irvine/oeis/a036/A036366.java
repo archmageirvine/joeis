@@ -1,5 +1,7 @@
 package irvine.oeis.a036;
 
+import irvine.math.group.IntegerField;
+import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.a004.A004111;
@@ -18,6 +20,7 @@ public class A036366 extends A004111 {
                                                                                            1 - A(x )
    */
 
+  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private final Polynomial<Z> mA = RING.empty();
   {
     setOffset(3);

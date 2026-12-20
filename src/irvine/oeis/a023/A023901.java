@@ -1,33 +1,18 @@
 package irvine.oeis.a023;
 
-import java.util.Collections;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
 import irvine.oeis.a002.A002126;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A023901 Derivative of log of A002126.
  * @author Sean A. Irvine
  */
-public class A023901 extends A002126 {
+public class A023901 extends IntegerGfSequence {
 
   /** Construct the sequence. */
   public A023901() {
-    super(1);
-  }
-
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mG = RING.create(Collections.singletonList(new Q(super.next())));
-  private int mN = 0;
-
-  @Override
-  public Z next() {
-    mG.add(new Q(super.next()));
-    return RING.diff(RING.log(mG, ++mN)).coeff(mN - 1).toZ();
+    super(1, SQ.multiply(SQ.x(), SQ.diff(RationalSeriesEnum.LOG1P.s(SQ.subtract(Series.create(new A002126()), SQ.one())))));
   }
 }
-

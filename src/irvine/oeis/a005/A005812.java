@@ -1,17 +1,22 @@
 package irvine.oeis.a005;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005812 Weight of balanced ternary representation of n.
  * @author Sean A. Irvine
  */
-public class A005812 extends MemorySequence {
+public class A005812 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A005812() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ZERO;
     }

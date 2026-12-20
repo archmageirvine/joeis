@@ -1,9 +1,10 @@
 package irvine.oeis.a061;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,26 +14,22 @@ import irvine.oeis.Sequence0;
  */
 public class A061683 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mSum = RING.empty();
-  private Z mF = Z.ONE;
-  private int mN = -1;
+  private final List<Z> mA = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
+    final int n = mA.size();
+    if (n == 0) {
+      mA.add(Z.ONE);
+      return Z.ONE;
     }
-    if (mN == 0) {
-      mSum.add(Q.ZERO);
-    } else {
-      mSum.add(new Q(Z.ONE, mF.pow(3).multiply(mN + 1)));
+    // Differentiate the exponential and scale by (n+1)*(n!)^3.
+    Q sum = Q.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      sum = sum.add(new Q(Binomial.binomial(n, k).pow(3).multiply(k).multiply(mA.get(n - k)), (k + 1L) * (n - k + 1)));
     }
-    Polynomial<Q> e = RING.exp(mSum, mN);
-    for (int k = 0; k < mN; ++k) {
-      e = RING.diff(e);
-    }
-    return e.coeff(0).multiply(mF.square()).multiply(mN + 1).toZ();
+    final Z t = sum.multiply(n + 1).divide(n).toZ();
+    mA.add(t);
+    return t;
   }
 }
-

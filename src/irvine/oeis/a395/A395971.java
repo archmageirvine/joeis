@@ -1,7 +1,7 @@
 package irvine.oeis.a395;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -15,7 +15,7 @@ import irvine.oeis.triangle.Triangle;
  */
 public class A395971 extends Triangle {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
 
   private Polynomial<Q> mPoly = null;
   private int mN = -1;

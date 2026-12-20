@@ -1,8 +1,8 @@
 package irvine.oeis.a064;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,21 +12,30 @@ import irvine.oeis.Sequence1;
  */
 public class A064572 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private final List<List<Z>> mCounts = new ArrayList<>();
+  private Z mSum = Z.ZERO;
   private int mN = 0;
+
+  protected boolean include(final int k) {
+    return true;
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int k = 2; k <= mN; ++k) {
-      Polynomial<Z> prod = RING.one();
-      for (int r = 1; r <= mN; r *= k) {
-        prod = RING.multiply(prod, RING.oneMinusXToTheN(r));
-      }
-      sum = RING.add(sum, RING.series(RING.one(), prod, mN));
+    if (++mN == 1) {
+      return Z.ZERO;
     }
-    return sum.coeff(mN).subtract(mN - 1);
+    mCounts.add(new ArrayList<>(List.of(Z.ONE)));
+    // For base k the count changes only at multiples of k. Dividing all
+    // parts by k counts exactly the new partitions (those with no ones).
+    for (int k = 2; k <= mN; ++k) {
+      if (mN % k == 0 && include(k)) {
+        final List<Z> counts = mCounts.get(k - 2);
+        final Z increment = counts.get(mN / k / k);
+        counts.add(counts.get(counts.size() - 1).add(increment));
+        mSum = mSum.add(increment);
+      }
+    }
+    return mSum;
   }
 }
-

@@ -1,18 +1,16 @@
 package irvine.oeis.a058;
 
-import irvine.math.z.Z;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A058380 Essentially series series-parallel networks with n labeled edges, multiple edges not allowed.
  * @author Sean A. Irvine
  */
-public class A058380 extends A058379 {
+public class A058380 extends EgfSequence {
 
-  @Override
-  public Z next() {
-    final Z t = mF;
-    final Z r = super.next();
-    return mN == 0 ? r : r.signedAdd((mN & 1) == 0, t);
+  /** Construct the sequence. */
+  public A058380() {
+    super(0, SQ.subtract(new A058379().s(), SeriesParser.parse("log(1+x)")));
   }
 }
-

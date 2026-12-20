@@ -1,39 +1,23 @@
 package irvine.oeis.a004;
 
-import java.util.ArrayList;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A004114 Number of trees with n nodes and 2-colored internal (non-leaf) nodes.
  * @author Sean A. Irvine
  */
-public class A004114 extends A004113 {
+public class A004114 extends IntegerGfSequence {
+
+  private static Series<Q> gf() {
+    final Series<Q> b = SQ.shift(Series.create(new A004113()), 1);
+    final Series<Q> pairs = SQ.divide(SQ.subtract(SQ.square(b), SQ.substitute(b, 2)), Q.TWO);
+    return SQ.subtract(SQ.add(SQ.one(), SQ.subtract(b, SQ.shift(b, 1))), pairs);
+  }
 
   /** Construct the sequence. */
   public A004114() {
-    super(0);
-  }
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ArrayList<Z> mB = new ArrayList<>();
-
-  {
-    mB.add(Z.ZERO);
-  }
-
-  private int mN = -1;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mB.add(super.next());
-    final Polynomial<Z> g = RING.create(mB);
-    return RING.add(RING.subtract(RING.add(RING.one(), g), g.shift(1)), RING.divide(RING.subtract(g.substitutePower(2), RING.pow(g, 2, mN)), Z.TWO)).coeff(mN);
+    super(0, gf());
   }
 }

@@ -3,10 +3,10 @@ package irvine.oeis.a293;
 
 import irvine.math.MemoryFunction1;
 import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 import irvine.oeis.triangle.DirectArray;
@@ -17,7 +17,7 @@ import irvine.oeis.triangle.DirectArray;
  */
 public class A293808 extends BaseTriangle implements DirectArray {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A293808() {

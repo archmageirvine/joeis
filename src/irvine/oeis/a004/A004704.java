@@ -6,9 +6,8 @@ package irvine.oeis.a004;
  */
 public class A004704 extends A004701 {
 
-  @Override
-  protected int terms() {
-    return 7;
+  /** Construct the sequence. */
+  public A004704() {
+    super(7);
   }
 }
-

@@ -4,7 +4,6 @@ package irvine.oeis.a275;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a001.A001187;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A275462 Number of leaves in all simple labeled connected graphs on n nodes.
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A275462 extends LambdaSequence {
 
-  private static final MemorySequence A001187 = new A001187();
+  private static final A001187 A001187 = new A001187();
 
   /** Construct the sequence. */
   public A275462() {

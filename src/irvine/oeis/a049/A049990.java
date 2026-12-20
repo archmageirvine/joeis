@@ -1,9 +1,5 @@
 package irvine.oeis.a049;
 
-import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,18 +9,30 @@ import irvine.oeis.Sequence1;
  */
 public class A049990 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = 0;
+  private final int mMinLength;
+  private long mN = 0;
+
+  protected A049990(final int minLength) {
+    mMinLength = minLength;
+  }
+
+  /** Construct the sequence. */
+  public A049990() {
+    this(2);
+  }
 
   @Override
   public Z next() {
     ++mN;
-    Polynomial<Z> gf = RING.zero();
-    for (int k = 2; k <= mN; ++k) {
-      final int t = Functions.TRIANGULAR.i(k - 1);
-      gf = RING.add(gf, RING.series(RING.monomial(Z.ONE, k), RING.multiply(RING.oneMinusXToTheN(t), RING.oneMinusXToTheN(k), mN), mN));
+    long count = 0;
+    for (long k = mMinLength; k <= mN; ++k) {
+      // The first term is positive and the common difference is nonnegative.
+      for (long r = mN; r >= k; r -= k * (k - 1) / 2) {
+        if (r % k == 0) {
+          ++count;
+        }
+      }
     }
-    return gf.coeff(mN);
+    return Z.valueOf(count);
   }
 }
-

@@ -1,9 +1,7 @@
 package irvine.oeis.a072;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,19 +11,27 @@ import irvine.oeis.Sequence0;
  */
 public class A072948 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> INNER = new PolynomialRingField<>("t", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>("z", INNER);
   private int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Polynomial<Q>> gf = RING.one();
-    for (int k = 2 * mN; k > 0; --k) {
-      final int a = (k + 1) / 2;
-      final int b = k / 2;
-      gf = RING.series(RING.one(), RING.subtract(RING.one(), RING.multiply(gf, INNER.monomial(new Q(a), b)).shift(1)), 2 * mN);
+    // Weighted Dyck paths for the Stieltjes fraction. A down-step from h
+    // has weight ceil(h/2) and contributes floor(h/2) to the exponent.
+    final int n = ++mN;
+    final Z[][] paths = new Z[2 * n + 2][n + 1];
+    for (final Z[] row : paths) {
+      Arrays.fill(row, Z.ZERO);
     }
-    return gf.coeff(2L * mN).coeff(mN).toZ();
+    paths[0][0] = Z.ONE;
+    for (int step = 1; step <= 4 * n; ++step) {
+      for (int h = step & 1; h <= Math.min(step, 4 * n - step); h += 2) {
+        final int cost = (h + 1) / 2;
+        for (int j = 0; j <= n; ++j) {
+          final Z up = h == 0 ? Z.ZERO : paths[h - 1][j];
+          paths[h][j] = j < cost ? up : up.add(paths[h + 1][j - cost].multiply(h / 2 + 1));
+        }
+      }
+    }
+    return paths[0][n];
   }
 }

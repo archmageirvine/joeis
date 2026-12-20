@@ -3,15 +3,15 @@ package irvine.oeis.a003;
 import irvine.math.function.Functions;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.a005.A005130;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A003827 'Core' alternating sign n X n matrices, i.e., those that are not 'blown up' from a smaller matrix by inserting row i, column j with a_ij = 1 and all other entries in that row and column equal to 0.
  * @author Sean A. Irvine
  */
-public class A003827 extends MemorySequence {
+public class A003827 extends CachedSequence {
 
   /*
   // Brute force implementation before Christine Bessenrodt determined the correct formula
@@ -22,7 +22,7 @@ public class A003827 extends MemorySequence {
     private final int[] mColSum;
     private final int[][] mRowCounts;
     private final int[][] mColCounts;
-    
+
     private AlternatingSignMatrix(final int n) {
       mValue = new int[n][n];
       mRowSum = new int[n];
@@ -138,21 +138,17 @@ public class A003827 extends MemorySequence {
   }
   */
 
-  private final Sequence mAll = new A005130();
-  {
-    setOffset(3);
-    mAll.next();
-    mAll.next();
-    mAll.next();
-    add(Z.ZERO);
-    add(Z.ZERO);
-    add(Z.ZERO);
+  private final DirectSequence mAll = DirectSequence.create(new A005130());
+
+  /** Construct the sequence. */
+  public A003827() {
+    super(3);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    Z r = mAll.next().subtract(Functions.FACTORIAL.z(n));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    Z r = mAll.a(n).subtract(Functions.FACTORIAL.z(n));
     for (int k = 1; k <= n - 3; ++k) {
       final Z t = Binomial.binomial(n, k).square().multiply(Functions.FACTORIAL.z(k)).multiply(a(n - k));
       r = r.subtract(t);

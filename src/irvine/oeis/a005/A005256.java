@@ -1,22 +1,25 @@
 package irvine.oeis.a005;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005256 Number of weighted voting procedures.
  * @author Sean A. Irvine
  */
-public class A005256 extends MemorySequence {
+public class A005256 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(Z.ZERO);
+  /** Construct the sequence. */
+  public A005256() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 0) {
+      return Z.ZERO;
+    }
     if (n == 1) {
       return Z.ONE;
     }
@@ -26,4 +29,3 @@ public class A005256 extends MemorySequence {
     return a(n - 1).multiply2().subtract(a((n - 3) / 2));
   }
 }
-

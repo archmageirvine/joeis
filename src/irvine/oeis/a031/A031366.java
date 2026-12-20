@@ -5,8 +5,8 @@ import java.util.List;
 import irvine.math.dirichlet.Dgf;
 import irvine.math.dirichlet.Ds;
 import irvine.math.dirichlet.FiniteDs;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.PrependSequence;
 import irvine.oeis.Sequence1;
@@ -39,7 +39,7 @@ public class A031366 extends Sequence1 {
     return ds;
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   @Override
   public Z next() {

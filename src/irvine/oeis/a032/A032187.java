@@ -1,9 +1,9 @@
 package irvine.oeis.a032;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,24 +13,17 @@ import irvine.oeis.Sequence1;
  */
 public class A032187 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.empty();
-  private Z mF = Z.ONE;
-  private int mN = 0;
-  {
-    mA.add(Q.ZERO);
-  }
+  private final List<Z> mA = new ArrayList<>(List.of(Z.ZERO));
 
   @Override
   public Z next() {
-    mF = mF.multiply(++mN);
-    if (mN <= 3) {
-      mA.add(Q.ONE.divide(mF));
-      return Z.ONE;
+    // A''' = 1 - log(1-A), hence (1-A) A'''' = A'.
+    final int n = mA.size();
+    Z t = n <= 3 ? Z.ONE : mA.get(n - 3);
+    for (int k = 1; k <= n - 4; ++k) {
+      t = t.add(Binomial.binomial(n - 4, k).multiply(mA.get(k)).multiply(mA.get(n - k)));
     }
-    final Polynomial<Q> cij = RING.negate(RING.log1p(RING.negate(mA), mN));
-    final Q c = cij.coeff(mN - 3).divide(mN).divide(mN - 1).divide(mN - 2);
-    mA.add(c);
-    return c.multiply(mF).toZ();
+    mA.add(t);
+    return t;
   }
 }

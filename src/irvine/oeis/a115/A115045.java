@@ -1,5 +1,6 @@
 package irvine.oeis.a115;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +11,24 @@ public class A115045 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A115045() {
-    super(1, FINITE, 0, 10, 20, 50, 101, 111, 121, 151, 202, 212, 222, 252, 505, 515, 525, 555, 609, 619, 629, 659, 808, 818, 858, 906, 916, 926, 956, 1001, 1111, 1221, 1551, 2002, 2112, 2222);
+    super(1, FINITE, new Z[0]);
+    for (int h = 0; h < 24; ++h) {
+      for (int m = 0; m < 60; ++m) {
+        final int time = 100 * h + m;
+        final String display = Integer.toString(h) + m / 10 + m % 10;
+        if (rotates(display)) {
+          add(Z.valueOf(time));
+        }
+      }
+    }
+  }
+
+  private static boolean rotates(final String s) {
+    for (int k = 0; k < s.length(); ++k) {
+      if ("012--59-86".charAt(s.charAt(k) - '0') != s.charAt(s.length() - 1 - k)) {
+        return false;
+      }
+    }
+    return true;
   }
 }

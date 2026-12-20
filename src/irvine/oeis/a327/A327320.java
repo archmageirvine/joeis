@@ -16,12 +16,20 @@ import irvine.oeis.triangle.Triangle;
 public class A327320 extends Triangle {
 
   private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final int mNumerator;
+  private final int mDenominator;
   private int mPolynomialRow = -1;
   private Polynomial<Z> mPolynomial;
 
+  protected A327320(final int numerator, final int denominator) {
+    super(1);
+    mNumerator = numerator;
+    mDenominator = denominator;
+  }
+
   /** Construct the sequence. */
   public A327320() {
-    super(1);
+    this(2, 1);
   }
 
   private static Polynomial<Z> primitivePart(final int n, final int a, final int b) {
@@ -56,7 +64,7 @@ public class A327320 extends Triangle {
   @Override
   protected Z compute(final int n, final int k) {
     if (mPolynomialRow != n) {
-      mPolynomial = primitivePart(n + 1, 2, 1);
+      mPolynomial = primitivePart(n + 1, mNumerator, mDenominator);
       mPolynomialRow = n;
     }
     return mPolynomial.coeff(k);

@@ -1,11 +1,6 @@
 package irvine.oeis.a082;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.series.Series;
-import irvine.math.series.SeriesRing;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,21 +10,15 @@ import irvine.oeis.Sequence1;
  */
 public class A082649 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> INNER = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final SeriesRing<Polynomial<Q>> RING = new SeriesRing<>(INNER);
   private int mN = 0;
-  private int mM = -1;
-  private final Series<Polynomial<Q>> mGf = RING.divide(
-    RING.onePlusXToTheN(INNER.x(), 1),
-    RING.multiply(RING.oneMinusXToTheN(INNER.x(), 1), RING.create(INNER.one(), Polynomial.create(new Q(-4), new Q(-2)), INNER.monomial(Q.ONE, 2)))
-  );
+  private int mK = 0;
 
   @Override
   public Z next() {
-    if (++mM > mN) {
-      ++mN;
-      mM = 0;
+    if (--mK <= 0) {
+      mK = ++mN;
     }
-    return mGf.coeff(mN).coeff(mM).toZ();
+    // Coefficient of sinh(x)^(2k) in (cosh(2nx) - 1)/2.
+    return Binomial.binomial(mN + mK - 1, 2 * mK - 1).multiply(mN).shiftLeft(2L * (mK - 1)).divide(mK);
   }
 }

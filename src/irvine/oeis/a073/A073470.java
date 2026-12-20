@@ -11,10 +11,7 @@ import irvine.oeis.a007.A007294;
 public class A073470 extends A007294 {
 
   @Override
-  public Z next() {
-    final Z result = super.next();
-    super.next();
-    super.next();
-    return result;
+  public Z a(final long n) {
+    return super.a(3L * Math.toIntExact(n));
   }
 }

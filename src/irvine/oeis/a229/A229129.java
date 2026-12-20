@@ -1,5 +1,7 @@
 package irvine.oeis.a229;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +12,14 @@ public class A229129 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A229129() {
-    super(1, FINITE, 4, 6, 9, 22, 33, 55, 111, 121, 141, 202, 303, 323, 505, 515, 535, 545, 626, 707, 717, 737, 939, 949, 959, 1111, 1441);
+    super(1, FINITE, new Z[0]);
+    for (int h = 0; h < 24; ++h) {
+      for (int m = 0; m < 60; ++m) {
+        final int time = 100 * h + m;
+        if (time > 1 && Functions.REVERSE.i(time) == time && Functions.BIG_OMEGA.i(time) == 2) {
+          add(Z.valueOf(time));
+        }
+      }
+    }
   }
 }

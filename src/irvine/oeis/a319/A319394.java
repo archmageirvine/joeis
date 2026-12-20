@@ -2,10 +2,10 @@ package irvine.oeis.a319;
 
 import irvine.math.MemoryFunction1;
 import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.predicate.Predicates;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
@@ -23,7 +23,7 @@ public class A319394 extends Triangle {
     super(offset);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A319394() {

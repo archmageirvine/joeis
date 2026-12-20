@@ -1,22 +1,22 @@
 package irvine.oeis.a027;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A027837 Number of subgroups of index n in free group of rank 3.
  * @author Sean A. Irvine
  */
-public class A027837 extends MemorySequence {
+public class A027837 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A027837() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     Z f = Z.ONE;
     Z sum = Z.ZERO;
     for (int k = 1; k < n; ++k) {

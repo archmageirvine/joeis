@@ -6,10 +6,10 @@ import java.util.Set;
 
 import irvine.math.MemoryFunction2;
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunction2Sequence;
 
@@ -21,7 +21,7 @@ public class A049312 extends MemoryFunction2Sequence<Integer, Z> {
 
   // After Alois P. Heinz
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final class BFunction extends MemoryFunction2<Integer, Set<Polynomial<Z>>> {
 
     @Override

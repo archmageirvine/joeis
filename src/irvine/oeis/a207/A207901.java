@@ -4,7 +4,6 @@ package irvine.oeis.a207;
 import irvine.math.function.Functions;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a052.A052330;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A207901 Let S_k denote the first 2^k terms of this sequence and let b_k be the smallest positive integer that is not in S_k, also let R_k equal S_k read in reverse order; then the numbers b_k*R_k are the next 2^k terms.
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A207901 extends LambdaSequence {
 
-  private static final MemorySequence A052330 = new A052330();
+  private static final A052330 A052330 = new A052330();
 
   /** Construct the sequence. */
   public A207901() {

@@ -8,8 +8,8 @@ import irvine.oeis.a007.A007245;
  */
 public class A028515 extends A007245 {
 
-  @Override
-  protected int power() {
-    return 6;
+  /** Construct the sequence. */
+  public A028515() {
+    super(6, 0);
   }
 }

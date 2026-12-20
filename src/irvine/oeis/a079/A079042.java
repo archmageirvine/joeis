@@ -1,5 +1,9 @@
 package irvine.oeis.a079;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
@@ -10,6 +14,21 @@ public class A079042 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A079042() {
-    super(1, FINITE, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 126, 162, 207, 243, 288, 324, 360, 369, 405, 441, 486, 522, 567, 603, 648, 684, 720, 729, 765, 801, 846, 882, 927, 963, 1264, 2432, 2880, 3248, 3600, 3696);
+    super(1, FINITE, new Z[0]);
+    List<Z> prefixes = new ArrayList<>();
+    prefixes.add(Z.ZERO);
+    for (long k = 1; !prefixes.isEmpty(); ++k) {
+      final List<Z> next = new ArrayList<>();
+      for (final Z prefix : prefixes) {
+        for (int d = k == 1 ? 1 : 0; d < 10; ++d) {
+          final Z v = prefix.multiply(10).add(d);
+          if (v.mod(k * k) == 0) {
+            next.add(v);
+            add(v);
+          }
+        }
+      }
+      prefixes = next;
+    }
   }
 }

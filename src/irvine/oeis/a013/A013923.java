@@ -1,26 +1,23 @@
 package irvine.oeis.a013;
 
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A013923 Number of labeled connected graphs with n vertices and 1 cutpoint.
  * @author Sean A. Irvine
  */
-public class A013923 extends A013922 {
+public class A013923 extends EgfSequence {
 
-  {
-    setOffset(3);
-    super.next();
+  private static Series<Q> egf() {
+    final Series<Q> d = SQ.diff(new A013922().s());
+    return SQ.shift(SQ.subtract(RationalSeriesEnum.EXP.s(d), d), 1);
   }
-  private Polynomial<Q> mB = RING.monomial(new Q(super.next(), mF), mN);
 
-  @Override
-  public Z next() {
-    mB = RING.add(mB, RING.monomial(new Q(super.next(), mF), mN));
-    final Polynomial<Q> bp = RING.diff(mB);
-    final Polynomial<Q> egf = RING.subtract(RING.exp(bp, mN), bp);
-    return egf.coeff(mN - 1).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A013923() {
+    super(3, egf());
   }
 }

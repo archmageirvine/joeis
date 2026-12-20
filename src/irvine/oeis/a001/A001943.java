@@ -1,23 +1,15 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A001943 Expansion of reciprocal of theta series of E_8 lattice.
  * @author Sean A. Irvine
  */
-public class A001943 extends Sequence0 {
+public class A001943 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -2;
-
-  @Override
-  public Z next() {
-    mN += 2;
-    // Without this reciprocal this is A004009
-    return RING.coeff(RING.one(), A001942.f(mN), mN);
+  /** Construct the sequence. */
+  public A001943() {
+    super(0, "1/A004009(x)");
   }
 }

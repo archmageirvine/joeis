@@ -1,8 +1,8 @@
 package irvine.oeis.a392;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,7 +12,7 @@ import irvine.oeis.Sequence1;
  */
 public class A392676 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> P1 = Polynomial.create(1, 0, 1);
   private Polynomial<Z> mP = P1;
   private Polynomial<Z> mR = RING.one();
@@ -25,9 +25,9 @@ public class A392676 extends Sequence1 {
     if (mM > mR.degree()) {
       ++mN;
       mM = 1 - (mN & 1);
-      mP = RING.multiply(RING.diff(mP), P1);
-      mR = RING.divide(RING.divide(mP, P1), Z.ONE.shiftLeft(mN - Long.bitCount(mN)));
+      mR = RING.diff(mP);
+      mP = RING.multiply(mR, P1);
     }
-    return mR.coeff(mM);
+    return mR.coeff(mM).shiftRight(mN - Integer.bitCount(mN));
   }
 }

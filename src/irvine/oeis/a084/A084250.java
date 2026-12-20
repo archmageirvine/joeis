@@ -1,9 +1,8 @@
 package irvine.oeis.a084;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 import irvine.util.array.LongDynamicBooleanArray;
@@ -14,15 +13,17 @@ import irvine.util.array.LongDynamicBooleanArray;
  */
 public class A084250 extends AbstractSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mP = RING.empty();
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Z> mB = new ArrayList<>();
   private final LongDynamicBooleanArray mUsed = new LongDynamicBooleanArray();
-  private long mLeastUnused = 2;
+  private long mLeastUnused = 1;
   private int mN;
 
   protected A084250(final int offset) {
     super(offset);
     mN = offset - 1;
+    mA.add(Z.ZERO);
+    mB.add(Z.ONE);
   }
 
   /** Construct the sequence. */
@@ -37,29 +38,25 @@ public class A084250 extends AbstractSequence {
   @Override
   public Z next() {
     if (++mN == 0) {
-      return Z.ONE; // To support A04251
+      return Z.ONE;
     }
-    if (mN == 1) {
-      mP.add(Q.ZERO);
-      mP.add(Q.ONE);
-      return select(Z.ONE, Z.ONE);
+    // Logarithmic differentiation gives n*b(n) = a(n) + sum a(k)*b(n-k).
+    Z sum = Z.ZERO;
+    for (int k = 1; k < mN; ++k) {
+      sum = sum.add(mA.get(k).multiply(mB.get(mN - k)));
     }
     while (mUsed.isSet(mLeastUnused)) {
       ++mLeastUnused;
     }
-    mP.add(Q.ZERO);
-    long k = mLeastUnused;
-    while (true) {
-      if (!mUsed.isSet(k)) {
-        mP.set(mN, new Q(k, mN));
-        final Polynomial<Q> exp = RING.exp(mP, mN);
-        if (exp.coeff(mN).isInteger()) {
-          //System.out.println(exp);
-          mUsed.set(k);
-          return select(Z.valueOf(k), exp.coeff(mN).toZ());
-        }
-      }
-      ++k;
+    long k = mLeastUnused + sum.add(mLeastUnused).negate().mod(Z.valueOf(mN)).longValueExact();
+    while (mUsed.isSet(k)) {
+      k += mN;
     }
+    mUsed.set(k);
+    final Z a = Z.valueOf(k);
+    final Z b = sum.add(a).divide(mN);
+    mA.add(a);
+    mB.add(b);
+    return select(a, b);
   }
 }

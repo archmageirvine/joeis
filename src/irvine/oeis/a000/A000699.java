@@ -1,17 +1,22 @@
 package irvine.oeis.a000;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A000699 Number of irreducible chord diagrams with 2n nodes.
  * @author Sean A. Irvine
  */
-public class A000699 extends MemorySequence {
+public class A000699 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A000699() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 1) {
       return Z.ONE;
     } else {

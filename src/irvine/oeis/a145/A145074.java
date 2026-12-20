@@ -1,38 +1,51 @@
 package irvine.oeis.a145;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.memory.MemoryFunction2Sequence;
 
 /**
  * A145074 Coefficient of x^(4^n) in Q(x)^(n+1) where Q(x) = Sum_{k&gt;=0} (x^(4^k) + x^(2*4^k) + x^(3*4^k)).
  * @author Sean A. Irvine
  */
-public class A145074 extends Sequence0 {
+public class A145074 extends MemoryFunction2Sequence<Z, Z> {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private static final Polynomial<Z> LOW = Polynomial.create(0, 1, 1, 1);
   private int mN = -1;
 
-  private Polynomial<Z> q(final int n) {
-    final long[] raw = new long[3 * (1 << (2 * n)) + 1];
-    for (int k = 0; k <= n; ++k) {
-      final int v = 1 << (2 * k);
-      raw[v]++;
-      raw[2 * v]++;
-      raw[3 * v]++;
+  @Override
+  protected Z compute(final Z n, final Z k) {
+    if (k.isZero()) {
+      return n.isZero() ? Z.ONE : Z.ZERO;
     }
-    return Polynomial.create(raw);
+    if (n.compareTo(k) < 0) {
+      return Z.ZERO;
+    }
+    // [x^n] Q(x)^k, using Q(x) = x + x^2 + x^3 + Q(x^4).
+    Z sum = Z.ZERO;
+    Polynomial<Z> p = RING.one();
+    final int m = k.intValueExact();
+    for (int j = 0; j <= m; ++j) {
+      if (j > 0) {
+        p = RING.multiply(p, LOW);
+      }
+      Z s = Z.ZERO;
+      for (int r = (int) n.mod(4); r <= p.degree(); r += 4) {
+        if (r >= j && n.compareTo(Z.valueOf(r)) >= 0) {
+          s = s.add(p.coeff(r).multiply(get(n.subtract(r).shiftRight(2), k.subtract(j))));
+        }
+      }
+      sum = sum.add(Binomial.binomial(m, j).multiply(s));
+    }
+    return sum;
   }
 
   @Override
   public Z next() {
-    ++mN;
-    final int coeffIndex = 1 << (2 * mN);
-    return RING.pow(q(mN), mN + 1, coeffIndex).coeff(coeffIndex);
+    return get(Z.ONE.shiftLeft(2 * ++mN), Z.valueOf(mN + 1));
   }
-
 }
-

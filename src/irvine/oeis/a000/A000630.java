@@ -1,8 +1,8 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,22 +12,16 @@ import irvine.oeis.Sequence0;
  */
 public class A000630 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Z> mDen = RING.one();
+  private final List<Z> mCounts = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN > mDen.degree()) {
-      throw new UnsupportedOperationException();
+    final int n = mCounts.size();
+    Z count = n == 0 ? Z.ONE : Z.ZERO;
+    for (int k = 0; (1L << k) <= n; ++k) {
+      count = count.add(mCounts.get(k).multiply(mCounts.get(n - (1 << k))));
     }
-    final Z r = RING.coeff(RING.one(), mDen.truncate(mN), mN);
-    // Constant below cannot exceed 31, bigger values use more
-    // memory, but support more terms
-    if (mN < 20) {
-      mDen = RING.subtract(mDen, RING.monomial(r, 1 << mN));
-    }
-    return r;
+    mCounts.add(count);
+    return count;
   }
 }
-

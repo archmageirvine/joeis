@@ -27,7 +27,7 @@ public class LimitedSumOfPrimePowersSequence extends Sequence1 {
   private final int mMinWays;
   private final int mAdd;
   private long mP = 2;
-  private int mM = 1;
+  private int mM = 0;
 
   /**
    * Construct the sequence.
@@ -92,7 +92,7 @@ public class LimitedSumOfPrimePowersSequence extends Sequence1 {
   public Z next() {
     while (true) {
       while (mA.isEmpty() || mA.firstKey().compareTo(pow(mM)) >= 0) {
-        insertTerms(pow(mM), 1, 1 - mAdd);
+        insertTerms(pow(mM), 1, -mAdd);
         ++mM; // we finished adding all sums of powers up to mM^p
         if (mVerbose && mM % 10 == 0) {
           StringUtils.message("Search done to " + mP + "^" + mPower);

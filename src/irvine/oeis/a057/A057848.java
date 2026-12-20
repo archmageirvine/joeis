@@ -3,13 +3,13 @@ package irvine.oeis.a057;
 import irvine.math.function.Functions;
 import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A057848 Number of 1-connected claw-free cubic graphs with 2n nodes.
  * @author Sean A. Irvine
  */
-public class A057848 extends MemorySequence {
+public class A057848 extends CachedSequence {
 
   private static final Z[] SMALL = {
     Z.ZERO,
@@ -25,14 +25,18 @@ public class A057848 extends MemorySequence {
     new Z("2054813830468439040000"),
     new Z("1665031453088810526720000")
   };
-  {
-    setOffset(1);
-    add(Z.ZERO);
+
+  /** Construct the sequence. */
+  public A057848() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 0) {
+      return Z.ZERO;
+    }
     if (n <= SMALL.length) {
       return SMALL[n - 1];
     }

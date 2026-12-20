@@ -1,16 +1,15 @@
 package irvine.oeis.a058;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A058816 Denominators in expansion of exp(exp(x)-1)/(2-x).
  * @author Sean A. Irvine
  */
-public class A058816 extends A058815 {
+public class A058816 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q n) {
-    return n.den();
+  /** Construct the sequence. */
+  public A058816() {
+    super(0, new A058815().s());
   }
 }

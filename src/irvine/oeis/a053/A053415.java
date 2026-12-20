@@ -1,9 +1,6 @@
 package irvine.oeis.a053;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.q.Q;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,12 +10,17 @@ import irvine.oeis.Sequence0;
  */
 public class A053415 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private long mN = -1;
 
   @Override
   public Z next() {
-    final int c = ++mN * mN;
-    return RING.series(RING.pow(ThetaFunctions.theta2(c).substitutePower(4, new Q(c)).toPolynomial(), 2, c), RING.oneMinusXToTheN(1), c).coeff(c);
+    ++mN;
+    // Double the coordinates and use symmetry to count only positive odd coordinates.
+    long count = 0;
+    final long r = mN * mN;
+    for (long x = 1; x * x < r; x += 2) {
+      count += (Functions.SQRT.l(r - x * x) + 1) / 2;
+    }
+    return Z.valueOf(count).shiftLeft(2);
   }
 }

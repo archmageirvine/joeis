@@ -1,11 +1,5 @@
 package irvine.oeis.a005;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,27 +9,22 @@ import irvine.oeis.Sequence0;
  */
 public class A005016 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-
-  private int mN = -1;
+  private Z[] mRow = new Z[0];
 
   @Override
   public Z next() {
-    ++mN;
-    // This is not very efficient, recomputes the g.f. each time
-    Polynomial<Q> gf = RING.zero();
-    for (int k = 0; k <= mN; ++k) {
-      Polynomial<Q> t = RING.one();
-      Z p = Z.ONE;
-      for (int j = 1; j <= k; ++j) {
-        p = p.multiply2();
-        final Polynomial<Q> tj = RING.series(RING.one(), RING.create(Arrays.asList(Q.ONE, new Q(p.subtract(2)))), mN - k);
-        t = RING.multiply(t, RING.multiply(tj, new Q(p.subtract(1))), mN - k);
-      }
-      gf = RING.add(gf, t.shift(k));
+    final Z[] row = new Z[mRow.length + 1];
+    row[0] = mRow.length == 0 ? Z.ONE : Z.ZERO;
+    Z sum = row[0];
+    Z p = Z.ONE;
+    for (int k = 1; k < row.length; ++k) {
+      // The k-th summand gains a factor x*(2^k-1)/(1+(2^k-2)*x).
+      p = p.multiply2();
+      final Z same = k < mRow.length ? mRow[k] : Z.ZERO;
+      row[k] = mRow[k - 1].multiply(p.subtract(1)).subtract(same.multiply(p.subtract(2)));
+      sum = sum.add(row[k]);
     }
-    return gf.coeff(mN).toZ();
+    mRow = row;
+    return sum;
   }
-
 }
-

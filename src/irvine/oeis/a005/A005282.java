@@ -1,19 +1,33 @@
 package irvine.oeis.a005;
 
-import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.AbstractSequence;
 
 /**
  * A005282 Mian-Chowla sequence (a B_2 sequence): a(1) = 1; for n&gt;1, a(n) = smallest number &gt; a(n-1) such that the pairwise sums of elements are all distinct.
  * @author Sean A. Irvine
  */
-public class A005282 extends MemorySequence {
+public class A005282 extends AbstractSequence implements Iterable<Z> {
 
-  private final TreeSet<Z> mSums = new TreeSet<>();
-  private final Z mFirst;
-  private final Z mSecond;
+  private final List<Z> mTerms = new ArrayList<>();
+  private final Set<Z> mDifferences = new HashSet<>();
+  private final Z[] mSeed;
+
+  /**
+   * Greedy extension of a given B2 sequence.
+   * @param offset first index
+   * @param seed initial terms
+   */
+  protected A005282(final int offset, final Z... seed) {
+    super(offset);
+    mSeed = seed.clone();
+  }
 
   /**
    * Construct a Mian-Chowla sequence
@@ -21,9 +35,7 @@ public class A005282 extends MemorySequence {
    * @param second second term
    */
   public A005282(final Z first, final Z second) {
-    mFirst = first;
-    mSecond = second;
-    setOffset(1); // SAI: For some reason A058335 breaks if this is super(1) instead
+    this(1, first, second);
   }
 
   /** Construct the sequence. */
@@ -32,33 +44,35 @@ public class A005282 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int s = size();
-    if (s == 0) {
-      return mFirst;
-    } else if (s == 1) {
-      mSums.add(mSecond.multiply2());
-      mSums.add(mFirst.add(mSecond));
-      return mSecond;
-    }
-    Z n = a(size() - 1);
-    while (true) {
-      n = n.add(1);
-      boolean ok = true;
-      for (final Z a : this) {
-        if (mSums.contains(a.add(n))) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) {
-        mSums.add(n.multiply2());
-        for (final Z a : this) {
-          mSums.add(a.add(n));
-        }
-        return n;
+  public Iterator<Z> iterator() {
+    return mTerms.iterator();
+  }
+
+  private boolean isOk(final Z n) {
+    for (int k = mTerms.size() - 1; k >= 0; --k) {
+      if (mDifferences.contains(n.subtract(mTerms.get(k)))) {
+        return false;
       }
     }
+    return true;
+  }
+
+  @Override
+  public Z next() {
+    // Distinct pair sums (including doubles) are equivalent to distinct positive differences.
+    Z n;
+    if (mTerms.size() < mSeed.length) {
+      n = mSeed[mTerms.size()];
+    } else {
+      n = mTerms.get(mTerms.size() - 1);
+      do {
+        n = n.add(1);
+      } while (!isOk(n));
+    }
+    for (final Z t : mTerms) {
+      mDifferences.add(n.subtract(t));
+    }
+    mTerms.add(n);
+    return n;
   }
 }
-

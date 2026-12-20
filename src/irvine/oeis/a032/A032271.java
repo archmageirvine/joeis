@@ -1,9 +1,11 @@
 package irvine.oeis.a032;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.ProxySeries;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,21 +15,21 @@ import irvine.oeis.Sequence1;
  */
 public class A032271 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Polynomial<Q> mA = RING.zero();
+  private static final SeriesRing<Q> SQ = SeriesRing.SQ;
+  private final ProxySeries<Q> mA = Series.createProxy();
   private int mN = 0;
-  private Z mF = Z.ONE;
 
-  static Polynomial<Q> dij(final Polynomial<Q> g, final int n) {
-    return RING.divide(RING.subtract(RING.add(g, RING.divide(RING.pow(g, 2, n), Q.TWO)), RING.log1p(RING.negate(g), n)), Q.TWO);
+  /** Construct the sequence. */
+  public A032271() {
+    mA.set(SQ.zero());
+    final Series<Q> p = SQ.add(mA, SQ.divide(SQ.square(mA), Q.TWO));
+    final Series<Q> dij = SQ.divide(SQ.subtract(p, RationalSeriesEnum.LOG1P.s(SQ.negate(mA))), Q.TWO);
+    mA.set(SQ.integrate(SQ.add(SQ.one(), dij)));
+    mA.coeff(0);
   }
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    mA = RING.integrate(RING.add(RING.one(), dij(mA, mN)));
-    return mA.coeff(mN).multiply(mF).toZ();
+    return mA.coeff(++mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
   }
 }

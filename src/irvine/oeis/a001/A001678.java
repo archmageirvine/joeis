@@ -1,58 +1,42 @@
 package irvine.oeis.a001;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A001678 Number of series-reduced planted trees with n nodes.
  * @author Sean A. Irvine
  */
-public class A001678 extends MemorySequence {
+public class A001678 extends CachedSequence {
 
-  /** Higher limit takes longer time. */
-  private static final int LIMIT = 500;
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private final CachedSequence mWeights = new CachedSequence(1, index -> {
+    Z sum = index.isEven() ? Z.TWO : Z.ZERO;
+    for (final Z d : Jaguar.factor(index).divisors()) {
+      if (d.compareTo(Z.TWO) > 0) {
+        sum = sum.add(d.multiply(a(d.add(1))));
+      }
+    }
+    return sum;
+  });
 
-  private int mN = -1;
-  private Polynomial<Z> mDen = null;
+  /** Construct the sequence. */
+  public A001678() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    if (++mN > LIMIT) {
-      throw new UnsupportedOperationException();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n <= 3) {
+      return n == 2 ? Z.ONE : Z.ZERO;
     }
-    if (mN < 5) {
-      return mN == 2 || mN == 4 ? Z.ONE : Z.ZERO;
+    // A(x)/x^2 = 1/(1-x^2) * Product_{k>=3} (1-x^k)^(-a(k+1)).
+    // Taking the logarithmic derivative avoids a fixed truncation order.
+    Z sum = Z.ZERO;
+    for (int k = 2; k <= n - 2; ++k) {
+      sum = sum.add(mWeights.a(k).multiply(a(n - k)));
     }
-    if (mDen == null) {
-      mDen = RING.create(Arrays.asList(Z.ONE, Z.ZERO, Z.NEG_ONE, Z.NEG_ONE, Z.ZERO, Z.ONE));
-    } else {
-      final ArrayList<Z> t = new ArrayList<>();
-      t.add(Z.ONE);
-      for (int k = 1; k < mN - 2; ++k) {
-        t.add(Z.ZERO);
-      }
-      t.add(Z.NEG_ONE);
-      final Polynomial<Z> p = RING.powz(RING.create(t), a(mN - 1), LIMIT);
-      mDen = RING.multiply(mDen, p, LIMIT);
-    }
-
-    final Z[] c = new Z[mN - 1];
-    Arrays.fill(c, Z.ZERO);
-    c[0] = Z.ONE;
-    for (int p = 0; p < c.length; ++p) {
-      final Z t = c[p];
-      for (int q = p + 1, k = 1; q < c.length; ++q, ++k) {
-        c[q] = c[q].subtract(t.multiply(mDen.coeff(k)));
-      }
-    }
-    return c[mN - 2];
+    return sum.divide(n - 2);
   }
 }
-

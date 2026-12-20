@@ -1,22 +1,24 @@
 package irvine.oeis.a058;
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a002.A002083;
 
 /**
  * A058301 Number of solutions to c(0)F(0) + ... + c(n)F(n) = 0, where c(i) = +-1 for i &gt;= 0, number of (+1)'s &gt;= number of (-1)'s, F(i) = A000045(i) = Fibonacci numbers.
  * @author Sean A. Irvine
  */
-public class A058301 extends A002083 {
+public class A058301 extends Sequence0 {
+
+  private final A002083 mSource = new A002083();
 
   private int mN = -1;
   private int mM = -1;
   {
-    setOffset(0);
-    super.next();
-    super.next();
-    super.next();
-    super.next();
+    mSource.next();
+    mSource.next();
+    mSource.next();
+    mSource.next();
   }
 
   @Override
@@ -25,6 +27,6 @@ public class A058301 extends A002083 {
       return Z.ZERO;
     }
     final long r = mN % 6;
-    return r == 0 || r == 2 ? Z.ONE.shiftLeft(++mM) : super.next();
+    return r == 0 || r == 2 ? Z.ONE.shiftLeft(++mM) : mSource.next();
   }
 }

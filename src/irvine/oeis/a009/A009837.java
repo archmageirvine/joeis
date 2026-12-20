@@ -1,28 +1,20 @@
 package irvine.oeis.a009;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A009837 Expansion of tanh(x)tan(x)/2 in powers of x^(4*n+2).
  * @author Sean A. Irvine
  */
-public class A009837 extends Sequence0 {
+public class A009837 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -2;
-  private Z mF = Z.ONE;
+  /** Construct the sequence. */
+  public A009837() {
+    super(0, 4, "tan(x)*tanh(x)/2");
+  }
 
   @Override
-  public Z next() {
-    mN += 4;
-    if (mN == 2) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN).multiply(mN - 1).multiply(mN - 2).multiply(mN - 3);
-    return RING.multiply(RING.tan(RING.x(), mN), RING.tanh(RING.x(), mN), mN).coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return Math.addExact(super.coefficientIndex(n), 2);
   }
 }

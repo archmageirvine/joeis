@@ -1,8 +1,6 @@
 package irvine.oeis.a074;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,19 +10,16 @@ import irvine.oeis.Sequence1;
  */
 public class A074246 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
-  private int mM = 0;
-  private Polynomial<Z> mP = RING.zero();
+  private int mK = 0;
 
   @Override
   public Z next() {
-    if (++mM > mP.degree()) {
+    if (++mK > mN) {
       ++mN;
-      mM = 0;
-      final Polynomial<Z> prod = RING.product(1, mN, k -> Polynomial.create(k, 1));
-      mP = RING.sum(1, mN, k -> RING.series(prod, Polynomial.create(k, 1), mN));
+      mK = 1;
     }
-    return mP.coeff(mM);
+    // Differentiate the rising factorial (x + 1)...(x + n).
+    return Functions.STIRLING1.z(mN + 1, mK + 1).abs().multiply(mK);
   }
 }

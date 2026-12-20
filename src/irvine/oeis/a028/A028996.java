@@ -1,10 +1,8 @@
 package irvine.oeis.a028;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EtaProductSequence;
 
 /**
  * A028996 Theta series of quadratic form with Gram matrix [ 4, 1, 0, 2; 1, 4, 2, 0; 0, 2, 4, -1; 2, 0, -1, 4 ].
@@ -13,21 +11,28 @@ import irvine.oeis.Sequence0;
 public class A028996 extends Sequence0 {
 
   // After Michael Somos
+  private final EtaProductSequence mA = new EtaProductSequence(0, "[1,4;2,-2;11,4;22,-2]");
+  private final EtaProductSequence mB = new EtaProductSequence(0, "[1,2;11,2]");
+  private final EtaProductSequence mC = new EtaProductSequence(0, "[2,2;22,2]");
+  private final EtaProductSequence mD = new EtaProductSequence(0, "[1,-2;2,4;11,-2;22,4]");
+  private long mN = -1;
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -2;
+  private Z advance() {
+    Z t = mA.next();
+    if (++mN >= 1) {
+      t = t.add(mB.next().multiply(4));
+    }
+    if (mN >= 2) {
+      t = t.add(mC.next().multiply(4));
+    }
+    return mN >= 3 ? t.add(mD.next().multiply(4)) : t;
+  }
 
   @Override
   public Z next() {
-    mN += 2;
-    final Polynomial<Z> eta = RING.eta(RING.x(), mN);
-    final Polynomial<Z> eta2 = eta.substitutePower(2, mN);
-    final Polynomial<Z> eta11 = eta.substitutePower(11, mN);
-    final Polynomial<Z> eta22 = eta.substitutePower(22, mN);
-    final Polynomial<Z> a1 = RING.pow(RING.multiply(eta, eta11, mN), 2, mN).shift(1);
-    final Polynomial<Z> a2 = RING.pow(RING.multiply(eta2, eta22, mN), 2, mN).shift(2);
-    return RING.add(RING.series(RING.pow(a1, 2, mN + 2), a2, mN),
-      RING.multiply(RING.add(RING.add(a1, a2), RING.series(RING.pow(a2, 2, mN), a1, mN)), Z.FOUR))
-      .coeff(mN);
+    if (mN >= 0) {
+      advance();
+    }
+    return advance();
   }
 }

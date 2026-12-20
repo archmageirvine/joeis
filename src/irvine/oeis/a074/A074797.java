@@ -3,7 +3,6 @@ package irvine.oeis.a074;
 
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A074797 a(n) = A000081(n+1) - 2*A000081(n).
@@ -11,7 +10,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A074797 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A074797() {

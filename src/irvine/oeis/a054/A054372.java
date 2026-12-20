@@ -1,9 +1,7 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.CyclotomicPolynomials;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
+import irvine.math.predicate.Predicates;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,8 +11,6 @@ import irvine.oeis.Sequence1;
  */
 public class A054372 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final CyclotomicPolynomials mCyclotomicPolynomials = new CyclotomicPolynomials();
   private int mN = 0;
   private int mM = 0;
 
@@ -24,8 +20,11 @@ public class A054372 extends Sequence1 {
       ++mN;
       mM = 1;
     }
-    final Polynomial<Z> a = mCyclotomicPolynomials.get(mN);
-    final Polynomial<Z> b = mCyclotomicPolynomials.get(mM);
-    return RING.resultant(a, b);
+    if (mN == mM) {
+      return Z.ZERO;
+    }
+    // A nonunit resultant occurs exactly for a prime-power quotient.
+    final int q = mN / mM;
+    return mN % mM == 0 && Predicates.PRIME_POWER.is(q) ? Functions.LPF.z(q).pow(Functions.PHI.l(mM)) : Z.ONE;
   }
 }

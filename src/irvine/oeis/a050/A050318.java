@@ -3,23 +3,22 @@ package irvine.oeis.a050;
 import irvine.math.dirichlet.Dgf;
 import irvine.math.dirichlet.Ds;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A050318 a(n) is the number of ways to write n as an mterm, where an mterm is an unordered sum which is either 2, or 1 + an unordered product of mterms.
  * @author Sean A. Irvine
  */
-public class A050318 extends MemorySequence {
+public class A050318 extends CachedSequence {
 
-  {
-    setOffset(2);
-    add(null); // 0
-    add(null); // 1
+  /** Construct the sequence. */
+  public A050318() {
+    super(2);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 4) {
       return Z.ONE;
     }

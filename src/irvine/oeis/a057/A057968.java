@@ -3,7 +3,7 @@ package irvine.oeis.a057;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.SymmetricGroup;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.Polynomial;
@@ -31,7 +31,7 @@ public class A057968 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> TWO = RING.monomial(Q.TWO, 0);
   private static final Polynomial<Q> THREE = RING.monomial(Q.THREE, 0);
   private static final Polynomial<Q> FOUR = RING.monomial(Q.FOUR, 0);

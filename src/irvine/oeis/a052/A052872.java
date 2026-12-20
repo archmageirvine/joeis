@@ -1,33 +1,29 @@
 package irvine.oeis.a052;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A052872 A simple grammar.
  * @author Sean A. Irvine
  */
-public class A052872 extends Sequence0 {
+public class A052872 extends EulerTransform {
 
-  protected static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  protected int mN = -1;
-  protected Polynomial<Q> mA = RING.onePlusXToTheN(1);
+  /** Construct the sequence. */
+  public A052872() {
+    super(0, 1);
+  }
 
   @Override
-  public Z next() {
-    if (++mN > 1) {
-      Polynomial<Q> sum = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        final Polynomial<Q> subs = mA.substitutePower(k, mN);
-        sum = RING.add(sum, RING.divide(RING.series(subs, RING.subtract(RING.one(), subs.shift(k)), mN), new Q(k)).shift(k));
-      }
-      mA = RING.exp(sum, mN);
+  protected Z advance() {
+    // A is the Euler transform of D = x*A*(1+D).
+    if (mN == 1) {
+      return Z.ONE;
     }
-    return mA.coeff(mN).toZ();
+    Z sum = mBs.get(mN - 1).add(mAs.get(mN - 1));
+    for (int k = 1; k < mN - 1; ++k) {
+      sum = sum.add(mBs.get(k).multiply(mAs.get(mN - 1 - k)));
+    }
+    return sum;
   }
 }
-

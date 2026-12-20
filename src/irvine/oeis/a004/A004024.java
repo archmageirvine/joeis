@@ -1,16 +1,15 @@
 package irvine.oeis.a004;
 
-import irvine.math.z.Z;
-import irvine.oeis.a045.A045831;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A004024 Theta series of b.c.c. lattice with respect to deep hole.
  * @author Sean A. Irvine
  */
-public class A004024 extends A045831 {
+public class A004024 extends IntegerGfSequence {
 
-  @Override
-  public Z next() {
-    return super.next().shiftLeft(2);
+  /** Construct the sequence. */
+  public A004024() {
+    super(0, "4*A045831(x)");
   }
 }

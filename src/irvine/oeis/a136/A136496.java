@@ -4,7 +4,6 @@ package irvine.oeis.a136;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a005.A005374;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A136496 Solution of the complementary equation b(n)=a(a(n))+n; this is sequence b; sequence a is A136495.
@@ -13,7 +12,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A136496 extends LambdaSequence {
 
   private static final DirectSequence A136495 = new A136495();
-  private static final MemorySequence A005374 = new A005374();
+  private static final DirectSequence A005374 = new A005374();
 
   /** Construct the sequence. */
   public A136496() {

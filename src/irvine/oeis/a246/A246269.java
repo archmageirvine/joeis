@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a003.A003961;
 import irvine.oeis.a065.A065338;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A246269 a(1) = 1, a(p(k)) = p(k+1) mod 4 for k-th prime p(k) and a(u * v) = a(u) * a(v) for u, v &gt; 0.
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A246269 extends LambdaSequence {
 
   private static final DirectSequence A003961 = new A003961();
-  private static final MemorySequence A065338 = new A065338();
+  private static final DirectSequence A065338 = new A065338();
 
   /** Construct the sequence. */
   public A246269() {

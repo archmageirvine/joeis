@@ -3,9 +3,9 @@ package irvine.oeis.a306;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Integers;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a007.A007837;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A306040 Expansion of e.g.f. Product_{k&gt;=1} (1 + log(1 + x)^k/k!).
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A306040 extends LambdaSequence {
 
-  private static final MemorySequence A007837 = new A007837();
+  private static final DirectSequence A007837 = new A007837();
 
   /** Construct the sequence. */
   public A306040() {

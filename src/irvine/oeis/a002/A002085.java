@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 public class A002085 extends A002084 {
 
   @Override
-  public Z next() {
-    return super.next().makeOdd();
+  public Z a(final long n) {
+    return super.a(n).makeOdd();
   }
 }

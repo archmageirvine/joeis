@@ -11,13 +11,13 @@ public class A000060 extends A000151 {
   @Override
   public Z next() {
     Z r = super.next();
-    if ((mN & 1) == 0) {
-      r = r.add(a(mN / 2));
+    final int n = mN + 1;
+    if ((n & 1) == 0) {
+      r = r.add(rooted(n / 2));
     }
-    for (int k = 1; k < mN; ++k) {
-      r = r.subtract(a(k).multiply(a(mN - k)));
+    for (int k = 1; k < n; ++k) {
+      r = r.subtract(rooted(k).multiply(rooted(n - k)));
     }
     return r;
   }
 }
-

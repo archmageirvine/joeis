@@ -1,29 +1,25 @@
 package irvine.oeis.a008;
 
 import irvine.factor.factor.Jaguar;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.a000.A000129;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A008555 Primitive parts of Pell numbers.
  * @author Sean A. Irvine
  */
-public class A008555 extends MemorySequence {
+public class A008555 extends CachedSequence {
 
-  private final A000129 mPell = new A000129();
-  {
-    setOffset(1);
-    add(mPell.next());
+  /** Construct the sequence. */
+  public A008555() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    Z pell = mPell.next();
-    final int n = size();
-    if (n == 1) {
-      return pell;
-    }
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    Z pell = Functions.PELL.z(n);
     for (final Z dd : Jaguar.factor(n).divisors()) {
       final int d = dd.intValue();
       if (d < n) {

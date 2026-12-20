@@ -4,9 +4,9 @@ package irvine.oeis.a079;
 import irvine.math.z.Binomial;
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a002.A002439;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A079144 Number of labeled interval orders on n elements: (2+2)-free posets.
@@ -14,7 +14,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A079144 extends LambdaSequence {
 
-  private static final MemorySequence A002439 = new A002439();
+  private static final DirectSequence A002439 = new A002439();
 
   /** Construct the sequence. */
   public A079144() {

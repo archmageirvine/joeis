@@ -1,24 +1,17 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.LambdaSequence;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A001452 Number of 5-line partitions of n.
  * @author Sean A. Irvine
  */
-public class A001452 extends Sequence0 {
+public class A001452 extends EulerTransform {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Z> mP = RING.one();
-
-  @Override
-  public Z next() {
-    mP = RING.multiply(mP, RING.pow(RING.oneMinusXToTheN(++mN), Math.min(mN, 5)));
-    return RING.coeff(RING.one(), mP, mN);
+  /** Construct the sequence. */
+  public A001452() {
+    super(0, new LambdaSequence(1, k -> Z.valueOf(Math.min(k, 5))), 1);
   }
 }

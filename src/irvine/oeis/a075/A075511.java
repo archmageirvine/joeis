@@ -1,8 +1,6 @@
 package irvine.oeis.a075;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,16 +10,13 @@ import irvine.oeis.Sequence0;
  */
 public class A075511 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final Polynomial<Z> mProd;
+  private final int mK;
+  private final Z mFactor;
   private int mN;
 
   protected A075511(final int offset, final int kMax, final long factor) {
-    Polynomial<Z> prod = RING.one();
-    for (int k = 1; k <= kMax; ++k) {
-      prod = RING.multiply(prod, RING.oneMinusXToTheN(Z.valueOf(factor * k), 1));
-    }
-    mProd = prod;
+    mK = kMax;
+    mFactor = Z.valueOf(factor);
     mN = offset - 1;
   }
 
@@ -32,6 +27,7 @@ public class A075511 extends Sequence0 {
 
   @Override
   public Z next() {
-    return RING.coeff(RING.one(), mProd, ++mN);
+    ++mN;
+    return Functions.STIRLING2.z(mN + mK, mK).multiply(mFactor.pow(mN));
   }
 }

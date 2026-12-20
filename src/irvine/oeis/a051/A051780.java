@@ -1,28 +1,15 @@
 package irvine.oeis.a051;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A051780 Numerators of Taylor series expansion of (exp(1-exp(x))-1)/(1-exp(x)).
  * @author Sean A. Irvine
  */
-public class A051780 extends Sequence0 {
+public class A051780 extends GfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-
-  protected Z select(final Q coeff) {
-    return coeff.num();
-  }
-
-  @Override
-  public Z next() {
-    final Polynomial<Q> exp1 = RING.subtract(RING.one(), RING.exp(RING.x(), ++mN + 1));
-    return select(RING.coeff(RING.subtract(RING.exp(exp1, mN + 1), RING.one()), exp1, mN));
+  /** Construct the sequence. */
+  public A051780() {
+    super(0, "(exp(1-exp(x))-1)/(1-exp(x))");
   }
 }

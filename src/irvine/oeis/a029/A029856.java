@@ -2,20 +2,15 @@ package irvine.oeis.a029;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A029856 Number of rooted trees with 2-colored leaves.
  * @author Sean A. Irvine
  */
-public class A029856 extends MemorySequence {
+public class A029856 extends CachedSequence {
 
   // After Alois P. Heinz
-
-  {
-    setOffset(1);
-    add(null); // 0th
-  }
 
   private Z dsum(final int n) {
     Z sum = Z.ZERO;
@@ -29,9 +24,14 @@ public class A029856 extends MemorySequence {
     return Z.TWO;
   }
 
+  /** Construct the sequence. */
+  public A029856() {
+    super(1);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return first();
     }

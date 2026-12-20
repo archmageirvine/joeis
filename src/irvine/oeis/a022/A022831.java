@@ -1,33 +1,35 @@
 package irvine.oeis.a022;
 
-import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.AbstractSequence;
+import irvine.oeis.Sequence;
+import irvine.oeis.a000.A000040;
 
 /**
  * A022831 a(n) = c(1)p(1) + ... + c(n)p(n), where c(i) = 1 if a(i-1) &lt;= p(i) and c(i) = -1 if a(i-1) &gt; p(i), for i = 1,...,n (p(i) = primes).
  * @author Sean A. Irvine
  */
-public class A022831 extends MemorySequence {
+public class A022831 extends AbstractSequence {
 
-  private final Fast mPrime = new Fast();
-  {
-    setOffset(1);
-    add(Z.ZERO);
+  private final Sequence mPrimes;
+  private final boolean mAddOnEquality;
+  private Z mSum = Z.ZERO;
+
+  A022831(final int offset, final Sequence primes, final boolean addOnEquality) {
+    super(offset);
+    mPrimes = primes;
+    mAddOnEquality = addOnEquality;
   }
 
-  protected Z first() {
-    return Z.ONE;
+  /** Construct the sequence. */
+  public A022831() {
+    this(1, new A000040(), true);
   }
 
   @Override
-  protected Z computeNext() {
-    Z sum = Z.ZERO;
-    Z p = first();
-    for (final Z a : this) {
-      p = mPrime.nextPrime(p);
-      sum = sum.signedAdd(a.compareTo(p) <= 0, p);
-    }
-    return sum;
+  public Z next() {
+    final Z p = mPrimes.next();
+    mSum = mSum.signedAdd(mSum.compareTo(p) < (mAddOnEquality ? 1 : 0), p);
+    return mSum;
   }
 }

@@ -1,36 +1,17 @@
 package irvine.oeis.a211;
-// manually egfsi at 2022-04-29 12:55
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.Series;
+import irvine.oeis.gf.EgfSequence;
+import irvine.oeis.recur.PeriodicSequence;
 
 /**
  * A211212 4-alternating permutations of length 4n.
  * @author Georg Fischer
  */
-public class A211212 extends Sequence0 {
+public class A211212 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-  private Z mZ = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN != 0) {
-      mF = mF.multiply(mN);
-      mZ = mZ.multiply(4);
-    }
-    final Z result = RING.series(RING.one(), RING.multiply(RING.cos(RING.series(RING.x(), RING.pow(RING.monomial(Q.TWO, 0), Q.HALF, mN), mN), mN), RING.cosh(RING.series(RING.x(), RING.pow(RING.monomial(Q.TWO, 0), Q.HALF, mN), mN), mN), mN), mN).coeff(mN).multiply(mF).toZ().divide(mZ);
-    ++mN;
-    mF = mF.multiply(mN);
-    ++mN;
-    mF = mF.multiply(mN);
-    ++mN;
-    mF = mF.multiply(mN);
-    return result;
+  /** Construct the sequence. */
+  public A211212() {
+    super(0, 4, SQ.divide(SQ.one(), Series.createEgf(new PeriodicSequence(1, 0, 0, 0, -1, 0, 0, 0))));
   }
 }

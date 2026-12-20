@@ -1,36 +1,42 @@
 package irvine.oeis.a033;
 
-import java.util.TreeSet;
+import java.util.HashSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A033623 Grundy function for turn-at-most-4-coins game.
  * @author Sean A. Irvine
  */
-public class A033623 extends MemorySequence {
+public class A033623 extends Sequence1 {
 
-  {
-    setOffset(1);
-  }
-
-  private final TreeSet<Z> mForbidden = new TreeSet<>();
+  private final HashSet<Z> mTerms = new HashSet<>();
+  private final HashSet<Z> mPairs = new HashSet<>();
   private Z mN = Z.ZERO;
 
-  @Override
-  protected Z computeNext() {
-    do {
-      mN = mN.add(1);
-    } while (mForbidden.contains(mN));
-    for (int k = 0; k < size(); ++k) {
-      final Z a = a(k).xor(mN);
-      mForbidden.add(a);
-      for (int j = k + 1; j < size(); ++j) {
-        mForbidden.add(a.xor(a(j)));
+  private boolean forbidden(final Z n) {
+    if (mPairs.contains(n)) {
+      return true;
+    }
+    // A repeated term in a triple would reduce to a single earlier value.
+    for (final Z t : mTerms) {
+      if (mPairs.contains(t.xor(n))) {
+        return true;
       }
     }
-    mForbidden.add(mN);
+    return false;
+  }
+
+  @Override
+  public Z next() {
+    do {
+      mN = mN.add(1);
+    } while (forbidden(mN));
+    for (final Z t : mTerms) {
+      mPairs.add(t.xor(mN));
+    }
+    mTerms.add(mN);
     return mN;
   }
 }

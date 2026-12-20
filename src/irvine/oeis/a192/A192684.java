@@ -4,17 +4,19 @@ package irvine.oeis.a192;
 
 import irvine.math.cr.CR;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 import irvine.oeis.a004.A004148;
-
 
 /**
  * A192684 Floor-Sqrt transform of numbers of A004148 (secondary structures).
  * @author Georg Fischer
  */
-public class A192684 extends A004148 {
+public class A192684 extends Sequence0 {
+
+  private final A004148 mSource = new A004148();
 
   @Override
   public Z next() {
-    return CR.valueOf(super.next()).sqrt().floor();
+    return CR.valueOf(mSource.next()).sqrt().floor();
   }
 }

@@ -10,9 +10,9 @@ public class A000238 extends A000151 {
 
   private Z squareTerm() {
     Z s = Z.ZERO;
-    final int n = mN;
+    final int n = mN + 1;
     for (int k = 1; k < n; ++k) {
-      s = s.add(a(k).multiply(a(n - k)));
+      s = s.add(rooted(k).multiply(rooted(n - k)));
     }
     return s;
   }

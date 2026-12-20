@@ -2,22 +2,22 @@ package irvine.oeis.a006;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A006874 Number of mu-atoms of period n on continent of Mandelbrot set.
  * @author Sean A. Irvine
  */
-public class A006874 extends MemorySequence {
+public class A006874 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(null);
+  /** Construct the sequence. */
+  public A006874() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 1) {
       return Z.ONE;
     }

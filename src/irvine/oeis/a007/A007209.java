@@ -1,45 +1,31 @@
 package irvine.oeis.a007;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A007209 Number of partitions of n into parts of sizes {a( )} is a(n).
  * @author Sean A. Irvine
  */
-public class A007209 extends Sequence0 {
+public class A007209 extends EulerTransform {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Z> mDen = RING.oneMinusXToTheN(1);
+  private int mIndex = 6;
+
+  /** Construct the sequence. */
+  public A007209() {
+    super(0, 1);
+  }
 
   @Override
-  public Z next() {
-    final Z c;
-    switch (++mN) {
-      case 0:
-      case 1:
-        return Z.ONE;
-      case 2:
-        return Z.TWO;
-      case 3:
-        c = Z.TWO;
-        break;
-      case 4:
-        c = Z.FOUR;
-        break;
-      case 5:
-        c = Z.FIVE;
-        break;
-      default:
-        c = RING.coeff(RING.one(), mDen, mN);
-        break;
+  protected Z advance() {
+    // The initial distinct part sizes are 1, 2, 4 and 5. Thereafter a(k) > k.
+    if (mN <= 5) {
+      return mN == 3 ? Z.ZERO : Z.ONE;
     }
-    mDen = RING.multiply(mDen, RING.oneMinusXToTheN(c.intValueExact()));
-    return c;
+    if (mIndex < mN && mBs.get(mIndex).equals(Z.valueOf(mN))) {
+      ++mIndex;
+      return Z.ONE;
+    }
+    return Z.ZERO;
   }
 }
-

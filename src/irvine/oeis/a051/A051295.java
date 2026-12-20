@@ -1,13 +1,13 @@
 package irvine.oeis.a051;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A051295 a(0)=1; thereafter, a(m+1) = Sum_{k=0..m} k!*a(m-k).
  * @author Sean A. Irvine
  */
-public class A051295 extends MemorySequence {
+public class A051295 extends CachedSequence {
 
   private final int mMult;
 
@@ -27,8 +27,8 @@ public class A051295 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }
@@ -38,10 +38,8 @@ public class A051295 extends MemorySequence {
       if (k > 1) {
         f = f.multiply((long) mMult * k - (mMult - 1));
       }
-      // System.out.print(" f=" + f + ",sum=" + sum + ",a(n-1-k)=" + a(n - 1 - k));
-      sum = sum.add(f.multiply(a(n - 1 - k)));
+        sum = sum.add(f.multiply(a(n - 1 - k)));
     }
-    // System.out.println();
     return sum;
   }
 }

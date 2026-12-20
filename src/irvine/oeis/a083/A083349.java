@@ -1,13 +1,10 @@
 package irvine.oeis.a083;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
-import irvine.util.array.DynamicArray;
 
 /**
  * A083349 Least positive integers not appearing previously such that the self-convolution cube-root of this sequence consists entirely of integers.
@@ -15,30 +12,36 @@ import irvine.util.array.DynamicArray;
  */
 public class A083349 extends Sequence0 {
 
-  protected int mN = -1;
-  protected static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  protected final Polynomial<Q> mA = Polynomial.create(Q.ONE, Q.THREE);
-  private final DynamicArray<Z> mP = new DynamicArray<>();
-  {
-    mP.set(1, Z.ONE);
-    mP.set(3, Z.TWO);
+  private final List<Z> mRoot = new ArrayList<>();
+  private final List<Z> mSquare = new ArrayList<>();
+  private final long[] mNext = {3, 4, 2};
+
+  protected Z select(final Z cube, final Z root) {
+    return cube;
   }
 
   @Override
   public Z next() {
-    if (++mN > mA.degree()) {
-      for (int k = 2; k < 3 * (mN + 1); ++k) {
-        if (mP.get(k) == null) {
-          final Polynomial<Q> f = PolynomialUtils.cubeRootP(RING.add(RING.subtract(mA, RING.one()), RING.monomial(Q.valueOf(k), mN)), mN);
-          final Q t = f.coeff(mN);
-          if (t.isInteger()) {
-            mP.set(k, Z.valueOf(mN + 1));
-            mA.add(Q.valueOf(k));
-            break;
-          }
-        }
-      }
+    final int n = mRoot.size();
+    if (n == 0) {
+      mRoot.add(Z.ONE);
+      mSquare.add(Z.ONE);
+      return select(Z.ONE, Z.ONE);
     }
-    return mA.coeff(mN).toZ();
+    // The unknown coefficient of the root contributes three times to its cube.
+    Z square = Z.ZERO;
+    Z cube = Z.ZERO;
+    for (int j = 1; j < n; ++j) {
+      square = square.add(mRoot.get(j).multiply(mRoot.get(n - j)));
+      cube = cube.add(mRoot.get(j).multiply(mSquare.get(n - j)));
+    }
+    cube = cube.add(square);
+    final int residue = cube.mod(Z.THREE).intValue();
+    final Z term = Z.valueOf(mNext[residue]);
+    mNext[residue] += 3;
+    final Z root = term.subtract(cube).divide(3);
+    mRoot.add(root);
+    mSquare.add(square.add(root.multiply2()));
+    return select(term, root);
   }
 }

@@ -1,10 +1,8 @@
 package irvine.oeis.a008;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
+import irvine.oeis.GaussianBinomialPolynomials;
 
 /**
  * A008968 Triangle of distribution of rank sums: Wilcoxon's statistic.
@@ -12,25 +10,21 @@ import irvine.oeis.AbstractSequence;
  */
 public class A008968 extends AbstractSequence {
 
+  private final GaussianBinomialPolynomials mQ = new GaussianBinomialPolynomials();
+  private int mN = 6;
+  private int mK = -1;
+
   /** Construct the sequence. */
   public A008968() {
     super(6);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> DEN = Polynomial.create(1, -1, -1, 0, 1, 1, -1);
-  private Polynomial<Z> mG = null;
-  private int mN = 3;
-  private int mM = 10;
-
   @Override
   public Z next() {
-    if (++mM >= 3 * mN - 2) {
-      mM = 0;
+    if (++mK > 3 * (mN - 3)) {
       ++mN;
-      mG = RING.series(RING.multiply(RING.multiply(RING.oneMinusXToTheN(mN), RING.oneMinusXToTheN(mN + 1)), RING.oneMinusXToTheN(mN + 2)), DEN, 3 * mN - 2);
+      mK = 0;
     }
-    return mG.coeff(mM);
+    return mQ.slice(mN, 3, mK);
   }
 }
-

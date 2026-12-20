@@ -1,11 +1,10 @@
 package irvine.oeis.a000;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,7 +14,7 @@ import irvine.oeis.Sequence0;
  */
 public class A000663 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
 
   @Override
@@ -24,10 +23,11 @@ public class A000663 extends Sequence0 {
     final IntegerPartition part = new IntegerPartition(s);
     int[] p;
     final int[] c = new int[s + 1];
-    Polynomial<Q> total = RING.zero();
+    final Z factorial = Functions.FACTORIAL.z(s);
+    Z total = Z.ZERO;
     while ((p = part.next()) != null) {
       IntegerPartition.toCountForm(p, c);
-      Polynomial<Q> prodNum = RING.one();
+      Polynomial<Z> prodNum = RING.one();
       for (int i = 1; i < c.length; ++i) {
         if (c[i] != 0) {
           for (int j = 1; j < c.length; ++j) {
@@ -43,9 +43,8 @@ public class A000663 extends Sequence0 {
           prodDen = prodDen.multiply(Z.valueOf(k).pow(c[k]).multiply(Functions.FACTORIAL.z(c[k])));
         }
       }
-      total = RING.add(total, RING.divide(prodNum, Q.valueOf(prodDen)));
+      total = total.add(prodNum.coeff(mN).multiply(factorial.divide(prodDen)));
     }
-    return total.coeff(mN).toZ();
+    return total.divide(factorial);
   }
 }
-

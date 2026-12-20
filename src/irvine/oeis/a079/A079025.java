@@ -1,9 +1,11 @@
 package irvine.oeis.a079;
 
+import java.util.Collections;
+
 import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 import irvine.oeis.triangle.DirectArray;
@@ -14,7 +16,7 @@ import irvine.oeis.triangle.DirectArray;
  */
 public class A079025 extends Sequence0 implements DirectArray {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> X1 = Polynomial.create(1, 1);
   private int mN = -1;
   private int mM = 0;
@@ -27,7 +29,7 @@ public class A079025 extends Sequence0 implements DirectArray {
       if (m == 1) {
         return RING.pow(X1, n);
       }
-      return RING.add(get(n, m - 1), RING.divide(RING.multiply(RING.oneMinusXToTheN(m + 1), get(n - m, Math.min(n - m, m))), RING.oneMinusXToTheN(1)));
+      return RING.add(get(n, m - 1), RING.multiply(RING.create(Collections.nCopies(m + 1, Z.ONE)), get(n - m, Math.min(n - m, m))));
     }
   };
 

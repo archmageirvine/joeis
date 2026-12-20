@@ -1,26 +1,21 @@
 package irvine.oeis.a058;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A058585 An approximation to A000084(n).
  * @author Sean A. Irvine
  */
-public class A058585 extends Sequence0 {
+public class A058585 extends GfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C1 = Polynomial.create(Q.FIVE, Q.THREE.negate(), Q.TWO.negate());
-  private static final Polynomial<Q> C2 = Polynomial.create(Q.ONE, new Q(-30, 9), new Q(-11, 9), new Q(12, 9), new Q(4, 9));
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A058585() {
+    super(0, "(5-3*x-2*x^2-3*sqrt(1+(-30*x-11*x^2+12*x^3+4*x^4)/9))/2");
+  }
 
   @Override
-  public Z next() {
-    ++mN;
-    return C1.coeff(mN).subtract(RING.sqrt(C2, mN).coeff(mN).multiply(3)).multiply(Q.HALF).toZ();
+  public Z a(final long n) {
+    return q(n).floor();
   }
 }

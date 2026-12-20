@@ -1,33 +1,29 @@
 package irvine.oeis.a052;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A052870 First differences of A052829.
  * @author Sean A. Irvine
  */
-public class A052870 extends Sequence0 {
+public class A052870 extends EulerTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mS = RING.onePlusXToTheN(1);
+  private final List<Z> mSums = new ArrayList<>(List.of(Z.ZERO));
+
+  /** Construct the sequence. */
+  public A052870() {
+    super(0, 1);
+  }
 
   @Override
-  public Z next() {
-    if (++mN > 1) {
-      final Polynomial<Q> b = RING.subtract(RING.series(mS, RING.oneMinusXToTheN(1), mN), mS);
-      mS = RING.zero();
-      for (int j = 1; j <= mN; ++j) {
-        mS = RING.signedAdd((j & 1) == 1, mS, RING.divide(b.substitutePower(j, mN), new Q(j)));
-      }
-      mS = RING.exp(mS, mN);
-    }
-    return mS.coeff(mN).toZ();
+  protected Z advance() {
+    // The exponent of (1 + x^n) is the sum of the first n terms.
+    final Z sum = mSums.get(mN - 1).add(mN == 1 ? Z.ONE : mBs.get(mN - 1));
+    mSums.add(sum);
+    return (mN & 1) == 0 ? sum.subtract(mSums.get(mN / 2)) : sum;
   }
 }
-

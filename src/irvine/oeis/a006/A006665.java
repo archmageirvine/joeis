@@ -1,22 +1,15 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A006665 G.f.: { ( Product_{j=1..infinity} (1-x^j) - 1 )/x }^24.
  * @author Sean A. Irvine
  */
-public class A006665 extends Sequence0 {
+public class A006665 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  int mN = -1;
-
-  @Override
-  public Z next() {
-    ++mN;
-    return RING.pow(RING.subtract(RING.eta(RING.x(), mN + 1), RING.one()).shift(-1), 24, mN).coeff(mN);
+  /** Construct the sequence. */
+  public A006665() {
+    super(0, "((A010815(x)-1)/x)^24");
   }
 }

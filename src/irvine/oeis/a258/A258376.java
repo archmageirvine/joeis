@@ -4,9 +4,9 @@ package irvine.oeis.a258;
 import irvine.math.function.Functions;
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a005.A005206;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A258376 Number of edges connecting the subgraph on {1, ..., n} with the complement in the minimal graph on positive natural numbers where degree(n) equals n.
@@ -14,7 +14,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A258376 extends LambdaSequence {
 
-  private static final MemorySequence A005206 = new A005206();
+  private static final DirectSequence A005206 = new A005206();
 
   /** Construct the sequence. */
   public A258376() {

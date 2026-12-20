@@ -4,7 +4,6 @@ package irvine.oeis.a372;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a005.A005374;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A372759 6th prepended column of the 3-Zeckendorf array (A136189).
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A372759 extends LambdaSequence {
 
-  private static final MemorySequence A005374 = new A005374();
+  private static final DirectSequence A005374 = new A005374();
   private static final DirectSequence A372758 = new A372758();
 
   /** Construct the sequence. */

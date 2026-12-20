@@ -1,34 +1,24 @@
 package irvine.oeis.a038;
 
-import java.util.ArrayList;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 
 /**
  * A038060 Number of trees with 3-colored nodes.
  * @author Sean A. Irvine
  */
-public class A038060 extends A038059 {
+public class A038060 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ArrayList<Z> mB = new ArrayList<>();
-  {
-    setOffset(0);
-    mB.add(Z.ZERO);
-  }
+  private static final SeriesRing<Q> SQ = SeriesRing.SQ;
+  private final Series<Q> mB = SQ.shift(Series.create(new A038059()), 1);
+  private final Series<Q> mPairs = SQ.divide(SQ.subtract(SQ.square(mB), SQ.substitute(mB, 2)), Q.TWO);
   private int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    if (mN == 0) {
-      return Z.ONE;
-    }
-    mB.add(super.next());
-    final Polynomial<Z> b = RING.create(mB);
-    return RING.add(b, RING.divide(RING.subtract(b.substitutePower(2), RING.pow(b, 2, mN)), Z.TWO)).coeff(mN);
+    return ++mN == 0 ? Z.ONE : mB.coeff(mN).subtract(mPairs.coeff(mN)).toZ();
   }
 }

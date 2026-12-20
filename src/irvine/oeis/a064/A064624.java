@@ -1,8 +1,5 @@
 package irvine.oeis.a064;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,22 +9,30 @@ import irvine.oeis.Sequence0;
  */
 public class A064624 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private final int mPower;
+  private Z[] mRow = new Z[0];
+
+  protected A064624(final int power) {
+    mPower = power;
+  }
+
+  /** Construct the sequence. */
+  public A064624() {
+    this(3);
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.one();
-    Z f3 = Z.ONE;
-    for (int j = 1; j <= mN; ++j) {
-      f3 = f3.multiply((long) j * j * j);
-      Polynomial<Z> prod = RING.one();
-      for (long k = 1; k <= j; ++k) {
-        prod = RING.multiply(prod, Polynomial.create(1, k * k * k));
-      }
-      sum = RING.add(sum, RING.series(RING.monomial(f3, j), prod, mN));
+    // The k-th summand gains a factor k^p*x/(1+k^p*x).
+    final Z[] row = new Z[mRow.length + 1];
+    row[0] = mRow.length == 0 ? Z.ONE : Z.ZERO;
+    Z sum = row[0];
+    for (int k = 1; k < row.length; ++k) {
+      final Z same = k < mRow.length ? mRow[k] : Z.ZERO;
+      row[k] = mRow[k - 1].subtract(same).multiply(Z.valueOf(k).pow(mPower));
+      sum = sum.add(row[k]);
     }
-    return sum.coeff(mN);
+    mRow = row;
+    return sum;
   }
 }

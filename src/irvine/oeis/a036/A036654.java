@@ -2,11 +2,6 @@ package irvine.oeis.a036;
 
 import java.util.ArrayList;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
@@ -19,41 +14,33 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A036654 extends Sequence0 {
 
-  // There must be a better way than this.
-
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> Y1 = RING.onePlusXToTheN(1);
   private final MemorySequence mD = MemorySequence.cachedSequence(new A036655());
   private final Sequence mA = new A006351();
-  private final ArrayList<Polynomial<Q>> mS = new ArrayList<>();
-  {
-    mS.add(RING.one());
-  }
+  private final ArrayList<Z[]> mRows = new ArrayList<>();
   private int mM = -1;
+
+  {
+    mRows.add(new Z[] {Z.ONE});
+  }
 
   @Override
   public Z next() {
-    final int n = mS.size();
-    if (++mM > mS.get(n - 1).degree()) {
-      Polynomial<Q> sum = RING.zero();
-      for (int k = 1; k < n; ++k) {
-        sum = RING.add(sum, RING.multiply(RING.diff(mS.get(n - k)), new Q(mD.a(k))));
-      }
-      final Z t = mA.next();
-      Polynomial<Q> u = RING.add(sum, RING.add(RING.monomial(new Q(t, Functions.FACTORIAL.z(n)), n), RING.monomial(new Q(t, Functions.FACTORIAL.z(n - 1)), n - 1)));
-      Polynomial<Q> prev;
-      do {
-        prev = u;
-        final Polynomial<Q> v = RING.divide(RING.add(sum, RING.multiply(Y1, RING.diff(u))), new Q(n));
-        u = RING.empty();
-        for (int k = 0; k <= v.degree(); ++k) {
-          final Z f = Functions.FACTORIAL.z(k);
-          u.add(new Q(v.get(k).multiply(f).ceiling(), f));
+    final int n = mRows.size();
+    if (++mM == n) {
+      // In exponential coefficients the derivative shifts the row by one.
+      // Move the diagonal contribution k*T(n,k) to the left and solve backwards.
+      final Z[] row = new Z[n + 1];
+      row[n] = mA.next();
+      for (int k = n - 1; k >= 0; --k) {
+        Z sum = row[k + 1];
+        for (int j = 1; j < n - k; ++j) {
+          sum = sum.add(mRows.get(n - j)[k + 1].multiply(mD.a(j)));
         }
-      } while (!prev.equals(u));
-      mS.add(u);
+        row[k] = sum.divide(n - k);
+      }
+      mRows.add(row);
       mM = 0;
     }
-    return mS.get(mS.size() - 1).coeff(mM).multiply(Functions.FACTORIAL.z(mM)).toZ();
+    return mRows.get(mRows.size() - 1)[mM];
   }
 }

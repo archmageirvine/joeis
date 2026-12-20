@@ -4,7 +4,6 @@ package irvine.oeis.a245;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a059.A059167;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A245797 The number of labeled graphs of n vertices that have endpoints, where an endpoint is a vertex with degree 1.
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A245797 extends LambdaSequence {
 
-  private static final MemorySequence A059167 = new A059167();
+  private static final A059167 A059167 = new A059167();
 
   /** Construct the sequence. */
   public A245797() {

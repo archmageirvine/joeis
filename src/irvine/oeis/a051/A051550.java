@@ -1,33 +1,15 @@
 package irvine.oeis.a051;
 
-import java.util.Arrays;
-import java.util.Collections;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.GfSequence;
 
 /**
  * A051550 Numerators in expansion of 1/(10+sqrt(36+x)).
  * @author Sean A. Irvine
  */
-public class A051550 extends Sequence0 {
+public class A051550 extends GfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C0 = RING.create(Arrays.asList(Q.ONE, new Q(1, 36)));
-  private static final Polynomial<Q> C1 = RING.create(Collections.singletonList(Q.TEN));
-  private static final Q SIX = Q.SIX;
-  private int mN = -1;
-
-  protected Z select(final Q n) {
-    return n.num();
-  }
-
-  @Override
-  public Z next() {
-    return select(RING.coeff(RING.one(), RING.add(C1, RING.multiply(RING.sqrt(C0, ++mN), SIX)), mN));
+  /** Construct the sequence. */
+  public A051550() {
+    super(0, "1/(10+6*sqrt(1+x/36))");
   }
 }

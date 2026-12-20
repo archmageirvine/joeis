@@ -1,13 +1,13 @@
 package irvine.oeis.a151;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A151843 a(0)=0; a(1)=0; a(2)=0; for n&gt;=3 if n=2^i + j with 0&lt;=j&lt;2^i then a(n)=a(j) + a(j + 1) except we add 1 if j=2^i-1.
  * @author Georg Fischer
  */
-public class A151843 extends MemorySequence {
+public class A151843 extends CachedSequence {
 
   protected int[] mInits;
   protected int mFaj0;
@@ -23,6 +23,7 @@ public class A151843 extends MemorySequence {
    * @param inits 3 initial terms and 2 factors for a(j), a(j+1)
    */
   public A151843(final int... inits) {
+    super(0);
     mInits = inits;
     mFaj0 = mInits[3];
     mFaj1 = mInits[4];
@@ -37,8 +38,8 @@ public class A151843 extends MemorySequence {
   end proc:
   */
   @Override
-  public Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n <= 2) {
       return Z.valueOf(mInits[n]);
     }

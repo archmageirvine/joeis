@@ -3,12 +3,10 @@ package irvine.oeis.a396;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
+import irvine.oeis.LambdaSequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A396080 Number of rooted trees with total node weight n where nodes have positive integer weights and no node has the same weight as its parent node.
@@ -16,31 +14,27 @@ import irvine.oeis.Sequence0;
  */
 public class A396080 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mA = RING.zero();
-  private final List<Polynomial<Q>> mB = new ArrayList<>();
+  private final List<EulerTransform> mForests = new ArrayList<>();
+  private final List<Z[]> mRows = new ArrayList<>();
+
+  protected Z count(final int n, final int weight) {
+    return weight > n ? Z.ZERO : mRows.get(n)[weight];
+  }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      mB.add(RING.zero());
-    } else {
-      mB.add(RING.monomial(Q.ONE, mB.size()));
-      for (int j = 1; j <= mN; ++j) {
-        Polynomial<Q> sum = RING.zero();
-        for (int k = 1; k <= mN; ++k) {
-          final Polynomial<Q> tk = RING.divide(RING.subtract(mA.substitutePower(k), mB.get(j).substitutePower(k)), Q.valueOf(k));
-          sum = RING.add(sum, tk);
-        }
-        final Polynomial<Q> bj = RING.exp(sum, mN).shift(j);
-        mB.set(j, bj);
-      }
+    final int n = mRows.size();
+    final Z[] row = new Z[n + 1];
+    if (n > 0) {
+      // At a root of weight n, children form a multiset excluding roots of weight n.
+      mForests.add(new EulerTransform(new LambdaSequence(1, k -> count(k.intValue(), 0).subtract(count(k.intValue(), n))), 1));
     }
-    mA = RING.zero();
-    for (int k = 1; k <= mN; ++k) {
-      mA = RING.add(mA, mB.get(k));
+    row[0] = Z.ZERO;
+    for (int j = 1; j <= n; ++j) {
+      row[j] = mForests.get(j - 1).next();
+      row[0] = row[0].add(row[j]);
     }
-    return mA.coeff(mN).toZ();
+    mRows.add(row);
+    return row[0];
   }
 }

@@ -3,9 +3,9 @@ package irvine.oeis.a088;
 
 import irvine.math.z.Integers;
 import irvine.math.z.Z;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000699;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A088221 Coefficient of x^n in g.f.^n is A000698(n+1).
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A088221 extends LambdaSequence {
 
-  private static final MemorySequence A000699 = new A000699();
+  private static final DirectSequence A000699 = new A000699();
 
   /** Construct the sequence. */
   public A088221() {

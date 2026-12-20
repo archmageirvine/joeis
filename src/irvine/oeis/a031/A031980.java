@@ -1,37 +1,38 @@
 package irvine.oeis.a031;
 
-import java.util.TreeSet;
+import java.util.LinkedHashSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A031980 a(n) is the smallest number &gt;= 1 not occurring earlier and not the sum of cubes of two distinct earlier terms.
  * @author Sean A. Irvine
  */
-public class A031980 extends MemorySequence {
+public class A031980 extends Sequence1 {
 
-  {
-    setOffset(1);
-  }
+  private final LinkedHashSet<Z> mCubes = new LinkedHashSet<>();
+  private Z mN = Z.ZERO;
 
-  private final TreeSet<Z> mForbidden = new TreeSet<>();
-
-  @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      return Z.ONE;
-    }
-    Z t = a(size() - 1);
-    while (true) {
-      t = t.add(1);
-      if (!mForbidden.remove(t)) {
-        final Z t3 = t.pow(3);
-        for (final Z u : this) {
-          mForbidden.add(t3.add(u.pow(3)));
-        }
-        return t;
+  private boolean forbidden(final Z n) {
+    for (final Z cube : mCubes) {
+      final Z other = n.subtract(cube);
+      if (other.compareTo(cube) <= 0) {
+        break;
+      }
+      if (mCubes.contains(other)) {
+        return true;
       }
     }
+    return false;
+  }
+
+  @Override
+  public Z next() {
+    do {
+      mN = mN.add(1);
+    } while (forbidden(mN));
+    mCubes.add(mN.pow(3));
+    return mN;
   }
 }

@@ -2,9 +2,9 @@ package irvine.oeis.a247;
 // manually 2026-08-15/mtripol
 
 import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 import irvine.oeis.triangle.DirectArray;
@@ -15,7 +15,7 @@ import irvine.oeis.triangle.DirectArray;
  */
 public class A247255 extends BaseTriangle implements DirectArray {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A247255() {

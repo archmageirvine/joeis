@@ -1,31 +1,26 @@
 package irvine.oeis.a001;
 
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence0;
 
 /**
  * A001679 Number of series-reduced rooted trees with n nodes.
  * @author Sean A. Irvine
  */
-public class A001679 extends A001678 {
+public class A001679 extends Sequence0 {
 
-  {
-    super.next();
-    super.next();
-    super.next();
-  }
-
-  private int mN = 1;
+  private final A001678 mPlanted = new A001678();
+  private int mN = 0;
 
   @Override
   public Z next() {
-    super.next();
-    final Polynomial<Z> f = polynomial();
-    if (++mN == 2) {
+    if (++mN == 1) {
       return Z.ONE;
     }
-    final Polynomial<Z> u = RING.add(RING.pow(f, 2, mN), f.substitutePower(2, mN));
-    final Polynomial<Z> t = RING.subtract(RING.add(f, RING.shift(f, 1)), RING.divide(u, Z.TWO));
-    return t.coeff(mN - 1);
+    Z pairs = (mN & 1) == 0 ? mPlanted.a(mN / 2) : Z.ZERO;
+    for (int k = 2; k <= mN - 2; ++k) {
+      pairs = pairs.add(mPlanted.a(k).multiply(mPlanted.a(mN - k)));
+    }
+    return mPlanted.a(mN).add(mPlanted.a(mN - 1)).subtract(pairs.divide2());
   }
 }

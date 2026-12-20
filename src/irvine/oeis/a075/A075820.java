@@ -1,9 +1,6 @@
 package irvine.oeis.a075;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.MemoryFunctionInt2;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,16 +10,25 @@ import irvine.oeis.Sequence0;
  */
 public class A075820 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
   private int mN = -1;
+  private final MemoryFunctionInt2<Z> mF = new MemoryFunctionInt2<>() {
+    @Override
+    protected Z compute(final int k, final int n) {
+      // F_k = (1-k^2*x*F_{k+1})^(-1/k). Differentiate and compare coefficients.
+      if (n == 0) {
+        return Z.ONE;
+      }
+      Z sum = Z.ZERO;
+      for (int j = 1; j <= n; ++j) {
+        final long weight = (long) k * (k * (long) (n - j) + j);
+        sum = sum.add(get(k + 1, j - 1).multiply(get(k, n - j)).multiply(weight));
+      }
+      return sum.divide(n);
+    }
+  };
 
   @Override
   public Z next() {
-    Polynomial<Q> a = Polynomial.create(Q.ONE, Q.valueOf(++mN));
-    for (int k = 0; k < mN; ++k) {
-      final Polynomial<Q> b = RING.subtract(RING.one(), RING.multiply(a.shift(1), new Q(mN - k).square()));
-      a = RING.exp(RING.multiply(RING.log(b, mN), new Q(-1, mN - k)), mN);
-    }
-    return a.coeff(mN).toZ();
+    return mF.get(1, ++mN);
   }
 }

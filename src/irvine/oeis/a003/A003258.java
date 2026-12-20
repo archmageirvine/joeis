@@ -13,16 +13,9 @@ public class A003258 extends A003231 {
 
   private final A005206 mS = new A005206();
 
-  private Z get(final int n) {
-    while (n >= mS.size()) {
-      mS.next();
-    }
-    return mS.a(n);
-  }
-
   @Override
   public Z next() {
-    final Z n = get(super.next().intValueExact());
+    final Z n = mS.a(super.next());
     final Sequence s = new ComplementSequence(Z.ONE, new A003231());
     long m = 1;
     while (!s.next().equals(n)) {

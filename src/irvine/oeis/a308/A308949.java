@@ -5,7 +5,6 @@ import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a008.A008555;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A308949 a(n) is the greatest divisor of A000129(n) that is coprime to A000129(m) for all positive integers m &lt; n.
@@ -13,7 +12,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A308949 extends LambdaSequence {
 
-  private static final MemorySequence A008555 = new A008555();
+  private static final A008555 A008555 = new A008555();
 
   /** Construct the sequence. */
   public A308949() {

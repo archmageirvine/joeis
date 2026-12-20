@@ -1,16 +1,15 @@
 package irvine.oeis.a051;
 
-import irvine.math.q.Q;
-import irvine.math.z.Z;
+import irvine.oeis.gf.DenominatorGfSequence;
 
 /**
  * A051551 Denominators in expansion of 1/(10+sqrt(36+x)).
  * @author Sean A. Irvine
  */
-public class A051551 extends A051550 {
+public class A051551 extends DenominatorGfSequence {
 
-  @Override
-  protected Z select(final Q n) {
-    return n.den();
+  /** Construct the sequence. */
+  public A051551() {
+    super(0, new A051550().s());
   }
 }

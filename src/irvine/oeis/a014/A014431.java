@@ -1,33 +1,42 @@
 package irvine.oeis.a014;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A014431 a(1) = 1, a(2) = 2, a(n) = a(1)*a(n-1) + a(2)*a(n-2) + ...+ a(n-2)*a(2) for n &gt;= 3.
  * @author Sean A. Irvine
  */
-public class A014431 extends MemorySequence {
+public class A014431 extends CachedSequence {
 
-  {
-    setOffset(1);
+  private final Z mSecond;
+
+  /**
+   * Construct the sequence.
+   * @param offset first index
+   * @param second second term
+   */
+  protected A014431(final int offset, final long second) {
+    super(offset);
+    mSecond = Z.valueOf(second);
   }
 
-  protected Z a1() {
-    return Z.TWO;
+  /** Construct the sequence. */
+  public A014431() {
+    this(1, 2);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n <= 1) {
-      return n == 0 ? Z.ONE : a1();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    final int start = getOffset();
+    if (n <= start + 1) {
+      return n == start ? Z.ONE : mSecond;
     }
     Z sum = Z.ZERO;
-    for (int k = 0; k < n - 1; ++k) {
-      sum = sum.add(a(k).multiply(a(n - k - 1)));
+    for (int k = start; k < n - 1; ++k) {
+      sum = sum.add(a(k).multiply(a(n - 1 - k + start)));
     }
     return sum;
   }
 }
-

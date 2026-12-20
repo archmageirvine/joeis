@@ -1,8 +1,5 @@
 package irvine.oeis.a147;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,24 +9,27 @@ import irvine.oeis.Sequence0;
  */
 public class A147315 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-
-  private Polynomial<Z> mPrev = RING.zero();
+  private Z[] mRow = {Z.ZERO, Z.ONE};
   private int mPos = 0;
 
   @Override
   public Z next() {
-    if (++mPos > mPrev.degree()) {
-      if (RING.zero().equals(mPrev)) {
-        mPrev = RING.x();
-      } else {
-        final Polynomial<Z> d = RING.diff(mPrev);
-        mPrev = RING.add(RING.add(mPrev, d), RING.divide(RING.diff(d), Z.TWO)).shift(1);
-        //System.out.println(mPrev);
+    if (++mPos >= mRow.length) {
+      // Replace P by x(P + P' + P''/2).
+      final Z[] next = new Z[mRow.length + 1];
+      next[0] = Z.ZERO;
+      for (int k = 1; k < next.length; ++k) {
+        next[k] = mRow[k - 1];
+        if (k < mRow.length) {
+          next[k] = next[k].add(mRow[k].multiply(k));
+        }
+        if (k + 1 < mRow.length) {
+          next[k] = next[k].add(mRow[k + 1].multiply(k * (k + 1L) / 2));
+        }
       }
+      mRow = next;
       mPos = 1;
     }
-    return mPrev.coeff(mPos);
+    return mRow[mPos];
   }
 }
-

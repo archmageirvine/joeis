@@ -5,7 +5,6 @@ import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000081;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A255170 a(n) = A087803(n) - n + 1.
@@ -13,7 +12,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A255170 extends LambdaSequence {
 
-  private static final MemorySequence A000081 = new A000081();
+  private static final A000081 A000081 = new A000081();
 
   /** Construct the sequence. */
   public A255170() {

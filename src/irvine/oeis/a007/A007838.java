@@ -7,13 +7,13 @@ import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
 import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007838 Number of permutations of n elements with distinct cycle lengths.
  * @author Sean A. Irvine
  */
-public class A007838 extends MemorySequence {
+public class A007838 extends CachedSequence {
 
   private static class BFunction extends MemoryFunction1<Q> implements Serializable {
 
@@ -37,9 +37,14 @@ public class A007838 extends MemorySequence {
     return mB;
   }
 
+  /** Construct the sequence. */
+  public A007838() {
+    super(0);
+  }
+
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }

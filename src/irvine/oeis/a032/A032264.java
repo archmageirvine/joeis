@@ -1,29 +1,15 @@
 package irvine.oeis.a032;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A032264 Number of ways to partition n labeled elements into pie slices of odd sizes allowing the pie to be turned over.
  * @author Sean A. Irvine
  */
-public class A032264 extends Sequence0 {
+public class A032264 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN);
-    final Polynomial<Q> g = RING.sinh(RING.x(), mN);
-    return RING.divide(RING.subtract(RING.add(g, RING.divide(RING.pow(g, 2, mN), Q.TWO)), RING.log1p(RING.negate(g), mN)), Q.TWO).coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A032264() {
+    super(0, "1+(sinh(x)+sinh(x)^2/2-log(1-sinh(x)))/2");
   }
 }

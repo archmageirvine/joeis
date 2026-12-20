@@ -1,10 +1,7 @@
 package irvine.oeis.a401;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,23 +11,41 @@ import irvine.oeis.Sequence1;
  */
 public class A401451 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> W = Polynomial.create(Q.HALF, Q.ZERO, Q.HALF.negate());
-  private int mN = -1;
+  // In y = 1 - x the integral from x to 1 shifts exponential coefficients.
+  private Z[] mCoeffs;
+  private final boolean mZ3;
+  private boolean mFirst = true;
 
-  private Polynomial<Q> up(final Polynomial<Q> f) {
-    final Polynomial<Q> i = RING.integrate(f);
-    return RING.subtract(RING.monomial(RING.eval(i, Q.ONE), 0), i);
+  protected A401451(final boolean z3) {
+    mZ3 = z3;
+    mCoeffs = z3 ? new Z[] {Z.ZERO, Z.ONE} : new Z[] {Z.ONE};
+  }
+
+  /** Construct the sequence. */
+  public A401451() {
+    this(false);
   }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Q> f = Polynomial.create(Q.ONE);
-    for (long k = mN; k > 0; --k) {
-      f = up(RING.multiply(f, W));
-      f = up(f);
+    if (mZ3 && mFirst) {
+      mFirst = false;
+      return Z.ONE;
     }
-    return f.coeff(0).multiply(Functions.FACTORIAL.z(4 * mN)).toZ();
+    final Z[] next = new Z[mCoeffs.length + 4];
+    Arrays.fill(next, Z.ZERO);
+    Z sum = Z.ZERO;
+    for (int j = 0; j < mCoeffs.length; ++j) {
+      // Evaluate at y = 1, scaled by the factorial of the final degree.
+      // For Z3 finish with multiplication by y and one integration.
+      final Z t = mCoeffs[j].multiply(j + 1);
+      sum = mZ3 ? sum.multiply(j + 2).add(t) : sum.multiply(j).add(mCoeffs[j]);
+      // Multiply by y - y^2/2 and integrate twice for the next block.
+      next[j + 3] = next[j + 3].add(t);
+      next[j + 4] = t.multiply(j + 2).divide2().negate();
+    }
+    final int degree = mCoeffs.length - 1;
+    mCoeffs = next;
+    return mZ3 ? sum.multiply(degree + 3) : sum;
   }
 }

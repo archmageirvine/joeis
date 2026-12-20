@@ -1,17 +1,16 @@
 package irvine.oeis.a120;
 
-import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A120134 a(n) = 4 + floor(Sum_{k=1..n-1} a(k) / 2).
  * @author Georg Fischer
  */
-public class A120134 extends MemorySequence {
+public class A120134 extends Sequence1 {
 
-  private int mN;
-  private final int mAdd;
+  private Z mSum;
+  private Z mTerm;
   private final int mDiv;
 
   /** Construct the sequence. */
@@ -26,16 +25,16 @@ public class A120134 extends MemorySequence {
    * @param div divisor
    */
   public A120134(final int start, final int add, final int div) {
-    mN = 0;
-    mAdd = add;
+    mTerm = Z.valueOf(start);
+    mSum = Z.valueOf(add);
     mDiv = div;
-    add(Z.ZERO); // a(0) does not exist
-    setOffset(1);
   }
 
   @Override
-  public Z computeNext() {
-    ++mN;
-    return Integers.SINGLETON.sum(1, mN - 1, k -> a(k)).add(mAdd).divide(mDiv);
+  public Z next() {
+    final Z res = mTerm;
+    mSum = mSum.add(res);
+    mTerm = mSum.divide(mDiv);
+    return res;
   }
 }

@@ -5,15 +5,17 @@ import java.util.Set;
 
 import irvine.math.q.Q;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A067992 a(0)=1 and, for n &gt; 0, a(n) is the smallest positive integer such that the ratios min(a(k)/a(k-1), a(k-1)/a(k)) for 0 &lt; k &lt;= n are all distinct.
  * @author Sean A. Irvine
  */
-public class A067992 extends MemorySequence {
+public class A067992 extends Sequence0 {
 
   private final HashSet<Q> mRatios = new HashSet<>();
+
+  private Z mLast = null;
 
   /**
    * Return the current set of ratios.
@@ -24,19 +26,16 @@ public class A067992 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      return Z.ONE;
-    }
-    Z k = Z.ZERO;
-    while (true) {
-      k = k.add(1);
-      final Z t = a(size() - 1);
-      final Q v = new Q(k, t).min(new Q(t, k));
-      if (mRatios.add(v)) {
-        return k;
+  public Z next() {
+    if (mLast == null) {
+      mLast = Z.ONE;
+    } else {
+      Z k = Z.ONE;
+      while (!mRatios.add(new Q(k.min(mLast), k.max(mLast)))) {
+        k = k.add(1);
       }
+      mLast = k;
     }
+    return mLast;
   }
 }
-

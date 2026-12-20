@@ -1,7 +1,7 @@
 package irvine.oeis.a382;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.BernoulliSequence;
 import irvine.math.q.Q;
@@ -16,7 +16,7 @@ import irvine.oeis.Sequence1;
  */
 public class A382782 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = 0;
   private int mM = 0;
   private Polynomial<Q> mRow = RING.zero();

@@ -1,9 +1,7 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,9 +11,7 @@ import irvine.oeis.Sequence1;
  */
 public class A054379 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Polynomial<Q> mA = Polynomial.create(Q.NEG_ONE, Q.TWO);
+  private int mN = 0;
 
   protected Z select(final Q n) {
     return n.num();
@@ -23,8 +19,12 @@ public class A054379 extends Sequence1 {
 
   @Override
   public Z next() {
-    mA = RING.multiply(mA, Polynomial.create(new Q(++mN), Q.ONE));
-    final Polynomial<Q> i = RING.integrate(mA);
-    return select(RING.eval(i, Q.ONE).subtract(RING.eval(i, Q.ZERO)));
+    final int n = ++mN;
+    // Integrate the rising factorial times 2x - 1 term by term.
+    Q sum = Q.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      sum = sum.add(new Q(Functions.STIRLING1.z(n, k).abs().multiply(k), (k + 1L) * (k + 2)));
+    }
+    return select(sum);
   }
 }

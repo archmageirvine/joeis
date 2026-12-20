@@ -3,13 +3,13 @@ package irvine.oeis.a068;
 import java.util.function.Function;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A068915 a(n) = n if n&lt;2; a(n) = |a(n/2)-a(n/2-1)| if n is even, and a(n) = a((n-1)/2) + a((n-1)/2+1) if n is odd.
  * @author Georg Fischer
  */
-public class A068915 extends MemorySequence {
+public class A068915 extends CachedSequence {
 
   protected int mModul;
   protected int mOffset;
@@ -30,12 +30,10 @@ public class A068915 extends MemorySequence {
    * @param inits list of initial terms
    */
   public A068915(final int offset, final int modul, final int... inits) {
+    super(offset);
     mModul = modul;
     mOffset = offset;
     mInits = inits;
-    if (offset > 0) {
-      add(null);
-    }
     mILen = mInits.length;
     initialize();
   }
@@ -49,8 +47,8 @@ public class A068915 extends MemorySequence {
   }
 
   @Override
-  public Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n - mOffset < mILen) {
       return Z.valueOf(mInits[n - mOffset]);
     }

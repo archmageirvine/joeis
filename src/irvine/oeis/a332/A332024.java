@@ -5,9 +5,9 @@ import irvine.math.function.Functions;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
 import irvine.math.z.Binomial;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a007.A007837;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A332024 Expansion of e.g.f. Product_{k&gt;=1} (1 + x^k/(k!*(1 - x)^k)).
@@ -15,7 +15,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A332024 extends LambdaSequence {
 
-  private static final MemorySequence A007837 = new A007837();
+  private static final DirectSequence A007837 = new A007837();
 
   /** Construct the sequence. */
   public A332024() {

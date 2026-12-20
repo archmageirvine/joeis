@@ -3,7 +3,7 @@ package irvine.oeis.a056;
 import java.util.ArrayList;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.SymmetricGroup;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.partition.PartitionUtils;
@@ -22,7 +22,7 @@ public class A056885 extends MemoryFunction2Sequence<Integer, Polynomial<Q>> {
 
   // After Vladeta Jovovic, https://oeis.org/A056885/a056885.pdf
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
   private int mM = 0;
 

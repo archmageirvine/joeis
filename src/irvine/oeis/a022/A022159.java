@@ -1,18 +1,14 @@
 package irvine.oeis.a022;
 
-import java.util.ArrayList;
-
 import irvine.math.cr.CR;
 import irvine.math.z.Z;
-import irvine.oeis.ComplementSequence;
 import irvine.oeis.Sequence0;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A022159 First row of spectral array W(sqrt(3)).
  * @author Sean A. Irvine
  */
-public class A022159 extends MemorySequence {
+public class A022159 extends Sequence0 {
 
   private static final CR SQRT3 = CR.THREE.sqrt();
 
@@ -20,37 +16,22 @@ public class A022159 extends MemorySequence {
     return SQRT3;
   }
 
-  private final ComplementSequence mB = new ComplementSequence(Z.ONE, new Sequence0() {
-    private long mN = 0;
-    @Override
-    public Z next() {
-      return h().multiply(++mN).floor();
-    }
-  });
-
-  private final ArrayList<Z> mBTerms = new ArrayList<>();
-
-  private Z aa(final int n) {
-    return h().multiply(n).floor();
-  }
-
-  private Z b(final int n) {
-    while (mBTerms.size() < n) {
-      mBTerms.add(mB.next());
-    }
-    return mBTerms.get(n - 1);
-  }
+  private int mN = -1;
+  private Z mOdd;
+  private CR mComplement;
 
   @Override
-  protected Z computeNext() {
-    final int j = size();
-    if (j <= 1) {
-      return j == 0 ? aa(1).square() : b(aa(1).intValueExact());
+  public Z next() {
+    if (++mN == 0) {
+      // By Beatty's theorem, the complementary sequence has slope h/(h-1).
+      mComplement = h().divide(h().subtract(CR.ONE));
+      mOdd = h().floor();
+      return mOdd.square();
     }
-    if ((j & 1) == 1) {
-      return b(a(j - 2).intValueExact());
-    } else {
-      return aa(a(j - 1).intValueExact());
+    if ((mN & 1) == 0) {
+      return h().multiply(mOdd).floor();
     }
+    mOdd = mComplement.multiply(mOdd).floor();
+    return mOdd;
   }
 }

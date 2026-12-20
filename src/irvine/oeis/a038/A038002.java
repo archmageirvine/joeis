@@ -1,24 +1,23 @@
 package irvine.oeis.a038;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
 import irvine.oeis.a000.A000107;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A038002 Number of connected functions on n points with a single labeled point.
  * @author Sean A. Irvine
  */
-public class A038002 extends A000107 {
+public class A038002 extends IntegerGfSequence {
 
-  private int mN = -1;
-  private final Polynomial<Z> mGf = RING.empty();
-  private final Polynomial<Z> mGfP1 = RING.empty();
+  private static Series<Q> gf() {
+    final Series<Q> s = new A000107().s();
+    return SQ.multiply(s, SQ.add(SQ.one(), s));
+  }
 
-  @Override
-  public Z next() {
-    final Z t = super.next();
-    mGf.add(t);
-    mGfP1.add(++mN == 0 ? Z.ONE : t);
-    return RING.multiply(mGf, mGfP1, mN).coeff(mN);
+  /** Construct the sequence. */
+  public A038002() {
+    super(0, gf());
   }
 }

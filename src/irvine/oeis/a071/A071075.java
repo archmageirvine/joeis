@@ -1,25 +1,24 @@
 package irvine.oeis.a071;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesParser;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A071075 Number of permutations that avoid the generalized pattern 132-4.
  * @author Sean A. Irvine
  */
-public class A071075 extends Sequence0 {
+public class A071075 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C = Polynomial.create(Q.ZERO, Q.ZERO, Q.HALF.negate());
-  private int mN = -1;
+  private static Series<Q> egf() {
+    final Series<Q> integral = SQ.integrate(SeriesParser.parse("exp(-x^2/2)"));
+    return RationalSeriesEnum.EXP.s(SQ.integrate(SQ.divide(SQ.one(), SQ.subtract(SQ.one(), integral))));
+  }
 
-  @Override
-  public Z next() {
-    ++mN;
-    return RING.serlaplace(RING.exp(RING.integrate(RING.series(RING.one(), RING.subtract(RING.one(), RING.integrate(RING.exp(C, mN - 1))), mN)), mN)).coeff(mN).toZ();
+  /** Construct the sequence. */
+  public A071075() {
+    super(0, egf());
   }
 }

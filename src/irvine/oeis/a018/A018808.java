@@ -1,38 +1,30 @@
 package irvine.oeis.a018;
 
-import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A018808 Number of lines through at least 2 points of an n X n grid of points.
  * @author Sean A. Irvine
  */
-public class A018808 extends MemorySequence {
+public class A018808 extends Sequence0 {
 
-  private final MemoryFunction1<Z> mL1 = new MemoryFunction1<>() {
-    @Override
-    protected Z compute(final int n) {
-      return n <= 1 ? Z.ZERO : a(n - 1).multiply2().subtract(get(n - 1)).add(r2(n));
-    }
-  };
-
-  private final MemoryFunction1<Z> mR1 = new MemoryFunction1<>() {
-    @Override
-    protected Z compute(final int n) {
-      return n <= 1 ? Z.ZERO : get(n - 1).add(4 * (Functions.PHI.l(n - 1) - ((n & 1) == 0 ? 0 : Functions.PHI.l((n - 1) / 2))));
-    }
-  };
-
-  private long r2(final int n) {
-    return (n & 1) == 0
-      ? Functions.PHI.l(n - 1) * (n - 1)
-      : (n & 3) == 1 ? Functions.PHI.l(n - 1) * (n - 1) / 2 : 0;
-  }
+  private Z mL = Z.ZERO;
+  private Z mR = Z.ZERO;
+  private Z mA = Z.ZERO;
+  private long mN = -1;
 
   @Override
-  protected Z computeNext() {
-    return size() == 0 ? Z.ZERO : mL1.get(size()).multiply2().subtract(a(size() - 1)).add(mR1.get(size()));
+  public Z next() {
+    if (++mN > 1) {
+      final long k = mN - 1;
+      final Z phi = Functions.PHI.z(k);
+      final Z r = (k & 1) == 1 ? phi.multiply(k) : (k & 3) == 0 ? phi.multiply(k / 2) : Z.ZERO;
+      mL = mA.multiply2().subtract(mL).add(r);
+      mR = mR.add(((k & 1) == 1 ? phi : phi.subtract(Functions.PHI.z(k / 2))).multiply(4));
+      mA = mL.multiply2().subtract(mA).add(mR);
+    }
+    return mA;
   }
 }

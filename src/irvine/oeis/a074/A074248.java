@@ -1,8 +1,6 @@
 package irvine.oeis.a074;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,19 +10,24 @@ import irvine.oeis.Sequence1;
  */
 public class A074248 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = 0;
-  private int mM = 0;
-  private Polynomial<Z> mP = RING.zero();
+  private final A074246 mSeq = new A074246();
+  private Z[] mRow = new Z[0];
+  private int mK = 0;
 
   @Override
   public Z next() {
-    if (++mM > mP.degree()) {
-      ++mN;
-      mM = 0;
-      final Polynomial<Z> prod = RING.product(1, mN, k -> Polynomial.create(k, 1, 1));
-      mP = RING.sum(1, mN, k -> RING.series(prod, Polynomial.create(k, 1, 1), 2 * mN - 2));
+    if (++mK >= 2 * mRow.length - 1) {
+      mRow = new Z[mRow.length + 1];
+      for (int j = 0; j < mRow.length; ++j) {
+        mRow[j] = mSeq.next();
+      }
+      mK = 0;
     }
-    return mP.coeff(mM);
+    // Substitute x + x^2 in the corresponding row of A074246.
+    Z sum = Z.ZERO;
+    for (int j = (mK + 1) / 2; j <= mK && j < mRow.length; ++j) {
+      sum = sum.add(mRow[j].multiply(Binomial.binomial(j, mK - j)));
+    }
+    return sum;
   }
 }

@@ -1,17 +1,16 @@
 package irvine.oeis.a120;
 
 import irvine.math.q.Q;
-import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence1;
 
 /**
  * A120160 a(n) = ceiling(Sum_{i=1..n-1} a(i)/4) for n &gt;= 2 starting with a(1) = 1.
  * @author Georg Fischer
  */
-public class A120160 extends MemorySequence {
+public class A120160 extends Sequence1 {
 
-  private int mN;
+  private Z mSum;
   private final Z mStart;
   private final Z mDiv;
 
@@ -27,19 +26,18 @@ public class A120160 extends MemorySequence {
    * @param div divisor
    */
   public A120160(final int start, final int add, final int div) {
-    mN = 0;
     mStart = Z.valueOf(start);
     mDiv = Z.valueOf(div);
-    add(Z.ZERO); // a(0) does not exist
-    setOffset(1);
   }
 
   @Override
-  public Z computeNext() {
-    ++mN;
-    if (mN == 1) {
+  public Z next() {
+    if (mSum == null) {
+      mSum = mStart;
       return mStart;
     }
-    return new Q(Integers.SINGLETON.sum(1, mN - 1, k -> a(k)), mDiv).ceiling();
+    final Z term = new Q(mSum, mDiv).ceiling();
+    mSum = mSum.add(term);
+    return term;
   }
 }

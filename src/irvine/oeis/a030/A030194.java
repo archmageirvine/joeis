@@ -1,36 +1,16 @@
 package irvine.oeis.a030;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.GreedyPairSequence;
+import irvine.oeis.a001.A001477;
 
 /**
  * A030194 a(0)=0; a(n) is the smallest m such that m - a(i) is not a triangular number for any i &lt; n.
  * @author Sean A. Irvine
  */
-public class A030194 extends MemorySequence {
+public class A030194 extends GreedyPairSequence {
 
-  private boolean isTriangular(final Z n) {
-    return n.shiftLeft(3).add(1).isSquare();
-  }
-
-  private boolean isTriangularDifference(final Z m) {
-    for (final Z a : this) {
-      if (isTriangular(m.subtract(a))) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  @Override
-  protected Z computeNext() {
-    if (size() == 0) {
-      return Z.ZERO;
-    }
-    Z m = a(size() - 1);
-    do {
-      m = m.add(1);
-    } while (isTriangularDifference(m));
-    return m;
+  /** Construct the sequence. */
+  public A030194() {
+    super(0, new A001477(), (n, t) -> !n.subtract(t).shiftLeft(3).add(1).isSquare());
   }
 }

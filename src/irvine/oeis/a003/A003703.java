@@ -1,29 +1,15 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A003703 Expansion of e.g.f. cos(log(1+x)).
  * @author Sean A. Irvine
  */
-public class A003703 extends Sequence0 {
+public class A003703 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Z mF = Z.ONE;
-  protected int mN = -1;
-
-  @Override
-  public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
-    }
-    mF = mF.multiply(mN);
-    final Polynomial<Q> gf = RING.cos(RING.log1p(RING.x(), mN), mN);
-    return gf.coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A003703() {
+    super(0, "cos(log(1+x))");
   }
 }

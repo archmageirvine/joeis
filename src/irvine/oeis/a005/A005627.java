@@ -1,30 +1,30 @@
 package irvine.oeis.a005;
 
-import java.util.ArrayList;
-
 import irvine.math.z.Z;
+import irvine.oeis.CachedSequence;
+import irvine.oeis.DirectSequence;
 import irvine.oeis.a000.A000625;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A005627 Number of achiral planted steric ternary trees with n non-leaf nodes.
  * @author Sean A. Irvine
  */
-public class A005627 extends MemorySequence {
+public class A005627 extends CachedSequence {
 
-  private final A000625 mA625 = new A000625();
-  private final ArrayList<Z> mS = new ArrayList<>();
+  private final DirectSequence mSteric = DirectSequence.forceCreate(0, new A000625());
 
-  protected Z getS(final int n) {
-    while (n >= mS.size()) {
-      mS.add(mA625.next());
-    }
-    return mS.get(n);
+  /** Construct the sequence. */
+  public A005627() {
+    super(0);
+  }
+
+  Z getS(final int n) {
+    return mSteric.a(n);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }
@@ -35,5 +35,3 @@ public class A005627 extends MemorySequence {
     return sum;
   }
 }
-
-

@@ -1,8 +1,6 @@
 package irvine.oeis.a015;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,8 +10,6 @@ import irvine.oeis.Sequence1;
  */
 public class A015737 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final Polynomial<Z> mDen = RING.onePlusXToTheN(target());
   private int mN = 0;
 
   protected int target() {
@@ -22,11 +18,11 @@ public class A015737 extends Sequence1 {
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> prod = RING.one();
-    for (int j = 1; j <= mN; ++j) {
-      prod = RING.multiply(prod, RING.onePlusXToTheN(j), mN);
+    // Removing the target leaves a distinct partition not containing it.
+    Z sum = Z.ZERO;
+    for (int k = ++mN % target(); k < mN; k += target()) {
+      sum = Functions.DISTINCT_PARTITIONS.z(k).subtract(sum);
     }
-    return RING.coeff(prod.shift(target()), mDen, mN);
+    return sum;
   }
 }

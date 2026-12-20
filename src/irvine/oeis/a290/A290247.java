@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a000.A000578;
 import irvine.oeis.a023.A023358;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A290247 Number of compositions (ordered partitions) of n^3 into cubes.
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A290247 extends LambdaSequence {
 
   private static final DirectSequence A000578 = new A000578();
-  private static final MemorySequence A023358 = new A023358();
+  private static final DirectSequence A023358 = new A023358();
 
   /** Construct the sequence. */
   public A290247() {

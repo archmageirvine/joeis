@@ -1,9 +1,9 @@
 package irvine.oeis.a058;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,10 +13,7 @@ import irvine.oeis.Sequence0;
  */
 public class A058955 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mA = RING.empty();
-  private final Polynomial<Q> mB = RING.empty();
-  private int mN = -1;
+  private final List<Q> mS = new ArrayList<>();
 
   protected Z select(final Q n) {
     return n.num();
@@ -24,14 +21,17 @@ public class A058955 extends Sequence0 {
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      mA.add(Q.ONE);
-      mB.add(Q.THREE);
-      return select(Q.ONE);
+    final int n = mS.size();
+    Q t = Q.ONE;
+    if (n > 0) {
+      // Compare coefficients of x^(n-1) in (2 + S) S' = -S.
+      t = mS.get(n - 1).negate();
+      for (int k = 1; k < n; ++k) {
+        t = t.subtract(mS.get(k).multiply(mS.get(n - k)).multiply(k));
+      }
+      t = t.divide(3L * n);
     }
-    final Q t = RING.coeff(RING.negate(mA), mB, mN - 1).divide(mN);
-    mA.add(t);
-    mB.add(t);
+    mS.add(t);
     return select(t);
   }
 }

@@ -1,9 +1,7 @@
 package irvine.oeis.a046;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
+import irvine.oeis.GaussianBinomialPolynomials;
 import irvine.oeis.Sequence3;
 
 /**
@@ -12,23 +10,13 @@ import irvine.oeis.Sequence3;
  */
 public class A046919 extends Sequence3 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private Polynomial<Z> mA = RING.one();
+  private final GaussianBinomialPolynomials mQ = new GaussianBinomialPolynomials();
   private int mN = 2;
 
   @Override
   public Z next() {
-    if (++mN > 3) {
-      mA = RING.divide(RING.multiply(
-        RING.multiply(mA, RING.oneMinusXToTheN(2 * mN - 4)),
-        RING.oneMinusXToTheN(2 * mN - 3)),
-        RING.multiply(RING.oneMinusXToTheN(mN - 3), RING.oneMinusXToTheN(mN)));
-    }
-    Z max = mA.coeff(0);
-    for (int k = 1; k <= mA.degree(); ++k) {
-      max = max.max(mA.coeff(k));
-    }
-    return max;
+    ++mN;
+    // Gaussian binomial coefficients are symmetric and unimodal.
+    return mQ.slice(2 * mN - 3, mN - 3, mN * (mN - 3) / 2);
   }
 }
-

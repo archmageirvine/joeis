@@ -1,38 +1,15 @@
 package irvine.oeis.a006;
 
-import java.util.ArrayList;
-
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence3;
-import irvine.oeis.a002.A002420;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A006295 Number of genus 1 rooted maps with 2 faces with n vertices.
  * @author Sean A. Irvine
  */
-public class A006295 extends Sequence3 {
+public class A006295 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> DEN = Polynomial.create(4, -64, 384, -1024, 1024);
-  private static final Polynomial<Z> M0 = Polynomial.create(0, 2, 48);
-  private static final Polynomial<Z> M1 = Polynomial.create(0, -2, -12);
-  private int mN = 1;
-  private final ArrayList<Z> mSqrtCoeffs = new ArrayList<>();
-  private final A002420 mSqrtSeq = new A002420();
-  {
-    mSqrtCoeffs.add(mSqrtSeq.next());
-    mSqrtCoeffs.add(mSqrtSeq.next());
-    mSqrtCoeffs.add(mSqrtSeq.next());
-  }
-
-  @Override
-  public Z next() {
-    mSqrtCoeffs.add(mSqrtSeq.next());
-    final Polynomial<Z> sqrt = RING.create(mSqrtCoeffs);
-    ++mN;
-    return RING.coeff(RING.add(M0, RING.multiply(sqrt, M1, mN)), DEN, mN);
+  /** Construct the sequence. */
+  public A006295() {
+    super(3, "x*(2*x+48*x^2-(2*x+12*x^2)*sqrt(1-4*x))/(4*(1-4*x)^4)");
   }
 }

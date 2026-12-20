@@ -1,8 +1,6 @@
 package irvine.oeis.a049;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.MemoryFunctionInt2;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,19 +10,21 @@ import irvine.oeis.Sequence0;
  */
 public class A049346 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = -1;
+  private final MemoryFunctionInt2<Z> mF = new MemoryFunctionInt2<>() {
+    @Override
+    protected Z compute(final int k, final int n) {
+      // F_k = x^k/(1+x^k*F_{k+1}).
+      Z t = n == k ? Z.ONE : Z.ZERO;
+      for (int j = k; j + k + 1 <= n - k; ++j) {
+        t = t.subtract(get(k, j).multiply(get(k + 1, n - k - j)));
+      }
+      return t;
+    }
+  };
 
   @Override
   public Z next() {
-    ++mN;
-    // Not very efficient repeated computation
-    Polynomial<Z> gf = RING.one();
-    for (int k = mN - 1; k >= 0; --k) {
-      final Polynomial<Z> m = RING.monomial(Z.ONE, k + 1);
-      final Polynomial<Z> t = RING.subtract(RING.one(), RING.series(m, gf, mN));
-      gf = RING.add(RING.one(), RING.series(m, t, mN));
-    }
-    return RING.subtract(RING.one(), RING.series(RING.one(), gf, mN)).coeff(mN);
+    return mF.get(1, ++mN);
   }
 }

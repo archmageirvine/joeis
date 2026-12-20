@@ -2,30 +2,27 @@ package irvine.oeis.a003;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A003027 Number of weakly connected digraphs with n labeled nodes.
  * @author Sean A. Irvine
  */
-public class A003027 extends MemorySequence {
+public class A003027 extends CachedSequence {
 
-  {
-    setOffset(1);
-    add(Z.ONE);
-  }
-
-  private int b(final int n) {
-    return n * n - n;
+  /** Construct the sequence. */
+  public A003027() {
+    super(1);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    Z s = Z.ZERO;
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    Z sum = Z.ZERO;
     for (int k = 1; k < n; ++k) {
-      s = s.add(Binomial.binomial(n, k).multiply(k).multiply(a(k)).shiftLeft(b(n - k)));
+      final long m = n - k;
+      sum = sum.add(Binomial.binomial(n - 1, k - 1).multiply(a(k)).shiftLeft(m * (m - 1)));
     }
-    return Z.ONE.shiftLeft(b(n)).subtract(s.divide(n));
+    return Z.ONE.shiftLeft((long) n * (n - 1)).subtract(sum);
   }
 }

@@ -1,21 +1,23 @@
 package irvine.oeis.a045;
 
-import java.util.TreeSet;
+import java.util.HashSet;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A045671 Extension of Beatty sequence; complement of A045672.
  * @author Sean A. Irvine
  */
-public class A045671 extends MemorySequence {
+public class A045671 extends Sequence0 {
 
-  private final TreeSet<Z> mSeen = new TreeSet<>();
+  private long mN = -1;
+
+  private final HashSet<Z> mSeen = new HashSet<>();
   private Z mLeast = Z.ZERO;
 
   private Z mex() {
-    while (mSeen.contains(mLeast)) {
+    while (mSeen.remove(mLeast)) {
       mLeast = mLeast.add(1);
     }
     return mLeast;
@@ -34,15 +36,14 @@ public class A045671 extends MemorySequence {
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 0) {
+  public Z next() {
+    if (++mN == 0) {
       mSeen.add(Z.ZERO);
       return Z.ZERO;
     }
     final Z a = mex();
     mSeen.add(a);
-    final Z b = a.multiply(multiplier1()).add(n * multiplier2());
+    final Z b = a.multiply(multiplier1()).add(mN * multiplier2());
     mSeen.add(b);
     return select(a, b);
   }

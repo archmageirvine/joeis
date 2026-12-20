@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a006.A006288;
 import irvine.oeis.a007.A007090;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A344892 Loxton-van der Poorten sequence: base-4 representation contains only -1, 0, +1, converted to ordinary base-4 digits 0,1,2,3.
@@ -14,7 +13,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A344892 extends LambdaSequence {
 
   private static final DirectSequence A007090 = new A007090();
-  private static final MemorySequence A006288 = new A006288();
+  private static final DirectSequence A006288 = new A006288();
 
   /** Construct the sequence. */
   public A344892() {

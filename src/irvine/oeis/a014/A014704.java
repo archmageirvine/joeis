@@ -1,28 +1,26 @@
 package irvine.oeis.a014;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.oeis.Sequence;
+import irvine.oeis.a000.A000593;
+import irvine.oeis.a010.A010815;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A014704 Expansion of ((theta_2)^4+(theta_3)^4)/(Delta_24)^2.
  * @author Sean A. Irvine
  */
-public class A014704 extends Sequence0 {
+public class A014704 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private static Series<Q> gf() {
+    // By Jacobi's four-square identity the numerator has coefficients 24 times the odd divisor sum.
+    final Series<Q> theta = SQ.add(SQ.one(), SQ.multiply(SQ.shift(Series.create((Sequence) new A000593()), 1), new Q(24)));
+    return SQ.divide(theta, SQ.pow(Series.create(new A010815()), 48));
+  }
 
-  @Override
-  public Z next() {
-    ++mN;
-    final Polynomial<Z> theta24 = ThetaFunctions.theta2z4(mN);
-    final Polynomial<Z> theta34 = RING.pow(ThetaFunctions.theta3z(mN), 4, mN);
-    final Polynomial<Z> delta24 = RING.pow(ThetaFunctions.delta24z(mN + 2).shift(-2), 2, mN);
-    return RING.coeff(RING.add(theta24, theta34), delta24, mN);
+  /** Construct the sequence. */
+  public A014704() {
+    super(0, gf());
   }
 }
-

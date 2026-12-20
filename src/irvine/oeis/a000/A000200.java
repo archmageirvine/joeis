@@ -1,51 +1,64 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.memory.MemoryFunctionInt3Sequence;
 
 /**
  * A000200 Number of bicentered hydrocarbons with n atoms.
  * @author Sean A. Irvine
  */
-public class A000200 extends Sequence0 {
+public class A000200 extends MemoryFunctionInt3Sequence<Z> {
 
-  protected static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mC = 0;
+  private final int mBranches;
+  private int mN = -1;
+
+  protected A000200(final int branches) {
+    super(0);
+    mBranches = branches;
+  }
+
+  /** Construct the sequence. */
+  public A000200() {
+    this(3);
+  }
+
+  // Multisets of k rooted trees of height at most h, padded by empty trees.
+  @Override
+  protected Z compute(final int n, final int h, final int k) {
+    if (n == 0) {
+      return Z.ONE;
+    }
+    if (k == 0 || h == 0) {
+      return Z.ZERO;
+    }
+    // Mark one branch and group by the length j of its cycle.
+    Z sum = Z.ZERO;
+    for (int j = 1; j <= k; ++j) {
+      sum = sum.add(get(n, h, k - j));
+      for (int s = 1; s <= n / j; ++s) {
+        sum = sum.add(get(s - 1, h - 1, mBranches).multiply(get(n - j * s, h, k - j)));
+      }
+    }
+    return sum.divide(k);
+  }
+
+  private Z rooted(final int n, final int h) {
+    return get(n - 1, h - 1, mBranches).subtract(h == 1 ? Z.ZERO : get(n - 1, h - 2, mBranches));
+  }
 
   @Override
   public Z next() {
-    if (++mC == 1) {
-      return Z.ZERO;
-    }
-    final A000598 aa = new A000598() {
-        @Override
-        protected int limit() {
-          return mC;
-        }
-      };
-
-    aa.next();
-    Polynomial<Q> oldG = aa.g();
-    Z sum = Z.ZERO;
-    for (int k = 0; k < mC; ++k) {
-      aa.next();
-      final Polynomial<Q> g = aa.g();
-      final Polynomial<Q> tt = RING.subtract(g, oldG);
-      oldG = g;
-      // Compute (mC-1)th coefficient in tt^2
-      Q a = Q.ZERO;
-      for (int i = 0, j = mC - 1; i < mC; ++i, --j) {
-        a = a.add(tt.coeff(i).multiply(tt.coeff(j)));
+    ++mN;
+    // Cutting the central edge leaves an unordered pair of equal-height rooted trees.
+    Z count = Z.ZERO;
+    for (int h = 1; h <= mN / 2; ++h) {
+      for (int s = h; s <= mN - h; ++s) {
+        count = count.add(rooted(s, h).multiply(rooted(mN - s, h)));
       }
-      if ((mC & 1) == 1) {
-        a = a.add(tt.coeff(mC / 2)); // actually (mC - 1) / 2
+      if ((mN & 1) == 0) {
+        count = count.add(rooted(mN / 2, h));
       }
-      sum = sum.add(a.toZ().divide2());
     }
-    return sum;
+    return count.divide2();
   }
 }

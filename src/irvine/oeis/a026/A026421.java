@@ -1,23 +1,15 @@
 package irvine.oeis.a026;
 
-import irvine.math.z.Z;
+import irvine.oeis.recur.GreedyProductSequence;
 
 /**
  * A026421 a(n) = least positive integer &gt; a(n-1) and not a(i)*a(j) for 1&lt;=i&lt;j&lt;=n, with initial terms 3,4.
  * @author Sean A. Irvine
  */
-public class A026421 extends A026416 {
+public class A026421 extends GreedyProductSequence {
 
-  @Override
-  public Z next() {
-    while (true) {
-      final Z t = super.next();
-      if (!Z.ONE.equals(t) && !Z.TWO.equals(t)) {
-        return t;
-      } else {
-        toList().remove(t);
-        mForbidden.remove(t);
-      }
-    }
+  /** Construct the sequence. */
+  public A026421() {
+    super(3, 4, 0, false);
   }
 }

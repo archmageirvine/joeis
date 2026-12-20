@@ -1,30 +1,24 @@
 package irvine.oeis.a015;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A015664 Expansion of e.g.f. theta_3^(1/2).
  * @author Sean A. Irvine
  */
-public class A015664 extends Sequence0 {
+public class A015664 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
+  /**
+   * Expansion of theta_3 raised to the given half-integral power.
+   * @param power twice the exponent
+   */
+  protected A015664(final int power) {
+    super(0, SQ.pow(SQ.sqrt(RationalSeriesEnum.THETA3.s()), power));
+  }
 
-  @Override
-  public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    final Polynomial<Q> egf = RING.sqrt(PolynomialUtils.zToQ(ThetaFunctions.theta3z(mN)), mN);
-    return egf.coeff(mN).multiply(mF).toZ();
+  /** Construct the sequence. */
+  public A015664() {
+    this(1);
   }
 }

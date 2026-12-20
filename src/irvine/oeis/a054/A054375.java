@@ -1,9 +1,6 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.ChebyshevPolynomials;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,8 +10,6 @@ import irvine.oeis.Sequence1;
  */
 public class A054375 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final ChebyshevPolynomials mChebyshevPolynomials = new ChebyshevPolynomials(1);
   private int mN = 0;
   private int mM = 0;
 
@@ -24,8 +19,12 @@ public class A054375 extends Sequence1 {
       ++mN;
       mM = 1;
     }
-    final Polynomial<Z> a = mChebyshevPolynomials.getValue(mN);
-    final Polynomial<Z> b = mChebyshevPolynomials.getValue(mM);
-    return RING.resultant(a, b);
+    // The roots cos((2k+1)pi/(2n)) give a common zero iff n/g and m/g are odd.
+    final int g = Functions.GCD.i(mN, mM);
+    if (((mN / g) & (mM / g) & 1) != 0) {
+      return Z.ZERO;
+    }
+    final long product = (long) mN * mM;
+    return ((product & 2) == 0 ? Z.ONE : Z.NEG_ONE).shiftLeft(product - mN - mM + g);
   }
 }

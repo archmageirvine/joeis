@@ -1,16 +1,22 @@
 package irvine.oeis.a005;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A005706 Number of partitions of 5n into powers of 5.
  * @author Sean A. Irvine
  */
-public class A005706 extends MemorySequence {
+public class A005706 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A005706() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    return size() == 0 ? Z.ONE : a(size() - 1).add(a(size() / 5));
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    return n == 0 ? Z.ONE : a(n - 1).add(a(n / 5));
   }
 }

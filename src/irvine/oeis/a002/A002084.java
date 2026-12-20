@@ -1,29 +1,20 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A002084 Sinh(x) / cos(x) = Sum_{n&gt;=0} a(n)*x^(2n+1)/(2n+1)!.
  * @author Sean A. Irvine
  */
-public class A002084 extends Sequence0 {
+public class A002084 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
+  /** Construct the sequence. */
+  public A002084() {
+    super(0, 2, "sinh(x)/cos(x)");
+  }
 
   @Override
-  public Z next() {
-    mN += 2;
-    if (mN > 1) {
-      mF = mF.multiply(mN - 1).multiply(mN);
-    }
-    final Polynomial<Q> q = RING.series(RING.sinh(RING.x(), mN), RING.cos(RING.x(), mN), mN);
-    return q.coeff(mN).multiply(mF).toZ();
+  protected long coefficientIndex(final long n) {
+    return Math.addExact(super.coefficientIndex(n), 1);
   }
 }

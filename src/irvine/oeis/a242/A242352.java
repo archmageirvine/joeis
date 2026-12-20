@@ -2,9 +2,9 @@ package irvine.oeis.a242;
 // manually 2026-08-17/mtabfun
 
 import irvine.math.MemoryFunctionInt3;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTable;
 
@@ -15,7 +15,7 @@ import irvine.oeis.triangle.LambdaTable;
 public class A242352 extends LambdaTable {
 
   private boolean mFirst;
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /** Construct the sequence. */
   public A242352() {

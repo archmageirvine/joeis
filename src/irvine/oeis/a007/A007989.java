@@ -1,13 +1,13 @@
 package irvine.oeis.a007;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A007989 Slowest increasing sequence with property that a(n) does not divide any term of form a(n+m*a(n)) for any m; this is the slowest increasing "non-difference-divisible" sequence.
  * @author Sean A. Irvine
  */
-public class A007989 extends MemorySequence {
+public class A007989 extends CachedSequence {
 
   private boolean isAcceptable(final int n, final Z m) {
     // We are trying to find a(n), m is the current candidate
@@ -20,12 +20,17 @@ public class A007989 extends MemorySequence {
     return true;
   }
 
+  /** Construct the sequence. */
+  public A007989() {
+    super(0);
+  }
+
   @Override
-  protected Z computeNext() {
-    if (size() == 0) {
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
+    if (n == 0) {
       return Z.TWO;
     }
-    final int n = size();
     Z m = a(n - 1);
     while (true) {
       m = m.add(1);
@@ -35,4 +40,3 @@ public class A007989 extends MemorySequence {
     }
   }
 }
-

@@ -1,6 +1,5 @@
 package irvine.oeis.a002;
 
-import irvine.math.z.Z;
 import irvine.oeis.a178.A178963;
 
 /**
@@ -10,10 +9,7 @@ import irvine.oeis.a178.A178963;
 public class A002115 extends A178963 {
 
   @Override
-  public Z next() {
-    final Z r = super.next();
-    super.next();
-    super.next();
-    return r;
+  protected long coefficientIndex(final long n) {
+    return Math.multiplyExact(3, n);
   }
 }

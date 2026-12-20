@@ -1,9 +1,9 @@
 package irvine.oeis.a182;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,18 +13,27 @@ import irvine.oeis.Sequence0;
  */
 public class A182962 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-  private Z mF = Z.ONE;
-  private Polynomial<Q> mA = RING.one();
+  private final List<Z> mLog = new ArrayList<>();
+  private final List<Z> mA = new ArrayList<>();
 
   @Override
   public Z next() {
-    if (++mN > 0) {
-      mF = mF.multiply(mN);
-      mA = RING.exp(RING.series(RING.x(), RING.subtract(RING.one(), RING.series(RING.diff(mA).shift(1), mA, mN)), mN), mN);
+    final int n = mA.size();
+    if (n == 0) {
+      mLog.add(Z.ZERO);
+      mA.add(Z.ONE);
+      return Z.ONE;
     }
-    return mA.coeff(mN).multiply(mF).toZ();
+    // With L = log(A), L = x + x*L*L' and A' = A*L'.
+    Z log = n == 1 ? Z.ONE : Z.ZERO;
+    Z sum = Z.ZERO;
+    for (int k = 1; k < n; ++k) {
+      final Z t = Binomial.binomial(n - 1, k - 1).multiply(mLog.get(k));
+      log = log.add(t.multiply(mLog.get(n - k)).multiply(n));
+      sum = sum.add(t.multiply(mA.get(n - k)));
+    }
+    mLog.add(log);
+    mA.add(sum.add(log));
+    return mA.get(n);
   }
 }
-

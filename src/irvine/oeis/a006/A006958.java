@@ -1,8 +1,8 @@
 package irvine.oeis.a006;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,20 +12,26 @@ import irvine.oeis.Sequence1;
  */
 public class A006958 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = 0;
+  private final List<Z[]> mRows = new ArrayList<>();
 
   @Override
   public Z next() {
-    ++mN;
-    final int m = (int) Math.ceil(Math.sqrt(mN + 1));
-    Polynomial<Z> c = RING.one();
-    for (int j = m; j >= 1; --j) {
-      c = RING.series(RING.one(),
-        RING.subtract(RING.one(),
-          RING.series(RING.monomial(Z.ONE, j),
-            RING.subtract(RING.one(), c.shift(j)), mN)), mN);
+    final int n = mRows.size() + 1;
+    final Z[] row = new Z[n];
+    row[n - 1] = Z.ONE;
+    Z sum = Z.ONE;
+    for (int h = 1; h < n; ++h) {
+      // A new column of height h overlaps the preceding column of height k
+      // in any number of cells from 1 to min(h,k).
+      final Z[] prev = mRows.get(n - h - 1);
+      Z count = Z.ZERO;
+      for (int k = 1; k <= prev.length; ++k) {
+        count = count.add(prev[k - 1].multiply(Math.min(h, k)));
+      }
+      row[h - 1] = count;
+      sum = sum.add(count);
     }
-    return c.coeff(mN);
+    mRows.add(row);
+    return sum;
   }
 }

@@ -11,7 +11,8 @@ public class A033926 extends A033923 {
     return 6;
   }
 
-  {
-    setOffset(0);
+  /** Construct the sequence. */
+  public A033926() {
+    super(0);
   }
 }

@@ -1,9 +1,7 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.ThetaFunctions;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,12 +11,22 @@ import irvine.oeis.Sequence0;
  */
 public class A055419 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private final int mTerm;
-  private int mN = -1;
+  private final Z[] mCounts;
+  private final int mMultiplicity;
+
+  /**
+   * Count lattice points by squared norm.
+   * @param term maximum squared norm
+   * @param multiplicity number of signs for a nonzero coordinate
+   */
+  protected A055419(final int term, final int multiplicity) {
+    mCounts = new Z[term + 1];
+    Arrays.fill(mCounts, Z.ONE);
+    mMultiplicity = multiplicity;
+  }
 
   protected A055419(final int term) {
-    mTerm = term;
+    this(term, 1);
   }
 
   /** Construct the sequence. */
@@ -28,8 +36,13 @@ public class A055419 extends Sequence0 {
 
   @Override
   public Z next() {
-    ++mN;
-    final Polynomial<Z> den = Polynomial.create(1L << mN, -(1L << mN));
-    return RING.coeff(RING.pow(RING.add(RING.one(), ThetaFunctions.theta3z(mTerm)), mN, mTerm), den, mTerm);
+    final Z result = mCounts[mCounts.length - 1];
+    // Descend so each choice of the new coordinate uses the previous dimension.
+    for (int j = mCounts.length - 1; j > 0; --j) {
+      for (int k = 1; k * k <= j; ++k) {
+        mCounts[j] = mCounts[j].add(mCounts[j - k * k].multiply(mMultiplicity));
+      }
+    }
+    return result;
   }
 }

@@ -4,7 +4,6 @@ package irvine.oeis.a188;
 import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a004.A004003;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A188890 a(n) = 2^(n^2*2)*A004003(n).
@@ -12,7 +11,7 @@ import irvine.oeis.memory.MemorySequence;
  */
 public class A188890 extends LambdaSequence {
 
-  private static final MemorySequence A004003 = new A004003();
+  private static final A004003 A004003 = new A004003();
 
   /** Construct the sequence. */
   public A188890() {

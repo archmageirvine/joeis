@@ -1,30 +1,23 @@
 package irvine.oeis.a062;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A062995 Doubly exponentiate the Bessel function I(0,2*sqrt(z)).
  * @author Sean A. Irvine
  */
-public class A062995 extends Sequence0 {
+public class A062995 extends EgfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mBessel = RING.empty();
-  private Z mF2 = Z.ONE;
-  private int mN = -1;
+  /** Construct the sequence. */
+  public A062995() {
+    super(0, RationalSeriesEnum.EXP.s(SQ.subtract(RationalSeriesEnum.EXP.s(SQ.subtract(SQ.hadamardMultiply(RationalSeriesEnum.EXP.s(), RationalSeriesEnum.EXP.s()), SQ.one())), SQ.one())));
+  }
 
   @Override
-  public Z next() {
-    if (++mN > 1) {
-      mF2 = mF2.multiply((long) mN * mN);
-    }
-    mBessel.add(mN == 0 ? Q.ZERO : new Q(Z.ONE, mF2));
-    return RING.exp(RING.subtract(RING.exp(mBessel, mN), RING.one()), mN).coeff(mN).multiply(mF2).toZ();
+  protected Q q(final long n) {
+    return super.q(n).multiply(Functions.FACTORIAL.z(n));
   }
 }
-

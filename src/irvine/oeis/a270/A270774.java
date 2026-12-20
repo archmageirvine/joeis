@@ -6,7 +6,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.LambdaSequence;
 import irvine.oeis.a005.A005706;
 import irvine.oeis.a194.A194459;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * A270774 a(n) = (A005706(n) - A194459(n))/5.
@@ -15,7 +14,7 @@ import irvine.oeis.memory.MemorySequence;
 public class A270774 extends LambdaSequence {
 
   private static final DirectSequence A194459 = new A194459();
-  private static final MemorySequence A005706 = new A005706();
+  private static final DirectSequence A005706 = new A005706();
 
   /** Construct the sequence. */
   public A270774() {

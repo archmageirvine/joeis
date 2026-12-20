@@ -1,34 +1,45 @@
 package irvine.oeis.a014;
 
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.a000.A000108;
-import irvine.oeis.a244.A244160;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.DirectSequence;
+import irvine.oeis.Sequence0;
 
 /**
  * A014418 Representation of n in base of Catalan numbers (a classic greedy version).
  * @author Sean A. Irvine
  */
-public class A014418 extends MemorySequence {
+public class A014418 extends Sequence0 implements DirectSequence {
 
-  // After Indranil Ghosh
+  private long mN = -1;
 
-  private final A244160 mA = new A244160();
-  private final A000108 mC = new A000108();
-  private Z mPrev = Z.ZERO;
-  private int mCatalan = mC.next().intValueExact();
+  protected Z append(final Z value, final Z digit) {
+    return value.multiply(10).add(digit);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    final Z x = mA.next();
-    if (n == 0) {
-      return Z.ZERO;
+  public Z a(final Z n) {
+    int k = 1;
+    while (Functions.CATALAN.z(k + 1).compareTo(n) <= 0) {
+      ++k;
     }
-    if (!x.equals(mPrev)) {
-      mPrev = x;
-      mCatalan = mC.next().intValueExact();
+    Z t = n;
+    Z res = Z.ZERO;
+    while (k > 0) {
+      final Z[] qr = t.divideAndRemainder(Functions.CATALAN.z(k--));
+      res = append(res, qr[0]);
+      t = qr[1];
     }
-    return Z.TEN.pow(x.subtract(1)).add(a(n - mCatalan));
+    return res;
+  }
+
+  @Override
+  public Z a(final long n) {
+    return a(Z.valueOf(n));
+  }
+
+  @Override
+  public Z next() {
+    return a(++mN);
   }
 }

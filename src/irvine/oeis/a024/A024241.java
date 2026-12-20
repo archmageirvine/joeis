@@ -1,17 +1,17 @@
 package irvine.oeis.a024;
 
-import irvine.math.z.Z;
+import irvine.math.q.Q;
 import irvine.oeis.a009.A009743;
+import irvine.oeis.gf.EgfSequence;
 
 /**
  * A024241 E.g.f. tan(x)*sin(tanh(x))/2 (even powers only).
  * @author Sean A. Irvine
  */
-public class A024241 extends A009743 {
+public class A024241 extends EgfSequence {
 
-  @Override
-  public Z next() {
-    return super.next().divide2();
+  /** Construct the sequence. */
+  public A024241() {
+    super(0, 2, SQ.multiply(new A009743().s(), Q.HALF));
   }
 }
-

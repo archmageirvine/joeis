@@ -16,8 +16,8 @@ public class A101402 extends A068915 {
   }
 
   @Override
-  public Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n - mOffset < mILen) {
       return Z.valueOf(mInits[n - mOffset]);
     }

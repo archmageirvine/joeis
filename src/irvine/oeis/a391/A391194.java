@@ -1,8 +1,9 @@
 package irvine.oeis.a391;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.q.Q;
+import irvine.math.series.ProxySeries;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,15 +13,18 @@ import irvine.oeis.Sequence0;
  */
 public class A391194 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private Polynomial<Z> mA = RING.one();
+  private static final SeriesRing<Q> SQ = SeriesRing.SQ;
+  private final Series<Q> mGf = gf();
   private int mN = -1;
+
+  private static Series<Q> gf() {
+    final ProxySeries<Q> a = Series.createProxy();
+    final Series<Q> pairs = SQ.add(SQ.multiply(SQ.square(a), Q.THREE), SQ.substitute(a, 2));
+    return a.set(SQ.add(SQ.one(), SQ.shift(SQ.multiply(SQ.divide(pairs, Q.TWO), a), 1)));
+  }
 
   @Override
   public Z next() {
-    if (++mN > 0) {
-      mA = RING.add(RING.one(), RING.multiply(RING.divide(RING.add(RING.multiply(RING.multiply(mA, mA, mN), Z.THREE), mA.substitutePower(2, mN)), Z.TWO), mA, mN).shift(1));
-    }
-    return mA.coeff(mN);
+    return mGf.coeff(++mN).toZ();
   }
 }

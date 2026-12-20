@@ -1,8 +1,6 @@
 package irvine.oeis.a068;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,14 +10,15 @@ import irvine.oeis.Sequence1;
  */
 public class A068878 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
   private int mN = 1;
 
   @Override
   public Z next() {
+    // At degrees 3 mod 4 the coefficients cancel; at 1 mod 4 they double.
     if ((++mN & 3) == 3) {
       ++mN;
     }
-    return RING.sin(RING.x(), mN).coeff(mN).add(RING.exp(RING.x(), mN).coeff(mN)).den();
+    final Z f = Functions.FACTORIAL.z(mN);
+    return (mN & 3) == 1 ? f.divide2() : f;
   }
 }

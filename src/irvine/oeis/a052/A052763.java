@@ -1,32 +1,22 @@
 package irvine.oeis.a052;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A052763 Number of rooted trees with n nodes and 4-colored non-root nodes.
  * @author Sean A. Irvine
  */
-public class A052763 extends Sequence0 {
+public class A052763 extends EulerTransform {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Q FOUR = Q.FOUR;
-  private int mN = -1;
-  private Polynomial<Q> mA = RING.zero();
+  /** Construct the sequence. */
+  public A052763() {
+    super(0);
+    mPreTerms = new Z[] {Z.ZERO, Z.ONE};
+  }
 
   @Override
-  public Z next() {
-    if (++mN > 0) {
-      Polynomial<Q> sum = RING.zero();
-      for (int k = 1; k <= mN; ++k) {
-        sum = RING.add(sum, RING.divide(mA.substitutePower(k, mN), new Q(k)));
-      }
-      mA = RING.exp(RING.multiply(sum, FOUR), mN).shift(1);
-    }
-    return mA.coeff(mN).toZ();
+  protected Z advance() {
+    return mN == 1 ? Z.FOUR : mBs.get(mN - 1).multiply(4);
   }
 }

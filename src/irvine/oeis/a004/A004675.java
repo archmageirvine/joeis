@@ -3,10 +3,10 @@ package irvine.oeis.a004;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,7 +16,7 @@ import irvine.oeis.Sequence0;
  */
 public class A004675 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Z Z720 = Z.valueOf(720);
 
   private final A004009 mE8Seq = new A004009();
@@ -45,4 +45,3 @@ public class A004675 extends Sequence0 {
     return u1.coeff(mN).subtract(u3.coeff(mN).multiply(589680)).subtract(u4.coeff(mN).multiply(78624000));
   }
 }
-

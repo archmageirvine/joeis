@@ -3,38 +3,30 @@ package irvine.oeis.a007;
 import java.util.ArrayList;
 
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
-import irvine.oeis.transform.EulerTransformUtils;
+import irvine.oeis.Sequence0;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A007563 Number of rooted connected graphs where every block is a complete graph.
  * @author Sean A. Irvine
  */
-public class A007563 extends MemorySequence {
+public class A007563 extends Sequence0 {
 
-  // I'm not sure why I get interspersed zeros here
-
-  private final ArrayList<Z> mInner = new ArrayList<>();
-  private boolean mFirst = true;
-
-  @Override
-  protected Z computeNext() {
-    if (size() < 1) {
-      return Z.ZERO;
-    } else {
-      mInner.add(EulerTransformUtils.eulerTransform(toList(), size()));
-      return EulerTransformUtils.eulerTransform(mInner, mInner.size() - 1);
+  private final ArrayList<Z> mTerms = new ArrayList<>();
+  // The block at the root is a nonempty multiset of rooted structures;
+  // the root carries a multiset of such blocks.
+  private final EulerTransform mBlocks = new EulerTransform(1) {
+    @Override
+    protected Z advance() {
+      return mTerms.get(mN);
     }
-  }
+  };
+  private final EulerTransform mTrees = new EulerTransform(0, mBlocks, 1);
 
   @Override
   public Z next() {
-    if (mFirst) {
-      mFirst = false;
-      return Z.ZERO;
-    }
-    // Effectively drop every second term which is 0
-    super.next();
-    return super.next();
+    final Z t = mTerms.isEmpty() ? Z.ZERO : mTrees.next();
+    mTerms.add(t);
+    return t;
   }
 }

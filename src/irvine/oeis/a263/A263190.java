@@ -3,9 +3,9 @@ package irvine.oeis.a263;
 import java.util.ArrayList;
 
 import irvine.math.cr.CR;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,7 +16,7 @@ import irvine.oeis.Sequence0;
 public class A263190 extends Sequence0 {
 
 private final boolean mVerbose = "true".equals(System.getProperty("oeis.verbose"));
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final ArrayList<Z> mA = new ArrayList<>();
   private int mN = 0;
   private Z mF = Z.FOUR;

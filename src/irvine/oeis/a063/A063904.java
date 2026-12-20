@@ -14,12 +14,12 @@ public class A063904 extends A063884 {
   }
 
   @Override
-  protected Z computeNext() {
+  public Z next() {
     final Z t = mA.pollFirst();
-    mUsed.add(t);
-    for (final Z v : this) {
+    for (final Z v : mUsed) {
       update(v.multiply(t).add(1));
     }
+    mUsed.add(t);
     return t;
   }
 }

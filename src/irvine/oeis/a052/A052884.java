@@ -11,10 +11,6 @@ public class A052884 extends A052872 {
   @Override
   public Z next() {
     super.next();
-    if (mN == 0) {
-      return Z.ZERO;
-    }
-    return RING.coeff(RING.one(), RING.subtract(RING.one(), mA.shift(1)), mN).toZ();
+    return mAs.get(mN);
   }
 }
-

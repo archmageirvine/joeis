@@ -1,8 +1,8 @@
 package irvine.oeis.a007;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -25,7 +25,7 @@ public class A007165 extends AbstractSequence {
     super(1);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> TWO = Polynomial.create(2);
   private static final Polynomial<Z> THREE = Polynomial.create(3);
   private Polynomial<Z> mA = Polynomial.create(1, 1);

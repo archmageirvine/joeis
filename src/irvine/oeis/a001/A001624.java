@@ -1,61 +1,33 @@
 package irvine.oeis.a001;
 
-import java.util.ArrayList;
-
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.Sequence2;
 
 /**
  * A001624 Related to Latin rectangles.
  * @author Sean A. Irvine
  */
-public class A001624 extends MemorySequence {
+public class A001624 extends Sequence2 {
 
-  {
-    setOffset(2);
-  }
-
+  private final Sequence mDelta = new A001626().skip(1);
+  private final Sequence mEpsilon = new A001627().skip(1);
+  private Z mD = mDelta.next();
+  private Z mBeta = Z.ONE;
+  private Z mNextGamma = Z.TWO;
+  protected Z mGamma;
   private int mN = -1;
-  private int mGammaN = -1;
-  protected Z mGamma = null;
-
-  private final Sequence mDeltaSeq = new A001626();
-  private final ArrayList<Z> mDelta = new ArrayList<>();
-
-  private Z delta(final int n) {
-    while (n >= mDelta.size()) {
-      mDelta.add(mDeltaSeq.next());
-    }
-    return mDelta.get(n);
-  }
-
-  private final Sequence mEpsilonSeq = new A001627();
-  private final ArrayList<Z> mEpsilon = new ArrayList<>();
-
-  private Z epsilon(final int n) {
-    while (n >= mEpsilon.size()) {
-      mEpsilon.add(mEpsilonSeq.next());
-    }
-    return mEpsilon.get(n);
-  }
-
-  private Z gamma() {
-    if (++mGammaN > 0) {
-      mGamma = delta(mGammaN + 1).add(epsilon(mGammaN).multiply2()).add(a(mGammaN - 1).multiply(2L * mGammaN));
-    } else {
-      mGamma = Z.TWO;
-    }
-    return mGamma;
-  }
 
   @Override
-  protected Z computeNext() {
+  public Z next() {
     if (++mN > 0) {
-      return delta(mN + 1).add(delta(mN)).add(epsilon(mN)).add(a(mN - 1).add(gamma()).multiply(mN));
+      final Z prev = mD;
+      mD = mDelta.next();
+      final Z e = mEpsilon.next();
+      mGamma = mNextGamma;
+      mNextGamma = mD.add(e.multiply2()).add(mBeta.multiply(2L * mN));
+      mBeta = mD.add(prev).add(e).add(mBeta.add(mGamma).multiply(mN));
     }
-    return Z.ONE;
+    return mBeta;
   }
-
 }
-

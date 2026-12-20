@@ -1,11 +1,11 @@
 package irvine.oeis.a037;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
+import irvine.oeis.Sequence;
 import irvine.oeis.a004.A004009;
 import irvine.oeis.a013.A013973;
 
@@ -15,7 +15,7 @@ import irvine.oeis.a013.A013973;
  */
 public class A037947 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Sequence mE4Seq = new A004009();
   private final Sequence mE6Seq = new A013973();
   private final Polynomial<Z> mE4 = RING.empty();
@@ -37,5 +37,3 @@ public class A037947 extends Sequence1 {
     return RING.multiply(RING.subtract(e43, e62), RING.multiply(e42, mE6, mN), mN).coeff(mN).divide(1728);
   }
 }
-
-

@@ -3,22 +3,24 @@ package irvine.oeis.a216;
 // DO NOT EDIT here!
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 import irvine.oeis.a007.A007302;
 
 /**
  * A216195 Abelian complexity function of the period-doubling sequence (A096268).
  * @author Georg Fischer
  */
-public class A216195 extends A007302 {
+public class A216195 extends Sequence1 {
+
+  private final A007302 mSource = new A007302();
 
   /** Construct the sequence. */
   public A216195() {
-    setOffset(1);
-    super.next();
+    mSource.next();
   }
 
   @Override
   public Z next() {
-    return super.next().add(1);
+    return mSource.next().add(1);
   }
 }

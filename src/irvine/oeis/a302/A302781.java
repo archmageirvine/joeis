@@ -5,7 +5,6 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a052.A052330;
 import irvine.oeis.a064.A064706;
 import irvine.oeis.a163.A163356;
-import irvine.oeis.memory.MemorySequence;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
@@ -15,7 +14,7 @@ import irvine.oeis.transform.SingleTransformSequence;
 public class A302781 extends SingleTransformSequence {
 
   private static final DirectSequence A064706 = new A064706();
-  private static final MemorySequence A052330 = new A052330();
+  private static final A052330 A052330 = new A052330();
 
   /** Construct the sequence. */
   public A302781() {

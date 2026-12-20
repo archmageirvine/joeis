@@ -1,34 +1,34 @@
 package irvine.oeis.a061;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Z;
-import irvine.oeis.Sequence1;
+import irvine.math.series.AbstractInfiniteSeries;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
+import irvine.oeis.gf.IntegerGfSequence;
 
 /**
  * A061401 From solution to a Picard-Fuchs equation.
  * @author Sean A. Irvine
  */
-public class A061401 extends Sequence1 {
+public class A061401 extends IntegerGfSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = 0;
+  private static Series<Q> gf() {
+    final Series<Q> f = new AbstractInfiniteSeries<>() {
+      @Override
+      public Q coeff(final long k) {
+        if (k == 0) {
+          return Q.ZERO;
+        }
+        final Q t = new Q(Functions.FACTORIAL.z(3 * k), Functions.FACTORIAL.z(k).pow(3).multiply(k));
+        return (k & 1) == 1 ? t : t.negate();
+      }
+    };
+    return SQ.reversion(SQ.divide(SQ.x(), RationalSeriesEnum.EXP.s(f)));
+  }
 
-  @Override
-  public Z next() {
-    ++mN;
-    final Q[] c = new Q[mN + 1];
-    c[0] = Q.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      final Q t = new Q(Functions.FACTORIAL.z(3 * k), Functions.FACTORIAL.z(k).pow(3).multiply(k));
-      c[k] = (k & 1) == 1 ? t : t.negate();
-    }
-    final Polynomial<Q> f = Polynomial.create(c);
-    final Polynomial<Q> h = RING.series(RING.x(), RING.exp(f, mN), mN);
-    return RING.reversion(h, mN).coeff(mN).toZ();
+  /** Construct the sequence. */
+  public A061401() {
+    super(1, gf());
   }
 }
-

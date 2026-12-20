@@ -1,31 +1,20 @@
 package irvine.oeis.a007;
 
-import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.a060.A060730;
 
 /**
  * A007604 a(n) = a(n-1) + a(n-1-(number of odd terms so far)).
  * @author Sean A. Irvine
  */
-public class A007604 extends MemorySequence {
+public class A007604 extends A060730 {
 
-  private int mOdd = 1;
-  {
-    setOffset(1);
-    add(Z.ONE);
+  /** Construct the sequence. */
+  public A007604() {
+    super(2);
   }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n == 1) {
-      return Z.ONE;
-    } else {
-      final Z a = a(n - 1).add(a(n - 1 - mOdd));
-      if (a.isOdd()) {
-        ++mOdd;
-      }
-      return a;
-    }
+  protected int residue(final int n) {
+    return 1;
   }
 }

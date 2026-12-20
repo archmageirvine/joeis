@@ -1,8 +1,7 @@
 package irvine.oeis.a046;
 
-import irvine.math.group.PolynomialRingField;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.RationalSeriesEnum;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,7 +11,6 @@ import irvine.oeis.Sequence0;
  */
 public class A046976 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
   protected int mN = -2;
 
   protected Z select(final Q n) {
@@ -22,6 +20,6 @@ public class A046976 extends Sequence0 {
   @Override
   public Z next() {
     mN += 2;
-    return select(RING.sec(RING.x(), mN).coeff(mN));
+    return select(RationalSeriesEnum.SEC.s().coeff(mN));
   }
 }

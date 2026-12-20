@@ -2,17 +2,22 @@ package irvine.oeis.a018;
 
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.CachedSequence;
 
 /**
  * A018893 Blasius sequence: from coefficients in expansion of solution to Blasius's equation in boundary layer theory.
  * @author Sean A. Irvine
  */
-public class A018893 extends MemorySequence {
+public class A018893 extends CachedSequence {
+
+  /** Construct the sequence. */
+  public A018893() {
+    super(0);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
+  protected Z compute(final Z index) {
+    final int n = index.intValueExact();
     if (n == 0) {
       return Z.ONE;
     }
@@ -24,4 +29,3 @@ public class A018893 extends MemorySequence {
     return sum;
   }
 }
-

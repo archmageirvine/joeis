@@ -2,7 +2,7 @@ package irvine.oeis.a035;
 
 import java.util.Collections;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -15,7 +15,7 @@ import irvine.oeis.Sequence1;
  */
 public class A035081 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final Polynomial<Q> mA = RING.create(Collections.singletonList(Q.ONE));
 
   static Polynomial<Q> egj(final Polynomial<Q> p) {
@@ -24,7 +24,7 @@ public class A035081 extends Sequence1 {
     final int n = p.degree();
     for (int k = 1; k <= n; ++k) {
       f = f.divide(k);
-      egj = RING.multiply(egj, RING.pow(RING.onePlusXToTheN(f, k), p.coeff(k), n), n);
+      egj = RING.multiply(egj, RING.powz(RING.onePlusXToTheN(f, k), p.coeff(k).toZ(), n), n);
     }
     final Polynomial<Q> res = RING.empty();
     Z fac = Z.ONE;

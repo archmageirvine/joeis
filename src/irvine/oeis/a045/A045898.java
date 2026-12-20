@@ -1,16 +1,19 @@
 package irvine.oeis.a045;
 
 import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 import irvine.oeis.a101.A101608;
 
 /**
  * A045898 a(n) = one of five triples of directions in n-th triple of moves in the optimal solution of the Tower of Hanoi; it is a squarefree sequence over a five-letter alphabet.
  * @author Sean A. Irvine
  */
-public class A045898 extends A101608 {
+public class A045898 extends Sequence1 {
+
+  private final A101608 mMoves = new A101608();
 
   private int f() {
-    return super.next().intValue() - 1;
+    return mMoves.next().intValue() - 1;
   }
 
   @Override
@@ -32,4 +35,3 @@ public class A045898 extends A101608 {
     }
   }
 }
-

@@ -1,11 +1,8 @@
 package irvine.oeis.a049;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,22 +12,24 @@ import irvine.oeis.Sequence0;
  */
 public class A049464 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C1 = RING.create(Arrays.asList(Q.ONE, Q.TWO));
-  private Polynomial<Q> mGf = RING.zero();
-  private int mN = -1;
+  private final List<Z> mA = new ArrayList<>();
+  private Z mSquare = Z.ZERO;
 
   @Override
   public Z next() {
-    if (++mN == 0) {
+    final int n = mA.size();
+    if (n <= 1) {
+      mA.add(Z.valueOf(n));
       return Z.ONE;
     }
-    mGf = RING.series(
-      RING.add(RING.add(
-        RING.x(),
-        RING.multiply(RING.pow(mGf, 2, mN), RING.onePlusXToTheN(1), mN)),
-        RING.multiply(RING.multiply(mGf, RING.diff(mGf), mN), Q.TWO).shift(1)),
-      C1, mN);
-    return mGf.coeff(mN).toZ();
+    // (1+2x)A = x + (1+x)A^2 + x*(A^2)'.
+    Z square = Z.ZERO;
+    for (int k = 1; k < n; ++k) {
+      square = square.add(mA.get(k).multiply(mA.get(n - k)));
+    }
+    final Z t = square.multiply(n + 1).add(mSquare).subtract(mA.get(n - 1).multiply2());
+    mSquare = square;
+    mA.add(t);
+    return t;
   }
 }

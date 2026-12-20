@@ -3,17 +3,19 @@ package irvine.oeis.a130;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence1;
 import irvine.oeis.a026.A026416;
 
 /**
  * A130285 Number of divisors of A026416(n).
  * @author Georg Fischer
  */
-public class A130285 extends A026416 {
+public class A130285 extends Sequence1 {
 
-  
+  private final A026416 mSeq = new A026416();
+
   @Override
   public Z next() {
-    return Functions.SIGMA0.z(super.next());
+    return Functions.SIGMA0.z(mSeq.next());
   }
 }

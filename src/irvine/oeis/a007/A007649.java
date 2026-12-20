@@ -1,44 +1,32 @@
 package irvine.oeis.a007;
 
-import java.util.ArrayList;
-
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
-import irvine.oeis.memory.MemorySequence;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A007649 Number of set-like molecular species of degree n.
  * @author Sean A. Irvine
  */
-public class A007649 extends MemorySequence {
+public class A007649 extends EulerTransform {
 
-  // After Joerg Arndt
-
-  protected final ArrayList<Z> mA = new ArrayList<>();
+  /** Construct the sequence. */
+  public A007649() {
+    super(0, 1);
+  }
 
   @Override
-  protected Z computeNext() {
-    final int n = size();
-    if (n <= 1) {
-      mA.add(Z.valueOf(n));
+  protected Z advance() {
+    // After Joerg Arndt: the exponent at n uses only proper divisors.
+    if (mN == 1) {
       return Z.ONE;
     }
-    Z sumA = Z.ZERO;
-    for (final Z dd : Jaguar.factor(n).divisors()) {
-      final int d = dd.intValue();
-      if (d < n) {
-        sumA = sumA.add(a(d));
+    Z sum = Z.ZERO;
+    for (final Z d : Jaguar.factor(mN).divisors()) {
+      if (d.intValue() < mN) {
+        sum = sum.add(mBs.get(d.intValue()));
       }
     }
-    mA.add(sumA);
-    Z sumM = Z.ZERO;
-    for (int k = 1; k <= n; ++k) {
-      Z t = Z.ZERO;
-      for (final Z dd : Jaguar.factor(k).divisors()) {
-        t = t.add(dd.multiply(mA.get(dd.intValue())));
-      }
-      sumM = sumM.add(t.multiply(a(n - k)));
-    }
-    return sumM.divide(n);
+    return sum;
   }
 }

@@ -373,8 +373,73 @@ public class SeriesParser {
     }
   }
 
+  public Expr foldConstants(final Expr expr) {
+    if (expr instanceof ConstExpr || expr instanceof VarExpr) {
+      return expr;
+    }
+    if (expr instanceof UnaryExpr) {
+      final UnaryExpr u = (UnaryExpr) expr;
+      final Expr operand = foldConstants(u.mOperand);
+      if (operand instanceof ConstExpr) {
+        final Q value = ((ConstExpr) operand).mValue;
+        if ("+".equals(u.mOp)) {
+          return new ConstExpr(value);
+        }
+        if ("-".equals(u.mOp)) {
+          return new ConstExpr(value.negate());
+        }
+      }
+      return operand == u.mOperand ? u : new UnaryExpr(u.mOp, operand);
+    }
+
+    if (expr instanceof BinaryExpr) {
+      final BinaryExpr b = (BinaryExpr) expr;
+      final Expr left = foldConstants(b.mLeft);
+      final Expr right = foldConstants(b.mRight);
+      if (left instanceof ConstExpr && right instanceof ConstExpr) {
+        final Q l = ((ConstExpr) left).mValue;
+        final Q r = ((ConstExpr) right).mValue;
+        final Q folded = tryFoldBinary(b.mOp, l, r);
+        if (folded != null) {
+          return new ConstExpr(folded);
+        }
+      }
+      return left == b.mLeft && right == b.mRight ? b : new BinaryExpr(b.mOp, left, right);
+    }
+    if (expr instanceof CallExpr) {
+      final CallExpr c = (CallExpr) expr;
+      final Expr arg = foldConstants(c.mArg);
+      return arg == c.mArg ? c : new CallExpr(c.mName, arg);
+    }
+    return expr;
+  }
+
+  private static Q tryFoldBinary(final String op, final Q left, final Q right) {
+    switch (op) {
+      case "+":
+        return left.add(right);
+      case "-":
+        return left.subtract(right);
+      case "*":
+        return left.multiply(right);
+      case "/":
+        // Leave division by zero to SeriesRing / runtime error reporting
+        return right.signum() == 0 ? null : left.divide(right);
+      case "^":
+        if (right.isInteger()) {
+          final long exp = right.toZ().longValueExact();
+          if (exp >= 0 && exp <= Integer.MAX_VALUE) {
+            return left.pow((int) exp);
+          }
+        }
+        return null;
+      default:
+        return null;
+    }
+  }
+
   Series<Q> parseExpression(final String expr) {
-    return evaluate(parseAst(expr));
+    return evaluate(foldConstants(parseAst(expr)));
   }
 
   /**

@@ -1,0 +1,19 @@
+package irvine.oeis.a358;
+
+import java.util.Arrays;
+
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
+import irvine.oeis.HeinzWords;
+
+/**
+ * A358137 Heinz number of the partial sums of the prime indices of n.
+ * @author Gregory Morse
+ */
+public class A358137 extends HeinzWords {
+
+  /** Construct the sequence. */
+  public A358137() {
+    super(p -> Arrays.stream(A358136.partialSums(p)).mapToObj(k -> Functions.PRIME.z(k)).reduce(Z.ONE, Z::multiply));
+  }
+}

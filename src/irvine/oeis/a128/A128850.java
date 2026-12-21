@@ -1,0 +1,16 @@
+package irvine.oeis.a128;
+
+import irvine.oeis.a006.A006450;
+import irvine.oeis.cons.ConcatenationConvergents;
+
+/**
+ * A128850 Numerators of the continued fraction convergents of the decimal concatenation of the prime-indexed primes.
+ * @author Gregory Morse
+ */
+public class A128850 extends ConcatenationConvergents {
+
+  /** Construct the sequence. */
+  public A128850() {
+    super(0, new A006450(), true, false);
+  }
+}

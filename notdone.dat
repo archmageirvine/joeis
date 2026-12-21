@@ -966,7 +966,6 @@ A030245 Number of nonisomorphic groupoids with no symmetry
 A030246 Number of nonisomorphic groupoids with a nontrivial symmetry
 A030248 Number of nonisomorphic idempotent groupoids with no symmetry
 A030249 Number of nonisomorphic idempotent groupoids with a nontrivial symmetry
-A030250 Number of nonisomorphic groupoids with no idempotents
 A030251 Number of nonisomorphic groupoids with no idempotents and no symmetry
 A030252 Number of nonisomorphic groupoids with no idempotents and a nontrivial symmetry
 A030253 Number of nonisomorphic groupoids with 1 idempotent
@@ -975,7 +974,6 @@ A030255 Number of nonisomorphic commutative groupoids with no symmetry
 A030256 Number of nonisomorphic commutative groupoids with a nontrivial symmetry
 A030258 Number of nonisomorphic commutative idempotent groupoids with no symmetry
 A030259 Number of nonisomorphic commutative idempotent groupoids with a nontrivial symmetry
-A030260 Number of nonisomorphic commutative groupoids with no idempotents
 A030261 Number of nonisomorphic commutative groupoids with no idempotents and no symmetry
 A030262 Number of nonisomorphic commutative groupoids with no idempotents and a nontrivial symmetry
 A030263 Number of nonisomorphic commutative groupoids with 1 idempotent
@@ -1136,10 +1134,8 @@ A037302 Normalized volume of Birkhoff polytope of n X n doubly-stochastic square
 A037843 Number of matrices with n columns whose rows do not cover each other; ordered antichains of subsets of an n-set
 A037984 Maximum number of trapezoids that can be formed by n lines in plane
 A038016 Number of pointed (distinguished element) commutative groupoids
-A038018 Triangle: T(n,k), k<=n: groupoids with n elements and k idempotents
 A038019 Triangle: T(n,k), k<=n: groupoids with no symmetry with n elements and k idempotents
 A038020 Triangle: T(n,k), k<=n: groupoids with a nontrivial symmetry with n elements and k idempotents
-A038021 Triangle: T(n,k), k<=n: commutative groupoids with n elements and k idempotents
 A038022 Triangle: T(n,k), k<=n: commutative groupoids with no symmetry with n elements and k idempotents
 A038023 Triangle: T(n,k), k<=n: commutative groupoids with a nontrivial symmetry with n elements and k idempotents
 A038031 Position reached by frog in A038029. A038026(A038029(n)), suspect sequence if buggy, message sent
@@ -1847,22 +1843,11 @@ A065292 The bisection of odd terms (the <= 0 half of Z) of A065291.
 A065401 Number of normal play partisan games born on or before day n.
 A065402 Number of normal play partisan games born on day n
 A065407 Number of levels in lattice formed by normal play partisan games born on day n.
-A065414 Decimal expansion of rank 2 Artin constant Product_{p prime} (1-1/(p^3-p^2)).
-A065415 Decimal expansion of Product_{p prime} (1-1/(p^4-p^3)).
-A065416 Decimal expansion of Product_{p prime} (1-1/(p^5-p^4)).
-A065418 Decimal expansion of Hardy-Littlewood constant Product_{p prime >= 5} (1-(3*p-1)/(p-1)^3).
-A065419 Decimal expansion of Hardy-Littlewood constant Product_{p prime >= 5} (1-(6*p^2-4*p+1)/(p-1)^4)
 A065421 Decimal expansion of Viggo Brun's constant B, also known as the twin primes constant B_2: Sum (1/p + 1/q) as (p,q) runs through the twin primes.
 A065426 Incrementally larger terms in the continued fraction (A065645) for the twin prime constant (A005597).
-A065431 Continued fraction expansion of Hardy-Littlewood constant (A065419) Product_{p prime >= 5} (1-(6*p^2-4*p+1)/(p-1)^4)
 A065434 Decimal expansion of imaginary part of 2nd nontrivial zero of Riemann zeta function.
 A065452 Decimal expansion of imaginary part of 3rd nontrivial zero of Riemann zeta function.
 A065453 Decimal expansion of imaginary part of 4th nontrivial zero of Riemann zeta function.
-A065472 Decimal expansion of Product_{p prime} (1 - 1/(p+1)^2).
-A065473 Decimal expansion of the strongly carefree constant: Product_{p prime} (1 - (3*p-2)/(p^3)).
-A065478 Decimal expansion of Product_{p prime} (1 - p/(p^3-1))
-A065480 Decimal expansion of Product_{p prime} (1 - 1/(p^2+p-1)).
-A065481 Decimal expansion of Product_{p prime} (1 - 1/(p^2-2)).
 A065501 Number of conjugacy classes in the group SL(2,Z_n) (see A000056).
 A065505 Let p(k) denote k-th prime; consider solutions (p(n),p(m)) of Diophantine equation p(p(n)+1)-6.p(p(m))=1 (*), where p(p(n)) belongs to A060213 and p(p(m))=(p(p(n))+1)/6; sequence gives values of p(n).
 A065511 Let p(k) denote k-th prime; consider solutions (n,m) of the Diophantine system {p(p(n)+1)-p(p(n))=2, p(p(n))-6.p(p(m))=-1} (*); sequence gives values of m.
@@ -1910,15 +1895,10 @@ A066304 Reduced partially ordered sets (posets) with n unlabeled elements.
 A066305 Number of connected reduced partially ordered sets (posets) with n unlabeled elements
 A066389 Number of 2-generated groups of order n: groups that have a generating set of size <=2, i.e., are cyclic or of the form <a,b>.
 A066510 Conjectured list of positive numbers which are not of the form r^i-s^j, where r,s,i,j are integers with i>1, j>1.
-A066517 Continued fraction expansion of Artin constant of rank 2: product(1-1/(p^3-p^2), p=prime).
 A066634 Number of triangulations of the cyclic polytope C(n, n-5).
-A066654 Continued fraction for the Hardy-Littlewood constant Product_{p prime >= 5} (1-(3*p-1)/(p-1)^3)
 A066701 Triangle giving number of nonisomorphic minimal covering designs with parameters (n, k, k-1) (designs achieving the covering number C(n,k,k-1) given in A066010), for n >= 2, 2 <= k <= n.
 A066832 Number of kanji strokes for 10^(4*n).
-A066833 Continued fraction expansion of Product_{p prime} (1 - 1/(p^4 - p^3)).
-A066834 Continued fraction expansion of Product_{p prime} (1 - 1/(p^5 - p^4)).
 A066951 Number of nonisomorphic connected graphs that can be drawn in the plane using n unit-length edges.
-A067009 Continued fraction expansion of Product_{p prime} (1 + 1/(p+1)^2). [parent sequence too slow]
 A067151 Number of regions in regular n-gon which are quadrilaterals (4-gons) when all its diagonals are drawn
 A067152	Number of regions in regular n-gon which are pentagons.
 A067153 Number of regions in regular n-gon which are hexagons
@@ -2015,7 +1995,6 @@ A071882 Number of contraction types of n-dimensional parallelohedra.
 A072080 Number of (nontrivial) zeros of zeta(z) with 0 < Im(z) < 10^n.
 A072088 Permutation of natural numbers induced by the automorphism gt-bf->df (switch from the Breadth First to the Depth First coding for the general trees/parenthesizations) acting on the parenthesizations encoded by A014486.
 A072089 Permutation of natural numbers induced by the automorphism gt-df->bf (switch from the Depth First to the Breadth First coding for the general trees/parenthesizations) acting on the parenthesizations encoded by A014486.
-A072101 Continued fraction expansion of Product_{p prime} (1 - 1/(p^2-1)).
 A072104 Smallest absolute value of discriminant of a real (not necessarily totally real) algebraic number field of degree n.
 A072115 Continued fraction expansion of abs(C) where C=-0.2959050055752...is the real negative solution to zeta(x)=x.
 A072127 Number of equivalence classes of pairs of complex Golay sequences of length n.
@@ -2045,8 +2024,6 @@ A072752 Maximum gap in one-stage prime-sieves.
 A072753 Maximum gap in two-stage prime-sieves.
 A072798 Self-inverse permutation of nonnegative integers obtained by contracting the permutation A069787 induced by the telescoping Catalan bijection DeepRev1CarSide.
 A072799 Self-inverse permutation of natural numbers: A072798(n-1)+1. (one-based).
-A072801 Continued fraction expansion of Product_{p prime} (1 - 1/(p*(p^2-1))).
-A072802 Continued fraction expansion of Product_{p prime} (1 + 1/(p*(p^2-1))).
 A072842 Largest m such that we can partition the set {1,2,...,m} into n subsets with the property that we never have a+b=c for any distinct elements a, b, c in one subset.
 A072888 Sum of the coefficients of the Schur function expansion of the square of the Vandermonde determinant in n variables.
 A072897 Least n-th order digital invariant which is not an Armstrong number (A005188), or 0 if no such term exists.
@@ -2074,7 +2051,6 @@ A074710 Numbers k such that x^k + x^2 + 1 is a primitive irreducible polynomial 
 A074743 Smallest k such that trinomial x^A001153(n) + x^k + 1 over GF(2) is primitive.
 A074744 Values of k corresponding to A073726.
 A074873 Friendly numbers (see A074902) such that sigma(n) is not friendly.
-A074893 Continued fraction for the Product_{p prime} (1 - 2/p^2) (A065474).
 A074902 Known friendly numbers.
 A074954 Least perfect power b^e such that b^e-n is also a perfect power, or 0 if no such perfect power exists.
 A074980 Numbers which are not of the form m^p - n^q where p = 2 or 3, q = 2 or 3.
@@ -2193,7 +2169,6 @@ A077079 Number of inequivalent bracelets from A006840 with the additional equiva
 A077191 Number of possible character tables for a group of order n.
 A077258 Least number which can be represented by the difference between two successive prime powers of prime numbers (A076707) in exactly n ways.
 A077275 Least number which can be represented by the difference between two successive powers of a prime but not a prime (A077273) in just n ways.
-A077387 Continued fraction expansion of Product_{p prime} (1 + p/((p-1)^2*(p+1))).
 A077428 Minimal (positive) solution a(n) of Pell equation a(n)^2 - D(n)*b(n)^2 = +4 with D(n)= A077425(n). The companion sequence is b(n)=A078355(n).
 A077483 Numerator of the probability P(n) of the occurrence of a 2D self-trapping walk of length n.
 A077484 Probability P(n) of the occurrence of a 2D self-trapping walk of length n: Exponent of 2 in the denominator.
@@ -2206,21 +2181,10 @@ A077600 Number of real roots for the n-th Moebius polynomial, M(n,x), which sati
 A077818 a(n) is the numerator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
 A077819 a(n) is the exponent of 3 in the denominator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
 A077820 a(n) is the exponent of 2 in the denominator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
-A078073 Continued fraction for constant defined in A065473.
 A078076 Continued fraction expansion of Product_{p prime} (1 - 1/(p^2-2)).
 A078077 Continued fraction expansion of Product_{p prime} (1 + 1/(p^2+p-1)) (too slow).
-A078078 Continued fraction for constant defined in A065464 (too slow).
-A078079 Continued fraction expansion of Product_{p prime}(1 - p/(p^3-1)).
-A078080 Continued fraction for constant defined in A065493 (too slow)
-A078081 Continued fraction expansion of Product_{p prime} (1 - 1/(p^2+p-1)).
-A078082 Continued fraction expansion of Product_{p prime} (1 - 1/(p*(p+1))) (too slow)
-A078083 Continued fraction expansion of Product_{p prime} (1 - 1/(p^5*(p+1))). (too slow)
-A078085 Continued fraction expansion of Product_{p prime} (1 - 1/(p^3*(p+1))).
 A078086 Continued fraction expansion of Product_{p prime}(1 - 1/(p^2*(p^2-1))).
-A078087 Continued fraction expansion of Product_{p prime} (1 - 1/(p^2*(p+1))).
 A078088 Continued fraction expansion of 5 * Pi^2 * A065476 / 48.
-A078089 Continued fraction expansion of Product_{p prime >= 3} (1 - 1/(p^2-p-1)).
-A078091 Continued fraction for constant defined in A065472.
 A078104 Number of ways a loop can cross three roads meeting in a Y n times. The loop must touch the southwest sector.
 A078105 Number of nonisomorphic ways a loop can cross three roads meeting in a Y n times (orbits under symmetry group of order 6).
 A078355 Minimal (positive) solution a(n) of Pell equation b(n)^2 - D(n)*a(n)^2 = +4 with D(n)= A077425(n). The companion sequence is a(n)=A077428(n).

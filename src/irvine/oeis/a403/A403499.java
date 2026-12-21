@@ -9,7 +9,7 @@ import irvine.oeis.ParallelGenerateGraphsSequence;
 import irvine.oeis.a402.A402716;
 
 /**
- * A403499 allocated for Pawe\u0142 Kwaczy\u0144ski.
+ * A403499 Maximum number of nonzero terms in the expansion of 1 - Product_{uv} (1 - x_u*x_v) reduced modulo x_i^2 = x_i, where the product is over the edges uv of G and the maximum is over all planar graphs G on n vertices.
  * @author Sean A. Irvine
  */
 public class A403499 extends ParallelGenerateGraphsSequence {

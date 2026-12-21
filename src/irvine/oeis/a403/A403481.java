@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403336
+ * A403481 allocated for Dmitriy Shultsev.
  * @author Sean A. Irvine
  */
 public class A403481 extends Sequence0 {

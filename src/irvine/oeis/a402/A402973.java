@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402973 allocated for Mykola Filipchuk.
+ * A402973 Number of permutations of {1..n} such that the primes appear in increasing order.
  * @author Sean A. Irvine
  */
 public class A402973 extends Sequence0 {

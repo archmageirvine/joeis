@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A249409.a(n) is the number of twin primes x-1,x+1 such that x=j*(p(n)#)/p(k), where 1 <= j < p(n+1) and 1 <= k <= n and p(k) doesn't divide j.
+ * A087859 a(n) is the number of twin primes x-1,x+1 such that x=j*(p(n)#)/p(k), where 1 &lt;= j &lt; p(n+1) and 1 &lt;= k &lt;= n and p(k) doesn't divide j.
  * @author Sean A. Irvine
  */
 public class A087859 extends A000040 {

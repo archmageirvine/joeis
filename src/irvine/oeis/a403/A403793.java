@@ -5,7 +5,7 @@ import irvine.math.cr.Zeta;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A401789.3 - 15499 / (600 Pi^2) + 35 zeta(3) / (16 Pi^2).
+ * A403793 Decimal expansion of perimeter variance of uniform random triangles in a unit disk.
  * @author Sean A. Irvine
  */
 public class A403793 extends DecimalExpansionSequence {

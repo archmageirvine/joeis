@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403243 allocated for Jishnu Babu Ranitha.
+ * A403243 Square array A(n,q), n &gt;= 1, q &gt;= 1, read by antidiagonals n + q = s with n increasing (q decreasing): A(n,q) = Product_{i=1..n} (q^i + 1).
  * @author Sean A. Irvine
  */
 public class A403243 extends Sequence1 {

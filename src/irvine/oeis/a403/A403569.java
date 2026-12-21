@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A403336
+ * A403569 allocated for Igor Zhuk.
  * @author Sean A. Irvine
  */
 public class A403569 extends Sequence1 {

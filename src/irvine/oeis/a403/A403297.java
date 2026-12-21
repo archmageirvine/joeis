@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403297 allocated for Sungwoo Cho.
+ * A403297 a(1) = 1; for n &gt; 1, a(n) is the smallest positive integer not yet in the sequence such that a(n-1) + a(n) + n is a square.
  * @author Sean A. Irvine
  */
 public class A403297 extends Sequence1 {

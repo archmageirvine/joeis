@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A402738 allocated for Marco Mantovanelli.
+ * A402738 One-obstruction city-building sequence: a(n) is the least integer h &gt;= 0 for which exactly h indices i &lt; n have at most one j, i &lt; j &lt; n, with a(j) &gt; min(a(i), h).
  * @author Sean A. Irvine
  */
 public class A402738 extends CachedSequence {

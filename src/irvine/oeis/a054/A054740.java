@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A054740 Cototient(n)/totient(n) when this is an integer.
+ * A054740 Quotients cototient(k)/totient(k) when this is an integer.
  * @author Sean A. Irvine
  */
 public class A054740 extends Sequence1 {

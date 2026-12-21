@@ -373,7 +373,7 @@ public class SeriesParser {
     }
   }
 
-  public Expr foldConstants(final Expr expr) {
+  private Expr foldConstants(final Expr expr) {
     if (expr instanceof ConstExpr || expr instanceof VarExpr) {
       return expr;
     }

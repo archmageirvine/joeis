@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A249409.
+ * A403538 allocated for Dmytro Dmytryshyn.
  * @author Sean A. Irvine
  */
 public class A403538 extends Sequence0 {

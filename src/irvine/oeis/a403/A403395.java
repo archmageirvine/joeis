@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403395 allocated for Rikard Erngren.
+ * A403395 Number of sets of vertex-disjoint subgraphs of K_n, where each subgraph is connected and has one, two or three edges.
  * @author Sean A. Irvine
  */
 public class A403395 extends Sequence0 {

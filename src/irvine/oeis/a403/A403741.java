@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A370764.
+ * A403741 Number of nonisomorphic asymmetric properly 2-colored trees on n vertices.
  * @author Sean A. Irvine
  */
 public class A403741 extends GfSequence {

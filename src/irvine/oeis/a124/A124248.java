@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A124248 Numbers n such that n!!+2^n is prime.
+ * A124248 Numbers k such that k!! + 2^k is prime.
  * @author Georg Fischer
  */
 public class A124248 extends FilterNumberSequence {

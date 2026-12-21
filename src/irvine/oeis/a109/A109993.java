@@ -6,7 +6,7 @@ import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 
 /**
- * A109993 Numbers n such that 65537 * 2^n - 1 is prime.
+ * A109993 Numbers k such that 65537 * 2^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A109993 extends PowerFactorPrimeSequence {

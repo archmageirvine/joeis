@@ -4,7 +4,7 @@ package irvine.oeis.a087;
 import irvine.oeis.recur.HofstadterSequence;
 
 /**
- * A087834 a[n] =a[a[a[n-1]]] + a[n -1- a[n-2]].
+ * A087834 a(n) = a(a(a(n-1))) + a(n - 1 - a(n-2)).
  * @author Georg Fischer
  */
 public class A087834 extends HofstadterSequence {

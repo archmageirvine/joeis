@@ -3,7 +3,7 @@ package irvine.oeis.a401;
 import irvine.oeis.FiniteSequence;
 
 /**
- * A401556 allocated for Baptiste Oddos Giamarchi.
+ * A401556 King Wen number of the I Ching hexagram whose six lines, read from bottom to top with a solid line as 1 and a broken line as 0, are the binary digits of n.
  * @author Sean A. Irvine
  */
 public class A401556 extends FiniteSequence {

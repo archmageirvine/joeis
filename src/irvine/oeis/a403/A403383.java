@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicArray;
 
 /**
- * A403383 allocated for K. Srinivasa Raghava.
+ * A403383 Number of partitions of n into positive nonintegral fractions p/q in lowest terms with 1 &lt;= p &lt;= n and 2 &lt;= q &lt;= n.
  * @author Sean A. Irvine
  */
 public class A403383 extends Sequence1 {

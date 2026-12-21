@@ -5,7 +5,7 @@ import irvine.oeis.a067.A067186;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A110872 Numbers n such that (n^2+7)/8 is prime.
+ * A110872 Numbers k such that (k^2 + 7)/8 is prime.
  * @author Georg Fischer
  */
 public class A110872 extends SimpleTransformSequence {

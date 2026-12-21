@@ -4,7 +4,7 @@ package irvine.oeis.a085;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A085622 Maximal number of segments (equivalently, corners) in a rook circuit of a 2n X 2n board.
+ * A085622 Maximum number of segments (equivalently, corners) in a rook circuit of a 2n X 2n board.
  * @author Georg Fischer
  */
 public class A085622 extends HolonomicRecurrence {

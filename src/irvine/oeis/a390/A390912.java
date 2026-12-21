@@ -11,6 +11,6 @@ public class A390912 extends A082182 {
 
   /** Construct the sequence. */
   public A390912() {
-    super(1, 26, +3, 29);
+    super(1, 26, 3, 29);
   }
 }

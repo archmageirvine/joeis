@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A110016 Numbers n such that (n^2-7)/6 is prime.
+ * A110016 Numbers k such that (k^2 - 7)/6 is prime.
  * @author Georg Fischer
  */
 public class A110016 extends FilterNumberSequence {

@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403409 allocated for Murtadha A. Sultan.
+ * A403409 Number of distinct (noncongruent) triangles whose vertices are vertices k of the regular n-gon with gcd(k,n) = 1.
  * @author Sean A. Irvine
  */
 public class A403409 extends Sequence1 {

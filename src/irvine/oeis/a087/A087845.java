@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A087845 a[n] =a[Min[n-1,Abs[n - a[n-1]]]] + a[a[a[Abs[n - a[n-3]]]]].
+ * A087845 a(n) = a(min(n-1,abs(n - a(n-1)))) + a(a(a(abs(n - a(n-3))))).
  * @author Sean A. Irvine
  */
 public class A087845 extends CachedSequence {

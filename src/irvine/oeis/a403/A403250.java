@@ -5,7 +5,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A403250 allocated for Aidan Markey.
+ * A403250 a(0) = 0, a(1) = 1; for n &gt;= 2, if n mod 4 = 0 then a(n) = a(n/4), and if n mod 4 != 0 then a(n) = a(floor(n/4)) + a(floor(n/4) + 1).
  * @author Sean A. Irvine
  */
 public class A403250 extends GfSequence {

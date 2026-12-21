@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401845 allocated for Jeremi Augustynuak.
+ * A401845 Triangle read by rows: T(n,k) is the number of permutations in S_n whose order is divisible by k, for 1 &lt;= k &lt;= n.
  * @author Sean A. Irvine
  */
 public class A401845 extends Sequence1 {

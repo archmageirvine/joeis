@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401789 allocated for Jens Ahlstr\u00f6m.
+ * A401789 Triangles visited by a fers moving on a spirally numbered triangular grid always to the lowest available unvisited triangle.
  * @author Sean A. Irvine
  */
 public class A401789 extends Sequence1 {

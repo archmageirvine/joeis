@@ -4,7 +4,7 @@ package irvine.oeis.a242;
 import irvine.oeis.a006.A006553;
 
 /**
- * A242201 Numbers n such that n*8^n - 1 is prime.
+ * A242201 Numbers k such that k*8^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A242201 extends A006553 {

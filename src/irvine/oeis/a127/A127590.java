@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A127590 Numbers n such that 16n+5 is prime.
+ * A127590 Numbers k such that 16*k + 5 is prime.
  * @author Georg Fischer
  */
 public class A127590 extends PrimePositionSubsequence {

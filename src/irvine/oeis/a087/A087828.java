@@ -4,7 +4,7 @@ package irvine.oeis.a087;
 import irvine.oeis.recur.HofstadterSequence;
 
 /**
- * A087828 a(n) = a(Min(n-1,Abs(n - a(n-1)))) + a(a(Abs(n - a(n-3)))).
+ * A087828 a(n) = a(min(n-1,abs(n - a(n-1)))) + a(a(abs(n - a(n-3)))).
  * @author Georg Fischer
  */
 public class A087828 extends HofstadterSequence {

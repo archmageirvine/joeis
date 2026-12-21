@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403373 allocated for Naoki Azuma.
+ * A403373 Maximum number of terms in a finite sequence of positive integers (x_1, ..., x_s) such that x_1 = n and for every 1 &lt;= i &lt; s, x_i + x_{i+1}^2 is a perfect square.
  * @author Sean A. Irvine
  */
 public class A403373 extends Sequence1 {

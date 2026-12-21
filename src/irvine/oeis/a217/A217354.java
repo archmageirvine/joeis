@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A217354 Numbers n such that 8^n + 3 is prime.
+ * A217354 Numbers k such that 8^k + 3 is prime.
  * @author Georg Fischer
  */
 public class A217354 extends PrimePositionSubsequence {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A100408 Numbers n such that n^n-2 is prime.
+ * A100408 Numbers k such that k^k - 2 is prime.
  * @author Georg Fischer
  */
 public class A100408 extends FilterNumberSequence {

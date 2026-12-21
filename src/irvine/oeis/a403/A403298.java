@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403298 allocated for Vincenzo M. Franchino.
+ * A403298 a(0) = 0, a(1) = 1; for n &gt;= 2, if a(n-1) is odd, a(n) = a(n-1) - n if that is positive and not already in the sequence, otherwise a(n) = a(n-1) + n; if a(n-1) is even, a(n) = a(n-1) - n if that is not already in the sequence, otherwise a(n) = a(n-1) + n.
  * @author Sean A. Irvine
  */
 public class A403298 extends Sequence0 {

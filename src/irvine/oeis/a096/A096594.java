@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A096594 Numbers n such that 100^n + 10^n - 1 is prime.
+ * A096594 Numbers k such that 100^k + 10^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A096594 extends FilterNumberSequence {

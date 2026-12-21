@@ -5,7 +5,7 @@ package irvine.oeis.a257;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A257637 Maximal number of edges in an n-vertex triangle-free graph with maximal degree at most 4.
+ * A257637 Maximum number of edges in an n-vertex triangle-free graph whose vertices have degree at most 4.
  * Recurrence: a(n)=2*a(n-1)-a(n-2)
  * @author Georg Fischer
  */

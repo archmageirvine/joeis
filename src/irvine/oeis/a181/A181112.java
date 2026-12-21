@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A181112 Numbers n such that (n^6 + 1091)/4 is prime.
+ * A181112 Numbers k such that (k^6 + 1091)/4 is prime.
  * @author Georg Fischer
  */
 public class A181112 extends FilterNumberSequence {

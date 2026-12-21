@@ -10,7 +10,7 @@ import irvine.oeis.a008.A008846;
 import irvine.oeis.a024.A024365;
 
 /**
- * A403469 allocated for Robert Israel.
+ * A403469 a(n) is the least number that is both the area of a primitive Pythagorean triple and the sum of 2*n consecutive hypotenuses of primitive Pythagorean triples (i.e. of members of A008846).
  * @author Sean A. Irvine
  */
 public class A403469 extends Sequence1 {

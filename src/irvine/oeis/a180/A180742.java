@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A180742 Numbers n such that n^7-n^5+1 is prime.
+ * A180742 Numbers k such that k^7 - k^5 + 1 is prime.
  * @author Georg Fischer
  */
 public class A180742 extends PrimePositionSubsequence {

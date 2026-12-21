@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A403524 allocated for Charles L. Hohn.
+ * A403524 a(n) is the sum of divisors d for which d divides a(n-d), beginning with a(1)=2.
  * @author Sean A. Irvine
  */
 public class A403524 extends CachedSequence {

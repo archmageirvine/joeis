@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A143833 Numbers n such that 14n^2 - 1 is prime.
+ * A143833 Numbers k such that 14*k^2 - 1 is prime.
  * @author Georg Fischer
  */
 public class A143833 extends PrimePositionSubsequence {

@@ -6,7 +6,7 @@ import irvine.oeis.a056.A056808;
 import irvine.oeis.a286.A286708;
 
 /**
- * A369420 Powerful numbers k that are not prime powers, such that k has a primorial kernel but is not a product of primorials.
+ * A369420 Powerful numbers k such that k has a primorial kernel but is not a product of primorials.
  * @author Georg Fischer
  */
 public class A369420 extends IntersectionSequence {

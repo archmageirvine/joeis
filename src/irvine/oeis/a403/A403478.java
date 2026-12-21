@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403478 allocated for Robert Israel.
+ * A403478 Numbers that are the perimeter + inradius of at least one primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A403478 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.cr.functions.CrFunctions;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A088375 Decimal expansion of a postulated upper estimate for the complex Grothendieck constant.
+ * A088375 Decimal expansion of Haagerup's conjectured value of the complex Grothendieck constant.
  * Formula: (sqrt(8*Pi)*Gamma(3/4)^2)/(Pi^2-2*Gamma(3/4)^4)
  * @author Georg Fischer
  */

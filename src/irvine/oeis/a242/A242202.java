@@ -4,7 +4,7 @@ package irvine.oeis.a242;
 import irvine.oeis.a006.A006553;
 
 /**
- * A242202 Numbers n such that n*9^n - 1 is prime.
+ * A242202 Numbers k such that k*9^k - 1 is prime.
  * @author Georg Fischer
  */
 public class A242202 extends A006553 {

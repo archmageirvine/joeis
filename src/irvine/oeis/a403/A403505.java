@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403505 allocated for Miquel Cerda.
+ * A403505 Numbers k such that k^2 = u^2 + b^3 for some integers u &gt;= 0 and b &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403505 extends Sequence1 {

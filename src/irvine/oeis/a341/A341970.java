@@ -3,7 +3,7 @@ package irvine.oeis.a341;
 import irvine.oeis.ConsecutivePartitionRows;
 
 /**
- * A341970 Irregular triangle read by rows of the indices of the entries of 1's in the corresponding rows in A237048.
+ * A341970 Irregular triangle T(n,k) read by rows of the indices of the entries of 1's in the corresponding rows in A237048.
  * @author Gregory Morse
  */
 public class A341970 extends ConsecutivePartitionRows {

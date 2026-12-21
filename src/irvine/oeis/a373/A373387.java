@@ -6,7 +6,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence0;
 
 /**
- * A373387 Constant congruence speed of the tetration base n (in radix-10), or -1 if n is a multiple of 10.
+ * A373387 Constant congruence speed of the tetration base n (in radix-10), or -1 if n is a positive multiple of 10.
  * @author Sean A. Irvine
  */
 public class A373387 extends Sequence0 implements DirectSequence {

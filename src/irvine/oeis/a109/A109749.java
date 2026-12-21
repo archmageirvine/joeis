@@ -5,7 +5,7 @@ package irvine.oeis.a109;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A109749 Numbers n such that 88 * 10^n + 1 is prime.
+ * A109749 Numbers k such that 88*10^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A109749 extends PowerFactorPrimeSequence {

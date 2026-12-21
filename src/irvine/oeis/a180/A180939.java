@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A180939 Numbers n such that n^2 - 2999n + 2248541 is prime.
+ * A180939 Numbers k such that k^2 - 2999*k + 2248541 is prime.
  * @author Georg Fischer
  */
 public class A180939 extends PrimePositionSubsequence {

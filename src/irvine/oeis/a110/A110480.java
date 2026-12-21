@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A110480 Numbers n such that (n^2+6)/5 is prime.
+ * A110480 Numbers k such that (k^2 + 6)/5 is prime.
  * @author Georg Fischer
  */
 public class A110480 extends FilterNumberSequence {

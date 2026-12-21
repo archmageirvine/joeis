@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403412 allocated for Sajid Hussain.
+ * A403412 Numbers m such that two different pairs (a, b) with tau(a) = 3 and tau(b) = m give the same ratio a/b.
  * @author Sean A. Irvine
  */
 public class A403412 extends FilterNumberSequence {

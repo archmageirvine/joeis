@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A125967 Numbers n for which n^9+n^8-1 is prime.
+ * A125967 Numbers k such that which k^9 + k^8 - 1 is prime.
  * @author Georg Fischer
  */
 public class A125967 extends PrimePositionSubsequence {

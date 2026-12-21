@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A007378 a(n + 2), for n &gt;= 2, is smallest positive integer which is consistent with sequence being monotonically increasing and satisfying a(a(n + 2)) = 2n.
+ * A007378 a(n), for n &gt;= 2, is smallest positive integer which is consistent with sequence being monotonically increasing and satisfying a(a(n)) = 2n.
  * @author Sean A. Irvine
  */
 public class A007378 extends CachedSequence {

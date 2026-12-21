@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403422 allocated for Mateusz Zarzycki.
+ * A403422 Number of (1,2)-efficient sets in the n X n grid graph up to grid automorphisms.
  * @author Sean A. Irvine
  */
 public class A403422 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A171261 Numbers n such that prime(n)^n-n is prime.
+ * A171261 Numbers k such that prime(k)^k - k is prime.
  * @author Georg Fischer
  */
 public class A171261 extends FilterNumberSequence {

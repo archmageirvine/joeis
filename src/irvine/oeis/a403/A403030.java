@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A403030 allocated for Paolo Xausa.
+ * A403030 a(n) = n - A403029(n).
  * @author Sean A. Irvine
  */
 public class A403030 extends Sequence2 {

@@ -8,7 +8,7 @@ import irvine.oeis.a001.A001190;
 import irvine.oeis.a085.A085748;
 
 /**
- * A344613 Number of rooted binary trees (in which all inner nodes have precisely two children) with n leaves and with maximal number of cherries (i.e., maximal number of pendant subtrees with two leaves).
+ * A344613 Number of rooted binary trees (in which all inner nodes have precisely two children) with n leaves and with the maximum number of cherries (i.e., maximum number of pendant subtrees with two leaves).
  *
  * a(n) = A001190(n/2) if n even, otherwise a(n) = A085748((n-1)/2).
  * @author Georg Fischer

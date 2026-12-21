@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicBooleanArray;
 
 /**
- * A403504 allocated for Miquel Cerda.
+ * A403504 Nonnegative integers reachable from 0 by steps u -&gt; v with v &gt; u and v^2 - u^2 a positive cube.
  * @author Sean A. Irvine
  */
 public class A403504 extends Sequence1 {

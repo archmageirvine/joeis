@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A049237 Quotient n/phi(n) for n in A007694.
+ * A049237 Quotient k/phi(k) for k in A007694.
  * @author Sean A. Irvine
  */
 public class A049237 extends Sequence1 {

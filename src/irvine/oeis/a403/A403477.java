@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.FilterSequence;
 
 /**
- * A403477 allocated for Robert Israel.
+ * A403477 Primes equal to perimeter + inradius of a primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A403477 extends FilterSequence {

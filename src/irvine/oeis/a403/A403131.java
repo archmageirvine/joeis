@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A028877 Primes of form k^2 - 5.
+ * A403131 allocated for Vincenzo Librandi.
  * @author Sean A. Irvine
  */
 public class A403131 extends A000040 {

@@ -3,7 +3,7 @@ package irvine.oeis.a175;
 import irvine.oeis.FixedStepDiagonalWalk;
 
 /**
- * A175896 Number of lattice paths from (0,0) to (n,n) using steps S={(k,0),(0,k),(1,1)|0&lt;k&lt;=3} which never go above the line y-x.
+ * A175896 Number of lattice paths from (0,0) to (n,n) using steps S={(k,0),(0,k),(1,1) | 0&lt;k&lt;=3} which never go above the line y=x.
  * @author Gregory Morse
  */
 public class A175896 extends FixedStepDiagonalWalk {

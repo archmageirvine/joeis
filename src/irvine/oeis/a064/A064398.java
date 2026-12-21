@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A064398 Numbers n such that p(n) + p(n+1) is a square and n is prime.
+ * A064398 Primes p such that prime(p) + prime(p+1) is a square.
  * @author Sean A. Irvine
  */
 public class A064398 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A220702 Numbers n such that n^5 + 5*n + 5^n is prime.
+ * A220702 Numbers k such that k^5 + 5*k + 5^k is prime.
  * @author Georg Fischer
  */
 public class A220702 extends FilterNumberSequence {

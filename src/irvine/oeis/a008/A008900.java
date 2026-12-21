@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A008900 x-&gt;x/2 if x even, x-&gt;3x-1 if x odd.
+ * A008900 Trajectory of 89 under the map x -&gt; x/2 if x even, x -&gt; 3*x - 1 if x odd.
  * @author Sean A. Irvine
  */
 public class A008900 extends Sequence0 {

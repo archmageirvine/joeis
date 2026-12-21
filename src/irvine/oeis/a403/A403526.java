@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403526 allocated for Alper Ferudun.
+ * A403526 Number of faces on the smallest fair die whose roll has the distribution of the number of black balls after n draws from an urn that starts with one black ball and replaces each ball drawn by two of the opposite color.
  * @author Sean A. Irvine
  */
 public class A403526 extends Sequence1 {

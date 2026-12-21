@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A403125 allocated for Marco Mantovanelli.
+ * A403125 a(1) = a(2) = a(3) = 1; for n &gt;= 4, a(n) = 1 + floor(5*(a(n-a(n-1)) + a(n-a(n-2)) + a(n-a(n-3)))/12).
  * @author Sean A. Irvine
  */
 public class A403125 extends CachedSequence {

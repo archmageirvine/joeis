@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A087795 Minimal last term of an n-tuple of pairwise coprime composites in A.P.
+ * A087795 Minimal last term of an n-tuple of pairwise coprime composites in an arithmetic progression.
  * @author Sean A. Irvine
  */
 public class A087795 extends Sequence3 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403582 allocated for Wesley Ivan Hurt.
+ * A403582 Sum of the numbers k in [1..n] such that gcd(n,k) is semiprime.
  * @author Sean A. Irvine
  */
 public class A403582 extends Sequence1 {

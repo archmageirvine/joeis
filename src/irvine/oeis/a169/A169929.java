@@ -1,7 +1,7 @@
 package irvine.oeis.a169;
 
 /**
- * A169929 Integer values of 10*n-122+360/n for n &gt;= 7 (see A169926).
+ * A169929 Integer values of 10*n-122+360/n for n &gt;= 7 (see A169928).
  * @author Georg Fischer
  */
 public class A169929 extends A169922 {

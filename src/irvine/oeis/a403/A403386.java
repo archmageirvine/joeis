@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403386 allocated for Erik Bryant.
+ * A403386 Number of 2n-step walks on the square lattice that return a cube, rolled along the walk, to its starting square in its starting orientation.
  * @author Sean A. Irvine
  */
 public class A403386 extends Sequence0 {

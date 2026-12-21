@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A143829 Numbers n such that 10n^2 - 1 is prime.
+ * A143829 Numbers k such that 10*k^2 - 1 is prime.
  * @author Georg Fischer
  */
 public class A143829 extends PrimePositionSubsequence {

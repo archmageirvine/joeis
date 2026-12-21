@@ -2553,4 +2553,4 @@ A087614 Number of unlabeled acyclic preferences/voting outcomes, indifference an
 A087616 Number of unlabeled cyclic preferences/voting outcomes, indifference and undecidedness/incompleteness permitted (Social Choice Theory).
 A087643 Nonsquare positive integers n such that the fundamental unit of quadratic field Q(sqrt(n)) has norm 1.
 A087805 Partial sums of b(k) where {b(k)}_{k>=0} = lim_{n->oo} {A080578(k)-2k : k=2^n,2^n+1,2^n+2,...}.
-
+A087873 a(n)=a(a(n-1))+a(n-a(n-1)) p(a(n))=n, b(n)=p(p(n-1))+a(n-a(n-1)).

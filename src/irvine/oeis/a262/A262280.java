@@ -5,7 +5,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.EgfSequence;
 
 /**
- * A249409 exp(x) * Sum_{k>=1} (exp(x^k/k!)-1)
+ * A262280 Number of ways to select a nonempty subset s from an n-set and then partition s into blocks of equal size.
  * @author Sean A. Irvine
  */
 public class A262280 extends EgfSequence {

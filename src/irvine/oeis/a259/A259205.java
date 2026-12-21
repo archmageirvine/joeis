@@ -4,7 +4,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.EgfSequence;
 
 /**
- * A249409 E.g.f.: Sum_{n&gt;=0} x^n * (exp(n*x) - 1)^n.
+ * A259205 E.g.f.: Sum_{n&gt;=0} x^n * (2 + x^n)^n * exp(3*x^(n+1)) / n!.
  * @author Sean A. Irvine
  */
 public class A259205 extends EgfSequence {

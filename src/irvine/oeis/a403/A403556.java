@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A403556 allocated for \u017diga Pirc.
+ * A403556 a(n) is the smallest number k, for which it holds (Sum_{d|k} rad(d)) / rad(k) = n, where rad = A007947.
  * @author Sean A. Irvine
  */
 public class A403556 extends Sequence1 {

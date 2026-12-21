@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403573
+ * A403573 allocated for Benoit Cloitre.
  * @author Sean A. Irvine
  */
 public class A403573 extends Sequence0 {

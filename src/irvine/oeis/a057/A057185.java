@@ -4,7 +4,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A057185 Numbers n such that (19^n + 1)/20 is a prime.
+ * A057185 Numbers k such that (19^k + 1)/20 is a prime.
  * @author Georg Fischer
  */
 public class A057185 extends PrimePositionSubsequence {

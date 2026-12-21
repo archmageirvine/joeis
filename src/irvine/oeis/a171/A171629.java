@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A171629 Numbers n such that 10^n*(5+3*10^n)+3 is prime.
+ * A171629 Numbers k such that 10^k*(5 + 3*10^k) + 3 is prime.
  * @author Georg Fischer
  */
 public class A171629 extends FilterNumberSequence {

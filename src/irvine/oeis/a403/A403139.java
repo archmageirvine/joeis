@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A403139 allocated for Ctibor O. Zizka.
+ * A403139 a(n) is the least starting index i &gt;= 1 of a block of k = A403235(n) consecutive Fibonacci numbers F_i, F_(i+1), ..., F_(i+k-1) whose sum of squares is divisible by k.
  * @author Sean A. Irvine
  */
 public class A403139 extends Sequence1 {

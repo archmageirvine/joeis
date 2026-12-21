@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403304 allocated for Bernard Schott.
+ * A403304 a(n) is the smallest cube which has exactly n permutations of its digits which are also distinct cubes.
  * @author Sean A. Irvine
  */
 public class A403304 extends Sequence1 {

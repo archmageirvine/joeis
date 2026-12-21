@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A399942 allocated for Nishant R. Gautam.
+ * A399942 a(1) = 1; for n &gt; 1, a(n) is the least number &gt; a(n-1) such that the radicals (A007947) of the sums a(i) + a(j), 1 &lt;= i &lt;= j &lt;= n, are pairwise distinct.
  * @author Sean A. Irvine
  */
 public class A399942 extends CachedSequence {

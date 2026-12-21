@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A256674 Numbers n such that n^2 + n + 712329866165608771 is prime.
+ * A256674 Numbers k such that k^2 + k + 712329866165608771 is prime.
  * @author Georg Fischer
  */
 public class A256674 extends PrimePositionSubsequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A037135 Number of ways of writing n=a+b where |s(a)-a|=|s(b)-b|, s(x)=sigma(x)-x.
+ * A037135 Number of ways of writing n=x+y where |sigma(x)-2*x|=|sigma(y)-2*y|, where y&lt;=x.
  * @author Sean A. Irvine
  */
 public class A037135 extends Sequence1 {

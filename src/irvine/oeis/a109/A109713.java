@@ -5,7 +5,7 @@ package irvine.oeis.a109;
 import irvine.oeis.prime.PowerFactorPrimeSequence;
 
 /**
- * A109713 Numbers n such that 99 * 10^n + 1 is prime.
+ * A109713 Numbers k such that 99*10^k + 1 is prime.
  * @author Georg Fischer
  */
 public class A109713 extends PowerFactorPrimeSequence {

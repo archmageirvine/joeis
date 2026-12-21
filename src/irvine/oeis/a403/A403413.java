@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403413 allocated for Sinan Adin.
+ * A403413 Number of 2-dimensional accelerating lattice walks of n-1 steps starting at (0, 0) and ending at (n, n), where the j-th step is chosen from {(0, 0), (j, 0), (-j, 0), (0, j), (0, -j)}.
  * @author Sean A. Irvine
  */
 public class A403413 extends Sequence0 {

@@ -16,7 +16,7 @@ public class A402358 extends A005101 {
 
   private final LinkedList<Long> mA = new LinkedList<>();
 
-  private long sum(final long[] d, final long s, final long mod) {
+  static long sum(final long[] d, final long s, final long mod) {
     long sum = 0;
     int j = 0;
     for (long k = 1; k < s; k <<= 1, ++j) {

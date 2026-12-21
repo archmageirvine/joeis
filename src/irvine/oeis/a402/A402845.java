@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402845 allocated for Puneeth Kompally.
+ * A402845 Minimum number of integers in {1..n} that do not have a unique representation as x + y with x, y in S and x &lt;= y, over all subsets S of {1..n}.
  * @author Sean A. Irvine
  */
 public class A402845 extends Sequence1 {

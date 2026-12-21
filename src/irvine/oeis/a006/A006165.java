@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A006165 a(1 + 1) = a(2 + 1) = 1; thereafter a(2n+1 + 1) = a(n+1 + 1) + a(n + 1), a(2n + 1) = 2a(n).
+ * A006165 a(1) = a(2) = 1; thereafter a(2n+1) = a(n+1) + a(n), a(2n) = 2a(n).
  * @author Sean A. Irvine
  */
 public class A006165 extends CachedSequence {

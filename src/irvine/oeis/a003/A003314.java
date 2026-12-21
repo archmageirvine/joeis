@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A003314 Binary entropy function: a(1 + 1)=0; for n &gt; 1, a(n + 1) = n + min { a(k + 1)+a(n-k + 1) : 1 &lt;= k &lt;= n-1 }.
+ * A003314 Binary entropy function: a(1)=0; for n &gt; 1, a(n) = n + min { a(k)+a(n-k) : 1 &lt;= k &lt;= n-1 }.
  * @author Sean A. Irvine
  */
 public class A003314 extends CachedSequence {

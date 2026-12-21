@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A127577 Numbers n for which 32n+31 is prime.
+ * A127577 Numbers k such that 32*k + 31 is prime.
  * @author Georg Fischer
  */
 public class A127577 extends PrimePositionSubsequence {

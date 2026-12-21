@@ -6,7 +6,7 @@ import irvine.oeis.prime.PrimePositionSubsequence;
 
 
 /**
- * A124154 Numbers n such that 1 + n + n^3 + n^5 is prime.
+ * A124154 Numbers k such that 1 + k + k^3 + k^5 is prime.
  * @author Georg Fischer
  */
 public class A124154 extends PrimePositionSubsequence {

@@ -117,9 +117,7 @@ public class HeinzWords extends AbstractSequence {
     return count.divide(size(p));
   }
 
-  /** Distribution by equal (or unequal) adjacent pairs. */
-  protected static Z[] pairs(final int[] p, final boolean equal) {
-    final int n = size(p);
+  private static Z[] blocks(final int[] p) {
     Z[] blocks = {Z.ONE};
     int used = 0;
     // Split each letter into ordered nonempty blocks and interleave them.
@@ -128,13 +126,25 @@ public class HeinzWords extends AbstractSequence {
       Arrays.fill(next, Z.ZERO);
       for (int j = 1; j <= v; ++j) {
         final Z split = Binomial.binomial(v - 1, j - 1);
+        Z ways = split;
         for (int k = 0; k <= used; ++k) {
-          next[k + j] = next[k + j].add(blocks[k].multiply(split).multiply(Binomial.binomial(k + j, j)));
+          if (k > 0) {
+            // Update binomial(k + j, j) from the preceding interleaving count.
+            ways = ways.multiply(k + j).divide(k);
+          }
+          next[k + j] = next[k + j].add(blocks[k].multiply(ways));
         }
       }
       used += v;
       blocks = next;
     }
+    return blocks;
+  }
+
+  /** Distribution by equal (or unequal) adjacent pairs. */
+  protected static Z[] pairs(final int[] p, final boolean equal) {
+    final int n = size(p);
+    final Z[] blocks = blocks(p);
     // A word with r equal adjacencies admits binomial(r, k) choices
     // of k joins. Invert these binomial moments.
     final Z[] row = new Z[n];
@@ -150,7 +160,18 @@ public class HeinzWords extends AbstractSequence {
 
   /** Words with no equal neighbors. */
   protected static Z separated(final int[] p) {
-    return p.length == 0 ? Z.ONE : 2L * p[0] > size(p) + 1L ? Z.ZERO : pairs(p, true)[0];
+    if (p.length == 0) {
+      return Z.ONE;
+    }
+    if (2L * p[0] > size(p) + 1L) {
+      return Z.ZERO;
+    }
+    // Only the zero-join term of the inversion is needed.
+    Z sum = Z.ZERO;
+    for (final Z b : blocks(p)) {
+      sum = b.subtract(sum);
+    }
+    return sum;
   }
 
   /** Contract the runs of each possible common length. */

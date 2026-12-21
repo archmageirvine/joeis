@@ -58,7 +58,39 @@ public final class FactorizationProfile {
     /** The mean equals the median and the number of factors is odd. */
     ODD_MEAN_EQUALS_MEDIAN,
     /** The mean differs from the median. */
-    MEAN_DIFFERS_FROM_MEDIAN
+    MEAN_DIFFERS_FROM_MEDIAN,
+    /** Coprime factors with relatively prime multiplicities. */
+    COPRIME_APERIODIC,
+    /** All factors equal or relatively prime. */
+    CONSTANT_OR_COPRIME,
+    /** Empty or having a common divisor greater than one. */
+    COMMON_DIVISOR,
+    /** Distinct factors with integral mean. */
+    DISTINCT_INTEGRAL_MEAN,
+    /** Can avoid equal neighbors. */
+    SEPARABLE,
+    /** Each factor divides the number of factors. */
+    DIVIDE_LENGTH,
+    /** Each factor is a multiple of the positive length. */
+    MULTIPLES_OF_LENGTH,
+    /** Twin or admitting a strictly alternating permutation. */
+    TWIN_OR_ALTERNATING,
+    /** Neither a twin nor admitting an alternating permutation. */
+    NEITHER_TWIN_NOR_ALTERNATING,
+    /** Admits a strictly alternating permutation. */
+    ALTERNATING,
+    /** No strictly alternating permutation. */
+    NOT_ALTERNATING,
+    /** Not a twin and cannot avoid equal neighbors. */
+    INSEPARABLE_NONTWIN,
+    /** Twin or admitting a permutation with no equal neighbors. */
+    TWIN_OR_SEPARABLE,
+    /** Can avoid equal neighbors but cannot alternate. */
+    SEPARABLE_NOT_ALTERNATING,
+    /** Unique most frequent factor. */
+    UNIQUE_MODE,
+    /** Mean and median equal the unique mode. */
+    EQUAL_MEAN_MEDIAN_MODE
   }
 
   private FactorizationProfile() {
@@ -130,12 +162,83 @@ public final class FactorizationProfile {
     return g;
   }
 
+  private static boolean coprime(final List<Z> parts) {
+    return parts.stream().reduce(Z.ZERO, Z::gcd).isOne();
+  }
+
+  private static boolean twin(final List<Z> parts) {
+    return parts.size() == 2 && parts.get(0).equals(parts.get(1));
+  }
+
+  private static boolean separable(final List<Z> parts) {
+    return parts.stream().allMatch(f -> Collections.frequency(parts, f) <= (parts.size() + 1) / 2);
+  }
+
+  private static boolean alternating(final List<Z> parts) {
+    // Interleave the sorted halves. A strict majority must fill the odd
+    // positions, so its value must be either the minimum or the maximum.
+    final int k = parts.size();
+    if (k == 0) {
+      return true;
+    }
+    final Z mid = parts.get(k / 2);
+    final int m = Collections.frequency(parts, mid);
+    return m <= k / 2 || (2 * m == k + 1 && (mid.equals(parts.get(0)) || mid.equals(parts.get(k - 1))));
+  }
+
+  private static Z mode(final List<Z> parts) {
+    Z mode = Z.ZERO;
+    int max = 0;
+    for (int i = 0; i < parts.size();) {
+      final Z f = parts.get(i);
+      final int count = Collections.frequency(parts, f);
+      if (count >= max) {
+        mode = count == max ? Z.ZERO : f;
+        max = count;
+      }
+      i += count;
+    }
+    return mode;
+  }
+
   private static Predicate<List<Z>> predicate(final Kind kind, final FactorSequence factors) {
     switch (kind) {
       case INDIVISIBLE:
       case NONPOWER:
       case STRICT_NONPOWER:
         return p -> incomparable(p, kind);
+      case COPRIME_APERIODIC:
+        return p -> coprime(p) && p.stream().mapToInt(f -> Collections.frequency(p, f)).reduce(0, (a, b) -> Functions.GCD.i(a, b)) == 1;
+      case CONSTANT_OR_COPRIME:
+        return p -> p.isEmpty() || p.get(0).equals(p.get(p.size() - 1)) || coprime(p);
+      case COMMON_DIVISOR:
+        return p -> !coprime(p);
+      case DISTINCT_INTEGRAL_MEAN:
+        return p -> !p.isEmpty() && p.stream().distinct().count() == p.size() && sum(p).mod(p.size()) == 0;
+      case SEPARABLE:
+        return p -> separable(p);
+      case DIVIDE_LENGTH:
+        return p -> p.stream().allMatch(f -> Z.valueOf(p.size()).mod(f).isZero());
+      case MULTIPLES_OF_LENGTH:
+        return p -> !p.isEmpty() && p.stream().allMatch(f -> f.mod(p.size()) == 0);
+      case TWIN_OR_ALTERNATING:
+        return p -> twin(p) || alternating(p);
+      case NEITHER_TWIN_NOR_ALTERNATING:
+        return p -> !twin(p) && !alternating(p);
+      case ALTERNATING:
+        return p -> alternating(p);
+      case NOT_ALTERNATING:
+        return p -> !alternating(p);
+      case INSEPARABLE_NONTWIN:
+        return p -> !twin(p) && !separable(p);
+      case TWIN_OR_SEPARABLE:
+        return p -> twin(p) || separable(p);
+      case SEPARABLE_NOT_ALTERNATING:
+        return p -> separable(p) && !alternating(p);
+      case UNIQUE_MODE:
+        return p -> !mode(p).isZero();
+      case EQUAL_MEAN_MEDIAN_MODE:
+        return p -> !p.isEmpty() && meanMedian(p) && sum(p).equals(mode(p).multiply(p.size()));
       case UNIFORM:
         return p -> p.stream().map(f -> Collections.frequency(p, f)).distinct().limit(2).count() <= 1;
       case SAME_OMEGA:

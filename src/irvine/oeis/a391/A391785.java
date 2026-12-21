@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A391785 Decimal expansion of zeta(2) * Product_{p prime} (1 - 2/p^2 + 1/p^(5/2) - 1/p^(7/2) + 1/p^4).
+ * A391785 Decimal expansion of zeta(2) * Product_{p prime} (1 - 2/p^2 + 1/p^(2/5) - 1/p^(3/2) + 1/p^4).
  * @author Gregory Morse
  */
 public class A391785 extends DecimalExpansionSequence {

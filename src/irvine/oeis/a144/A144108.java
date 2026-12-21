@@ -4,7 +4,7 @@ import irvine.oeis.a000.A000142;
 import irvine.oeis.triangle.Eigentriangle;
 
 /**
- * A144108 Eigentriangle based on A052186 (permutations without strong fixed points), row sums = n!
+ * A144108 Eigentriangle based on A052186 (permutations without strong fixed points), row sums = n!.
  * @author Gregory Morse
  */
 public class A144108 extends Eigentriangle {

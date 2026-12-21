@@ -4,7 +4,7 @@ import irvine.oeis.a000.A000142;
 import irvine.oeis.triangle.Eigentriangle;
 
 /**
- * A144107 Eigentriangle, row sums = n!
+ * A144107 Eigentriangle, row sums = n!.
  * @author Gregory Morse
  */
 public class A144107 extends Eigentriangle {

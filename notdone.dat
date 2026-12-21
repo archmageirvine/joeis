@@ -1395,7 +1395,6 @@ A052479 Discriminants of real quadratic number fields with class number 2 such t
 A052483 Decimal expansion of Hausdorff dimension of Apollonian packing of circles
 A052487 Number of maximal irreducible integral matrix groups in n dimensions.
 A052508 Smallest number such that the largest set of positive real numbers whose sum and product equals the number falls short by n
-A053022 Number of subdiagonal directed diagonally-convex animals with given diagonal semiperimeter.
 A053040 Number of self-complementary types of Boolean functions of n variables under action of affine self-dual group M(n,2).
 A053043 Number of facets of hypermetric correlation cone
 A053168 Hamming weights (or nonlinearity) of degree 4 rotation-symmetric functions.
@@ -1493,11 +1492,6 @@ A056844 Number of polydiamonds: polyominoes made from n diamonds
 A056845 Number of polydiamonds: polyominoes made from n diamonds (another version)
 A056846 Number of polyominoids containing n squares: these are 2-dimensional polyominoes in a three-dimensional grid (edge-connected squares, like the floors, ceilings and walls of a building).
 A056863 Related to triangle A056858 of number of rises in set partitions of n at a given index i
-A056933 Antichains (or order ideals) in the poset 2*2*6*n or size of the distributive lattice J(2*2*6*n)
-A056934 Antichains (or order ideals) in the poset 2*2*7*n or size of the distributive lattice J(2*2*7*n)
-A056935 Antichains (or order ideals) in the poset 2*3*3*n or size of the distributive lattice J(2*3*3*n)
-A056936 Antichains (or order ideals) in the poset 2*3*4*n or size of the distributive lattice J(2*3*4*n)
-A056937 Number of antichains (or order ideals) in the poset 3*3*3*n or size of the distributive lattice J(3*3*3*n)
 A057140 Number of equivalence classes of self-dual 3-valued Post functions of n variables under action of semi-direct product of symmetric group S_n and complementing group C(n,3)
 A057141 Number of equivalence classes of self-dual 4-valued Post functions of n variables under action of semi-direct product of symmetric group S_n and complementing group C(n,4).
 A057210 Number of fullerenes with 2n vertices (or carbon atoms), counting enantiomorphic pairs as distinct
@@ -2518,3 +2512,6 @@ A087616 Number of unlabeled cyclic preferences/voting outcomes, indifference and
 A087643 Nonsquare positive integers n such that the fundamental unit of quadratic field Q(sqrt(n)) has norm 1.
 A087805 Partial sums of b(k) where {b(k)}_{k>=0} = lim_{n->oo} {A080578(k)-2k : k=2^n,2^n+1,2^n+2,...}.
 A087873 a(n)=a(a(n-1))+a(n-a(n-1)) p(a(n))=n, b(n)=p(p(n-1))+a(n-a(n-1)).
+A087888 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
+A087889 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
+A087890 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).

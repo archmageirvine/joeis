@@ -1,0 +1,16 @@
+package irvine.oeis.a195;
+
+import irvine.math.cr.CR;
+import irvine.oeis.cons.PythagoreanApproximationSequence;
+
+/**
+ * A195566 Numerators b(n) of Pythagorean approximations b(n)/a(n) to 5/4.
+ * @author Gregory Morse
+ */
+public class A195566 extends PythagoreanApproximationSequence {
+
+  /** Construct the sequence. */
+  public A195566() {
+    super(CR.FIVE.divide(4), Component.NUMERATOR);
+  }
+}

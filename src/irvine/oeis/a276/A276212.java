@@ -1,0 +1,16 @@
+package irvine.oeis.a276;
+
+import irvine.math.cr.CR;
+import irvine.oeis.transform.PowerRankSequence;
+
+/**
+ * A276212 Position of n^r in the joint ranking of {h^r} and {k^s}, where r = sqrt(2), s = sqrt(5), h &gt; 1, k &gt; 1.
+ * @author Gregory Morse
+ */
+public class A276212 extends PowerRankSequence {
+
+  /** Construct the sequence. */
+  public A276212() {
+    super(1, 1, -1, CR.valueOf(2).divide(CR.valueOf(5)).sqrt());
+  }
+}

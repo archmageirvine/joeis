@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A277125 Integers d such that the Diophantine equation p^x - 2^y = d has more than one solution in positive integers (x, y), where p is a positive prime number. Terms sorted first after increasing size of p, then in increasing order.
+ * A277125 Integers d such that the Diophantine equation p^x - 2^y = d has more than one solution in positive integers (x, y), where p is an odd prime number. Terms sorted first after increasing size of p, then in increasing order.
  * @author Georg Fischer
  */
 public class A277125 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.oeis.RecordSequence;
 import irvine.oeis.a377.A377091;
 
 /**
- * A379074 Record (positive) high points in A377091.
+ * A379074 Record high values of A377091, beginning with 0.
  * @author Gregory Morse
  */
 public class A379074 extends RecordSequence {

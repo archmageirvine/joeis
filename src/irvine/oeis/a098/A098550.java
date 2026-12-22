@@ -8,6 +8,7 @@ import java.util.Set;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
+import irvine.math.predicate.Predicates;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -34,6 +35,8 @@ public class A098550 extends Sequence1 {
   private final BitSet[] mUsedMultiples = new BitSet[32];
   private final Map<Z, Z> mFirst = new HashMap<>();
   private final Rule mRule;
+  private final boolean mSquareFree;
+  private int mSquareFreeLimit = 1;
   private final long[] mSeed;
   private int mNextSeed;
   private Z mPrevious;
@@ -50,10 +53,46 @@ public class A098550 extends Sequence1 {
    * @param seed initial conditions
    */
   protected A098550(final Rule rule, final long... seed) {
+    this(rule, false, seed);
+  }
+
+  /**
+   * Construct a related greedy sequence restricted to squarefree terms.
+   * @param rule divisibility rule
+   * @param squareFree whether to reject candidates that are not squarefree
+   * @param seed initial conditions
+   */
+  protected A098550(final Rule rule, final boolean squareFree, final long... seed) {
     mRule = rule;
+    mSquareFree = squareFree;
     mSeed = seed.clone();
     for (final int p : SMALL_PRIMES) {
       mUsedMultiples[p] = new BitSet();
+    }
+    if (mSquareFree) {
+      growSquareFreeLimit(1 << 14);
+    }
+  }
+
+  private void excludeSmall(final int n) {
+    mUsedSmall.set(n);
+    for (final int p : SMALL_PRIMES) {
+      if (n % p == 0) {
+        mUsedMultiples[p].set(n / p);
+      }
+    }
+  }
+
+  private void growSquareFreeLimit(final int n) {
+    final int old = mSquareFreeLimit;
+    mSquareFreeLimit = Integer.highestOneBit(n) << 1;
+    for (int p = 2; p * p < mSquareFreeLimit; ++p) {
+      final int square = p * p;
+      for (int k = ((old + square - 1) / square) * square; k < mSquareFreeLimit; k += square) {
+        if (!mUsedSmall.get(k)) {
+          excludeSmall(k);
+        }
+      }
     }
   }
 
@@ -99,6 +138,10 @@ public class A098550 extends Sequence1 {
             break;
           }
         }
+        if (mSquareFree && k >= mSquareFreeLimit) {
+          growSquareFreeLimit((int) k);
+          continue;
+        }
         if ((multiples != null || !mUsedSmall.get((int) k)) && Functions.GCD.l(k, avoid) == 1
           && (mRule != Rule.PREVIOUS || newPrimeFactor(k, previous))) {
           return Z.valueOf(k);
@@ -109,7 +152,8 @@ public class A098550 extends Sequence1 {
     }
     for (Z k = first; bound == null || k.compareTo(bound) < 0; k = k.add(p)) {
       if (!used(k) && k.gcd(avoided).equals(Z.ONE)
-        && (mRule != Rule.PREVIOUS || newPrimeFactor(k, mPrevious))) {
+        && (mRule != Rule.PREVIOUS || newPrimeFactor(k, mPrevious))
+        && (!mSquareFree || Predicates.SQUARE_FREE.is(k))) {
         return k;
       }
     }
@@ -151,13 +195,7 @@ public class A098550 extends Sequence1 {
   public Z next() {
     final Z k = mNextSeed < mSeed.length ? Z.valueOf(mSeed[mNextSeed++]) : choose();
     if (k.bitLength() <= 26) {
-      final int used = k.intValueExact();
-      mUsedSmall.set(used);
-      for (final int p : SMALL_PRIMES) {
-        if (used % p == 0) {
-          mUsedMultiples[p].set(used / p);
-        }
-      }
+      excludeSmall(k.intValueExact());
     } else {
       mUsed.add(k);
     }

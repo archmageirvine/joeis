@@ -1,0 +1,22 @@
+package irvine.oeis.a143;
+
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
+import irvine.oeis.FilterSequence;
+import irvine.oeis.LambdaSequence;
+
+/**
+ * A143909 A positive integer k is included if the number of digits in the binary representation of k is a multiple of the number of zeros in the binary representation of k.
+ * @author Gregory Morse
+ */
+public class A143909 extends FilterSequence {
+
+  /** Construct the sequence. */
+  public A143909() {
+    super(1, new LambdaSequence(1, Z::valueOf), n ->
+      (Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0, 2)).count())
+        .compareTo(Z.valueOf(0)) > 0) && Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(2, n)))
+        .mod(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0,
+        2)).count())).equals(Z.valueOf(0)));
+  }
+}

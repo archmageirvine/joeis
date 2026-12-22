@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.triangle.GeneratingFunctionTriangle;
 
 /**
- * A246174 Triangle read by rows: T(n,k) is the number of vertex pairs at distance k of the Lucas cube Lambda(n) (1&lt;=k&lt;=n).
+ * A246174 Triangle read by rows: T(n,k) is the number of vertex pairs at distance k of the Lucas cube Lambda(n) (1&lt;=k&lt;=2*floor(n/2), n&gt;=2).
  * @author Gregory Morse
  */
 public class A246174 extends FilterSequence {

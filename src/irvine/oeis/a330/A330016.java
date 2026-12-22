@@ -1,0 +1,26 @@
+package irvine.oeis.a330;
+
+import irvine.math.function.Functions;
+import irvine.math.q.Q;
+import irvine.math.q.Rationals;
+import irvine.math.z.Z;
+import irvine.oeis.LambdaSequence;
+
+/**
+ * A330016 a(n) = Sum_{k=1..n} (-1)^(n - k) * H(k) * k!, where H(k) is the k-th harmonic number.
+ * @author Gregory Morse
+ */
+public class A330016 extends LambdaSequence {
+
+  /** Construct the sequence. */
+  public A330016() {
+    super(0, n -> {
+      final Q value = Rationals.SINGLETON.sum(1, n, k -> new Q(Z.NEG_ONE.pow(Z.valueOf(n).subtract(k)))
+        .multiply(Functions.HARMONIC.q(k)).multiply(Functions.FACTORIAL.z(k)));
+      if (!value.isInteger()) {
+        throw new ArithmeticException("Nonintegral coefficient");
+      }
+      return value.num();
+    });
+  }
+}

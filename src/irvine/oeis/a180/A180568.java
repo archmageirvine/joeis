@@ -5,7 +5,7 @@ import irvine.oeis.a143.A143370;
 import irvine.oeis.triangle.LambdaTable;
 
 /**
- * A180568 Triangle read by rows: T(n,k) is the number of unordered pairs of nodes at distance k in the grid P_3 x P_n (1&lt;=k&lt;=n), where P_j denotes the path graph on j nodes.
+ * A180568 Triangle read by rows: T(n,k) is the number of unordered pairs of nodes at distance k in the grid P_3 x P_n (1&lt;=k&lt;=n+1), where P_j denotes the path graph on j nodes.
  * @author Gregory Morse
  */
 public class A180568 extends LambdaTable {

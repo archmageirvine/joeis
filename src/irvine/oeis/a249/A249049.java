@@ -6,7 +6,7 @@ import irvine.oeis.Sequence;
 import irvine.oeis.a247.A247665;
 
 /**
- * A249049 a(0) = 1; for n &gt;= 1, a(n) is the number of positive integers below the maximum of the first n terms of A247665 that are absent from those terms.
+ * A249049 a(0)=1; thereafter a(n) = number of integers 1 &lt;= i &lt; A247665(n) that are not yet terms of A247665.
  * @author Gregory Morse
  */
 public class A249049 extends AbstractSequence {

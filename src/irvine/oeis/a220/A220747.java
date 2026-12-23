@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A220747 a(n) = (2*n+1)!! / ((floor((n-1)/3)*2+1))!!
+ * A220747 a(n) = (2*n+1)!! / ((floor((n-1)/3)*2+1))!!.
  * @author Gregory Morse
  */
 public class A220747 extends LambdaSequence {

@@ -6,7 +6,7 @@ import irvine.oeis.OrderedPartitionProfile;
 import java.util.Arrays;
 
 /**
- * A286349 Möbius (or Moebius) partition function of partitions listed in the Abramowitz-Stegun order.
+ * A286349 M\u00f6bius (or Moebius) partition function of partitions listed in the Abramowitz-Stegun order.
  * @author Gregory Morse
  */
 public class A286349 extends OrderedPartitionProfile {

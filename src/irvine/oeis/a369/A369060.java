@@ -7,7 +7,7 @@ import irvine.oeis.a014.A014963;
 import irvine.oeis.a356.A356867;
 
 /**
- * A369060 LCM-transform of Sycamore&apos;s D(3) variant of Doudna sequence (A356867).
+ * A369060 LCM-transform of Sycamore's D(3) variant of Doudna sequence (A356867).
  * @author Georg Fischer
  */
 public class A369060 extends LambdaSequence {

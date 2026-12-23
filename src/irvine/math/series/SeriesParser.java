@@ -8,7 +8,9 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
+import irvine.math.z.Z;
 import irvine.oeis.DirectSequence;
 import irvine.oeis.Sequence;
 import irvine.oeis.SequenceFactory;
@@ -409,6 +411,12 @@ public class SeriesParser {
     if (expr instanceof CallExpr) {
       final CallExpr c = (CallExpr) expr;
       final Expr arg = foldConstants(c.mArg);
+      if (arg instanceof ConstExpr) {
+        final Q folded = evalIntegerFunction(c.mName.toLowerCase(Locale.ROOT), ((ConstExpr) arg).mValue);
+        if (folded != null) {
+          return new ConstExpr(folded);
+        }
+      }
       return arg == c.mArg ? c : new CallExpr(c.mName, arg);
     }
     return expr;
@@ -433,6 +441,24 @@ public class SeriesParser {
           }
         }
         return null;
+      default:
+        return null;
+    }
+  }
+
+  private Q evalIntegerFunction(final String name, final Q arg) {
+    if (!arg.isInteger()) {
+      return null; // Not a folded integer value; leave symbolic
+    }
+    final Z z = arg.toZ();
+    switch (name) {
+      case "factorial":
+        return Q.valueOf(Functions.FACTORIAL.z(z));
+      case "mu":
+      case "mobius":
+        return Q.valueOf(Functions.MOBIUS.z(z));
+      case "phi":
+        return Q.valueOf(Functions.PHI.z(z));
       default:
         return null;
     }

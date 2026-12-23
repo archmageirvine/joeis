@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a006.A006530;
 
 /**
- * A216921 a(n) = 2*n+1 - gpf(denominator(B°(2*n))) where B°(n) are Zagier's modification of the Bernoulli numbers and gpf(n) is the greatest prime factor of n.
+ * A216921 a(n) = 2*n+1 - gpf(denominator(B\u00b0(2*n))) where B\u00b0(n) are Zagier's modification of the Bernoulli numbers and gpf(n) is the greatest prime factor of n.
  * @author Gregory Morse
  */
 public class A216921 extends LambdaSequence {

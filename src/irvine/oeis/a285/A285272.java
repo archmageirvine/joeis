@@ -4,7 +4,7 @@ package irvine.oeis.a285;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A285272 Number of dominating sets in the n-Andr√°sfai graph.
+ * A285272 Number of dominating sets in the n-Andr\u00e1sfai graph.
  * @author Georg Fischer
  */
 public class A285272 extends HolonomicRecurrence {

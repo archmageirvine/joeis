@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A391581 Numbers k whose binary expansion contains 2 adjacent 1&apos;s and A391571(k) = k.
+ * A391581 Numbers k whose binary expansion contains 2 adjacent 1's and A391571(k) = k.
  * @author Georg Fischer
  */
 public class A391581 extends FilterPositionSequence {

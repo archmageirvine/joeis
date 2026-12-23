@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A175027 Replace prime with its index!
+ * A175027 Replace prime with its index!.
  * @author Gregory Morse
  */
 public class A175027 extends LambdaSequence {

@@ -4,7 +4,7 @@ import irvine.oeis.a001.A001082;
 import irvine.oeis.triangle.ShiftedColumns;
 
 /**
- * A195828 Triangle read by rows with T(n,k) = n - A001082(k+1), n&gt;=1, k&gt;=1, if (n - A001082(k+1))&gt;=0.
+ * A195828 Triangle read by rows with T(n,k) = n - A001082(k), n&gt;=1, k&gt;=1, if (n - A001082(k))&gt;=0.
  * @author Gregory Morse
  */
 public class A195828 extends ShiftedColumns {

@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A102250 Indices of semiprime Haüy rhombic dodecahedral numbers.
+ * A102250 Indices of semiprime Ha\u00fcy rhombic dodecahedral numbers.
  * @author Gregory Morse
  */
 public class A102250 extends FilterSequence {

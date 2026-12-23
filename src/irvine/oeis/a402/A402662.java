@@ -5,7 +5,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A402662 Decimal expansion of zeta&apos;(0)/zeta(0) + gamma*(1 - gamma) - 2.
+ * A402662 Decimal expansion of zeta'(0)/zeta(0) + gamma*(1 - gamma) - 2.
  * @author Georg Fischer
  */
 public class A402662 extends DecimalExpansionSequence {

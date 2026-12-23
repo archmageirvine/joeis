@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A221409 O.g.f. satisfies: A(x) = Sum_{n&gt;=0} (n-1)^n * x^n * A(n*x)^n/n! * exp(-(n-1)*x*A(n*x)).
+ * A221409 O.g.f. satisfies: A(x) = Sum_{n&gt;=0} (n-1)^n * x^n * A(n*x)^n/n! * exp(-(n-1)*A(n*x)).
  * @author Gregory Morse
  */
 public class A221409 extends Sequence0 {

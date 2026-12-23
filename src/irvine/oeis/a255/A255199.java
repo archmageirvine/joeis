@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A255199 Numbers k such that mu(k) = mu(phi(k)) where mu(k) is the Möbius function and phi(k) is Euler's totient function.
+ * A255199 Numbers k such that mu(k) = mu(phi(k)) where mu(k) is the M\u00f6bius function and phi(k) is Euler's totient function.
  * @author Gregory Morse
  */
 public class A255199 extends FilterSequence {

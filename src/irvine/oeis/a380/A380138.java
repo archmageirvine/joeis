@@ -7,7 +7,7 @@ import irvine.oeis.a025.A025586;
 import irvine.oeis.transform.SingleTransformSequence;
 
 /**
- * A380138 a(n) is the largest value in the &apos;3x+1&apos; trajectory of starting points producing a record number of steps.
+ * A380138 a(n) is the largest value in the '3x+1' trajectory of starting points producing a record number of steps.
  * @author Georg Fischer
  */
 public class A380138 extends SingleTransformSequence {

@@ -153,6 +153,20 @@ public enum RationalSeriesEnum {
       return n == 0 ? Q.ONE : Predicates.SQUARE.is(n) ? Q.TWO : Q.ZERO;
     }
   }),
+  /** Bessel I0(x). */
+  BESSELI0(new AbstractInfiniteSeries<>() {
+    @Override
+    public Q coeff(final long n) {
+      return (n & 1) == 0 ? new Q(Z.ONE, Functions.FACTORIAL.z(n / 2).square().shiftLeft(n)) : Q.ZERO;
+    }
+  }),
+  /** Bessel I1(x). */
+  BESSELI1(new AbstractInfiniteSeries<>() {
+    @Override
+    public Q coeff(final long n) {
+      return (n & 1) == 1 ? new Q(Z.ONE, Functions.FACTORIAL.z(n / 2).multiply(Functions.FACTORIAL.z(n / 2 + 1)).shiftLeft(n)) : Q.ZERO;
+    }
+  }),
   ;
 
   private final Series<Q> mSeries;

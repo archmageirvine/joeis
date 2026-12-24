@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A193341 E.g.f. satisfies: A(A(x)) = x*exp(A(x)), where A(x) = Sum_{n&gt;=1} a(n)/(n!*2^(n-1)).
+ * A193341 E.g.f. satisfies: A(A(x)) = x*exp(A(x)), where A(x) = Sum_{n&gt;=1} a(n)*x^n/(n!*2^(n-1)).
  * @author Gregory Morse
  */
 public class A193341 extends CompositionEquation {

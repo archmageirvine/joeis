@@ -6,7 +6,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A403622 allocated for Zedan Soorya.
+ * A403622 Decimal expansion of the lesser of two values of x satisfying 6*x^2 = tan(x) and 0 &lt; x &lt; Pi/2.
  * @author Sean A. Irvine
  */
 public class A403622 extends DecimalExpansionSequence {

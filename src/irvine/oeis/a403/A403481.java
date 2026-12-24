@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403481 allocated for Dmitriy Shultsev.
+ * A403481 a(n) = (2^n - 2)*(2^n - 1) + 1.
  * @author Sean A. Irvine
  */
 public class A403481 extends Sequence0 {

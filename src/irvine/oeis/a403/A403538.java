@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403538 allocated for Dmytro Dmytryshyn.
+ * A403538 Array read by falling antidiagonals: T(n,k) = [x^n] ((1 - x)^k - k^2*x)^(-1/k) for n &gt;= 0, k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403538 extends Sequence0 {

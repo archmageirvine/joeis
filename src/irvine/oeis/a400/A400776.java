@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A400776 allocated for Joshua Trommel.
+ * A400776 Number of 2-colorings of the vertices of the n X n triangular lattice on a torus with no monochromatic triangle.
  * @author Sean A. Irvine
  */
 public class A400776 extends Sequence2 {

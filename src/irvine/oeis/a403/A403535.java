@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403535 allocated for Silviya Ivanova.
+ * A403535 Numbers k such that k^2 uniquely maximizes the divisor-counting function on [k^2, (k+1)^2).
  * @author Sean A. Irvine
  */
 public class A403535 extends FilterNumberSequence {

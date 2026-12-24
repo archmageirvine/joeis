@@ -8,7 +8,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a005.A005727;
 
 /**
- * A403540 allocated for David Ulgenes.
+ * A403540 Triangle of numerators of truncated rational Taylor series of Gamma(x+1).
  * @author Sean A. Irvine
  */
 public class A403540 extends Sequence0 {

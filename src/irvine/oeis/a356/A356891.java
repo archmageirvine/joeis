@@ -4,7 +4,7 @@ package irvine.oeis.a356;
 import irvine.oeis.transform.MultiTransformSequence;
 
 /**
- * A356891 a(n) = a(n-1) * a(n-2) + 1 if n is even, otherwise a(n) = a(n-3) + 1, with a(0) = a(1) = 1.
+ * A356891 a(n) = a(n-1) * a(n-2) + 1 if n is even, otherwise a(n) = a(n-3) + 1, with a(0) = a(1) = 1 and a(2) =2.
  * @author Georg Fischer
  */
 public class A356891 extends MultiTransformSequence {

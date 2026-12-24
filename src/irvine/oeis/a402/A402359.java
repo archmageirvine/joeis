@@ -7,7 +7,7 @@ import irvine.math.z.ZUtils;
 import irvine.oeis.a005.A005101;
 
 /**
- * A402359 allocated for Felix Huber.
+ * A402359 a(n) is the number of subsets of the proper divisors of m(n) whose sum is divisible by m(n), where m = A005101.
  * @author Sean A. Irvine
  */
 public class A402359 extends A005101 {

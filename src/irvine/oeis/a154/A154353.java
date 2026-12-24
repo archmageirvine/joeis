@@ -5,7 +5,7 @@ import irvine.math.z.Binomial;
 import irvine.oeis.triangle.LambdaTable;
 
 /**
- * A154353 Triangle T(n,m) read by rows: T(n,m) = ( Eulerian(n,m) - Binomial(n,m)^2 )/2, n &gt;= 4, 2 &lt;= m = &lt;= n-1.
+ * A154353 Triangle T(n,m) read by rows: T(n,m) = (A008292(n,m) - binomial(n-1,m-1)^2)/2 for n &gt;= 4 and 2 &lt;= m &lt;= n-1.
  * @author Gregory Morse
  */
 public class A154353 extends LambdaTable {

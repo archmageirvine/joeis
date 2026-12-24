@@ -10,7 +10,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.Pair;
 
 /**
- * A403585 allocated for Alp Albayrak.
+ * A403585 Number of permutations p of [n] such that p(i) + p(i+1) is squarefree for all i = 1..n-1.
  * @author Sean A. Irvine
  */
 public class A403585 extends Sequence1 {

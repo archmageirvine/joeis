@@ -10,7 +10,7 @@ import irvine.oeis.Sequence2;
 import irvine.util.Point;
 
 /**
- * A403032 allocated for Paolo Xausa.
+ * A403032 a(n) = area of the convex hull of the points (x,y) with 1 &lt;= x,y &lt;= n-1 and x*y == 1 (mod n).
  * @author Sean A. Irvine
  */
 public class A403032 extends Sequence2 {

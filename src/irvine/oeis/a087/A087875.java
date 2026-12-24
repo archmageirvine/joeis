@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A087875 a[n] = pi[n-pi[n-1]] + a[n - a[n-2]], where pi(x) = number of primes &lt;= x.
+ * A087875 a(n) = pi(n-pi(n-1)) + a(n - a(n-2)), where pi(x) = number of primes &lt;= x.
  * @author Sean A. Irvine
  */
 public class A087875 extends CachedSequence {

@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403522 allocated for Evan Kniffen.
+ * A403522 Sprague-Grundy value of a Pyranim game starting with a full pyramid on n tiers.
  * @author Sean A. Irvine
  */
 public class A403522 extends Sequence0 {

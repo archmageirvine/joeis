@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402688 allocated for Alper Ferudun.
+ * A402688 Positions of 1's in A402687.
  * @author Sean A. Irvine
  */
 public class A402688 extends Sequence1 {

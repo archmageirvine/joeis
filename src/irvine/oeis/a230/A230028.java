@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A230028 Numbers n such that phi(n) = reversal(n-20).
+ * A230028 Numbers k such that phi(k) = reversal(k-20).
  * @author Georg Fischer
  */
 public class A230028 extends Sequence1 {

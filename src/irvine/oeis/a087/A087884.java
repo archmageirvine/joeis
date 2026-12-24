@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
- * A087884 a(n) = PrimePi[PrimePi[n-1]] + Prime[Abs[n - Prime[n-1]]].
+ * A087884 a(n) = primepi(primepi(n-1)) + prime(abs(n - prime(n-1))).
  * @author Sean A. Irvine
  */
 public class A087884 extends AbstractSequence {

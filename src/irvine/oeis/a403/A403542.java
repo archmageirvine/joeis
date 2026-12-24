@@ -8,7 +8,7 @@ import irvine.oeis.a001.A001175;
 import irvine.oeis.a214.A214300;
 
 /**
- * A403542 allocated for Ctibor O. Zizka.
+ * A403542 Numbers k such that lcm(A001175(k), k) divides A214300(k).
  * @author Sean A. Irvine
  */
 public class A403542 extends Sequence1 {

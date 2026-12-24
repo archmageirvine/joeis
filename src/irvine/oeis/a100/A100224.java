@@ -7,7 +7,7 @@ import irvine.oeis.triangle.PowerSeriesArray;
 import java.util.function.BiFunction;
 
 /**
- * A100224 Triangle, read by rows, of the coefficients of [x^k] in G100224(x)^n such that the row sums are 2^n-1 for n&gt;0, where G100224(x) is the g.f. of A100224.
+ * A100224 Triangle read by rows: T(n,k) = [x^k] F(x)^n for 0 &lt;= k &lt;= n, where F(x) is the g.f. of A100223. Row sums are 2^n-1 for n &gt; 0.
  * @author Gregory Morse
  */
 public class A100224 extends LambdaTriangle {

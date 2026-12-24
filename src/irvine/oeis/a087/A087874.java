@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A087874 a[n] =PrimePi[PrimePi[n-1]] + a[n - a[n-1]].
+ * A087874 a(n) = PrimePi(PrimePi(n-1)) + a(n - a(n-1)).
  * @author Sean A. Irvine
  */
 public class A087874 extends CachedSequence {

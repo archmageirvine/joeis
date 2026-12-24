@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403218 allocated for S R Amarnath.
+ * A403218 Least m &gt; 2 such that gcd(2^n-1, 3^n-1, ..., m^n-1) = 1.
  * @author Sean A. Irvine
  */
 public class A403218 extends Sequence1 {

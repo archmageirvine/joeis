@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A325414 Irregular triangle read by rows where T(n,k) is the number of integer partitions of n with omega-sequence summing to n.
+ * A325414 Irregular triangle read by rows where T(n,k) is the number of integer partitions of n with omega-sequence summing to k.
  * @author Gregory Morse
  */
 public class A325414 extends Sequence0 {

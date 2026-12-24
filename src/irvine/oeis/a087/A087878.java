@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.TwoParameterFormSequence;
 
 /**
- * A087878 Primes of the form (4n+3)^2 + (4m)^2, m,n = 0,1,2..
+ * A087878 Primes of the form (4n+3)^2 + (4m)^2, m,n = 0, 1, 2, ...
  * @author Sean A. Irvine
  */
 public class A087878 extends TwoParameterFormSequence {

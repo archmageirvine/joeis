@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403052 allocated for Aleksei Novgorodtsev.
+ * A403052 3-rank of the odd-order subgroup of the D_4-invariant part of the sandpile group of the wired 2n X 2n square grid.
  * @author Sean A. Irvine
  */
 public class A403052 extends Sequence0 {

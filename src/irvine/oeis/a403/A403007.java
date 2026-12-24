@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403007 allocated for Robert Israel.
+ * A403007 Numbers that are area + hypotenuse of a primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A403007 extends Sequence1 {

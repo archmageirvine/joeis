@@ -5,7 +5,7 @@ import irvine.oeis.PartialSumSequence;
 import irvine.oeis.a098.A098551;
 
 /**
- * A403597 allocated for Alex Ratushnyak.
+ * A403597 Distance to travel to n through all smaller integers, 1,2,...,n-1, in the Yellowstone sequence (A098550): a(1)=1, a(n) = a(n-1) + abs(A098551(n)-A098551(n-1)).
  * @author Sean A. Irvine
  */
 public class A403597 extends PartialSumSequence {

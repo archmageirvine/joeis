@@ -4,7 +4,7 @@ import irvine.math.q.Q;
 import irvine.math.z.Z;
 
 /**
- * A403541 allocated for David Ulgenes.
+ * A403541 Triangle of denominators of truncated rational Taylor series of Gamma(x+1).
  * @author Sean A. Irvine
  */
 public class A403541 extends A403540 {

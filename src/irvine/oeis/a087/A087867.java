@@ -4,7 +4,7 @@ import irvine.oeis.a000.A000959;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A087867 n^2-79*n+1601 as n runs through the lucky numbers.
+ * A087867 a(n) = A000959(n)^2 - 79*A000959(n) + 1601.
  * @author Sean A. Irvine
  */
 public class A087867 extends SimpleTransformSequence {

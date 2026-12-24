@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a369.A369361;
 
 /**
- * A402945 allocated for Michael De Vlieger.
+ * A402945 Cubefull numbers that are not products of primorials.
  * @author Sean A. Irvine
  */
 public class A402945 extends FilterSequence {

@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403579 allocated for Rubens Vilhena Fonseca.
+ * A403579 Least positive integer m such that for every integer x &gt;= m there are at least n distinct integer averages (p+q)/2 of primes p and q satisfying x/2 &lt; p &lt; q &lt;= x.
  * @author Sean A. Irvine
  */
 public class A403579 extends Sequence1 {

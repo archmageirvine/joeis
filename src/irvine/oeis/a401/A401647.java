@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401647 allocated for Samuel Riverard.
+ * A401647 Diameter of the supersingular 2-isogeny graph in characteristic prime(n).
  * @author Sean A. Irvine
  */
 public class A401647 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403539 allocated for Vasileios Iliopoulos.
+ * A403539 Number of key comparisons to sort all n! permutations of n elements by Sedgewick's dual-pivot quicksort.
  * @author Sean A. Irvine
  */
 public class A403539 extends Sequence0 {

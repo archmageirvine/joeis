@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.math.z.Z;
 
 /**
- * A176492 Triangle T(n,k) = A176492(n,k) + A008292(n+1,k+1) - 1 read along rows 0&lt;=k&lt;=n.
+ * A176492 Triangle T(n,k) = A176491(n,k) + A008292(n+1,k+1) - 1 read along rows 0&lt;=k&lt;=n.
  * @author Gregory Morse
  */
 public class A176492 extends A176491 {

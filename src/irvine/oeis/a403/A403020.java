@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403020 allocated for Taifeng Yi.
+ * A403020 Sum, over all unlabeled unrooted trees on n vertices, of the minimum distance between a center and a centroid of the tree.
  * @author Sean A. Irvine
  */
 public class A403020 extends Sequence1 {

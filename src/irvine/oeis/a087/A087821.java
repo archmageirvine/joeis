@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A087821 Sequence of primes P(i) such that P=(j*P(i)#)/2 - 2 and P+4 are consecutive primes, where j is odd, 0 &lt; j &lt; P(i+1) and P(i) denotes i-th prime.
+ * A087821 Primes P(i) such that P=(j*P(i)#)/2 - 2 and P+4 are consecutive primes, where j is odd, 0 &lt; j &lt; P(i+1) and P(i) denotes i-th prime.
  * @author Sean A. Irvine
  */
 public class A087821 extends A000040 {

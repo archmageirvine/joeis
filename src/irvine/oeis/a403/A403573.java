@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403573 allocated for Benoit Cloitre.
+ * A403573 Nonnegative integers whose representation in the Dumont-Thomas numeration system of the substitution a -&gt; ac, b -&gt; d, c -&gt; ab, d -&gt; aad ends in 0.
  * @author Sean A. Irvine
  */
 public class A403573 extends Sequence0 {

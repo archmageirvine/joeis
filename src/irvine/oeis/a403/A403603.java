@@ -7,7 +7,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A403603 allocated for Dimas Saputra.
+ * A403603 a(1) = a(2) = 1; for n &gt; 2, a(n) is the smallest positive integer not yet appearing in the triangle that has a(1), ..., a(n-1) as its first row and, in each further row, the sums of adjacent terms of the row above.
  * @author Sean A. Irvine
  */
 public class A403603 extends Sequence0 {

@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a246.A246655;
 
 /**
- * A400074 Primes powers (A246655) congruent to 1 or 4 mod 5.
+ * A400074 Prime powers (A246655) congruent to 1 or 4 mod 5.
  * @author Gregory Morse
  */
 public class A400074 extends FilterSequence {

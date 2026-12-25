@@ -13,6 +13,6 @@ public class A308494 extends FilterSequence {
 
   /** Construct the sequence. */
   public A308494() {
-    super(1, new A033950().skip(2), v -> v.mod(Functions.TAU.z(v.subtract(1))).isZero());
+    super(1, new A033950().skip(), v -> v.mod(Functions.TAU.z(v.subtract(1))).isZero());
   }
 }

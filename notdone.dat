@@ -2034,6 +2034,7 @@ A073204 Array of LCMs-of-cycle-lengths sequences for the table A073200.
 A073502 The smallest magic constant for n X n magic square with prime entries (regarding 1 as a prime).
 A073520 Smallest magic constant for any n X n magic square made from consecutive primes, or 0 if no such magic square exists
 A073726 Primitive irreducible trinomials: x^n + x^k + 1 is a primitive irreducible polynomial (mod 2) for some k with 0 < k < n.
+A074025 Numbers k such that a triplewhist tournament TWh(k) exists. 
 A074178 Records of the coefficients of the continued fraction for the Product_{p prime} (1 - 2/p^2). [A065474 too slow]
 A074234 Number of nodes of integer unit lattice covered by integer right triangles.
 A074446 Number of 4-ary Lyndon words of length n over GF(4) with trace 0 and subtrace 0.

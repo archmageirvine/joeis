@@ -12,6 +12,6 @@ public class A376844 extends FilterNumberSequence {
 
   /** Construct the sequence. */
   public A376844() {
-    super(1, 1, k -> Functions.ARD.z(Functions.ARD.z(k).add(k)).equals(Functions.ARD.z(Functions.ARD.z(k)).add(Functions.ARD.z(k))));
+    super(1, 0, k -> Functions.ARD.z(Functions.ARD.z(k).add(k)).equals(Functions.ARD.z(Functions.ARD.z(k)).add(Functions.ARD.z(k))));
   }
 }

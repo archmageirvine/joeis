@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BoundedLambdaTriangle;
 
 /**
- * A198787 Triangle read by rows: T(n,k) is the number of edges in the (n,k)-Turán graph.
+ * A198787 Triangle read by rows: T(n,k) is the number of edges in the (n,k)-Tur\u00e1n graph.
  * @author Gregory Morse
  */
 public class A198787 extends BoundedLambdaTriangle {

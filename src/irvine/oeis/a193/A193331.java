@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BoundedLambdaTriangle;
 
 /**
- * A193331 Triangle read by rows: T(n,k) = floor((k-1)*n^2/(2*k)) is an upper bound on the number of edges in the (n-k)-Turán graph.
+ * A193331 Triangle read by rows: T(n,k) = floor((k-1)*n^2/(2*k)) is an upper bound on the number of edges in the (n-k)-Tur\u00e1n graph.
  * @author Gregory Morse
  */
 public class A193331 extends BoundedLambdaTriangle {

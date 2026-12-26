@@ -6,20 +6,20 @@ import java.util.HashSet;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence2;
+import irvine.oeis.Sequence1;
 
 /**
  * A085546 Starting term of the smallest n-chain of numbers whose squares are permutations of the same digits.
  * @author Sean A. Irvine
  */
-public class A085546 extends Sequence2 {
+public class A085546 extends Sequence1 {
 
   // After Michael S. Branicky
 
   private final HashMap<Integer, Long> mFound = new HashMap<>();
   private final HashSet<String> mSeen = new HashSet<>();
   private int mNeed = 2;
-  private long mM = 9;
+  private long mM = 0;
 
   private static String key(final Z n) {
     final char[] s = n.toString().toCharArray();
@@ -29,6 +29,10 @@ public class A085546 extends Sequence2 {
 
   @Override
   public Z next() {
+    if (mM == 0) {
+      mM = 9;
+      return Z.ONE;
+    }
     while (true) {
       ++mM;
       final String k = key(Z.valueOf(mM).square());

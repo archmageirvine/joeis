@@ -11,7 +11,7 @@ import irvine.oeis.gf.BilateralReversionSequence;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A379200
+ * A379200 G.f. A(x,y) satisfies 1/x = Sum_{n=-oo..+oo} A(x,y)^n * (A(x,y)^n + y)^(n+1), as a triangle of coefficients T(n,k) of x^n*y^k in A(x,y), read by rows.
  * @author Gregory Morse
  */
 public class A379200 extends Triangle {

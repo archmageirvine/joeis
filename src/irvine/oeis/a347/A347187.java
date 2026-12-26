@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A347187
+ * A347187 Triangle read by rows T(n,k), (n,k&gt;=0), with row/diagonal sums to overpartitions/partitions isomorphic to binomial coefficient sums to 2^n/F(n) (Fibonacci numbers) on Pascal's triangle.
  * @author Gregory Morse
  */
 public class A347187 extends Triangle {

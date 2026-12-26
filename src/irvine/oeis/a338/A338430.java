@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A338430
+ * A338430 Number of numbers less than sqrt(n) whose square does not divide n.
  * @author Gregory Morse
  */
 public class A338430 extends LambdaSequence {

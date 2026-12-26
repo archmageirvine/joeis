@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A284278
+ * A284278 a(1)=2; for n &gt;= 1, if n+2 is prime then a(2*n+1) = 3*n + 2 and a(2*n) = n + 2, otherwise all terms are 2.
  * @author Gregory Morse
  */
 public class A284278 extends LambdaSequence {

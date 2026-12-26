@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BoundedLambdaArray;
 
 /**
- * A123349 Square array of Kekulé numbers for the mirror-symmetrical chevrons Ch(m,n), read by antidiagonals (m,n &gt;= 0).
+ * A123349 Square array of Kekul\u00e9 numbers for the mirror-symmetrical chevrons Ch(m,n), read by antidiagonals (m,n &gt;= 0).
  * @author Gregory Morse
  */
 public class A123349 extends BoundedLambdaArray {

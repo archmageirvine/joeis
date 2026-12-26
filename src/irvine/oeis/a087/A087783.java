@@ -28,7 +28,6 @@ public class A087783 extends Sequence1 {
 
   /*
    * Transform a subset mask by one of the symmetries of the grid.
-   *
    * Rectangles: 4 symmetries.
    * Squares: 8 symmetries.
    */

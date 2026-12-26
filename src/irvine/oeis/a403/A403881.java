@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.gf.RogersRamanujanProduct;
 
 /**
- * A403881 Expansion of H(x^2)*H(x^3), where H(x) = Product_{k&gt;=0} 1/((1 - x^(5*k+2))*(1 - x^(5*k+3))) is the Rogers-Ramanujan function.
+ * A403881 allocated for Karan Sharma.
  * @author Gregory Morse
  */
 public class A403881 extends RogersRamanujanProduct {

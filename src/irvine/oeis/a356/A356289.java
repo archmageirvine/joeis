@@ -7,7 +7,7 @@ import irvine.oeis.Sequence0;
 import irvine.oeis.a015.A015128;
 
 /**
- * A356289
+ * A356289 a(n) = Sum_{k=0..n} binomial(2*n, n-k) * v(k), where v(k) is the number of overpartitions of n (A015128).
  * @author Gregory Morse
  */
 public class A356289 extends Sequence0 {

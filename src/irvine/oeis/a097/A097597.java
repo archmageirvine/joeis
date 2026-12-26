@@ -14,18 +14,16 @@ import irvine.oeis.Sequence0;
 public class A097597 extends Sequence0 {
 
   private final List<Z> mTerms = new ArrayList<>();
-  private final List<Z> mFibonacci = new ArrayList<>();
 
   @Override
   public Z next() {
     final int n = mTerms.size();
-    mFibonacci.add(Functions.FIBONACCI.z(n));
     Z sum = n == 0 ? Z.ONE : Z.ZERO;
     Z binomial = Z.ONE;
     // The inverse e.g.f. has nth coefficient (-1)^n F(n) for n > 0.
     for (int k = 1; k <= n; ++k) {
       binomial = binomial.multiply(n - k + 1).divide(k);
-      final Z term = binomial.multiply(mFibonacci.get(k)).multiply(mTerms.get(n - k));
+      final Z term = binomial.multiply(Functions.FIBONACCI.z(k)).multiply(mTerms.get(n - k));
       sum = (k & 1) == 0 ? sum.subtract(term) : sum.add(term);
     }
     mTerms.add(sum);

@@ -4,19 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
 import irvine.math.group.PolynomialRingField;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
 /**
  * A123301 Triangle read by rows: T(n,k) is the number of specially labeled bicolored nonseparable graphs with k points in one color class and n-k points in the other class. "Special" means there are separate labels 1,2,...,k and 1,2,...,n-k for the two color classes (n &gt;= 2, k = 1,...,n-1).
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
 public class A123301 extends AbstractSequence {
 
@@ -36,33 +36,6 @@ public class A123301 extends AbstractSequence {
   // After Andrew Howroyd
 
   private static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING_X = new PolynomialRingField<>(RING_Y);
-
-  private int mN = 0;
-  private int mM = 0;
-
-  private Polynomial<Polynomial<Q>> g(final int n) {
-    final Polynomial<Polynomial<Q>> res = RING_X.empty();
-    Z fi = Z.ONE;
-    for (int i = 0; i <= n; fi = fi.multiply(++i)) {
-      final Polynomial<Q> qp = RING_Y.empty();
-      Z fj = Z.ONE;
-      for (int j = 0; j <= n; fj = fj.multiply(++j)) {
-        qp.add(new Q(Z.ONE.shiftLeft((long) i * j), fi.multiply(fj)));
-      }
-      res.add(qp);
-    }
-    return res;
-  }
-
-  private Polynomial<Polynomial<Q>> diffInner(final Polynomial<Polynomial<Q>> p) {
-    final Polynomial<Polynomial<Q>> diff = RING_X.empty();
-    for (final Polynomial<Q> t : p) {
-      diff.add(RING_Y.diff(t));
-    }
-    return diff;
-  }
-
 
   // This version of reversion supports non-unit [x^1] coefficient
   // See https://mathworld.wolfram.com/SeriesReversion.html Morse and Feshbach formula
@@ -111,37 +84,102 @@ public class A123301 extends AbstractSequence {
     return w;
   }
 
-  private static Polynomial<Polynomial<Q>> swapVariables(final Polynomial<Polynomial<Q>> p) {
-    return PolynomialUtils.swapVariables(RING_Y, p);
-  }
+  private int mN = 0;
+  private int mM = 0;
+  private Z[][] mBinom = new Z[0][];
+  private Z[][] mConnected = new Z[0][];
+  private Z[][] mLog = new Z[0][];
+  private Z[][][] mP = new Z[0][][];
 
-  private Polynomial<Polynomial<Q>> log(final PolynomialRingField<Polynomial<Q>> ring, final Polynomial<Polynomial<Q>> g, final int n) {
-    //final Polynomial<Polynomial<Q>> p = ring.log(g, n); // This gets it wrong!, so ...
-    final Polynomial<Q> g0 = g.coeff(0);
-    final Polynomial<Q> g1 = RING_Y.series(RING_Y.one(), g0, n);
-    return ring.add(ring.log(ring.multiply(g, g1), n), ring.monomial(RING_Y.log(g0, n), 0));
-  }
-
-  private Polynomial<Polynomial<Q>> b(final int n) {
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, n));
-    final Polynomial<Polynomial<Q>> g = g(n);
-    final Polynomial<Polynomial<Q>> p = log(ring, g, n);
-    final Polynomial<Polynomial<Q>> pdy = diffInner(p);
-    final Polynomial<Polynomial<Q>> xpdx = ring.diff(p).shift(1);
-    final Polynomial<Polynomial<Q>> spdx = reversion(ring, xpdx, n);
-    final Polynomial<Polynomial<Q>> swap = swapVariables(ring.substitute(pdy, spdx, n));
-    final Polynomial<Polynomial<Q>> log = log(ring, ring.series(ring.x(), reversion(ring, swap.shift(1), n), n), n);
-    return ring.integrate(log);
-  }
-
-  private Polynomial<Polynomial<Q>> mB = b(3);
-
-  protected Z get(final int n, final int m) {
-    if (mB.degree() <= n) {
-      mB = b(n);
+  private void ensure(final int n) {
+    if (n >= mP.length) {
+      final int size = 2 * n;
+      final Z[][][] p = new Z[size][size][size];
+      final Z[][] connected = new Z[size][size];
+      final Z[][] log = new Z[size][size];
+      final Z[][] binom = new Z[size][];
+      for (int i = 0; i < mP.length; ++i) {
+        binom[i] = mBinom[i];
+        System.arraycopy(mConnected[i], 0, connected[i], 0, mP.length);
+        System.arraycopy(mLog[i], 0, log[i], 0, mP.length);
+        for (int j = 0; j < mP.length; ++j) {
+          System.arraycopy(mP[i][j], 0, p[i][j], 0, mP.length);
+        }
+      }
+      for (int i = mP.length; i < size; ++i) {
+        binom[i] = new Z[i + 1];
+        for (int j = 0; j <= i; ++j) {
+          binom[i][j] = Binomial.binomial(i, j);
+        }
+      }
+      mP = p;
+      mConnected = connected;
+      mLog = log;
+      mBinom = binom;
     }
-    return mB.coeff(n).coeff(m).multiply(Functions.FACTORIAL.z(n)).multiply(Functions.FACTORIAL.z(m)).toZ();
+  }
 
+  // G counts all bipartite graphs, C = log G counts connected graphs.
+  private Z connected(final int i, final int j) {
+    if (mConnected[i][j] == null) {
+      Z c = Z.ONE.shiftLeft((long) i * j);
+      for (int a = 0; a <= i; ++a) {
+        for (int b = 1; b <= j; ++b) {
+          if (a != i || b != j) {
+            final Z t = connected(a, b);
+            c = c.subtract(t.multiply(mBinom[i][a]).multiply(mBinom[j - 1][b - 1]).shiftLeft((long) (i - a) * (j - b)));
+          }
+        }
+      }
+      mConnected[i][j] = c;
+    }
+    return mConnected[i][j];
+  }
+
+  // C_x = G(x,2y)/G(x,y); get the EGF coefficients of log(C_x).
+  private Z log(final int i, final int j) {
+    if (mLog[i][j] == null) {
+      final Z c = connected(i, j);
+      mLog[i][j] = c.shiftLeft(j).subtract(c);
+    }
+    return mLog[i][j];
+  }
+
+  // EGF coefficients of P_r = C_x^(-r) via logarithmic differentiation.
+  private Z p(final int r, final int i, final int j) {
+    if (j == 0) {
+      return i == 0 ? Z.ONE : Z.ZERO;
+    }
+    if (mP[r][i][j] == null) {
+      Z s = Z.ZERO;
+      for (int b = 1; b <= j; ++b) {
+        Z t = Z.ZERO;
+        for (int a = b == j ? i : 0; a <= i; ++a) {
+          t = t.add(log(a, b).multiply(p(r, i - a, j - b)).multiply(mBinom[i][a]));
+        }
+        s = s.add(t.multiply(mBinom[j - 1][b - 1]));
+      }
+      mP[r][i][j] = s.multiply(-r);
+    }
+    return mP[r][i][j];
+  }
+
+  // The block decomposition gives B_x(x C_x, y C_y) = log C_x.
+  // Bivariate Lagrange inversion gives B_xy as the coefficient extraction
+  // [x^(n-1)y^(m-1)] C_xy C_x^(-n) C_y^(-m), in EGF normalization.
+  // Use C_xy C_x^(-n) = (d/dy) P_(n-1) / (1-n).
+  protected Z get(final int n, final int m) {
+    if (n < 2 || m < 2) {
+      return n == 1 && m == 1 ? Z.ONE : Z.ZERO;
+    }
+    ensure(Math.max(n, m));
+    Z s = Z.ZERO;
+    for (int i = 0; i < n; ++i) {
+      for (int j = 0; j < m; ++j) {
+        s = s.add(p(n - 1, i, j + 1).multiply(p(m, m - 1 - j, n - 1 - i)).multiply(mBinom[n - 1][i]).multiply(mBinom[m - 1][j]));
+      }
+    }
+    return s.divide(1 - n);
   }
 
   @Override

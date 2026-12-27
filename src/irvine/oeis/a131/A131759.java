@@ -1,15 +1,17 @@
 package irvine.oeis.a131;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.base.DigitWeightFixedPoints;
 
 /**
  * A131759 Numbers n such that if for every digit K of n you calculate prime(K)^K and sum for all digits you get n (assumes that prime(0)^0 = 1).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A131759 extends FiniteSequence {
+public class A131759 extends DigitWeightFixedPoints {
 
   /** Construct the sequence. */
   public A131759() {
-    super(1, FINITE, 2420, 2421, 3602725959565L);
+    super(10, d -> d == 0 ? 1 : Functions.PRIME.z(d).pow(d).longValueExact());
   }
 }

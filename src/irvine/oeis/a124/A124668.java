@@ -1,15 +1,16 @@
 package irvine.oeis.a124;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a057.A057885;
 
 /**
  * A124668 Numbers that together with their prime factors contain every digit exactly once.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A124668 extends FiniteSequence {
+public class A124668 extends A057885 {
 
   /** Construct the sequence. */
   public A124668() {
-    super(1, FINITE, 10968, 28651, 43610, 48960, 50841, 65821, 80416, 90584);
+    super(true);
   }
 }

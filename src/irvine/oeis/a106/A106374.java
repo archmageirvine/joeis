@@ -1,15 +1,16 @@
 package irvine.oeis.a106;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a005.A005556;
 
 /**
  * A106374 Primitive exponents of the Weyl group W(E_7).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A106374 extends FiniteSequence {
+public class A106374 extends A005556 {
 
   /** Construct the sequence. */
   public A106374() {
-    super(1, FINITE, 3, 11, 15, 19, 23, 27, 35);
+    super(7, 2, 1);
   }
 }

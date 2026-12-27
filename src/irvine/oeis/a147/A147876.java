@@ -1,15 +1,17 @@
 package irvine.oeis.a147;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a029.A029722;
+import irvine.util.string.French;
 
 /**
  * A147876 Smallest nonnegative integer containing the n-th letter of the alphabet (in French), or -1 if no such number exists.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A147876 extends FiniteSequence {
+public class A147876 extends A029722 {
 
   /** Construct the sequence. */
   public A147876() {
-    super(1, FINITE, 4, 1000000000000L, 5, 2, 0, 9, 20, 8, 3, -1, -1, 1000, 1000, 1, 0, 7, 4, 0, 3, 3, 1, 20, -1, 2, -1, 0);
+    super(n -> French.SINGLETON.toText(n).replace('\u00e9', 'e'), 0, ALPHABET, "mille", "million", "milliard", "billion");
   }
 }

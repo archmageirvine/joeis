@@ -1,14 +1,11 @@
 package irvine.oeis.a050;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.group.SymmetricGroup;
-import irvine.math.polynomial.CycleIndex;
-import irvine.math.polynomial.PairMultiply;
+import irvine.math.graph.UnlabeledGraphCounts;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a054.A054733;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A050535 Number of loopless multigraphs on infinite set of nodes with n edges.
@@ -16,27 +13,36 @@ import irvine.oeis.Sequence0;
  */
 public class A050535 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> DEN = RING.oneMinusXToTheN(1);
+  // First separate the connected components by vertex and edge counts.
+  private static final class Connected extends A054733 {
+    private int mN = 0;
 
-  private Polynomial<Q> gy(final int n) {
-    if (n == 0) {
-      return RING.one();
+    private Connected() {
+      setOffset(1);
     }
-    final Polynomial<Q> poly = RING.series(RING.one(), DEN, n);
-    final CycleIndex zn = SymmetricGroup.create(n).cycleIndex();
-    final CycleIndex z = zn.op(PairMultiply.OP, zn);
-    return z.apply(poly, n);
+
+    @Override
+    protected Polynomial<Z> g(final int n, final int edges) {
+      return UnlabeledGraphCounts.multigraphs(n, edges);
+    }
+
+    @Override
+    public Z next() {
+      ++mN;
+      Z sum = Z.ZERO;
+      // A connected component with m edges uses at most m+1 vertices.
+      for (int k = 2; k <= mN + 1; ++k) {
+        sum = sum.add(getRow(k, mN).coeff(mN - 1));
+      }
+      return sum;
+    }
   }
 
+  private final EulerTransform mEuler = new EulerTransform(new Connected());
   private int mN = -1;
 
   @Override
   public Z next() {
-    ++mN;
-    // Graph with n edges can have at most 2n connected nodes
-    return gy(2 * mN).coeff(mN).toZ();
+    return ++mN == 0 ? Z.ONE : mEuler.next();
   }
 }
-
-

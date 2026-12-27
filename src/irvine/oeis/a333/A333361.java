@@ -1,10 +1,11 @@
 package irvine.oeis.a333;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a052.A052107;
 
@@ -21,26 +22,40 @@ public class A333361 extends A052107 {
 
   // After Andrew Howroyd
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
   private int mM = 0;
 
   protected Polynomial<Z> edgesPoly(final int[] v, final int degree) {
-    Polynomial<Z> prod = RING.one();
+    final int[] orbits = new int[degree + 1];
     for (int i = 1; i < v.length; ++i) {
       for (int j = 0; j < i; ++j) {
         final int g = Functions.GCD.i(v[i], v[j]);
         final int u = v[i] * v[j] / g;
-        prod = RING.multiply(prod, RING.pow(RING.oneMinusXToTheN(u), 2L * g, degree), degree);
+        if (u <= degree) {
+          orbits[u] += 2 * g;
+        }
       }
     }
     for (final int j : v) {
-      prod = RING.multiply(prod, RING.pow(RING.oneMinusXToTheN(j), j - 1, degree), degree);
+      if (j <= degree) {
+        orbits[j] += j - 1;
+      }
+    }
+    Polynomial<Z> prod = RING.one();
+    for (int j = 1; j <= degree; ++j) {
+      if (orbits[j] != 0) {
+        prod = RING.multiply(prod, RING.pow(RING.oneMinusXToTheN(j), orbits[j], degree), degree);
+      }
     }
     return prod;
   }
 
   protected Polynomial<Z> g(final int n, final int degree) {
+    // A graph with at most degree arcs has at most 2*degree nonisolated vertices.
+    if (n > 2L * degree) {
+      return g(2 * degree, degree);
+    }
     if (n <= 0) {
       return RING.one();
     }
@@ -48,9 +63,12 @@ public class A333361 extends A052107 {
     final IntegerPartition part = new IntegerPartition(n);
     int[] p;
     while ((p = part.next()) != null) {
-      s = RING.add(s, RING.multiply(RING.series(RING.one(), edgesPoly(p, degree), degree), IntegerPartition.permCount(p, 1)));
+      final Polynomial<Z> fixed = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.inverse(edgesPoly(p, degree)), degree);
+      s = RING.add(s, RING.multiply(fixed, IntegerPartition.permCount(p)));
     }
-    return RING.divide(s, Functions.FACTORIAL.z(n));
+    final Z f = Functions.FACTORIAL.z(n);
+    s.replaceAll(c -> c.divide(f));
+    return s;
   }
 
   @Override

@@ -289,6 +289,71 @@ public final class IrreduciblePolynomials {
 
 
   /**
+   * Rabin's irreducibility test for x^n + x^k + 1 over a prime field.
+   * @param field field of prime order
+   * @param n degree
+   * @param k middle exponent
+   * @return true iff the trinomial is irreducible
+   */
+  public static boolean isIrreducibleTrinomial(final GaloisField field, final int n, final int k) {
+    if (k <= 0 || k >= n || !field.size().equals(field.characteristic())) {
+      throw new IllegalArgumentException();
+    }
+    final int p = field.size().intValueExact();
+    final int j = Math.min(k, n - k); // Reciprocation preserves irreducibility.
+    if (p < n) {
+      for (int x = 1; x < p; ++x) {
+        if ((LongUtils.modPow(x, n, p) + LongUtils.modPow(x, j, p) + 1) % p == 0) {
+          return false;
+        }
+      }
+    }
+    final int[] a = new int[Math.addExact(Math.multiplyExact(p, n - 1), 1)];
+    final boolean[] check = new boolean[n];
+    for (final Z d : Jaguar.factor(n).toZArray()) {
+      check[n / d.intValueExact()] = true;
+    }
+    // The test for linear factors was already made above for p < n.
+    if (p < n) {
+      check[1] = false;
+    }
+    a[1] = 1;
+    for (int i = 1; i <= n; ++i) {
+      // Frobenius sends x^r to x^(pr). Reduce by x^n = -x^j - 1.
+      for (int r = n - 1; r > 0; --r) {
+        a[r * p] = a[r];
+        a[r] = 0;
+      }
+      for (int r = a.length - 1; r >= n; --r) {
+        final int c = a[r] % p;
+        a[r] = 0;
+        a[r - n] -= c;
+        a[r - n + j] -= c;
+      }
+      for (int r = 0; r < n; ++r) {
+        a[r] %= p;
+      }
+      if (i < n && check[i]) {
+        final PolynomialRingField<Z> ring = new PolynomialRingField<>(field);
+        final Polynomial<Z> h = ring.empty();
+        for (int r = 0; r < n; ++r) {
+          h.add(Z.valueOf(Math.floorMod(a[r], p)));
+        }
+        final Polynomial<Z> f = ring.add(ring.onePlusXToTheN(n), ring.monomial(Z.ONE, j));
+        if (ring.gcd(f, ring.subtract(h, ring.x())).degree() != 0) {
+          return false;
+        }
+      }
+    }
+    for (int r = 0; r < n; ++r) {
+      if (Math.floorMod(a[r], p) != (r == 1 ? 1 : 0)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
    * Print irreducible polynomials.
    *
    * @param args ignored

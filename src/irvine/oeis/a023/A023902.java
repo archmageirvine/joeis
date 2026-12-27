@@ -1,10 +1,10 @@
 package irvine.oeis.a023;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.CyclotomicPolynomials;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,44 +14,39 @@ import irvine.oeis.Sequence0;
  */
 public class A023902 extends Sequence0 {
 
-  // After Robert Harley
-
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Z>> RING2 = new PolynomialRingField<>("q", RING);
   private int mN = -2;
+  private Z[] mTheta = new Z[0];
 
-  private Polynomial<Polynomial<Z>> theta3(final int k, final int n, final int prec) {
-    final Polynomial<Z> f = CyclotomicPolynomials.cyclotomic(n);
-    Polynomial<Polynomial<Z>> sum = RING2.one();
-    for (int m = 1; m <= Functions.SQRT.i(prec); ++m) {
-      final Polynomial<Z> x = RING.add(RING.monomial(Z.ONE, (m * k) % n), RING.monomial(Z.ONE, (m * (n - k)) % n));
-      final Polynomial<Z> r = RING.mod(x, f);
-      sum = RING2.add(sum, RING2.monomial(r, m * m));
+  private Z[] theta(final int dim, final int limit) {
+    // Count vectors by sum of squares. For d coordinates we need only
+    // sums 0..d/2: translate every coordinate by t, then reflect if needed.
+    List<Z[]> rows = new ArrayList<>();
+    final Z[] unit = new Z[limit + 1];
+    Arrays.fill(unit, Z.ZERO);
+    unit[0] = Z.ONE;
+    rows.add(unit);
+    final int max = Functions.SQRT.i(limit);
+    for (int d = 1; d < dim; ++d) {
+      final List<Z[]> next = new ArrayList<>();
+      for (int j = 0; j <= (d + 1) / 2; ++j) {
+        final Z[] row = new Z[limit + 1];
+        Arrays.fill(row, Z.ZERO);
+        for (int k = -max; k <= max; ++k) {
+          // The last coordinate is k. Write the other d as v_i + t,
+          // where the v_i sum to r and |r| <= d/2.
+          final int t = Math.floorDiv(j - k + d / 2, d);
+          final int r = j - k - d * t;
+          final int shift = k * k + t * (2 * r + d * t);
+          final Z[] prev = rows.get(Math.abs(r));
+          for (int m = Math.abs(r); m <= limit - shift; m += 2) {
+            row[m + shift] = row[m + shift].add(prev[m]);
+          }
+        }
+        next.add(row);
+      }
+      rows = next;
     }
-    return sum;
-  }
-
-  private Polynomial<Z> modEval(final Polynomial<Polynomial<Z>> s, final Polynomial<Z> m) {
-    final Polynomial<Z> res = RING.empty();
-    for (final Polynomial<Z> c : s) {
-      res.add(RING.eval(RING.mod(c, m), Z.ONE));
-    }
-    return res;
-  }
-
-  private Polynomial<Z> aaa(final int n, final int prec) {
-    Polynomial<Polynomial<Z>> sum = RING2.zero();
-    for (int k = 0; k < n; ++k) {
-      final Polynomial<Polynomial<Z>> t3 = theta3(k, n, prec);
-      sum = RING2.add(sum, RING2.pow(t3, n, prec));
-    }
-    // At this point we can reduce sum to a single variate polynomial
-    final Polynomial<Z> num = modEval(sum, CyclotomicPolynomials.cyclotomic(n));
-    Polynomial<Z> den = RING.one();
-    for (int m = 1; m <= Functions.SQRT.i(prec / n); ++m) {
-      den = RING.add(den, RING.monomial(Z.TWO, n * m * m));
-    }
-    return RING.divide(RING.series(num, den, prec), Z.valueOf(n));
+    return rows.get(0);
   }
 
   protected int dimension() {
@@ -61,6 +56,9 @@ public class A023902 extends Sequence0 {
   @Override
   public Z next() {
     mN += 2;
-    return aaa(dimension() + 1, mN).coeff(mN);
+    if (mN >= mTheta.length) {
+      mTheta = theta(dimension() + 1, Math.max(16, 2 * mN));
+    }
+    return mTheta[mN];
   }
 }

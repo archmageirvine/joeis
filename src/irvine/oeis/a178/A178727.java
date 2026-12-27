@@ -1,15 +1,14 @@
 package irvine.oeis.a178;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A178727 Smallest nonnegative integer whose English name has no letters in common with the English name of the previous term (starting with 8).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A178727 extends FiniteSequence {
+public class A178727 extends A178726 {
 
   /** Construct the sequence. */
   public A178727() {
-    super(1, FINITE, 8, 4, 6, 0, 50, 1, 30, 7, 2, 5, 2000);
+    super(8);
   }
 }

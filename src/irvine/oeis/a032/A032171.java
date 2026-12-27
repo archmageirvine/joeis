@@ -1,10 +1,11 @@
 package irvine.oeis.a032;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence1;
  */
 public class A032171 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private Polynomial<Q> mA = RING.one();
   private int mN = -1;
 
@@ -25,13 +26,14 @@ public class A032171 extends Sequence1 {
    * @return transformed sequence
    */
   public static Polynomial<Q> chk(final Polynomial<Q> p, final int n) {
-    final Polynomial<Q> s = RING.series(RING.one(), RING.subtract(RING.one(), p), n);
+    // Compute -log(1-p) once before substituting each power of x.
+    final SeriesRing<Q> ring = SeriesRing.SQ;
+    final Polynomial<Q> log = ring.toPolynomial(ring.integrate(ring.divide(RING.diff(p), RING.subtract(RING.one(), p))), n);
     Polynomial<Q> sum = RING.zero();
     for (int d = 1; d <= n; ++d) {
       final int m = Functions.MOBIUS.i(d);
       if (m != 0) {
-        final Polynomial<Q> t = RING.log(s.substitutePower(d, n), n);
-        sum = RING.signedAdd(m == 1, sum, RING.divide(t, new Q(d)));
+        sum = RING.add(sum, RING.multiply(log.substitutePower(d, n), new Q(m, d)));
       }
     }
     return sum;

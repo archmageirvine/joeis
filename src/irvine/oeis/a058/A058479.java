@@ -1,9 +1,10 @@
 package irvine.oeis.a058;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.PrependSequence;
 import irvine.oeis.Sequence;
@@ -16,7 +17,7 @@ import irvine.oeis.a006.A006351;
  */
 public class A058479 extends A000311 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
   private Z mF = Z.ONE;
   private final Sequence mUSeq = new PrependSequence(new A006351(), Z.ONE);
@@ -37,7 +38,6 @@ public class A058479 extends A000311 {
     if (mN > 0) {
       mUU.add(mU.coeff(mN));
     }
-    return RING.coeff(RING.multiply(RING.subtract(RING.diff(mA).shift(1), mA), mUU, mN), mU, mN).multiply(mF).toZ();
+    return SeriesRing.SQ.divide(RING.multiply(RING.subtract(RING.diff(mA).shift(1), mA), mUU, mN), mU).coeff(mN).multiply(mF).toZ();
   }
 }
-

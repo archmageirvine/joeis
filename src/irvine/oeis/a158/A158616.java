@@ -1,12 +1,13 @@
 package irvine.oeis.a158;
 
-import java.util.Arrays;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -16,37 +17,32 @@ import irvine.oeis.Sequence1;
  */
 public class A158616 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> A = RING.create(Arrays.asList(Q.ONE_QUARTER));
-  private static final Polynomial<Q> B = RING.create(Arrays.asList(Q.ONE, Q.ONE));
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final List<Polynomial<Z>> mRows = new ArrayList<>();
+  private int mIndex = 0;
   private int mN = 0;
-  private Polynomial<Q> mP = RING.zero();
-  private int mDeg = 1;
 
-  private static final HashMap<String, Polynomial<Q>> SIG_CACHE = new HashMap<>();
-
-  private static Polynomial<Q> makePoly(final int n) {
-    return RING.create(Arrays.asList(new Q(n), Q.ONE));
-  }
-
-  private static Polynomial<Q> sig2n(final int n, final int m) {
-    final String key = n + "_" + m;
-    final Polynomial<Q> res = SIG_CACHE.get(key);
-    if (res != null) {
-      return res;
+  private static Polynomial<Z> row(final List<Polynomial<Z>> rows, final int n, final int degree) {
+    if (rows.isEmpty()) {
+      rows.add(RING.zero());
+      rows.add(RING.one());
     }
-    if (n == 1) {
-      final Polynomial<Q> r = RING.series(A, B, m);
-      SIG_CACHE.put(key, r);
-      return r;
+    while (rows.size() <= n) {
+      final int r = rows.size();
+      Polynomial<Z> sum = RING.zero();
+      for (int k = 1; k <= r / 2; ++k) {
+        Polynomial<Z> term = RING.multiply(rows.get(k), rows.get(r - k), degree);
+        // Cancel the Rayleigh denominators. Only factors with a carry remain.
+        for (int j = 2; j < r; ++j) {
+          if (k % j > r % j) {
+            term = RING.multiply(term, Polynomial.create(j, 1), degree);
+          }
+        }
+        sum = RING.add(sum, 2 * k == r ? term : RING.multiply(term, Z.TWO));
+      }
+      rows.add(sum);
     }
-    Polynomial<Q> sum = RING.zero();
-    for (int k = 1; k < n; ++k) {
-      sum = RING.add(sum, RING.multiply(sig2n(k, m), sig2n(n - k, m)));
-    }
-    final Polynomial<Q> rr = RING.series(sum, makePoly(n), m);
-    SIG_CACHE.put(key, rr);
-    return rr;
+    return rows.get(n);
   }
 
   /**
@@ -56,21 +52,19 @@ public class A158616 extends Sequence1 {
    * @return polynomial
    */
   public static Polynomial<Q> phi2n(final int n, final int degree) {
-    Polynomial<Q> prod = RING.one();
-    for (int k = 1; k <= n; ++k) {
-      prod = RING.multiply(prod, RING.pow(makePoly(k), n / k, degree), degree);
+    final Polynomial<Q> p = new PolynomialRing<>(Rationals.SINGLETON).empty();
+    for (final Z c : row(new ArrayList<>(), n, degree)) {
+      p.add(new Q(c));
     }
-    return RING.multiply(sig2n(n, degree), RING.multiply(prod, new Q(Z.ONE.shiftLeft(2L * n))), degree);
+    return p;
   }
 
   @Override
   public Z next() {
-    if (mDeg > mP.degree()) {
-      mP = phi2n(++mN, mN);
-      mDeg = 0;
+    if (mRows.isEmpty() || mIndex > mRows.get(mN).degree()) {
+      row(mRows, ++mN, Integer.MAX_VALUE);
+      mIndex = 0;
     }
-
-    return mP.coeff(mDeg++).toZ();
+    return mRows.get(mN).coeff(mIndex++);
   }
 }
-

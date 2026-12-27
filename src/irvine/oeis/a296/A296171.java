@@ -1,6 +1,5 @@
 package irvine.oeis.a296;
 
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.z.Z;
 
@@ -21,10 +20,7 @@ public class A296171 extends A296170 {
   public Z next() {
     ++mN;
     stepEgf();
-    mA.set(0, Q.ZERO); // so that log1p works
-    final Polynomial<Q> log = RING.log1p(RING.create(mA), mN);
-    mA.set(0, Q.ONE);
-    final Q coeff = log.coeff(mN);
+    final Q coeff = mLog.get(mN);
     if (!coeff.isInteger()) {
       throw new UnsupportedOperationException("Sequence is not an integer at n=" + mN);
     }
@@ -42,7 +38,6 @@ public class A296171 extends A296170 {
       System.out.println(k);
       seq.stepEgf();
     }
-    seq.mA.set(0, Q.ZERO);
-    System.out.println(RING.log1p(RING.create(seq.mA), limit));
+    System.out.println(RING.create(seq.mLog));
   }
 }

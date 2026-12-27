@@ -2,9 +2,6 @@ package irvine.oeis.transform;
 
 import java.util.ArrayList;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 import irvine.oeis.Sequence;
@@ -17,10 +14,10 @@ import irvine.oeis.Sequence0;
 public class DikTransformSequence extends AbstractSequence {
 
   private static final int DEFOFF = 1;
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private final Sequence mSeq;
   private final CycleTransformSequence mCycle;
   private final ArrayList<Z> mA = new ArrayList<>();
+  private final ArrayList<Z> mReflection = new ArrayList<>();
   private int mN = -1;
 
   private static final class MySequence extends Sequence0 {
@@ -63,6 +60,7 @@ public class DikTransformSequence extends AbstractSequence {
   public Z next() {
     if (++mN == 0) {
       mA.add(Z.ZERO);
+      mReflection.add(Z.ZERO);
       mCycle.next();
       return Z.ONE;
     }
@@ -71,11 +69,18 @@ public class DikTransformSequence extends AbstractSequence {
       return null;
     }
     mA.add(y);
-    final Polynomial<Z> b0 = RING.create(mA);
-    final Polynomial<Z> b2 = b0.substitutePower(2, mN);
-    final Polynomial<Z> num = RING.add(RING.add(RING.multiply(b0, Z.TWO), RING.pow(b0, 2, mN)), b2);
-    final Polynomial<Z> den = RING.multiply(RING.subtract(RING.one(), b2), Z.TWO);
-    final Polynomial<Z> b = RING.add(RING.series(num, den, mN), RING.one());
-    return b.coeff(mN).add(mCycle.next()).divide2();
+    // Reflections: (2*A(x) + A(x)^2 + A(x^2))/(1-A(x^2)).
+    Z b = y.multiply2();
+    if ((mN & 1) == 0) {
+      b = b.add(mA.get(mN / 2));
+    }
+    for (int k = 1; k < mN; ++k) {
+      b = b.add(mA.get(k).multiply(mA.get(mN - k)));
+    }
+    for (int k = 1; 2 * k < mN; ++k) {
+      b = b.add(mA.get(k).multiply(mReflection.get(mN - 2 * k)));
+    }
+    mReflection.add(b);
+    return b.divide2().add(mCycle.next()).divide2();
   }
 }

@@ -1,15 +1,17 @@
 package irvine.oeis.a165;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.FiniteTriangularIntersection;
 
 /**
  * A165892 Triangular numbers of form n(n+2)(n+4).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A165892 extends FiniteSequence {
+public class A165892 extends FiniteTriangularIntersection {
 
   /** Construct the sequence. */
   public A165892() {
-    super(1, FINITE, 0, 15, 105, 2145, 32640, 73920, 1906128, 2299440, 7692030528L);
+    super(1, 9, 0, k -> Z.valueOf(k).multiply(k + 2).multiply(k + 4), false);
   }
 }

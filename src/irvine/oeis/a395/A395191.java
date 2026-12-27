@@ -2,9 +2,10 @@ package irvine.oeis.a395;
 
 import java.util.Arrays;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,13 +15,13 @@ import irvine.oeis.Sequence0;
  */
 public class A395191 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 0;
   private int mM = -1;
 
   private Polynomial<Z> t(final int n, final int maxK) {
     if (n == 0) {
-      return RING.series(RING.one(), RING.oneMinusXToTheN(1), maxK);
+      return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.one(), RING.oneMinusXToTheN(1)), maxK);
     }
     final Z[] c = new Z[Math.max(maxK, n + 1)];
     Arrays.fill(c, Z.ZERO);
@@ -28,7 +29,7 @@ public class A395191 extends Sequence0 {
     for (int j = 1; j <= n; ++j) {
       c[n - j] = t(n - j, j).coeff(j);
     }
-    return RING.series(RING.one(), Polynomial.create(c), maxK);
+    return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.one(), Polynomial.create(c)), maxK);
   }
 
   @Override

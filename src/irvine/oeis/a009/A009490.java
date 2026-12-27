@@ -1,9 +1,8 @@
 package irvine.oeis.a009;
 
+import java.util.Arrays;
+
 import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,24 +12,28 @@ import irvine.oeis.Sequence0;
  */
 public class A009490 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> DEN = RING.oneMinusXToTheN(1);
-  private final Fast mPrime = new Fast();
   private int mN = -1;
+  private Z[] mCounts = new Z[0];
+
+  private void compute(final int n) {
+    final Fast prime = new Fast();
+    mCounts = new Z[n + 1];
+    Arrays.fill(mCounts, Z.ONE);
+    // For each prime choose at most one positive power as a cycle length.
+    for (long p = 2; p <= n; p = prime.nextPrime(p)) {
+      for (int j = n; j >= p; --j) {
+        for (long q = p; q <= j; q *= p) {
+          mCounts[j] = mCounts[j].add(mCounts[j - (int) q]);
+        }
+      }
+    }
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> num = RING.one();
-    for (long p = 2; p <= mN; p = mPrime.nextPrime(p)) {
-      Polynomial<Z> t = RING.one();
-      long q = p;
-      do {
-        t = RING.add(t, RING.monomial(Z.ONE, (int) q));
-        q *= p;
-      } while (q <= mN);
-      num = RING.multiply(num, t, mN);
+    if (++mN >= mCounts.length) {
+      compute(2 * mN);
     }
-    return RING.coeff(num, DEN, mN);
+    return mCounts[mN];
   }
 }

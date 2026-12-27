@@ -1,12 +1,6 @@
 package irvine.oeis.a008;
 
-import java.util.Arrays;
-import java.util.Collections;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,17 +10,18 @@ import irvine.oeis.Sequence0;
  */
 public class A008550 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NUM = RING.create(Collections.singletonList(Q.TWO));
   private int mN = -1;
   private int mM = 0;
 
-  private Q t(final int n, final int m) {
-    final long n1 = n - 1;
-    final Polynomial<Q> u = RING.create(Arrays.asList(Q.ONE, new Q(-2L * n - 2), new Q(n1 * n1)));
-    final Polynomial<Q> v = RING.create(Arrays.asList(Q.ONE, new Q(n - 1)));
-    final Polynomial<Q> den = RING.add(RING.sqrt(u, m), v);
-    return RING.coeff(NUM, den, m);
+  private Z t(final int n, final int m) {
+    if (m == 0) {
+      return Z.ONE;
+    }
+    Z sum = Z.ZERO;
+    for (int k = m; k > 0; --k) {
+      sum = sum.multiply(n).add(Binomial.binomial(m, k).multiply(Binomial.binomial(m, k - 1)));
+    }
+    return sum.divide(m);
   }
 
   @Override
@@ -35,6 +30,6 @@ public class A008550 extends Sequence0 {
       ++mN;
       mM = 0;
     }
-    return t(mM, mN - mM).toZ();
+    return t(mM, mN - mM);
   }
 }

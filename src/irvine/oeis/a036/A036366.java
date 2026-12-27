@@ -1,8 +1,9 @@
 package irvine.oeis.a036;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a004.A004111;
 
@@ -20,7 +21,7 @@ public class A036366 extends A004111 {
                                                                                            1 - A(x )
    */
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Polynomial<Z> mA = RING.empty();
   {
     setOffset(3);
@@ -41,8 +42,8 @@ public class A036366 extends A004111 {
     final Polynomial<Z> ap3 = RING.multiply(ap2, mA, mN);
     final Polynomial<Z> ap4 = RING.multiply(ap3, mA, mN);
     final Polynomial<Z> ap5 = RING.multiply(ap4, mA, mN);
-    final Polynomial<Z> a = RING.series(RING.multiply(RING.multiply(RING.add(mA, a2), a2p2, mN), Z.EIGHT), RING.subtract(RING.one(), a2), mN);
-    final Polynomial<Z> b = RING.series(RING.multiply(ap5, Z.EIGHT), RING.subtract(RING.one(), mA), mN);
+    final Polynomial<Z> a = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.multiply(RING.multiply(RING.add(mA, a2), a2p2, mN), Z.EIGHT), RING.subtract(RING.one(), a2)), mN);
+    final Polynomial<Z> b = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.multiply(ap5, Z.EIGHT), RING.subtract(RING.one(), mA)), mN);
     return ap3.coeff(mN).multiply(4)
       .subtract(RING.multiply(mA, a2, mN).coeff(mN).multiply(4))
       .add(ap4.coeff(mN).multiply(5))

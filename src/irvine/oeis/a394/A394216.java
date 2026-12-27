@@ -1,10 +1,10 @@
 package irvine.oeis.a394;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,8 +14,8 @@ import irvine.oeis.Sequence0;
  */
 public class A394216 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> INNER = new PolynomialRingField<>("t", IntegerField.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Z>> RING = new PolynomialRingField<>(INNER);
+  private static final PolynomialRing<Z> INNER = new PolynomialRing<>("t", Integers.SINGLETON);
+  private static final PolynomialRing<Polynomial<Z>> RING = new PolynomialRing<>(INNER);
   private static final Polynomial<Polynomial<Z>> TWO = RING.monomial(INNER.monomial(Z.TWO, 0), 0);
   private static final Polynomial<Polynomial<Z>> ONE_PLUS_T = RING.monomial(INNER.onePlusXToTheN(1), 0);
 
@@ -31,15 +31,14 @@ public class A394216 extends Sequence0 {
     return res;
   }
 
-  private Polynomial<Polynomial<Z>> sOdd(final Polynomial<Polynomial<Z>> p, final int maxX, final int maxT) {
+  private Polynomial<Polynomial<Z>> halfOdd(final Polynomial<Polynomial<Z>> p, final int maxX, final int maxT) {
     Polynomial<Polynomial<Z>> result = RING.zero();
     for (long m = 0; 2 * m + 1 <= maxX; ++m) {
-      final Polynomial<Z> coeff = INNER.multiply(oneMinusTPowMinus(2 * m + 2, maxT), Z.TWO);
-      final Polynomial<Polynomial<Z>> term = RING.multiply(RING.pow(p, 2L * m + 1), coeff);
+      final Polynomial<Z> coeff = oneMinusTPowMinus(2 * m + 2, maxT);
+      final Polynomial<Polynomial<Z>> term = RING.multiply(RING.pow(p, 2L * m + 1, maxX), coeff);
       result = RING.add(result, term);
     }
-    // subtract 2*p
-    result = RING.subtract(result, RING.multiply(p, TWO));
+    result = RING.subtract(result, p);
     return PolynomialUtils.deepTruncate(result, maxX, maxT);
   }
 
@@ -47,7 +46,7 @@ public class A394216 extends Sequence0 {
     Polynomial<Polynomial<Z>> result = RING.zero();
     for (int m = 0; 2 * m <= maxX; ++m) {
       final Polynomial<Z> coeff = oneMinusTPowMinus(2L * m + 1, maxT);
-      final Polynomial<Polynomial<Z>> term = RING.multiply(RING.pow(p, 2L * m), coeff);
+      final Polynomial<Polynomial<Z>> term = RING.multiply(RING.pow(p, 2L * m, maxX), coeff);
       result = RING.add(result, term);
     }
     // subtract (1 + t)
@@ -57,12 +56,11 @@ public class A394216 extends Sequence0 {
 
   private Z t(final int n, final int k) {
     final int maxX = n - k;
-    Polynomial<Polynomial<Z>> lam = RING.zero();
+    Polynomial<Polynomial<Z>> halfLam = RING.zero();
     for (int i = 0; i < n + 2; ++i) {
-      final Polynomial<Polynomial<Z>> halfLam = RING.divide(lam, Polynomial.create(Z.TWO));
-      lam = sOdd(RING.add(RING.x(), halfLam), maxX, k);
+      halfLam = halfOdd(RING.add(RING.x(), halfLam), maxX, k);
     }
-    final Polynomial<Polynomial<Z>> halfLam = RING.divide(lam, Polynomial.create(Z.TWO));
+    final Polynomial<Polynomial<Z>> lam = RING.multiply(halfLam, TWO);
     final Polynomial<Polynomial<Z>> p = RING.add(RING.x(), halfLam);
     final Polynomial<Polynomial<Z>> result = RING.add(RING.add(RING.add(lam, sEven(p, maxX, k)), RING.x()), ONE_PLUS_T);
     if (maxX <= result.degree()) {

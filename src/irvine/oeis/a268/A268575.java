@@ -1,15 +1,50 @@
 package irvine.oeis.a268;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A268575 The number of alive cells in Conway's Game of Life starting with the "Die hard" initial pattern.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A268575 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A268575() {
-    super(7, 8, 8, 11, 10, 10, 12, 12, 16, 16, 24, 18, 17, 19, 19, 25, 21, 30, 19, 21, 18, 18, 22, 20, 20, 20, 23, 20, 23, 20, 15, 23, 15, 16, 16, 15, 16, 17, 20, 18, 19, 21, 25, 27, 30, 33, 30, 36, 30, 29, 24, 22, 22, 23, 23, 37, 26, 26, 28, 31, 33, 35, 30, 30, 25, 23, 17, 15, 12, 16, 12, 14, 11, 8, 9, 10, 13, 15, 22, 13, 15, 16, 17, 17, 24, 20, 25, 21, 29, 23, 27, 28, 37, 32, 40, 22, 30, 23, 21, 21, 23, 17, 21, 17, 16, 16, 20, 15, 23, 18, 21, 20, 23, 20, 22, 13, 15, 10, 13, 9, 11, 7, 5, 7, 6, 5, 6, 5, 3, 2, 0);
+    super(0, FINITE, new Z[0]);
+    // No influence can propagate more than one cell per generation.
+    final int h = 136;
+    boolean[][] cells = new boolean[2 * h][2 * h];
+    cells[h + 3][h + 2] = true;
+    cells[h - 3][h + 1] = true;
+    cells[h - 2][h + 1] = true;
+    cells[h - 2][h] = true;
+    cells[h + 2][h] = true;
+    cells[h + 3][h] = true;
+    cells[h + 4][h] = true;
+    int count = 7;
+    add(Z.valueOf(count));
+    while (count != 0) {
+      final boolean[][] next = new boolean[2 * h][2 * h];
+      count = 0;
+      for (int x = 1; x < cells.length - 1; ++x) {
+        for (int y = 1; y < cells.length - 1; ++y) {
+          int neighbors = cells[x][y] ? -1 : 0;
+          for (int i = x - 1; i <= x + 1; ++i) {
+            for (int j = y - 1; j <= y + 1; ++j) {
+              if (cells[i][j]) {
+                ++neighbors;
+              }
+            }
+          }
+          if (neighbors == 3 || (neighbors == 2 && cells[x][y])) {
+            next[x][y] = true;
+            ++count;
+          }
+        }
+      }
+      add(Z.valueOf(count));
+      cells = next;
+    }
   }
 }

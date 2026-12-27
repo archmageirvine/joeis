@@ -1,7 +1,7 @@
 package irvine.oeis.a047;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import java.util.Arrays;
+
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunctionSequence;
@@ -25,18 +25,24 @@ public class A047812 extends MemoryFunctionSequence<Integer, Polynomial<Z>> {
     super(1);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
   private int mM = 0;
 
   @Override
   protected Polynomial<Z> compute(final Integer n) {
-    final int n2 = n * n;
-    Polynomial<Z> prod = RING.one();
-    for (int k = 0; k < n; ++k) {
-      prod = RING.multiply(prod, RING.series(RING.oneMinusXToTheN(2 * n - k), RING.oneMinusXToTheN(k + 1), n2), n2);
+    // Gaussian binomial [2n choose n]_x, one factor (1-x^(n+k))/(1-x^k) at a time.
+    final Z[] c = new Z[n * n + 1];
+    Arrays.fill(c, Z.ZERO);
+    c[0] = Z.ONE;
+    for (int k = 1; k <= n; ++k) {
+      for (int j = k * n; j >= n + k; --j) {
+        c[j] = c[j].subtract(c[j - n - k]);
+      }
+      for (int j = k; j <= k * n; ++j) {
+        c[j] = c[j].add(c[j - k]);
+      }
     }
-    return prod;
+    return Polynomial.create(c);
   }
 
   @Override

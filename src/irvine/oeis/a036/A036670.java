@@ -1,11 +1,6 @@
 package irvine.oeis.a036;
 
-import irvine.math.group.PolynomialRing;
-import irvine.math.group.SymmetricGroup;
-import irvine.math.polynomial.CycleIndex;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000598;
 
@@ -15,17 +10,15 @@ import irvine.oeis.a000.A000598;
  */
 public class A036670 extends A000598 {
 
-  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
-  private static final CycleIndex S5 = SymmetricGroup.create(5).cycleIndex();
-  private final Polynomial<Q> mG = RING.empty();
-  private int mN = -1;
+  private final Series<Z> mGroups = alkylMultisets(5, true);
+
   {
     super.next();
   }
 
   @Override
   public Z next() {
-    mG.add(new Q(super.next()));
-    return S5.apply(mG, ++mN - 6).shift(6).coeff(mN).toZ();
+    super.next();
+    return mN < 2 ? Z.ZERO : mGroups.coeff(mN - 2);
   }
 }

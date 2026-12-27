@@ -1,12 +1,9 @@
 package irvine.oeis.a006;
 
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.RationalUnityExtension;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,24 +13,18 @@ import irvine.oeis.Sequence0;
  */
 public class A006846 extends Sequence0 {
 
-  private static final RationalUnityExtension SQRT3 = new RationalUnityExtension("t", 2, Q.THREE);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(SQRT3);
-  private static final Polynomial<Q> C1 = SQRT3.create(Arrays.asList(Q.ZERO, Q.HALF));
-  private static final Polynomial<Q> C2 = SQRT3.create(Collections.singletonList(Q.HALF));
-  private static final Polynomial<Polynomial<Q>> D1 = RING.create(Arrays.asList(SQRT3.zero(), C1));
-  private static final Polynomial<Polynomial<Q>> D2 = RING.create(Arrays.asList(SQRT3.zero(), C2));
-  private int mN = -2;
-  private Z mF = Z.ONE;
+  // Multiply the e.g.f. by cos(x) after scaling x by 2:
+  // cos(x) * Sum 4^k a(k) x^(2k)/(2k)! = cosh(sqrt(3) x).
+  private final List<Z> mScaled = new ArrayList<>();
 
   @Override
   public Z next() {
-    mN += 2;
-    if (mN > 1) {
-      mF = mF.multiply(mN).multiply(mN - 1);
+    final int n = mScaled.size();
+    Z sum = Z.THREE.pow(n);
+    for (int k = 0; k < n; ++k) {
+      sum = sum.signedAdd(((n - k) & 1) != 0, Binomial.binomial(2L * n, 2L * k).multiply(mScaled.get(k)));
     }
-    final Polynomial<Polynomial<Q>> num = RING.cosh(D1, mN);
-    final Polynomial<Polynomial<Q>> den = RING.cos(D2, mN);
-    final Polynomial<Polynomial<Q>> egf = RING.series(num, den, mN);
-    return egf.coeff(mN).coeff(0).multiply(mF).toZ();
+    mScaled.add(sum);
+    return sum.shiftRight(2L * n);
   }
 }

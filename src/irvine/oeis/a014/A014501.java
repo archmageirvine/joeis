@@ -1,11 +1,12 @@
 package irvine.oeis.a014;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.function.Functions;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,27 +16,26 @@ import irvine.oeis.Sequence0;
  */
 public class A014501 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> A = RING.create(Arrays.asList(Q.NEG_ONE, Q.HALF));
-  private Z mF = Z.ONE;
-  private int mN = -1;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final ArrayList<Z> mB = new ArrayList<>();
+  private Polynomial<Z> mP = RING.one();
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
+    // Use Poisson(1) moments to evaluate exp(x/2)*E[(1+x)^(K*(K+1)/2)].
+    final int n = mB.size();
+    if (n > 0) {
+      mP = RING.multiply(mP, Polynomial.create(-2L * (n - 1), 1, 1));
     }
-    mF = mF.multiply(mN);
-    Polynomial<Q> sum = RING.zero();
-    Z f = Z.ONE;
-    for (int k = 0; k <= 3 * mN; ++k) {
-      if (k > 1) {
-        f = f.multiply(k);
-      }
-      sum = RING.add(sum, RING.multiply(RING.pow(RING.onePlusXToTheN(1), (long) k * (k + 1) / 2, 2 * mN), new Q(Z.ONE, f)));
+    Z b = Z.ZERO;
+    for (int k = 0; k <= mP.degree(); ++k) {
+      b = b.add(mP.coeff(k).multiply(Functions.BELL.z(k)));
     }
-    final Polynomial<Q> egf = RING.multiply(sum, RING.exp(A, 2 * mN), mN);
-    //System.out.println(egf);
-    return egf.coeff(mN).multiply(mF).add(Q.HALF).toZ();
+    mB.add(b);
+    Z sum = Z.ZERO;
+    for (int j = 0; j <= n; ++j) {
+      sum = sum.add(Binomial.binomial(n, j).multiply(mB.get(j)));
+    }
+    return sum.shiftRight(n);
   }
 }

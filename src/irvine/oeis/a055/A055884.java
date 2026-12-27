@@ -1,12 +1,11 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
+import irvine.oeis.Sequence;
 import irvine.oeis.a008.A008284;
 
 /**
@@ -15,9 +14,9 @@ import irvine.oeis.a008.A008284;
  */
 public class A055884 extends Sequence1 {
 
-  // Cf. A055375 but enough offsets etc. changed here to make it easier this way
-
-  private Polynomial<Polynomial<Z>> mGf = null;
+  private final ArrayList<Polynomial<Z>> mInput = new ArrayList<>();
+  private final ArrayList<Polynomial<Z>> mRows = new ArrayList<>();
+  private Sequence mSource;
   private int mN = 0;
   private int mM = 0;
 
@@ -28,19 +27,14 @@ public class A055884 extends Sequence1 {
   @Override
   public Z next() {
     if (++mM > mN) {
-      ++mN;
-      mM = 1;
-      final PolynomialRingField<Z> ringY = new DegreeLimitedPolynomialRingField<>(IntegerField.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(ringY);
-      Polynomial<Polynomial<Z>> prod = ring.one();
-      final Sequence seq = getUnderlyingSequence();
-      for (int k = 1; k <= mN; ++k) {
-        for (int j = 1; j <= k; ++j) {
-          prod = ring.multiply(prod, ring.pow(ring.oneMinusXToTheN(ringY.monomial(Z.ONE, j), k), seq.next().intValueExact()), mN);
-        }
+      if (mN == 0) {
+        mSource = getUnderlyingSequence();
+        mRows.add(Polynomial.create(1));
       }
-      mGf = ring.series(ring.one(), prod, mN);
+      mInput.add(A055375.readRow(mSource, ++mN, 1));
+      mRows.add(A055375.eulerRow(mInput, mRows, false));
+      mM = 1;
     }
-    return mGf.coeff(mN).coeff(mM);
+    return mRows.get(mN).coeff(mM);
   }
 }

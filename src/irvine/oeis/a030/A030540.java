@@ -1,15 +1,16 @@
 package irvine.oeis.a030;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a007.A007809;
 
 /**
  * A030540 Largest n-digit norep emirp.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A030540 extends FiniteSequence {
+public class A030540 extends A007809 {
 
   /** Construct the sequence. */
   public A030540() {
-    super(1, FINITE, 7, 97, 983, 9871, 98731, 987361, 9876023, 98762051, 987653201L);
+    super(true, true);
   }
 }

@@ -1,6 +1,8 @@
 package irvine.oeis.a003;
 
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -16,13 +18,15 @@ public class A003240 extends A003237 {
     super.next();
   }
 
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  final Series<Z> mSquare = SERIES.square(mPi);
+  final Series<Z> mPi2 = SERIES.substitute(mPi, 2);
+  // Since pi = q/(1-q), 2 theta = pi + pi^2 + q - q pi(x^2).
+  private final Series<Z> mTheta = SERIES.divide(SERIES.add(SERIES.add(mPi, mSquare),
+    SERIES.multiply(mQ, SERIES.subtract(SERIES.one(), mPi2))), Z.TWO);
+
   protected Polynomial<Z> theta() {
-    final Polynomial<Z> t2 = polynomial().substitutePower(2, mN + 1);
-    final Polynomial<Z> pi = pi().shift(1);
-    final Polynomial<Z> piSquared = RING.multiply(pi, pi, mN + 1);
-    final Polynomial<Z> a = RING.subtract(piSquared, pi.substitutePower(2, mN + 1)).shift(-1);
-    final Polynomial<Z> b = RING.multiply(RING.add(pi, RING.x()), Z.TWO);
-    return RING.divide(RING.multiply(t2, RING.add(a, b)).shift(-2), Z.TWO);
+    return SERIES.toPolynomial(mTheta, mN);
   }
 
   @Override
@@ -31,6 +35,6 @@ public class A003240 extends A003237 {
     if (++mN == 1) {
       return Z.ONE;
     }
-    return theta().coeff(mN);
+    return mTheta.coeff(mN);
   }
 }

@@ -1,14 +1,14 @@
 package irvine.oeis.a059;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
@@ -18,30 +18,49 @@ import irvine.oeis.Sequence3;
  */
 public class A059530 extends Sequence3 {
 
-  private static final Q NEG_HALF = new Q(-1, 2);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 2;
   private int mM = 4;
   private Polynomial<Polynomial<Q>> mEgf = null;
 
   protected Polynomial<Polynomial<Q>> get(final int n, final int m) {
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, n + 1);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-    Polynomial<Polynomial<Q>> sum = ring.zero();
-    for (int k = 0; k <= 2 * n; ++k) {
-      final Polynomial<Q> t = inner.pow(inner.onePlusXToTheN(1), Binomial.binomial(k, 3).longValueExact());
-      final Polynomial<Q> u = inner.multiply(inner.pow(inner.onePlusXToTheN(1), k), NEG_HALF);
-      final Polynomial<Q> f = inner.monomial(new Q(Z.ONE, Functions.FACTORIAL.z(k)), 0);
-      final Polynomial<Polynomial<Q>> exp = ring.exp(ring.monomial(u, 2), m);
-      final Polynomial<Polynomial<Q>> s = ring.multiply(ring.multiply(exp, t), f).shift(k);
-      sum = ring.add(sum, s);
+    // Use exponential coefficients in x to keep the arithmetic integral.
+    final List<Polynomial<Z>> base = new ArrayList<>();
+    final List<Polynomial<Z>> correction = new ArrayList<>();
+    final Polynomial<Polynomial<Q>> result = new Polynomial<>("x", Polynomial.create(Q.ZERO), Polynomial.create(Q.ONE));
+    for (int i = 0; i <= m; ++i) {
+      // [x^i/i!] Sum x^k/k! (1+y)^C(k,3) exp(-x^2 (1+y)^k/2).
+      Polynomial<Z> p = RING.zero();
+      Z weight = Z.ONE;
+      for (int k = i; k >= 0; k -= 2) {
+        if (k <= 2 * n) {
+          final long power = Binomial.binomial(k, 3).longValueExact() + (long) k * (i - k) / 2;
+          p = RING.add(p, RING.multiply(RING.pow(RING.onePlusXToTheN(1), power, n + 1), weight));
+        }
+        weight = weight.multiply(-k).multiply(k - 1).divide(i - k + 2);
+      }
+      base.add(p);
+      // Differentiate exp(-x + x^2/2 + y*x^3/3).
+      Polynomial<Z> c = i == 0 ? RING.one() : RING.negate(correction.get(i - 1));
+      if (i >= 2) {
+        c = RING.add(c, RING.multiply(correction.get(i - 2), Z.valueOf(i - 1)));
+      }
+      if (i >= 3) {
+        c = RING.add(c, RING.multiply(correction.get(i - 3).shift(1), Z.valueOf((long) (i - 1) * (i - 2))));
+      }
+      correction.add(c);
+      Polynomial<Z> coeff = RING.zero();
+      for (int j = 0; j <= i; ++j) {
+        coeff = RING.add(coeff, RING.multiply(RING.multiply(base.get(j), correction.get(i - j), n + 1), Binomial.binomial(i, j)));
+      }
+      final Z f = Functions.FACTORIAL.z(i);
+      final Polynomial<Q> row = new Polynomial<>("y", Q.ZERO, Q.ONE);
+      for (final Z z : coeff) {
+        row.add(new Q(z, f));
+      }
+      result.add(row);
     }
-    final Polynomial<Polynomial<Q>> v = ring.create(Arrays.asList(
-      inner.zero(),
-      Polynomial.create(Q.NEG_ONE),
-      Polynomial.create(Q.HALF),
-      Polynomial.create(Q.ZERO, Q.ONE_THIRD)
-    ));
-    return ring.multiply(sum, ring.exp(v, m), m);
+    return result;
   }
 
   @Override

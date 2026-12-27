@@ -1,10 +1,8 @@
 package irvine.oeis.a079;
 
 import irvine.factor.prime.Fast;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,11 +12,9 @@ import irvine.oeis.Sequence0;
  */
 public class A079159 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
   private final Fast mPrime = new Fast();
-  private final Polynomial<Q> mS = RING.empty();
+  private final Polynomial<Z> mRoot = Polynomial.create(1);
   private long mP = 0;
-  private int mN = -1;
 
   protected Z select(final long p, final long k, final Q s) {
     return Z.valueOf(k);
@@ -26,21 +22,23 @@ public class A079159 extends Sequence0 {
 
   @Override
   public Z next() {
-    ++mN;
     if (mP == 0) {
       mP = 1;
-      mS.add(Q.ZERO);
       return Z.ONE;
     }
     mP = mPrime.nextPrime(mP);
-    mS.add(new Q(mP));
-    long k = 1;
-    while (true) {
-      final Q sqrt = RING.sqrt1p(mS, mN).coeff(mN);
-      if (sqrt.signum() > 0 && sqrt.isInteger()) {
-        return select(mP, k, sqrt);
-      }
-      mS.set(mN, new Q(mP * ++k));
+    // p*k = 2*b(n) + [x^n] (b(1)*x + ... + b(n-1)*x^(n-1))^2.
+    final int n = mRoot.size();
+    Z sum = Z.ZERO;
+    for (int j = 1; j < n; ++j) {
+      sum = sum.add(mRoot.get(j).multiply(mRoot.get(n - j)));
     }
+    long k = sum.divide(mP).longValueExact() + 1;
+    if (((k * mP) & 1) != sum.mod(2)) {
+      ++k;
+    }
+    final Z b = Z.valueOf(k).multiply(mP).subtract(sum).divide2();
+    mRoot.add(b);
+    return select(mP, k, new Q(b));
   }
 }

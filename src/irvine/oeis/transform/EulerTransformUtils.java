@@ -1,11 +1,10 @@
 package irvine.oeis.transform;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.api.Field;
 import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 
 /**
@@ -17,12 +16,54 @@ public final class EulerTransformUtils {
 
   private EulerTransformUtils() { }
 
-  static <T> Polynomial<T> product(final PolynomialRingField<T> ring, final List<T> seq, final int degreeLimit) {
-    Polynomial<T> prod = ring.one();
-    for (int k = 0; k < seq.size(); ++k) {
-      prod = ring.multiply(prod, ring.pow(ring.oneMinusXToTheN(k + 1), seq.get(k), degreeLimit), degreeLimit);
+  /**
+   * Accumulate the Euler transform as its input becomes available.
+   * @param <T> coefficient type
+   */
+  public static final class Accumulator<T> {
+    private final Field<T> mField;
+    private final List<T> mWeighted = new ArrayList<>();
+    private final List<T> mSums = new ArrayList<>();
+    private final List<T> mTerms = new ArrayList<>();
+
+    /**
+     * Construct the transform with constant term one.
+     * @param field coefficient field
+     */
+    public Accumulator(final Field<T> field) {
+      mField = field;
+      mWeighted.add(field.zero());
+      mSums.add(field.zero());
+      mTerms.add(field.one());
     }
-    return prod;
+
+    /**
+     * Append a(n), starting at n = 1, and return the transformed term b(n).
+     * @param value next input
+     * @return next output
+     */
+    public T append(final T value) {
+      final int n = mTerms.size();
+      final T index = mField.coerce(n);
+      mWeighted.add(mField.multiply(index, value));
+      // Logarithmic derivative: n*b(n) = sum_{j=1..n} b(n-j) sum_{d|j} d*a(d).
+      T sum = mField.zero();
+      for (int d = 1; d <= n / d; ++d) {
+        if (n % d == 0) {
+          sum = mField.add(sum, mWeighted.get(d));
+          if (d != n / d) {
+            sum = mField.add(sum, mWeighted.get(n / d));
+          }
+        }
+      }
+      mSums.add(sum);
+      for (int k = 1; k < n; ++k) {
+        sum = mField.add(sum, mField.multiply(mTerms.get(n - k), mSums.get(k)));
+      }
+      final T term = mField.divide(sum, index);
+      mTerms.add(term);
+      return term;
+    }
   }
 
   /**
@@ -34,8 +75,12 @@ public final class EulerTransformUtils {
    * @return next term of Euler transform
    */
   public static <T> T eulerTransform(final Field<T> fld, final List<T> seq, final int n) {
-    final PolynomialRingField<T> pf = new PolynomialRingField<>(fld);
-    return pf.coeff(pf.one(), product(pf, seq, n), n);
+    final Accumulator<T> transform = new Accumulator<>(fld);
+    T term = fld.one();
+    for (int k = 0; k < n; ++k) {
+      term = transform.append(k < seq.size() ? seq.get(k) : fld.zero());
+    }
+    return term;
   }
 
   /**

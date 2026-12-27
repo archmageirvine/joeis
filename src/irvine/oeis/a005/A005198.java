@@ -8,6 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.a000.A000081;
 import irvine.oeis.memory.MemoryFunctionInt3Sequence;
+import irvine.oeis.transform.EulerTransform;
 
 /**
  * A005198 a(n) is the number of forests with n (unlabeled) nodes in which each component tree is planted, that is, is a rooted tree in which the root has degree 1.
@@ -52,15 +53,12 @@ public class A005198 extends MemoryFunctionInt3Sequence<Z> {
     return sum;
   }
 
-  private int mN = 0;
+  // The unrestricted forest is a multiset of planted trees. Keep compute
+  // for subclasses that track the exact number of components.
+  private final Sequence mForests = new EulerTransform(1, new A000081());
 
   @Override
   public Z next() {
-    ++mN;
-    Z sum = Z.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      sum = sum.add(get(mN, mN, k));
-    }
-    return sum;
+    return mForests.next();
   }
 }

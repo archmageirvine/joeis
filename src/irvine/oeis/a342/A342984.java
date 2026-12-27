@@ -1,8 +1,8 @@
 package irvine.oeis.a342;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -13,28 +13,50 @@ public class A342984 extends A342982 {
 
   // After Andrew Howroyd
 
-  protected static final PolynomialRingField<Z> YRING = new PolynomialRingField<>("y", IntegerField.SINGLETON);
-  protected static final PolynomialRingField<Polynomial<Z>> XRING = new PolynomialRingField<>("x", YRING);
+  protected static final PolynomialRing<Z> YRING = new PolynomialRing<>("y", Integers.SINGLETON);
+  protected static final PolynomialRing<Polynomial<Z>> XRING = new PolynomialRing<>("x", YRING);
   private int mN = -1;
   private int mM = 0;
   private Polynomial<Z> mRow = YRING.zero();
 
-  private Polynomial<Polynomial<Z>> f(final int n) {
-    final Polynomial<Polynomial<Z>> f = XRING.empty();
-    for (int k = 0; k <= n; ++k) {
+  private final Polynomial<Polynomial<Z>> mAll = XRING.empty();
+  private final Polynomial<Polynomial<Z>> mConnected = XRING.empty();
+
+  private static Polynomial<Z> divide(final Polynomial<Z> p, final int d) {
+    final Polynomial<Z> res = YRING.empty();
+    for (final Z c : p) {
+      res.add(c.divide(d));
+    }
+    return res;
+  }
+
+  // [x^n] f(x)^r / r for f(0) = 1, via f (f^r)' = r f' f^r.
+  protected static Polynomial<Z> powerTerm(final Polynomial<Polynomial<Z>> f, final int n, final int r) {
+    final Polynomial<Polynomial<Z>> a = XRING.empty();
+    a.add(YRING.one());
+    for (int k = 1; k <= n; ++k) {
+      Polynomial<Z> sum = YRING.zero();
+      for (int i = 1; i <= k; ++i) {
+        final Polynomial<Z> prod = YRING.multiply(f.coeff(i), a.get(k - i));
+        sum = YRING.add(sum, YRING.multiply(prod, Z.valueOf((r + 1L) * i - k)));
+      }
+      a.add(divide(sum, k));
+    }
+    return divide(a.get(n), r);
+  }
+
+  protected Polynomial<Polynomial<Z>> g(final int n) {
+    while (mAll.size() <= n) {
+      final int k = mAll.size();
       final Polynomial<Z> row = YRING.empty();
       for (int j = 0; j <= k; ++j) {
         row.add(t(k, j));
       }
-      f.add(row);
+      mAll.add(row);
+      // Lagrange inversion with x = u*f(u)^2, g(x) = f(u).
+      mConnected.add(powerTerm(mAll, k, 1 - 2 * k));
     }
-    return f;
-  }
-
-  protected Polynomial<Polynomial<Z>> g(final int n) {
-    final Polynomial<Polynomial<Z>> f = f(n);
-    final Polynomial<Polynomial<Z>> p2r = XRING.reversion(XRING.pow(f, 2, n).shift(1), n + 1);
-    return XRING.substitute(f, p2r, n);
+    return mConnected.truncate(n);
   }
 
   @Override

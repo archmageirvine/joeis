@@ -19,9 +19,8 @@ public class A003456 extends A003447 {
     ++mN;
     Z s = Z.ZERO;
     for (int k = 1; k <= mN; ++k) {
-      s = s.add(smallF(k, mN + 2).coeff(mN + 2).toZ());
+      s = s.add(dihedral(k, mN + 2));
     }
     return s;
   }
 }
-

@@ -7,6 +7,7 @@ import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
 import irvine.math.function.Functions;
 import irvine.math.partition.IntegerPartition;
+import irvine.math.q.Q;
 import irvine.math.z.Z;
 
 /**
@@ -47,6 +48,15 @@ public class HeinzPartitionSequence extends Sequence1 {
       mN = Math.incrementExact(mN);
     } while (mN > 1 && !mAccept.test(partition(mN)));
     return Z.valueOf(mN);
+  }
+
+  /** Sum of the reciprocal factorials of the parts. */
+  protected static Q reciprocalFactorialSum(final int[] p) {
+    Q sum = Q.ZERO;
+    for (final int k : p) {
+      sum = sum.add(new Q(Z.ONE, Functions.FACTORIAL.z(k)));
+    }
+    return sum;
   }
 
   /** Sum of the parts. */

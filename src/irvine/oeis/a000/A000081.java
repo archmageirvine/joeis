@@ -3,9 +3,11 @@ package irvine.oeis.a000;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.AbstractInfiniteSeries;
+import irvine.math.series.Series;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 import irvine.oeis.transform.EulerTransform;
@@ -30,7 +32,7 @@ public class A000081 extends AbstractSequence {
     mOffset = offset;
   }
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   private static final class Trees extends EulerTransform {
     @Override
@@ -46,6 +48,20 @@ public class A000081 extends AbstractSequence {
 
   protected int size() {
     return mTerms.size();
+  }
+
+  /**
+   * The generating function of rooted trees, starting at degree zero.
+   * @return the series of rooted tree counts
+   */
+  protected Series<Z> rootedTrees() {
+    final A000081 trees = new A000081();
+    return new AbstractInfiniteSeries<>() {
+      @Override
+      public Z coeff(final long n) {
+        return n < 0 ? Z.ZERO : trees.a(n);
+      }
+    };
   }
 
   protected Polynomial<Z> polynomial() {

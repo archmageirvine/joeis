@@ -1,13 +1,14 @@
 package irvine.oeis.a007;
 
+import java.util.ArrayList;
+
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.Sequence;
 import irvine.oeis.a000.A000364;
 
 /**
@@ -16,24 +17,26 @@ import irvine.oeis.a000.A000364;
  */
 public class A007779 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Q QUARTER = Q.ONE_QUARTER;
-  private int mN = -1;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private static final Polynomial<Z> LINEAR = Polynomial.create(1, 1);
+  private final Sequence mSource = new A000364();
+  private final ArrayList<Z> mEuler = new ArrayList<>();
+  private Polynomial<Z> mPrevious = RING.zero();
+  private Polynomial<Z> mCurrent = RING.one();
 
   @Override
   public Z next() {
-    ++mN;
-    final Polynomial<Q> num = RING.sqrt1p(RING.x(), mN);
-    final Polynomial<Q> den = RING.sqrt(RING.sqrt1m(RING.monomial(Q.ONE, 2), mN), mN);
-    final Polynomial<Q> m = RING.series(num, den, mN);
-    final Polynomial<Q> log = RING.multiply(RING.log(RING.series(RING.onePlusXToTheN(1), RING.oneMinusXToTheN(1), mN), mN), QUARTER);
-    final Sequence euler = new A000364();
-    Polynomial<Q> v = RING.one();
-    Polynomial<Q> sum = RING.zero();
-    for (int k = 0; k <= mN; ++k) {
-      sum = RING.add(sum, RING.multiply(v, new Q(euler.next(), Functions.FACTORIAL.z(k))));
-      v = RING.multiply(v, log, mN);
+    // For F = exp((1+t)*atanh(x)/2), use 2*(1-x^2)*F' = (1+t)*F.
+    // The polynomial is 2^n*n!* [x^n] F; replace t^k by the k-th secant number.
+    final int n = mEuler.size();
+    mEuler.add(mSource.next());
+    Z sum = Z.ZERO;
+    for (int k = 0; k <= n; ++k) {
+      sum = sum.add(mCurrent.coeff(k).multiply(mEuler.get(k)));
     }
-    return RING.multiply(m, sum, mN).coeff(mN).toZ();
+    final Polynomial<Z> t = RING.add(RING.multiply(mCurrent, LINEAR), RING.multiply(mPrevious, Z.valueOf(4L * n * (n - 1))));
+    mPrevious = mCurrent;
+    mCurrent = t;
+    return sum.shiftRight(n).divide(Functions.FACTORIAL.z(n));
   }
 }

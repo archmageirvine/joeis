@@ -1,8 +1,7 @@
 package irvine.oeis.a059;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,9 +11,7 @@ import irvine.oeis.Sequence0;
  */
 public class A059819 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private final int mM;
-  private int mN = -1;
 
   protected A059819(final int m) {
     mM = m;
@@ -25,17 +22,38 @@ public class A059819 extends Sequence0 {
     this(2);
   }
 
+  private int mN = -1;
+  private Z[] mCounts = new Z[0];
+
+  private void compute(final int n) {
+    mCounts = new Z[n + 1];
+    Arrays.fill(mCounts, Z.ZERO);
+    final Z[] prod = new Z[n + 1];
+    Arrays.fill(prod, Z.ZERO);
+    prod[0] = Z.ONE;
+    for (int k = 1; (long) k * (k + 1) / 2 <= n; ++k) {
+      final int shift = k * (k + 1) / 2;
+      for (int j = k; j <= n - shift; ++j) {
+        prod[j] = prod[j].add(prod[j - k]);
+      }
+      // The k-th summand has m additional copies of 1/(1-x^k).
+      final Z[] t = Arrays.copyOf(prod, n - shift + 1);
+      for (int i = 0; i < mM; ++i) {
+        for (int j = k; j < t.length; ++j) {
+          t[j] = t[j].add(t[j - k]);
+        }
+      }
+      for (int j = 0; j < t.length; ++j) {
+        mCounts[shift + j] = mCounts[shift + j].signedAdd((k & 1) == 1, t[j]);
+      }
+    }
+  }
+
   @Override
   public Z next() {
-    ++mN;
-    Z res = Z.ZERO;
-    Polynomial<Z> prod = RING.one();
-    for (int k = 1; k * (k + 1) / 2 <= mN; ++k) {
-      final int u = mN - k * (k + 1) / 2;
-      prod = RING.multiply(prod, RING.oneMinusXToTheN(k), mN);
-      final Polynomial<Z> t = RING.series(RING.one(), RING.multiply(prod, RING.pow(RING.oneMinusXToTheN(k), mM, u), u), u);
-      res = res.signedAdd((k & 1) == 1, t.coeff(u));
+    if (++mN >= mCounts.length) {
+      compute(2 * mN);
     }
-    return res;
+    return mCounts[mN];
   }
 }

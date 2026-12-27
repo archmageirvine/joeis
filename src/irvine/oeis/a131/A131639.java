@@ -1,15 +1,45 @@
 package irvine.oeis.a131;
 
+import java.util.TreeSet;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A131639 Numbers n such that the sum of all numbers formed by deleting one digit from n is equal to n.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A131639 extends FiniteSequence {
 
+  // In the deletion sum minus n, the coefficient of the digit
+  // in position i (from the right, i >= 1) is (10(d-2)-9i)*10^(i-1).
+  // Determine the digits from low to high by divisibility by 10.
+  private static void search(final TreeSet<Z> values, final int d, final int i, final int carry, final long place, final long n) {
+    for (int digit = 0; digit < 10; ++digit) {
+      final int next = carry + digit * (10 * (d - 2) - 9 * i);
+      if (i == d - 1) {
+        if (next == 0 && digit != 0) {
+          values.add(Z.valueOf(n + digit * place));
+        }
+      } else if (next % 10 == 0) {
+        search(values, d, i + 1, next / 10, place * 10, n + digit * place);
+      }
+    }
+  }
+
   /** Construct the sequence. */
   public A131639() {
-    super(1, FINITE, 1729404, 1800000, 13758846, 13800000, 14358846, 14400000, 15000000, 28758846, 28800000, 29358846, 29400000, 1107488889L, 1107489042L, 1111088889L, 1111089042L, 3277800000L, 3281400000L, 4388888889L, 4388889042L, 4392488889L, 4392489042L, 4500000000L, 5607488889L, 5607489042L, 5611088889L, 5611089042L, 7777800000L, 7781400000L, 8888888889L, 8888889042L, 8892488889L, 8892489042L, 10000000000L, 20000000000L, 30000000000L, 40000000000L, 50000000000L, 60000000000L, 70000000000L, 80000000000L, 90000000000L);
+    super(1, FINITE, new Z[0]);
+    // For d > 11 all coefficients are strictly positive.
+    final TreeSet<Z> values = new TreeSet<>();
+    for (int d = 2; d <= 11; ++d) {
+      for (int units = 0; units < 10; ++units) {
+        search(values, d, 1, (d - 2) * units, 10, units);
+      }
+    }
+    for (final Z n : values) {
+      add(n);
+    }
   }
 }

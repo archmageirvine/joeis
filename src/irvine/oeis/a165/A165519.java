@@ -1,15 +1,17 @@
 package irvine.oeis.a165;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.z.Z;
+import irvine.oeis.FiniteTriangularIntersection;
 
 /**
  * A165519 Integers k for which k(k+1)(k+2) is a triangular number.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A165519 extends FiniteSequence {
+public class A165519 extends FiniteTriangularIntersection {
 
   /** Construct the sequence. */
   public A165519() {
-    super(1, FINITE, -2, -1, 0, 1, 4, 5, 9, 56, 636);
+    super(1, 9, -2, k -> Z.valueOf(k).multiply(k + 1).multiply(k + 2), true);
   }
 }

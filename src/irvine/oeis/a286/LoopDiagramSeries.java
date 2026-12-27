@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -23,7 +23,15 @@ final class LoopDiagramSeries {
     QUENCHED_VERTEX
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static Polynomial<Z> divide(final Polynomial<Z> p, final Z d) {
+    final Polynomial<Z> res = RING.empty();
+    for (final Z c : p) {
+      res.add(c.divide(d));
+    }
+    return res;
+  }
+
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Equation mEquation;
   private final int mDegree;
   private final Polynomial<Z> mWeight;
@@ -81,7 +89,7 @@ final class LoopDiagramSeries {
       case UNSCREENED_VERTEX:
         // A286798: clear the denominator and use derivatives of Y^2 and Y^3.
         return RING.add(scale(s, n), weighted(RING.add(
-          RING.subtract(RING.divide(scale(s, d), Z.TWO), scale(p, d)), scale(c, n))));
+          RING.subtract(divide(scale(s, d), Z.TWO), scale(p, d)), scale(c, n))));
       default:
         throw new IllegalStateException();
     }
@@ -99,9 +107,9 @@ final class LoopDiagramSeries {
       RING.subtract(square, scale(mRows.get(n - 1), 2)));
     Polynomial<Z> loop = n == 2 ? RING.monomial(Z.TWO, 0) : RING.zero();
     loop = RING.add(loop, scale(RING.subtract(mSquares.get(n - 2), mRows.get(n - 2)), e));
-    loop = RING.subtract(loop, RING.divide(scale(mCubes.get(n - 2), e), Z.THREE));
-    loop = RING.add(loop, RING.divide(scale(square, d), Z.TWO));
-    loop = RING.subtract(loop, RING.divide(scale(mCubes.get(n - 1), d), Z.THREE));
+    loop = RING.subtract(loop, divide(scale(mCubes.get(n - 2), e), Z.THREE));
+    loop = RING.add(loop, divide(scale(square, d), Z.TWO));
+    loop = RING.subtract(loop, divide(scale(mCubes.get(n - 1), d), Z.THREE));
     return RING.add(plain, weighted(loop));
   }
 

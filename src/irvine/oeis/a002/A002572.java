@@ -1,11 +1,11 @@
 package irvine.oeis.a002;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
-
 
 /**
  * A002572 Number of partitions of 1 into n powers of 1/2; or (according to one definition of "binary") the number of binary rooted trees.
@@ -16,9 +16,11 @@ public class A002572 extends Sequence1 {
   // Based on pari code by Joerg Arndt
   // Uses g.f. as given in the Elsholtz/Heuberger/Prodinger reference
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   private int mN = -1;
+  private int mLimit = 0;
+  private Polynomial<Z> mCounts = RING.one();
 
   protected int base() {
     return 2;
@@ -35,9 +37,9 @@ public class A002572 extends Sequence1 {
     for (int k = 1; k <= j; ++k) {
       final int fk = f(k);
       num += fk;
-      den = RING.multiply(den, RING.oneMinusXToTheN(fk), mN);
+      den = RING.multiply(den, RING.oneMinusXToTheN(fk), mLimit);
     }
-    return RING.series(RING.monomial(Z.ONE, num), den, mN);
+    return num > mLimit ? RING.zero() : SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.monomial(Z.ONE, num), den), mLimit);
   }
 
   private Polynomial<Z> numDen(final int limit) {
@@ -45,20 +47,23 @@ public class A002572 extends Sequence1 {
     Polynomial<Z> den = RING.zero();
     for (int j = 0; j <= limit; ++j) {
       final int fj = f(j);
+      if (fj > mLimit) {
+        break;
+      }
       final Polynomial<Z> laj = la(j);
       num = RING.signedAdd((j & 1) == 0, num, laj.shift(fj));
       den = RING.signedAdd((j & 1) == 0, den, laj);
     }
-    return RING.series(num, den, mN);
+    return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(num, den), mLimit);
   }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
+    if (++mN > mLimit) {
+      mLimit = 2 * mN;
+      final int limit = 2 + (int) (2 * Math.ceil(Math.log(mLimit) / Math.log(base())));
+      mCounts = numDen(limit);
     }
-    final int limit = 2 + (int) (2 * Math.ceil(Math.log(mN) / Math.log(base())));
-    return numDen(limit).coeff(mN);
+    return mCounts.coeff(mN);
   }
-
 }

@@ -1,13 +1,9 @@
 package irvine.oeis.a401;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.MatrixField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.matrix.DefaultMatrix;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.DistinctRoots;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence3;
@@ -19,24 +15,39 @@ import irvine.oeis.a003.A003849;
  */
 public class A401899 extends Sequence3 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private long mN = 2;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final Sequence mWord = new A003849();
+  private Z mProduct = Z.ONE;
+  private Polynomial<Z> mA = RING.one();
+  private Polynomial<Z> mB = RING.zero();
+  private Polynomial<Z> mC = RING.zero();
+  private Polynomial<Z> mD = RING.one();
+
+  /** Construct the sequence. */
+  public A401899() {
+    step();
+    step();
+  }
+
+  private void step() {
+    // Transfer (v_i, w_{i-1}(v_i-v_{i-1})) to the next vertex,
+    // clearing a denominator w from the transfer matrix.
+    final Z w = mWord.next().add(1);
+    mProduct = mProduct.multiply(w);
+    final Polynomial<Z> c = RING.subtract(mC, mA.shift(1));
+    final Polynomial<Z> d = RING.subtract(mD, mB.shift(1));
+    mA = RING.add(RING.multiply(mA, w), c);
+    mB = RING.add(RING.multiply(mB, w), d);
+    mC = RING.multiply(c, w);
+    mD = RING.multiply(d, w);
+  }
 
   @Override
   public Z next() {
-    final MatrixField<Z> ring = new MatrixField<>(++mN, IntegerField.SINGLETON);
-    final DefaultMatrix<Z> m = new DefaultMatrix<>(mN, mN, Z.ZERO);
-    final Sequence s = new A003849();
-    for (long i = 0; i < mN; ++i) {
-      final Z w = s.next().add(1);
-      final long j = (i + 1) % mN;
-      m.set(i, i, m.get(i, i).add(w));
-      m.set(j, j, m.get(j, j).add(w));
-      m.set(i, j, m.get(i, j).subtract(w));
-      m.set(j, i, m.get(j, i).subtract(w));
-    }
-    final Polynomial<Q> p = PolynomialUtils.zToQ(ring.characteristicPolynomial(m));
-    final Polynomial<Q> g = RING.gcd(p, RING.diff(p));
-    return Z.valueOf(p.degree() - g.degree());
+    step();
+    // Before clearing denominators the product has determinant 1,
+    // so the periodic boundary condition is precisely trace = 2.
+    final Polynomial<Z> cp = RING.subtract(RING.add(mA, mD), RING.monomial(mProduct.multiply2(), 0));
+    return Z.valueOf(DistinctRoots.count(RING.abs(cp)));
   }
 }

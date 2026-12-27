@@ -2,9 +2,6 @@ package irvine.oeis.a053;
 
 import java.util.Arrays;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -16,26 +13,40 @@ public class A053091 extends Sequence1 {
 
   // After Michael Somos
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
+  private Z[] mCounts = new Z[0];
+
+  private void compute(final int n) {
+    mCounts = new Z[n + 1];
+    Arrays.fill(mCounts, Z.ZERO);
+    // Square the sum of x^(T(i-1)-T(k-1)), then multiply by x^i*(1+x^i)/(1-x^i).
+    for (int i = 1; i <= n; ++i) {
+      for (int k = i; k > 0; --k) {
+        final long u = (long) (i - k) * (i + k - 1) / 2;
+        if (2 * u + i > n) {
+          break;
+        }
+        for (int j = k; j > 0; --j) {
+          final long v = (long) (i - j) * (i + j - 1) / 2;
+          if (u + v + i > n) {
+            break;
+          }
+          final int first = (int) (u + v + i);
+          final int mult = j == k ? 1 : 2;
+          mCounts[first] = mCounts[first].add(mult);
+          for (int t = first + i; t <= n; t += i) {
+            mCounts[t] = mCounts[t].add(2L * mult);
+          }
+        }
+      }
+    }
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    for (int i = 1; i <= mN; ++i) {
-      final Z[] sc = new Z[mN - i + 1];
-      Arrays.fill(sc, Z.ZERO);
-      for (int k = 1; k <= i; ++k) {
-        final int u = (i - k) * (i + k - 1) / 2;
-        if (u < sc.length) {
-          sc[u] = sc[u].add(1);
-        }
-      }
-      final Polynomial<Z> s = RING.pow(Polynomial.create(sc), 2, mN - i);
-      final Polynomial<Z> a = RING.series(RING.onePlusXToTheN(i).shift(i), RING.oneMinusXToTheN(i), mN);
-      sum = RING.add(sum, RING.multiply(a, s, mN));
+    if (++mN >= mCounts.length) {
+      compute(2 * mN);
     }
-    return sum.coeff(mN);
+    return mCounts[mN];
   }
 }

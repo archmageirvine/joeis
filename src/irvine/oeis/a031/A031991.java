@@ -1,15 +1,16 @@
 package irvine.oeis.a031;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a007.A007809;
 
 /**
  * A031991 Smallest n-digit norep emirp.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A031991 extends FiniteSequence {
+public class A031991 extends A007809 {
 
   /** Construct the sequence. */
   public A031991() {
-    super(1, FINITE, 2, 13, 107, 1069, 10247, 102367, 1023487, 10235749, 102346897L);
+    super(false, true);
   }
 }

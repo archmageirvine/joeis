@@ -1,19 +1,12 @@
 package irvine.oeis.a043;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Map;
 
-import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.MultivariatePolynomialField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.MultivariatePolynomial;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.MemoryFunction2;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a002.A002190;
 
 /**
  * A043546 Coefficients of asymptotic expansion of return probability for random walk in d-dimensional cubic lattice as a function of d.
@@ -21,66 +14,48 @@ import irvine.oeis.Sequence0;
  */
 public class A043546 extends Sequence0 {
 
-  private static final MultivariatePolynomialField<Q> RING = new MultivariatePolynomialField<>(Rationals.SINGLETON, 2);
-  private static final PolynomialRingField<Z> RINGZ = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -1;
+  private final A002190 mSource = new A002190();
+  private final ArrayList<Z> mLog = new ArrayList<>();
+  private final ArrayList<Z> mG = new ArrayList<>();
+  private final ArrayList<Z> mReturn = new ArrayList<>();
 
-  private MultivariatePolynomial<Q> i1(final int n) {
-    final ArrayList<Q> coeff = new ArrayList<>();
-    final int[][] terms = new int[n + 1][2];
-    for (int k = 0; k <= n; ++k) {
-      coeff.add(new Q(Z.ONE, Functions.FACTORIAL.z(k).square()));
-      terms[k][0] = k;
-    }
-    return new MultivariatePolynomial<>(Rationals.SINGLETON, 2, terms, coeff);
-  }
-
-  private MultivariatePolynomial<Q> i2(final MultivariatePolynomial<Q> i1) {
-    final MultivariatePolynomial<Q> res = new MultivariatePolynomial<>(Rationals.SINGLETON, 2);
-    for (final Map.Entry<MultivariatePolynomial.Term, Q> e : i1.entrySet()) {
-      final MultivariatePolynomial.Term t = e.getKey();
-      res.put(new MultivariatePolynomial.Term(new int[] {t.get(0), 2 * t.get(0)}), e.getValue());
-    }
-    return res;
-  }
-
-  private MultivariatePolynomial<Q> shift1(final MultivariatePolynomial<Q> a) {
-    final MultivariatePolynomial<Q> res = new MultivariatePolynomial<>(Rationals.SINGLETON, 2);
-    for (final Map.Entry<MultivariatePolynomial.Term, Q> e : a.entrySet()) {
-      final MultivariatePolynomial.Term t = e.getKey();
-      res.put(new MultivariatePolynomial.Term(new int[] {t.get(0), t.get(1) - 1}), e.getValue());
-    }
-    return res;
-  }
-
-  private Polynomial<Z> g(final MultivariatePolynomial<Q> p, final int n) {
-    final Z[] coeffs = new Z[n + 1];
-    Arrays.fill(coeffs, Z.ZERO);
-    for (final Map.Entry<MultivariatePolynomial.Term, Q> e : p.entrySet()) {
-      final MultivariatePolynomial.Term t = e.getKey();
-      final int k = t.get(0);
-      final int w = t.get(1);
-      if (w <= n) {
-        coeffs[w] = coeffs[w].add(e.getValue().multiply(Functions.FACTORIAL.z(2 * k)).toZ());
+  // (2k)! times [x^k y^w] exp(log(I_0(2*y*sqrt(x)))/(2*y)).
+  private final MemoryFunction2<Integer, Z> mCounts = new MemoryFunction2<>() {
+    @Override
+    protected Z compute(final Integer k, final Integer w) {
+      if (k == 0) {
+        return w == 0 ? Z.ONE : Z.ZERO;
       }
+      if (w < k || w >= 2 * k) {
+        return Z.ZERO;
+      }
+      Z sum = Z.ZERO;
+      for (int j = 1; j <= k; ++j) {
+        final Z prev = get(k - j, w - 2 * j + 1);
+        if (!prev.isZero()) {
+          final Z t = Binomial.binomial(2L * k, 2L * j).multiply(mLog.get(j)).multiply(prev);
+          sum = sum.signedAdd((j & 1) == 1, t);
+        }
+      }
+      return sum.divide(2L * k);
     }
-    return Polynomial.create(coeffs);
-  }
+  };
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ZERO;
+    final int n = mG.size();
+    mLog.add(mSource.next().multiply(n).multiply(Binomial.binomial(2L * n, n)));
+    Z g = Z.ZERO;
+    for (int k = 0; k <= n; ++k) {
+      g = g.add(mCounts.get(k, n));
     }
-    final MultivariatePolynomial<Q> i1 = i1(mN);
-    final MultivariatePolynomial<Q> i2 = i2(i1);
-    // iw = i2^(1/(2y)) = exp(log(i2) / (2y))
-    final int[] limits = {mN, mN + 1};
-    final MultivariatePolynomial<Q> li2 = RING.log(i2, limits);
-    final MultivariatePolynomial<Q> iw = RING.exp(shift1(RING.divide(li2, Q.TWO)), limits);
-    //System.out.println("iw=" + iw);
-    final Polynomial<Z> g = g(iw, mN);
-    //System.out.println("g=" + g);
-    return RINGZ.coeff(RINGZ.one(), g, mN).negate();
+    mG.add(g);
+    // Return probabilities have generating function 1 - 1/G.
+    Z res = n == 0 ? Z.ZERO : g;
+    for (int j = 1; j < n; ++j) {
+      res = res.subtract(mG.get(j).multiply(mReturn.get(n - j)));
+    }
+    mReturn.add(res);
+    return res;
   }
 }

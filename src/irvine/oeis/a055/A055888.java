@@ -1,11 +1,11 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
-import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
+import irvine.oeis.Sequence;
 import irvine.oeis.a008.A008284;
 
 /**
@@ -14,19 +14,20 @@ import irvine.oeis.a008.A008284;
  */
 public class A055888 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING_Y = new PolynomialRingField<>("y", IntegerField.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Z>> RING = new PolynomialRingField<>(RING_Y);
+  private static final PolynomialRing<Z> RING_Y = new PolynomialRing<>("y", Integers.SINGLETON);
+  private static final PolynomialRing<Polynomial<Z>> RING = new PolynomialRing<>(RING_Y);
   private final Sequence mSeq;
   private final Polynomial<Polynomial<Z>> mA = RING.empty(); // 2-d g.f. to be inverted
   {
     mA.add(Polynomial.create(1));
   }
-  private Polynomial<Polynomial<Z>> mGf = null; // INVERT transform of mA
+  private final Polynomial<Polynomial<Z>> mGf = RING.empty(); // INVERT transform of mA
   private int mN = -1;
   private int mM = 0;
 
   protected A055888(final Sequence under) {
     mSeq = under;
+    mGf.add(RING_Y.one());
   }
 
   /** Construct the sequence. */
@@ -47,10 +48,13 @@ public class A055888 extends Sequence1 {
         row.add(mSeq.next().negate());
       }
       mA.add(row);
-      // INVERT transform
-      mGf = RING.series(RING.one(), mA, mN);
-      //System.out.println("a:" + mA);
-      //System.out.println("g:" + mGf);
+      if (mN > 0) {
+        Polynomial<Z> t = RING_Y.zero();
+        for (int j = 1; j <= mN; ++j) {
+          t = RING_Y.subtract(t, RING_Y.multiply(mA.coeff(j), mGf.coeff(mN - j)));
+        }
+        mGf.add(t);
+      }
     }
     return mGf.coeff(mN).coeff(mM);
   }

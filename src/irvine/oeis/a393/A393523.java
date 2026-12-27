@@ -1,11 +1,12 @@
 package irvine.oeis.a393;
 
-import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,21 +16,31 @@ import irvine.oeis.Sequence1;
  */
 public class A393523 extends Sequence1 {
 
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final List<Polynomial<Z>> mRows = new ArrayList<>();
   private int mN = 0;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mGf = new PolynomialRingField<>(new PolynomialRingField<>(Rationals.SINGLETON)).zero();
+
+  {
+    mRows.add(RING.zero());
+    mRows.add(RING.x());
+  }
 
   @Override
   public Z next() {
     if (++mM > mN) {
-      ++mN;
       mM = 1;
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, mN + 1);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-      final Polynomial<Polynomial<Q>> t = ring.subtract(ring.subtract(ring.multiply(ring.exp(mGf, mN), Polynomial.create(Q.ONE, Q.ONE)), mGf), ring.one());
-      mGf = ring.integrate(t);
-      //System.out.println("gf=" + mGf);
+      if (++mN > 1) {
+        // Differentiate F' = (1+y) exp(F) - F - 1 to obtain F'' = F'(F'+F).
+        Polynomial<Z> row = RING.zero();
+        for (int j = 0; j <= mN - 2; ++j) {
+          final Polynomial<Z> b = RING.add(mRows.get(j + 1), mRows.get(j));
+          final Polynomial<Z> t = RING.multiply(mRows.get(mN - 1 - j), b);
+          row = RING.add(row, RING.multiply(t, Binomial.binomial(mN - 2, j)));
+        }
+        mRows.add(row);
+      }
     }
-    return mGf.coeff(mN).coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    return mRows.get(mN).coeff(mM);
   }
 }

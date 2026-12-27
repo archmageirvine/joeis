@@ -1,15 +1,13 @@
 package irvine.oeis.a273;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A273036 The E_8-Eulerian numbers.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A273036 extends FiniteSequence {
+public class A273036 extends A273000 {
 
   /** Construct the sequence. */
   public A273036() {
-    super(1, 881752, 28336348, 169022824L, 300247750L, 169022824L, 28336348, 881752, 1);
+    super('E', 8);
   }
 }

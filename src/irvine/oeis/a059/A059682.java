@@ -2,10 +2,9 @@ package irvine.oeis.a059;
 
 import java.util.Arrays;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
@@ -15,8 +14,8 @@ import irvine.oeis.Sequence2;
  */
 public class A059682 extends Sequence2 {
 
-  private static final PolynomialRingField<Z> INNER = new PolynomialRingField<>("y", IntegerField.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Z>> RING = new PolynomialRingField<>(INNER);
+  private static final PolynomialRing<Z> INNER = new PolynomialRing<>("y", Integers.SINGLETON);
+  private static final PolynomialRing<Polynomial<Z>> RING = new PolynomialRing<>(INNER);
   private static final Polynomial<Polynomial<Z>> NUM = RING.create(Arrays.asList(
     INNER.zero(),
     Polynomial.create(0, 0, 1),
@@ -41,16 +40,21 @@ public class A059682 extends Sequence2 {
 
   private int mN = 1;
   private int mM = 1;
-  private Polynomial<Polynomial<Z>> mGf = null;
+  private final Polynomial<Polynomial<Z>> mGf = RING.empty();
 
   @Override
   public Z next() {
     if (++mM >= mN) {
       ++mN;
       mM = 1;
-      final PolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>("y", IntegerField.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(inner);
-      mGf = ring.series(NUM, DEN, mN);
+    }
+    while (mGf.size() <= mM) {
+      final int k = mGf.size();
+      Polynomial<Z> t = NUM.coeff(k);
+      for (int j = 1; j <= Math.min(k, DEN.degree()); ++j) {
+        t = INNER.subtract(t, INNER.multiply(DEN.coeff(j), mGf.coeff(k - j)));
+      }
+      mGf.add(t);
     }
     return mGf.coeff(mM).coeff(mN);
   }

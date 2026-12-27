@@ -1,15 +1,16 @@
 package irvine.oeis.a113;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a117.A117133;
 
 /**
  * A113907 Dimensions of the five sporadic Lie groups.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A113907 extends FiniteSequence {
+public class A113907 extends A117133 {
 
   /** Construct the sequence. */
   public A113907() {
-    super(1, FINITE, 14, 52, 78, 133, 248);
+    super(false, false);
   }
 }

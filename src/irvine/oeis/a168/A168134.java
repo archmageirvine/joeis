@@ -1,15 +1,16 @@
 package irvine.oeis.a168;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a102.A102701;
 
 /**
  * A168134 Numbers not of the form 7*k+11*m (with nonnegative k, m).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A168134 extends FiniteSequence {
+public class A168134 extends A102701 {
 
   /** Construct the sequence. */
   public A168134() {
-    super(1, FINITE, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 15, 16, 17, 19, 20, 23, 24, 26, 27, 30, 31, 34, 37, 38, 41, 45, 48, 52, 59);
+    super(1, 7, 11);
   }
 }

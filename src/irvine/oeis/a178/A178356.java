@@ -1,15 +1,14 @@
 package irvine.oeis.a178;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A178356 Fibonacci numbers whose successive digits decrease by 1.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A178356 extends FiniteSequence {
+public class A178356 extends A178355 {
 
   /** Construct the sequence. */
   public A178356() {
-    super(1, FINITE, 0, 1, 2, 3, 5, 8, 21, 987);
+    super(-1);
   }
 }

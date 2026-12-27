@@ -1,10 +1,12 @@
 package irvine.oeis.a074;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
@@ -14,28 +16,29 @@ import irvine.oeis.Sequence3;
  */
 public class A074060 extends Sequence3 {
 
-  // After Eric Rains
-
-  private static final PolynomialRingField<Q> INNER = new PolynomialRingField<>("t", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>("u", INNER);
-  private static final Polynomial<Q> X1 = Polynomial.create(Q.ONE, Q.ONE);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final List<Polynomial<Z>> mRows = new ArrayList<>();
   private int mN = 1;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mF = RING.monomial(Polynomial.create(Q.HALF), 2);
 
-  private Polynomial<Polynomial<Q>> da(final Polynomial<Polynomial<Q>> a, final int n) {
-    final Polynomial<Polynomial<Q>> daNum = RING.add(RING.multiply(a, X1), RING.x());
-    final Polynomial<Polynomial<Q>> daDen = RING.subtract(RING.one(), RING.multiply(a, INNER.x()));
-    return RING.series(daNum, daDen, n);
+  {
+    mRows.add(RING.zero());
+    mRows.add(RING.zero());
   }
 
+  // After Eric Rains: (1 - t*F) F' = (1 + t)*F + u, with F an e.g.f. in u.
   @Override
   public Z next() {
     if (++mM + 1 >= mN) {
+      Polynomial<Z> row = mN == 1 ? RING.one() : RING.multiply(mRows.get(mN), RING.onePlusXToTheN(1));
+      for (int j = 2; j < mN; ++j) {
+        final Polynomial<Z> t = RING.multiply(mRows.get(j), mRows.get(mN + 1 - j));
+        row = RING.add(row, RING.multiply(t, Binomial.binomial(mN, j)).shift(1));
+      }
+      mRows.add(row);
       ++mN;
       mM = 0;
-      mF = RING.integrate(da(mF, mN));
     }
-    return mF.coeff(mN).coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    return mRows.get(mN).coeff(mM);
   }
 }

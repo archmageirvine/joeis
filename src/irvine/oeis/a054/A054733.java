@@ -1,11 +1,9 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.a052.A052283;
 
@@ -19,21 +17,49 @@ public class A054733 extends A052283 {
     setOffset(2);
   }
 
-  private final Polynomial<Polynomial<Q>> mP = new PolynomialRingField<>(new PolynomialRingField<>(Rationals.SINGLETON)).empty();
+  private final List<Polynomial<Z>> mGraphs = new ArrayList<>();
+  private final List<Polynomial<Z>> mLogDerivative = new ArrayList<>();
+  private final List<Polynomial<Z>> mConnected = new ArrayList<>();
   private Polynomial<Z> mRow = RING.zero();
 
   {
-    mP.add(PolynomialUtils.zToQ(RING.one()));
-    ++mK;
-    ++mK;
+    mGraphs.add(RING.one());
+    mLogDerivative.add(RING.zero());
+    mConnected.add(RING.zero());
+    mK = 1;
   }
 
+  private int mLimit = 1;
+
   protected Polynomial<Z> getRow(final int n) {
-    while (mP.size() <= n) {
-      mP.add(PolynomialUtils.zToQ(g(mP.size())));
+    return getRow(n, n * (n - 1));
+  }
+
+  protected Polynomial<Z> getRow(final int n, final int arcs) {
+    // Rebuild at higher precision only when an arc count outside the cache is requested.
+    if (arcs > mLimit) {
+      mGraphs.subList(1, mGraphs.size()).clear();
+      mLogDerivative.subList(1, mLogDerivative.size()).clear();
+      mConnected.subList(1, mConnected.size()).clear();
+      mLimit = Math.max(2 * mLimit, arcs);
     }
-    final DegreeLimitedPolynomialRingField<Q> fld = new DegreeLimitedPolynomialRingField<>(Rationals.SINGLETON, n * (n - 1));
-    return PolynomialUtils.qToZ(PolynomialUtils.inverseEuler(fld, mP).coeff(n).shift(-1));
+    while (mGraphs.size() <= n) {
+      final int k = mGraphs.size();
+      mGraphs.add(g(k, mLimit));
+      // Logarithmic derivative of the multiset of connected components.
+      Polynomial<Z> t = RING.multiply(mGraphs.get(k), Z.valueOf(k));
+      for (int j = 1; j < k; ++j) {
+        t = RING.subtract(t, RING.multiply(mLogDerivative.get(j), mGraphs.get(k - j), mLimit));
+      }
+      mLogDerivative.add(t);
+      for (int d = 1; d < k; ++d) {
+        if (k % d == 0) {
+          t = RING.subtract(t, RING.multiply(mConnected.get(d).substitutePower(k / d, mLimit), Z.valueOf(d)));
+        }
+      }
+      mConnected.add(divide(t, Z.valueOf(k)));
+    }
+    return mConnected.get(n).shift(-1);
   }
 
   @Override

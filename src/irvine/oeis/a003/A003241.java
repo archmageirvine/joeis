@@ -1,8 +1,9 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,7 +15,7 @@ public class A003241 extends Sequence1 {
 
   protected final A003238 mSource = new A003238();
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   private int mN = 0;
   private Polynomial<Z> mP = RING.zero();
@@ -26,12 +27,12 @@ public class A003241 extends Sequence1 {
       case 1:
         return mP;
       case 2:
-        return RING.divide(RING.add(RING.pow(mP, 2, mN + 1), mP.substitutePower(2, mN + 1)).shift(-1), Z.TWO);
+        return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.add(RING.pow(mP, 2, mN + 1), mP.substitutePower(2, mN + 1)).shift(-1), Z.TWO), mN);
       case 3:
         return RING.multiply(mP.substitutePower(2, mN + 2), mP, mN + 2).shift(-2);
       case 4:
         return RING.add(RING.multiply(mP, mP.substitutePower(3, mN + 3), mN + 3).shift(-3),
-          RING.divide(RING.subtract(RING.pow(mP.substitutePower(2), 2, mN + 3), mP.substitutePower(4, mN + 3)).shift(-3), Z.TWO));
+          SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.subtract(RING.pow(mP.substitutePower(2), 2, mN + 3), mP.substitutePower(4, mN + 3)).shift(-3), Z.TWO), mN));
       default:
         final int t = 2 * mN + 1;
         return RING.subtract(RING.add(RING.multiply(mP.substitutePower(n - 2, t), mP.substitutePower(2, t), t),

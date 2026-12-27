@@ -3,9 +3,9 @@ package irvine.oeis.a373;
 import java.util.function.IntFunction;
 import java.util.function.IntUnaryOperator;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a205.A205497;
 import irvine.oeis.triangle.BaseTriangle;
@@ -13,7 +13,7 @@ import irvine.oeis.triangle.BaseTriangle;
 /** Products of zig-zag Eulerian polynomials and a second polynomial family. */
 class ZigZagEulerianProductSequence extends BaseTriangle {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final A205497 mZigZag = new A205497();
   private final IntFunction<Polynomial<Z>> mFactor;
   private int mComputed = -1;

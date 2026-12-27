@@ -1,16 +1,42 @@
 package irvine.oeis.a004;
 
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.List;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A004195 The numbers not expressible as the sum of 4 distinct nonzero squares can be written D*4^n union E. This is D.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
 public class A004195 extends FiniteSequence {
 
+  static List<Z> exceptions(final boolean persistent) {
+    // Halter-Koch: all odd m > 157 are representable. So are their doubles:
+    // replace each pair a,b by a+b, |a-b|. The pairs differ in parity.
+    final int limit = 2 * 157;
+    final A004441 seq = new A004441();
+    final BitSet missing = new BitSet();
+    int k;
+    while ((k = seq.next().intValueExact()) <= 4 * limit) {
+      missing.set(k);
+    }
+    // A representation of 16n has all roots even (reduce modulo 8).
+    // Thus an exception n persists precisely when 4n is also missing.
+    final List<Z> res = new ArrayList<>();
+    for (int n = 1; n <= limit; ++n) {
+      if (n % 4 != 0 && missing.get(n) && missing.get(4 * n) == persistent) {
+        res.add(Z.valueOf(n));
+      }
+    }
+    return res;
+  }
+
   /** Construct the sequence. */
   public A004195() {
-    super(1, FINITE, 1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 22, 23, 25, 26, 27, 31, 33, 34, 37, 38, 42, 43, 47, 55, 58, 67, 73, 82, 97, 103);
+    super(1, FINITE, exceptions(true));
   }
 }
-

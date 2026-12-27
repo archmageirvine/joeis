@@ -1,13 +1,12 @@
 package irvine.oeis.a052;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -17,29 +16,35 @@ import irvine.oeis.Sequence1;
  */
 public class A052121 extends Sequence1 {
 
-  private Polynomial<Q> mRow = null;
-  private int mN = 0;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final List<Polynomial<Z>> mConnected = new ArrayList<>();
+  private Z[] mRow = new Z[0];
   private int mM = 0;
+
+  private Z[] row(final int n) {
+    // Split off the component of vertex 1, with y = 1 + edge weight.
+    Polynomial<Z> p = RING.monomial(Z.ONE, n * (n - 1) / 2);
+    for (int j = 1; j < n; ++j) {
+      final Polynomial<Z> t = mConnected.get(j - 1).shift((n - j) * (n - j - 1) / 2);
+      p = RING.subtract(p, RING.multiply(t, Binomial.binomial(n - 1, j - 1)));
+    }
+    mConnected.add(p);
+    // Divide by (y-1)^(n-1), since every connected graph has at least n-1 edges.
+    final Z[] row = p.toArray(new Z[0]);
+    for (int j = 1; j < n; ++j) {
+      for (int k = row.length - 2; k >= j - 1; --k) {
+        row[k] = row[k].add(row[k + 1]);
+      }
+    }
+    return row;
+  }
 
   @Override
   public Z next() {
-    final int lim = mN == 0 ? 1 : (mN - 1) * (mN - 2) / 2 + 1;
-    if (++mM >= lim) {
-      // We need to recompute the entire sum with higher degree of expansion
-      ++mN;
-      final int max = (mN - 1) * (mN - 2) / 2 + 1;
-      mM = 0;
-      final PolynomialRingField<Q> yRing = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, max);
-      final PolynomialRingField<Polynomial<Q>> xRing = new PolynomialRingField<>(yRing);
-      final Polynomial<Q> y1 = yRing.create(Arrays.asList(Q.NEG_ONE, Q.ONE));
-      Polynomial<Polynomial<Q>> sum = xRing.zero(); // omit 1+ because we want log1p
-      for (int k = 1; k <= mN; ++k) {
-        final Polynomial<Q> y = yRing.series(yRing.one().shift(k * (k - 1) / 2), yRing.pow(y1, k, max), max);
-        sum = xRing.add(sum, xRing.monomial(yRing.divide(y, new Q(Functions.FACTORIAL.z(k))), k));
-      }
-      final Polynomial<Polynomial<Q>> log = xRing.log1p(sum, mN + 1);
-      mRow = xRing.multiply(log, y1).coeff(mN);
+    if (++mM >= mRow.length) {
+      mM = mConnected.size();
+      mRow = row(mM + 1);
     }
-    return mRow.coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    return mRow[mM];
   }
 }

@@ -1,7 +1,5 @@
 package irvine.oeis.a003;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
 import irvine.math.z.Z;
 
 /**
@@ -16,25 +14,22 @@ public class A003455 extends A003447 {
 
   private int mN = 0;
 
-  private Polynomial<Q> h(final int r, final int n) {
-    Polynomial<Q> sum = RING.zero();
-    for (int k = 1; k < r; ++k) {
-      sum = RING.add(sum, RING.multiply(mV.get(k, n), mV.get(r - k, n), n));
-    }
-    if ((r & 1) == 0) {
-      sum = RING.subtract(sum, mV.get(r / 2, (n + 1) / 2).substitutePower(2));
-    }
-    return RING.subtract(f(r, n), RING.multiply(sum, Q.HALF));
-  }
-
   @Override
   public Z next() {
-    ++mN;
-    Z s = Z.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      s = s.add(h(k, mN + 3).coeff(mN + 2).toZ());
+    final int n = ++mN + 2;
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= n - 2; ++k) {
+      sum = sum.add(rooted(k, n));
     }
-    return s;
+    // Remove unordered pairs of distinct nontrivial branches. With z=1,
+    // 2V^2 = (1+x)V - x, so only three coefficients of V are needed.
+    Z pairs = Z.ZERO;
+    for (int k = 1; k < n; ++k) {
+      pairs = pairs.add(mV.v(k, n)).subtract(mV.v(k, n - 1).multiply(3));
+      if ((n & 1) == 0) {
+        pairs = pairs.subtract(mV.v(k, n / 2).multiply2());
+      }
+    }
+    return sum.subtract(pairs.divide(4));
   }
 }
-

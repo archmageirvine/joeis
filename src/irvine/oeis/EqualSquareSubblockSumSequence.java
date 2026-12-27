@@ -7,9 +7,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -18,7 +18,7 @@ import irvine.math.z.Z;
  */
 public class EqualSquareSubblockSumSequence extends AbstractSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final int mSum;
   private final int mThickness;
   private final Map<List<Integer>, Z[]> mCorners = new HashMap<>();

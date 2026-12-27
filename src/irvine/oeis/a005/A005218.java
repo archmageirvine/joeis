@@ -2,10 +2,11 @@ package irvine.oeis.a005;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,7 +16,7 @@ import irvine.oeis.Sequence1;
  */
 public class A005218 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Q FOUR = Q.FOUR;
   private static final Polynomial<Q> S = RING.subtract(RING.multiply(RING.onePlusXToTheN(2), RING.oneMinusXToTheN(Q.THREE, 2)), RING.one());
   private static final Polynomial<Q> N1 = RING.oneMinusXToTheN(Q.THREE, 1);
@@ -27,11 +28,10 @@ public class A005218 extends Sequence1 {
   @Override
   public Z next() {
     ++mN;
-    final Polynomial<Q> e = RING.sqrt(RING.series(N1, D1, mN), mN);
-    final Polynomial<Q> d = RING.sqrt1p(S, mN);
-    final Polynomial<Q> f = RING.series(C, d, mN);
-    final Polynomial<Q> g = RING.subtract(RING.divide(RING.subtract(f, e), FOUR), RING.x());
+    final Polynomial<Q> e = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.sqrt(SeriesRing.SQ.divide(N1, D1)), mN);
+    final Polynomial<Q> d = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.sqrt(RING.add(RING.one(), S)), mN);
+    final Polynomial<Q> f = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(C, d), mN);
+    final Polynomial<Q> g = RING.subtract(RING.multiply(RING.subtract(f, e), FOUR.reciprocal()), RING.x());
     return g.coeff(mN).toZ();
   }
 }
-

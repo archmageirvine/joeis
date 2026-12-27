@@ -3,12 +3,13 @@ package irvine.oeis.a076;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.group.ProjectiveGeneralLinearCycleIndex;
 import irvine.math.polynomial.CycleIndex;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -18,7 +19,7 @@ import irvine.oeis.Sequence1;
  */
 public class A076832 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final List<CycleIndex> mCycleIndices = new ArrayList<>();
   {
     mCycleIndices.add(null);
@@ -40,7 +41,7 @@ public class A076832 extends Sequence1 {
     final CycleIndex ci = getCycleIndex(m);
     final ArrayList<Polynomial<Q>> polys = new ArrayList<>();
     for (int k = 1; k <= ci.maxIndex(); ++k) {
-      polys.add(RING.series(RING.one(), RING.oneMinusXToTheN(k), n));
+      polys.add(SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(RING.one(), RING.oneMinusXToTheN(k)), n));
     }
     final Polynomial<Q> gf = ci.apply(polys, Z.valueOf(n));
     return gf.coeff(n).toZ();
@@ -55,4 +56,3 @@ public class A076832 extends Sequence1 {
     return t(mN, mM);
   }
 }
-

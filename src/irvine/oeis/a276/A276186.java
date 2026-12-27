@@ -1,15 +1,13 @@
 package irvine.oeis.a276;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A276186 Numbers n such that A276183(n) = 3.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A276186 extends FiniteSequence {
+public class A276186 extends A276184 {
 
   /** Construct the sequence. */
   public A276186() {
-    super(1, FINITE, 58, 60, 66, 76, 85, 86, 96, 97, 99, 100, 104, 109, 113, 127, 128, 139, 149, 151, 169, 179, 239);
+    super(3);
   }
 }

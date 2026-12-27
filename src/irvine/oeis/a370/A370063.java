@@ -1,6 +1,6 @@
 package irvine.oeis.a370;
 
-import irvine.math.polynomial.Polynomial;
+import irvine.math.graph.ConnectedGraphTable;
 import irvine.math.z.Z;
 import irvine.oeis.a123.A123551;
 
@@ -11,11 +11,11 @@ import irvine.oeis.a123.A123551;
 public class A370063 extends A123551 {
   private int mN = -1;
   private int mK = 0;
-  private Z mPrevious;
+  private final ConnectedGraphTable mCounts = new ConnectedGraphTable(false, true, true);
 
   @Override
-  protected Polynomial<Z> edgeOrbit(final int size, final int degreeLimit) {
-    return RING.series(RING.one(), RING.oneMinusXToTheN(Z.ONE, size), degreeLimit);
+  protected boolean hasMultipleEdges() {
+    return true;
   }
 
   @Override
@@ -23,11 +23,7 @@ public class A370063 extends A123551 {
     if (++mK > mN) {
       ++mN;
       mK = 0;
-      mPrevious = Z.ZERO;
     }
-    final Z count = endpointFree(mK, mN).coeff(mN);
-    final Z res = count.subtract(mPrevious);
-    mPrevious = count;
-    return res;
+    return mCounts.covering(mK, mN);
   }
 }

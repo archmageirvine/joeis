@@ -1,15 +1,13 @@
 package irvine.oeis.a273;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A273035 The E_7-Eulerian numbers.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A273035 extends FiniteSequence {
+public class A273035 extends A273000 {
 
   /** Construct the sequence. */
   public A273035() {
-    super(1, 17635, 309969, 1123915, 1123915, 309969, 17635, 1);
+    super('E', 7);
   }
 }

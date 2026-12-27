@@ -1,9 +1,10 @@
 package irvine.oeis.a395;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.CyclotomicPolynomials;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.polynomial.PolynomialNorm;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -19,7 +20,7 @@ public class A395950 extends Sequence1 {
   @Override
   public Z next() {
     ++mN;
-    final PolynomialRingField<Z> ring = new PolynomialRingField<>(IntegerField.SINGLETON);
+    final PolynomialRing<Z> ring = new PolynomialRing<>(Integers.SINGLETON);
     // inner = inner0 + inner1*t
     Polynomial<Z> inner0 = ring.zero();
     Polynomial<Z> inner1 = ring.zero();
@@ -57,6 +58,6 @@ public class A395950 extends Sequence1 {
     // c1 = coefficient of t in -4*inner
     final Polynomial<Z> c1 = ring.multiply(inner1, NEG4);
     final Polynomial<Z> phi = CyclotomicPolynomials.cyclotomic(2L * mN);
-    return ring.resultant(c1, phi).abs().makeOdd();
+    return PolynomialNorm.norm(phi, c1).abs().makeOdd();
   }
 }

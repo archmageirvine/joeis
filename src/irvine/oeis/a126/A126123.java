@@ -23,7 +23,12 @@ public class A126123 extends A339064 {
       ++mN;
       mM = 1;
       final int max = mN * (mN - 1) / 2;
-      mRow = mN == 1 ? RING.zero() : RING.series(rootedCounts(mN - 2, max).shift(1), RING.onePlusXToTheN(1), max);
+      final Polynomial<Z> pairs = mN == 1 ? RING.zero() : rootedCounts(mN - 2, max);
+      mRow = RING.empty();
+      mRow.add(Z.ZERO);
+      for (int i = 0; i < max; ++i) {
+        mRow.add(pairs.coeff(i).subtract(mRow.coeff(i)));
+      }
     }
     return mRow.coeff(mM);
   }

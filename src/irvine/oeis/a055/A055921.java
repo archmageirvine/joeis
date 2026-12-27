@@ -1,12 +1,7 @@
 package irvine.oeis.a055;
 
-import java.util.Arrays;
-
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.MemoryFunctionInt2;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -18,32 +13,51 @@ public class A055921 extends Sequence0 {
 
   /* A(x, y)=(1-x^2)*(1-y^2)/(1-x-y-xy)^2 * (1 - 16*x^2*y^2/((1-x^2)^2*(1-y^2)^2))^(1/4) */
 
-  private static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(RING_Y);
-  private static final Polynomial<Polynomial<Q>> C1 = RING.monomial(RING_Y.monomial(new Q(16), 2), 2);
-  private static final Polynomial<Polynomial<Q>> C2 = RING.pow(RING.create(Arrays.asList(RING_Y.oneMinusXToTheN(1), RING_Y.negate(RING_Y.onePlusXToTheN(1)))), 2);
-  private Polynomial<Polynomial<Q>> mGf;
   private int mN = -1;
   private int mM = 0;
 
-  private Polynomial<Polynomial<Q>> gf(final int n) {
-    final Polynomial<Polynomial<Q>> ax2 = RING.oneMinusXToTheN(2);
-    final Polynomial<Q> ay2 = RING_Y.oneMinusXToTheN(2);
-    final Polynomial<Polynomial<Q>> a = RING.multiply(ax2, ay2);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(new DegreeLimitedPolynomialRingField<>(Rationals.SINGLETON, n));
-    final Polynomial<Polynomial<Q>> b = ring.series(C1, RING.multiply(a, a, n), n);
-    final Polynomial<Polynomial<Q>> s = ring.sqrt(ring.sqrt1m(b, n), n);
-    final Polynomial<Polynomial<Q>> c = RING.multiply(a, s, n);
-    return ring.series(c, C2, n);
+  // Coefficient of x^(2i) in x^(2k) (1-x^2)^(1-2k).
+  private Z factor(final int i, final int k) {
+    if (k == 0) {
+      return i == 0 ? Z.ONE : i == 1 ? Z.NEG_ONE : Z.ZERO;
+    }
+    return Binomial.binomial(i + k - 2, i - k);
   }
+
+  private Z numerator(final int i, final int j) {
+    if (((i | j) & 1) != 0) {
+      return Z.ZERO;
+    }
+    Z sum = Z.ZERO;
+    Z weight = Z.ONE;
+    for (int k = 0; k <= Math.min(i, j) / 2; ++k) {
+      sum = sum.add(weight.multiply(factor(i / 2, k)).multiply(factor(j / 2, k)));
+      // Successive coefficients of (1-16z)^(1/4).
+      weight = weight.multiply(16L * k - 4).divide(k + 1);
+    }
+    return sum;
+  }
+
+  // Divide by (1-x-y-xy)^2.
+  private final MemoryFunctionInt2<Z> mA = new MemoryFunctionInt2<>() {
+    @Override
+    protected Z compute(final int i, final int j) {
+      if (i < 0 || j < 0) {
+        return Z.ZERO;
+      }
+      return numerator(i, j).add(get(i - 1, j).add(get(i, j - 1)).multiply2())
+        .subtract(get(i - 2, j)).subtract(get(i, j - 2))
+        .subtract(get(i - 2, j - 1).add(get(i - 1, j - 2)).multiply2())
+        .subtract(get(i - 2, j - 2));
+    }
+  };
 
   @Override
   public Z next() {
     if (++mM > mN) {
       ++mN;
       mM = 0;
-      mGf = gf(mN);
     }
-    return mGf.coeff(mM).coeff(mN - mM).toZ();
+    return mA.get(mM, mN - mM);
   }
 }

@@ -1,6 +1,8 @@
 package irvine.oeis.a000;
 
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -9,7 +11,10 @@ import irvine.math.z.Z;
  */
 public class A000524 extends A000081 {
 
-  private static final Polynomial<Z> TWO = Polynomial.create(2);
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  private final Series<Z> mB = rootedTrees();
+  private final Series<Z> mNumerator = SERIES.multiply(SERIES.pow(mB, 2), SERIES.substitute(Polynomial.create(2, -1), mB));
+  private final Series<Z> mGf = SERIES.divide(mNumerator, SERIES.pow(SERIES.subtract(SERIES.one(), mB), 3));
 
   {
     setOffset(2);
@@ -19,11 +24,8 @@ public class A000524 extends A000081 {
 
   @Override
   public Z next() {
-    final int s = size();
+    final int n = size();
     super.next();
-    final Polynomial<Z> b = polynomial();
-    final Polynomial<Z> n = RING.multiply(RING.subtract(TWO, b), RING.pow(b, 2, s), s);
-    final Polynomial<Z> d = RING.pow(RING.subtract(RING.one(), b), 3, s);
-    return RING.coeff(n, d, s);
+    return mGf.coeff(n);
   }
 }

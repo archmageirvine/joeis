@@ -1,7 +1,6 @@
 package irvine.oeis.a318;
 
-import java.util.ArrayList;
-
+import irvine.math.group.IntegerField;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 import irvine.oeis.transform.EulerTransformUtils;
@@ -12,14 +11,14 @@ import irvine.oeis.transform.EulerTransformUtils;
  */
 public class A318494 extends Sequence1 {
   // After Andrew Howroyd.
-  private final ArrayList<Z> mRoots = new ArrayList<>();
-  private final ArrayList<Z> mBlocks = new ArrayList<>();
+  private final EulerTransformUtils.Accumulator<Z> mRoots = new EulerTransformUtils.Accumulator<>(IntegerField.SINGLETON);
+  private final EulerTransformUtils.Accumulator<Z> mBlocks = new EulerTransformUtils.Accumulator<>(IntegerField.SINGLETON);
+  private Z mCount = Z.ONE;
 
   @Override
   public Z next() {
-    final Z count = EulerTransformUtils.eulerTransform(mBlocks, mRoots.size());
-    mRoots.add(count.multiply2());
-    mBlocks.add(EulerTransformUtils.eulerTransform(mRoots, mRoots.size()));
+    final Z count = mCount;
+    mCount = mBlocks.append(mRoots.append(count.multiply2()));
     return count;
   }
 }

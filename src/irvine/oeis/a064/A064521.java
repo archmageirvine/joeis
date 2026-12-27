@@ -1,13 +1,10 @@
 package irvine.oeis.a064;
 
-import java.util.Arrays;
-
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -17,16 +14,8 @@ import irvine.oeis.AbstractSequence;
  */
 public class A064521 extends AbstractSequence {
 
-  // After Ian Wanless
-
-  private static final Polynomial<Q> S1 = Polynomial.create(Q.ONE, Q.ONE);
-  private static final Polynomial<Q> TWO = Polynomial.create(Q.TWO);
-  private static final Polynomial<Q> EIGHT = Polynomial.create(Q.EIGHT);
-  private static final Polynomial<Q> NEG_ONE = Polynomial.create(Q.NEG_ONE);
-  private static final Polynomial<Q> C1 = Polynomial.create(Q.ZERO, Q.TWO, Q.ONE);
-  private static final Polynomial<Q> C2 = Polynomial.create(Q.NEG_ONE, Q.THREE);
-  private static final Polynomial<Q> C3 = Polynomial.create(Q.TWO, Q.THREE, Q.ZERO, Q.NEG_ONE);
-  private static final Polynomial<Q> C4 = Polynomial.create(Q.TWO, Q.FOUR, Q.EIGHT);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
+  private final Polynomial<Q> mS = Polynomial.create(Q.ZERO);
   private int mN = 9;
 
   /** Construct the sequence. */
@@ -34,35 +23,30 @@ public class A064521 extends AbstractSequence {
     super(10);
   }
 
+  // Wanless's auxiliary series satisfies
+  // s(s+2)(1+s)^4 + 2w(4s^2+2s+1)(1+s)^2 - w^2 = 0.
+  // Its new coefficient occurs only in the linear term 2s.
+  private void extend(final int n) {
+    final Polynomial<Q> v = RING.pow(RING.add(RING.one(), mS), 2, n);
+    final Polynomial<Q> a = RING.subtract(v, RING.one());
+    final Polynomial<Q> b = RING.add(RING.one(), RING.multiply(RING.multiply(mS, RING.add(RING.one(), RING.multiply(mS, Q.TWO)), n), Q.TWO));
+    final Q u = RING.multiply(a, RING.pow(v, 2, n), n).coeff(n);
+    final Q t = RING.multiply(b, v, n).coeff(n - 1);
+    mS.add((n == 2 ? Q.HALF : Q.ZERO).subtract(t).subtract(u.divide(Q.TWO)));
+  }
+
   @Override
   public Z next() {
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("s", Rationals.SINGLETON, ++mN);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>("w", inner);
-
-    // T := -3*w^3/(1 + w) + w - w^2 + 3*w^3 - w^4 + 4*(s + 1)^3* ((3*s - 1)*w + (3*s - 2)*(s + 1)^3)*w / (3*s + 2 + w - s^3)^3;
-    final Polynomial<Polynomial<Q>> a = ring.multiply(ring.series(ring.one(), ring.onePlusXToTheN(1), mN).shift(3), inner.monomial(new Q(-3), 0));
-    final Polynomial<Polynomial<Q>> b = ring.subtract(ring.add(ring.subtract(ring.add(a, ring.x()), ring.x().shift(1)), ring.multiply(ring.x().shift(3), inner.monomial(Q.THREE, 0))), ring.x().shift(4));
-    final Polynomial<Q> c = inner.multiply(Polynomial.create(new Q(-2), Q.THREE), inner.pow(S1, 3));
-    final Polynomial<Polynomial<Q>> d = ring.add(ring.monomial(C2, 1), ring.monomial(c, 0)).shift(1);
-    final Polynomial<Polynomial<Q>> e = ring.multiply(d, inner.multiply(inner.pow(S1, 3), Q.FOUR));
-    final Polynomial<Polynomial<Q>> f = ring.pow(ring.create(Arrays.asList(C3, inner.one())), 3, mN);
-    final Polynomial<Polynomial<Q>> t = ring.add(b, ring.series(e, f, mN));
-
-    // iteration := s - (-w^2 + 2*(4*s^2 + 2*s + 1)*(s + 1)^2*w + s*(s + 2)*(s + 1)^4)/(8*w + 2);
-    final Polynomial<Polynomial<Q>> s = ring.monomial(inner.x(), 0);
-    final Polynomial<Q> g = inner.multiply(C4, inner.pow(S1, 2, mN));
-    final Polynomial<Polynomial<Q>> h = ring.create(Arrays.asList(inner.multiply(C1, inner.pow(S1, 4, mN), mN), g, NEG_ONE));
-    final Polynomial<Polynomial<Q>> i = ring.series(h, ring.create(Arrays.asList(TWO, EIGHT)), mN);
-    final Polynomial<Polynomial<Q>> iteration = ring.subtract(s, i);
-
-    Polynomial<Q> sval = inner.zero();
-    Polynomial<Q> previous = Polynomial.create(Q.NEG_ONE);
-    while (!sval.equals(previous)) {
-      previous = sval;
-      sval = PolynomialUtils.innerSubstitute(inner, iteration, sval, mN);
+    ++mN;
+    while (mS.size() <= mN) {
+      extend(mS.size());
     }
-
-    return PolynomialUtils.innerSubstitute(inner, t, sval, mN).coeff(mN).toZ();
+    final Polynomial<Q> s1 = RING.pow(RING.add(RING.one(), mS), 3, mN);
+    final Polynomial<Q> s3 = RING.multiply(mS, Q.THREE);
+    final Polynomial<Q> num = RING.add(RING.subtract(s3, RING.one()).shift(1), RING.multiply(RING.subtract(s3, Polynomial.create(Q.TWO)), s1, mN));
+    final Polynomial<Q> den = RING.subtract(RING.add(RING.add(Polynomial.create(Q.TWO), s3), RING.x()), RING.pow(mS, 3, mN));
+    // For n >= 10 the remaining rational summand contributes 3*(-1)^n.
+    final Q t = SeriesRing.SQ.divide(RING.multiply(s1, num, mN), RING.pow(den, 3, mN)).coeff(mN - 1);
+    return t.multiply(4).toZ().add((mN & 1) == 0 ? 3 : -3);
   }
 }
-

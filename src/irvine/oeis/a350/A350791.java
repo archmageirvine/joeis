@@ -1,7 +1,7 @@
 package irvine.oeis.a350;
 
-import irvine.math.function.Functions;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.q.Q;
 import irvine.math.z.Z;
 import irvine.oeis.a057.A057273;
@@ -26,9 +26,9 @@ public class A350791 extends A057273 {
     }
     // Merge the endpoints; a source-to-sink arc becomes a loop at the marked vertex.
     final int k = n - 1;
-    final Polynomial<Q> strong = strongD(k, k * (k - 1), E).coeff(k);
-    // There are n*(n-1) ordered endpoint choices and the EGF divides by k!.
-    return RING_Y.multiply(RING_Y.multiply(strong, E), new Q(Functions.FACTORIAL.z(n).multiply(k)));
+    final Polynomial<Q> strong = PolynomialUtils.zToQ(strong(k, k * (k - 1)));
+    // There are n*(n-1) ordered endpoint choices.
+    return RING_Y.multiply(RING_Y.multiply(strong, E), new Q((long) n * k));
   }
 
   @Override

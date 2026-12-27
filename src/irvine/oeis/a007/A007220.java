@@ -2,10 +2,11 @@ package irvine.oeis.a007;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -20,7 +21,7 @@ public class A007220 extends AbstractSequence {
     super(6);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> A = RING.create(Arrays.asList(Q.ZERO, Q.ZERO, Q.ZERO, new Q(16), new Q(-144), new Q(400), new Q(-368), new Q(48)));
   private static final Polynomial<Q> B = RING.create(Arrays.asList(Q.ZERO, Q.ZERO, Q.ZERO, new Q(-16), new Q(224), new Q(-1200), new Q(3092), new Q(-3892), new Q(2140), new Q(-360), new Q(96)));
   private static final Polynomial<Q> S = RING.oneMinusXToTheN(1);
@@ -33,9 +34,8 @@ public class A007220 extends AbstractSequence {
   @Override
   public Z next() {
     ++mN;
-    final Q a = RING.coeff(A, RING.multiply(S, RING.sqrt(C, mN)), mN);
-    final Q b = RING.coeff(B, D, mN);
+    final Q a = SeriesRing.SQ.divide(A, RING.multiply(S, SeriesRing.SQ.toPolynomial(SeriesRing.SQ.sqrt(C), mN))).coeff(mN);
+    final Q b = SeriesRing.SQ.divide(B, D).coeff(mN);
     return a.add(b).toZ();
   }
 }
-

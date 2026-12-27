@@ -1,5 +1,7 @@
 package irvine.factor.prime;
 
+import java.util.function.LongUnaryOperator;
+
 import irvine.math.function.Functions;
 
 /**
@@ -17,10 +19,13 @@ public final class PrimeCountSieve {
    * @return the number of primes not exceeding x
    */
   public static long count(final long x) {
-    if (x < 2) {
-      return 0;
-    }
-    final int r = Math.toIntExact(Functions.SQRT.l(x));
+    return x < 2 ? 0 : quotients(x, 1).applyAsLong(1);
+  }
+
+  // Return d -> pi(floor(x/d)) for d >= first. The almost-prime
+  // counter needs only quotients by a product of k - 1 primes.
+  static LongUnaryOperator quotients(final long x, final int first) {
+    final int r = Math.toIntExact(Math.min(Functions.SQRT.l(x), x / first));
     final long[] small = new long[r + 1];
     final long[] large = new long[r + 1];
     for (int i = 1; i <= r; ++i) {
@@ -34,7 +39,7 @@ public final class PrimeCountSieve {
         final int limit = (int) Math.min(r, x / square);
         // Remove numbers whose least prime factor is p. Descending bounds
         // ensure the count up to floor(bound/p) is still from before this step.
-        for (int i = 1; i <= limit; ++i) {
+        for (int i = first; i <= limit; ++i) {
           final long product = (long) i * p;
           large[i] -= (product <= r ? large[(int) product] : small[(int) (x / product)]) - preceding;
         }
@@ -43,6 +48,6 @@ public final class PrimeCountSieve {
         }
       }
     }
-    return large[1];
+    return d -> d <= r ? large[(int) d] : small[(int) (x / d)];
   }
 }

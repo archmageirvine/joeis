@@ -23,7 +23,7 @@ public class A027583 extends Sequence0 {
     final TreeSet<Integer> c = new TreeSet<>();
     for (final Z u : a) {
       final long r = u.mod(5);
-      if (r == 1 || r == 4) {
+      if ((r == 1 || r == 4) && u.compareTo(Z.valueOf(n)) <= 0) {
         c.add(u.intValueExact());
       }
     }

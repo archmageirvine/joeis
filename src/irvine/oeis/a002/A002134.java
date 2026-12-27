@@ -1,14 +1,11 @@
 package irvine.oeis.a002;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.partition.IntegerPartition;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
-import irvine.util.Triple;
 
 /**
  * A002134 Generalized divisor function. Number of partitions of n with exactly three part sizes.
@@ -21,50 +18,33 @@ public class A002134 extends AbstractSequence {
     super(6);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private final List<Z> mTau = new ArrayList<>();
+  private final List<Z> mT = new ArrayList<>();
   private int mN = 5;
 
-  private int[] threeParts(final int[] c) {
-    final int[] m = new int[3];
-    int mp = -1;
-    for (int k = 1; k < c.length; ++k) {
-      final int v = c[k];
-      if (v != 0) {
-        if (++mp == m.length) {
-          return null;
-        }
-        m[mp] = k;
-      }
-    }
-    return mp == 2 ? m : null;
-  }
-
-  private Polynomial<Z> t3(final int n, final int m1, final int m2, final int m3) {
-    final Polynomial<Z> num = RING.monomial(Z.ONE, m1 + m2 + m3);
-    final Polynomial<Z> den = RING.multiply(RING.multiply(RING.oneMinusXToTheN(m1), RING.oneMinusXToTheN(m2), n), RING.oneMinusXToTheN(m3), n);
-    return RING.series(num, den, n);
-  }
-
-  private Polynomial<Z> t3(final int u) {
-    final HashSet<Triple<Integer>> seen = new HashSet<>();
-    Polynomial<Z> sum = RING.zero();
-    for (int n = 6; n <= u; ++n) {
-      final int[] counts = new int[n + 1];
-      final IntegerPartition ip = new IntegerPartition(n);
-      int[] p;
-      while ((p = ip.next()) != null) {
-        IntegerPartition.toCountForm(p, counts);
-        final int[] m = threeParts(counts);
-        if (m != null && seen.add(new Triple<>(m[0], m[1], m[2]))) {
-          sum = RING.add(sum, t3(u, m[0], m[1], m[2]));
-        }
-      }
-    }
-    return sum;
+  {
+    mTau.add(Z.ZERO);
+    mT.add(Z.ZERO);
   }
 
   @Override
   public Z next() {
-    return t3(++mN + 1).coeff(mN);
+    // Third elementary symmetric function of the series x^k/(1-x^k):
+    // 6 e3 = p1 (p1^2 - 3 p2) + 2 p3. Cache p1 and p1^2 - 3 p2.
+    ++mN;
+    Z sum = Z.ZERO;
+    for (int n = mTau.size(); n <= mN; ++n) {
+      final Z tau = Functions.SIGMA0.z(n);
+      final Z sigma = Functions.SIGMA1.z(n);
+      Z t = tau.subtract(sigma).multiply(3);
+      sum = Functions.SIGMA.z(2, n).subtract(sigma.multiply(3)).add(tau.multiply2());
+      for (int j = 1; j < n; ++j) {
+        t = t.add(mTau.get(j).multiply(mTau.get(n - j)));
+        sum = sum.add(mTau.get(j).multiply(mT.get(n - j)));
+      }
+      mTau.add(tau);
+      mT.add(t);
+    }
+    return sum.divide(6);
   }
 }

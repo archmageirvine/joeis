@@ -2,9 +2,10 @@ package irvine.oeis.a399;
 
 import java.util.ArrayList;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence0;
  */
 public class A399549 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final ArrayList<Polynomial<Z>> mSomosPolynomials = new ArrayList<>();
 
   {
@@ -30,7 +31,9 @@ public class A399549 extends Sequence0 {
   private Polynomial<Z> somos(final int n) {
     while (n >= mSomosPolynomials.size()) {
       final int m = mSomosPolynomials.size();
-      mSomosPolynomials.add(RING.divide(RING.add(RING.multiply(somos(m - 1), somos(m - 3)), RING.pow(somos(m - 2), 2).shift(1)), somos(m - 4)));
+      final Polynomial<Z> num = RING.add(RING.multiply(somos(m - 1), somos(m - 3)), RING.pow(somos(m - 2), 2).shift(1));
+      final Polynomial<Z> den = somos(m - 4);
+      mSomosPolynomials.add(SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(num, den), num.degree() - den.degree()));
     }
     return mSomosPolynomials.get(n);
   }
@@ -44,4 +47,3 @@ public class A399549 extends Sequence0 {
     return somos(mN).coeff(mM);
   }
 }
-

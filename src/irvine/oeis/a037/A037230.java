@@ -1,15 +1,14 @@
 package irvine.oeis.a037;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A037230 Numbers k such that phi(k) &lt; pi(k).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A037230 extends FiniteSequence {
+public class A037230 extends A037171 {
 
   /** Construct the sequence. */
   public A037230() {
-    super(1, FINITE, 6, 12, 18, 24, 30, 42, 60);
+    super(1, d -> d < 0);
   }
 }

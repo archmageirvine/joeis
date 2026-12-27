@@ -11,18 +11,24 @@ import irvine.oeis.Sequence1;
 public class A062391 extends Sequence1 {
 
   private final Fast mPrime = new Fast();
-  private Z mA = null;
-  private Z mB = null;
+  private Z mA;
+  private Z mB;
+  private int mN = 0;
+
+  protected A062391(final long first, final long second) {
+    mA = Z.valueOf(first);
+    mB = Z.valueOf(second);
+  }
+
+  /** Construct the sequence. */
+  public A062391() {
+    this(3, 5);
+  }
 
   @Override
   public Z next() {
-    if (mB == null) {
-      if (mA == null) {
-        mA = Z.THREE;
-        return Z.THREE;
-      }
-      mB = Z.FIVE;
-      return Z.FIVE;
+    if (mN < 2) {
+      return mN++ == 0 ? mA : mB;
     }
     Z p = mB;
     final Z t = mA.add(mB);

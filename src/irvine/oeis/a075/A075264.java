@@ -1,7 +1,9 @@
 package irvine.oeis.a075;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -16,22 +18,30 @@ import irvine.oeis.a053.A053657;
  */
 public class A075264 extends Sequence1 {
 
-  private static final Polynomial<Q> NEG_X = Polynomial.create(Q.ZERO, Q.NEG_ONE);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>("z", Rationals.SINGLETON);
   private final DirectSequence mD = DirectSequence.create(new A053657());
   private int mN = 0;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mP = null;
+  private final List<Polynomial<Q>> mRows = new ArrayList<>();
+
+  {
+    mRows.add(RING.one());
+  }
 
   @Override
   public Z next() {
     if (++mM > mN) {
       ++mN;
       mM = 1;
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>(Rationals.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>("z", inner);
-      final Polynomial<Q> log = inner.negate(inner.log1p(NEG_X, mN + 1)).shift(-1);
-      mP = ring.exp(ring.monomial(inner.log(log, mN), 1), mN);
+      // For F = -log(1-x)/x and P = F^z compare coefficients in F P' = z F' P.
+      Polynomial<Q> row = RING.zero();
+      for (int j = 1; j <= mN; ++j) {
+        final Polynomial<Q> p = mRows.get(mN - j);
+        row = RING.add(row, RING.multiply(p.shift(1), new Q(j, j + 1)));
+        row = RING.add(row, RING.multiply(p, new Q(j - mN, j + 1)));
+      }
+      mRows.add(RING.multiply(row, new Q(1, mN)));
     }
-    return mP.coeff(mM).coeff(mN).multiply(mD.a(mN + 1)).num();
+    return mRows.get(mN).coeff(mM).multiply(mD.a(mN + 1)).num();
   }
 }

@@ -1,15 +1,16 @@
 package irvine.oeis.a038;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a049.A049101;
 
 /**
  * A038369 Numbers k such that k = (product of digits of k) * (sum of digits of k).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A038369 extends FiniteSequence {
+public class A038369 extends A049101 {
 
   /** Construct the sequence. */
   public A038369() {
-    super(1, FINITE, 0, 1, 135, 144);
+    super(1);
   }
 }

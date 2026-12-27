@@ -1,16 +1,17 @@
 package irvine.oeis.a001;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.FiniteTriangularIntersection;
 
 /**
  * A001219 Triangular numbers of form a*(a+1)*(a+2).
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A001219 extends FiniteSequence {
+public class A001219 extends FiniteTriangularIntersection {
 
   /** Construct the sequence. */
   public A001219() {
-    super(1, FINITE, 0, 6, 120, 210, 990, 185136, 258474216);
+    super(1, 7, 0, k -> Functions.TETRAHEDRAL.z(k).multiply(6), false);
   }
 }
-

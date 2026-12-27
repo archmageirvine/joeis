@@ -1,10 +1,10 @@
 package irvine.oeis.a057;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 
 /**
@@ -13,30 +13,36 @@ import irvine.math.z.Z;
  */
 public class A057271 extends A057273 {
 
+  private final List<Polynomial<Z>> mInitial = new ArrayList<>();
+  private final List<Polynomial<Z>> mBoth = new ArrayList<>();
   private int mN = 0;
   private int mM = 0;
-  private Z mF = Z.ONE;
-  private Polynomial<Q> mRow = null;
+  private Polynomial<Z> mRow;
 
-  private Polynomial<Polynomial<Q>> initFinally(final int n, final Polynomial<Q> e, final int m) {
-    // Take care here to ensure expansions in y are limited to degree m
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, m);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-    final Polynomial<Polynomial<Q>> s = strongD(n, m, e);
-    final Polynomial<Polynomial<Q>> g1 = g(e, ring.multiply(s, ring.exp(ring.negate(s), n), n), m);
-    final Polynomial<Polynomial<Q>> g2 = g(e, digraphEgf(n, m, e), m);
-    final Polynomial<Polynomial<Q>> u = u(e, ring.multiply(ring.multiply(g1, g1, n), g2, n), m);
-    final Polynomial<Polynomial<Q>> us = ring.multiply(ring.exp(s, n), u, n);
-    return ring.add(ring.subtract(s, ring.multiply(s, s, n)), us);
+  private Polynomial<Z> initFinally(final int n) {
+    // Graphic product of the marked and single-source series, then
+    // divide by B = exp(-S) and correct by S - S^2.
+    mInitial.add(initially(n));
+    Polynomial<Z> sum = ARCS.zero();
+    Polynomial<Z> correction = strong(n);
+    for (int k = 1; k < n; ++k) {
+      final Z choose = Binomial.binomial(n, k);
+      final Polynomial<Z> cross = ARCS.pow(ARCS.onePlusXToTheN(1), (long) k * (n - k));
+      final Polynomial<Z> t = ARCS.multiply(ARCS.multiply(marked(k), cross), mInitial.get(n - k - 1));
+      final Polynomial<Z> u = ARCS.multiply(inverse(k), mBoth.get(n - k - 1));
+      sum = ARCS.add(sum, ARCS.multiply(ARCS.subtract(t, u), choose));
+      correction = ARCS.subtract(correction, ARCS.multiply(ARCS.multiply(strong(k), strong(n - k)), choose));
+    }
+    mBoth.add(sum);
+    return ARCS.add(sum, correction);
   }
 
   @Override
   public Z next() {
     if (++mM > mN * (mN - 1)) {
-      mF = mF.multiply(++mN);
+      mRow = initFinally(++mN);
       mM = 0;
-      mRow = initFinally(mN, RING_Y.onePlusXToTheN(1), mN * (mN - 1)).coeff(mN);
     }
-    return mRow.coeff(mM).multiply(mF).toZ();
+    return mRow.coeff(mM);
   }
 }

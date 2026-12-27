@@ -2,9 +2,10 @@ package irvine.oeis.a002;
 
 import java.util.ArrayList;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence0;
  */
 public class A002040 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
 
   private Polynomial<Z> f(final int n) {
@@ -36,6 +37,6 @@ public class A002040 extends Sequence0 {
   @Override
   public Z next() {
     ++mN;
-    return RING.coeff(RING.one(), RING.diff(fn(f(mN + 1))), mN);
+    return SeriesRing.SZ.inverse(RING.diff(fn(f(mN + 1)))).coeff(mN);
   }
 }

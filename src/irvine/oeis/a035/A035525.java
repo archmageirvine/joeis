@@ -1,16 +1,16 @@
 package irvine.oeis.a035;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.FirstPrimeRun;
 
 /**
  * A035525 24 consecutive primes of form 4k+1.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A035525 extends FiniteSequence {
+public class A035525 extends FirstPrimeRun {
 
   /** Construct the sequence. */
   public A035525() {
-    super(1, FINITE, 1113443017, 1113443029, 1113443053, 1113443069, 1113443077, 1113443137, 1113443141, 1113443153, 1113443173, 1113443189, 1113443209, 1113443249, 1113443269, 1113443293, 1113443329, 1113443341, 1113443369, 1113443381, 1113443389, 1113443473, 1113443521, 1113443533, 1113443549, 1113443561);
+    super(1, 24, p -> p % 4 == 1);
   }
 }
-

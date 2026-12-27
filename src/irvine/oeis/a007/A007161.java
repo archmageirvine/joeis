@@ -1,8 +1,10 @@
 package irvine.oeis.a007;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -16,10 +18,17 @@ public class A007161 extends A007165 {
     super(0);
   }
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private Polynomial<Z> mH = RING.zero();
   private Polynomial<Z> mC = RING.x();
   private int mN = 0;
+
+  // x + d^3 / (1 - d^2)
+  static Polynomial<Z> skeins(final Polynomial<Z> d, final int n) {
+    final SeriesRing<Z> ring = SeriesRing.SZ;
+    final Series<Z> t = ring.create(d);
+    return RING.add(RING.x(), ring.toPolynomial(ring.divide(ring.pow(t, 3), ring.subtract(ring.one(), ring.square(t))), n));
+  }
 
   protected Z select(final Polynomial<Z> c, final Polynomial<Z> d, final int n) {
     return c.coeff(2L * n - 1);
@@ -31,7 +40,7 @@ public class A007161 extends A007165 {
     final int n = 2 * mN;
     mH = RING.add(mH, RING.monomial(super.next(), n));
     final Polynomial<Z> d = RING.add(RING.x(), RING.multiply(mH, mC, n));
-    mC = RING.add(RING.x(), RING.series(RING.pow(d, 3, n), RING.subtract(RING.one(), RING.pow(d, 2, n)), n));
+    mC = skeins(d, n);
     return select(mC, d, mN);
   }
 }

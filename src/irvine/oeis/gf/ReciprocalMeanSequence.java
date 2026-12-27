@@ -3,9 +3,10 @@ package irvine.oeis.gf;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,12 +16,15 @@ import irvine.oeis.Sequence0;
  */
 public class ReciprocalMeanSequence extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final int mPower;
   private final boolean mAgm;
   private int mN = -1;
   private int mLimit = 1;
   private Polynomial<Z> mG = Polynomial.create(1, 2);
+  private Polynomial<Z> mTerms = mG;
+  private int mKnown = 1;
+  private int mCompleted = 1;
 
   /**
    * Construct the sequence.
@@ -82,20 +86,32 @@ public class ReciprocalMeanSequence extends Sequence0 {
     return a;
   }
 
+  // Once the first d coefficients agree with their reciprocal transform, they
+  // are unchanged by every later iteration. Extend the next block gradually.
+  private void advance() {
+    final Polynomial<Z> x = RING.negate(RING.pow(mG, mPower, mLimit - 1)).shift(1);
+    final Polynomial<Z> b = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.inverse(compose(mG, x)), mLimit);
+    while (mKnown < mLimit && mG.coeff(mKnown + 1).equals(b.coeff(mKnown + 1))) {
+      ++mKnown;
+    }
+    if (mKnown < mLimit) {
+      mG = mean(mG, b);
+    }
+  }
+
   @Override
   public Z next() {
-    if (++mN > mLimit) {
-      mLimit = mN + mN / 3;
+    ++mN;
+    if (mKnown == mLimit && mN >= mLimit - mLimit / 5) {
+      mTerms = mG;
+      mCompleted = mLimit;
       mG = Polynomial.create(1, 2);
-      while (true) {
-        final Polynomial<Z> x = RING.negate(RING.pow(mG, mPower, mLimit - 1)).shift(1);
-        final Polynomial<Z> b = RING.series(RING.one(), compose(mG, x), mLimit);
-        if (mG.equals(b)) {
-          break;
-        }
-        mG = mean(mG, b);
-      }
+      mKnown = 1;
+      mLimit += 1 + mLimit / 3;
     }
-    return mG.coeff(mN);
+    for (int i = 0; mKnown < mLimit && (i < 3 || (mN > mCompleted && mKnown < mN)); ++i) {
+      advance();
+    }
+    return (mN <= mCompleted ? mTerms : mG).coeff(mN);
   }
 }

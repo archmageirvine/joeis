@@ -1,6 +1,8 @@
 package irvine.oeis.a318;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.IntegerField;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.BivariateEulerTransform;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.q.Q;
@@ -14,29 +16,36 @@ import irvine.oeis.Sequence1;
  */
 public class A318602 extends Sequence1 {
   // After Andrew Howroyd.
-  private static final PolynomialRingField<Q> Y = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(Y);
+  private static final PolynomialRing<Q> Y = new PolynomialRing<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Polynomial<Q>> RING = new PolynomialRing<>(Y);
   private final Polynomial<Polynomial<Q>> mRooted = RING.empty();
+  private final Polynomial<Polynomial<Q>> mForest = RING.empty();
+  private final BivariateEulerTransform<Z> mSets = new BivariateEulerTransform<>(IntegerField.SINGLETON);
+  private final BivariateEulerTransform<Z> mBlocks = new BivariateEulerTransform<>(IntegerField.SINGLETON);
+  private Polynomial<Q> mRow;
   private int mN = 0;
   private int mK = 0;
 
   /** Construct the sequence. */
   public A318602() {
     mRooted.add(Y.zero());
+    mRooted.add(Y.one());
+    mForest.add(Y.one());
   }
 
   protected final Polynomial<Polynomial<Q>> rooted(final int n) {
-    while (mRooted.degree() < n) {
-      final int k = mRooted.degree();
-      final Polynomial<Polynomial<Q>> sets = PolynomialUtils.eulerTransform(Y, mRooted);
-      final Polynomial<Polynomial<Q>> blocks = RING.multiply(RING.subtract(sets, RING.one()), Y.x());
-      mRooted.add(k == 0 ? Y.one() : PolynomialUtils.eulerTransform(Y, blocks).coeff(k));
+    while (mForest.size() <= n) {
+      final Polynomial<Z> sets = mSets.next(PolynomialUtils.qToZ(mRooted.get(mForest.size())));
+      mForest.add(PolynomialUtils.zToQ(sets));
+      // Each incident hyperedge contains a nonempty multiset of rooted trees.
+      mRooted.add(PolynomialUtils.zToQ(mBlocks.next(sets.shift(1))));
     }
-    return mRooted;
+    return mRooted.truncate(n);
   }
 
   protected final Polynomial<Polynomial<Q>> forest(final int n) {
-    return PolynomialUtils.eulerTransform(Y, rooted(n));
+    rooted(n);
+    return mForest;
   }
 
   protected Polynomial<Q> row(final int n) {
@@ -56,7 +65,8 @@ public class A318602 extends Sequence1 {
     if (++mK >= mN) {
       ++mN;
       mK = 0;
+      mRow = row(mN);
     }
-    return row(mN).coeff(mK).toZ();
+    return mRow.coeff(mK).toZ();
   }
 }

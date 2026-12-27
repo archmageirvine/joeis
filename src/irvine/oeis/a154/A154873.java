@@ -1,15 +1,14 @@
 package irvine.oeis.a154;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A154873 Numbers k such that k^5 contains every digit exactly 3 times.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A154873 extends FiniteSequence {
+public class A154873 extends A154818 {
 
   /** Construct the sequence. */
   public A154873() {
-    super(1, FINITE, 643905, 680061, 720558, 775113, 840501, 878613, 984927);
+    super(5, 3);
   }
 }

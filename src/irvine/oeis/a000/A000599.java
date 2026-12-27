@@ -1,7 +1,6 @@
 package irvine.oeis.a000;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
+import irvine.math.series.Series;
 import irvine.math.z.Z;
 
 /**
@@ -10,11 +9,11 @@ import irvine.math.z.Z;
  */
 public class A000599 extends A000598 {
 
+  private final Series<Z> mGroups = alkylMultisets(2, true);
+
   @Override
   public Z next() {
     super.next();
-    final Polynomial<Q> f = RING.subtract(mG, RING.one());
-    return RING.add(RING.pow(f, 2, mN - 1), f.substitutePower(2, mN - 1)).coeff(mN - 1).toZ().divide2();
+    return mN == 0 ? Z.ZERO : mGroups.coeff(mN - 1);
   }
 }
-

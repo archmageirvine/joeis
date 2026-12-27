@@ -1,14 +1,12 @@
 package irvine.oeis.a394;
 
-import irvine.math.api.Matrix;
-import irvine.math.group.IntegerField;
-import irvine.math.group.MatrixField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.matrix.DefaultMatrix;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.DistinctRoots;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -18,25 +16,45 @@ import irvine.oeis.Sequence1;
  */
 public class A394665 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private long mN = 0;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final List<List<Polynomial<Z>>> mRows = new ArrayList<>();
+
+  /** Construct the sequence. */
+  public A394665() {
+    // The three missing entries to the left of the eigenvector vanish.
+    for (int i = 0; i < 6; ++i) {
+      final List<Polynomial<Z>> row = new ArrayList<>();
+      for (int j = 0; j < 3; ++j) {
+        row.add(i == j + 3 ? RING.one() : RING.zero());
+      }
+      mRows.add(row);
+    }
+  }
+
+  private Polynomial<Z> minor(final int a, final int b) {
+    final List<Polynomial<Z>> u = mRows.get(4);
+    final List<Polynomial<Z>> v = mRows.get(5);
+    return RING.subtract(RING.multiply(u.get(a), v.get(b)), RING.multiply(u.get(b), v.get(a)));
+  }
 
   @Override
   public Z next() {
-    final Matrix<Z> m = new DefaultMatrix<>(++mN, mN, Z.ZERO);
-    for (long k = 0; k < mN; ++k) {
-      for (long j = Math.max(k - 3, 0); j <= Math.min(k + 3, mN - 1); ++j) {
-        m.set(k, j, Z.ONE);
+    // From M v = x v, express v(i+3) in terms of the first three entries.
+    final List<Polynomial<Z>> next = new ArrayList<>();
+    for (int j = 0; j < 3; ++j) {
+      Polynomial<Z> t = mRows.get(3).get(j).shift(1);
+      for (final List<Polynomial<Z>> row : mRows) {
+        t = RING.subtract(t, row.get(j));
       }
+      next.add(t);
     }
-    Polynomial<Q> cp = PolynomialUtils.zToQ(new MatrixField<>(mN, IntegerField.SINGLETON).characteristicPolynomial(m));
-    int shift = 0;
-    while (cp.coeff(shift).isZero()) {
-      ++shift;
+    mRows.remove(0);
+    mRows.add(next);
+    // The three entries just beyond the right boundary must vanish too.
+    Polynomial<Z> det = RING.zero();
+    for (int i = 0; i < 3; ++i) {
+      det = RING.add(det, RING.multiply(mRows.get(3).get(i), minor((i + 1) % 3, (i + 2) % 3)));
     }
-    cp = cp.shift(-shift);
-    final Polynomial<Q> dcp = RING.diff(cp);
-    return Z.valueOf(cp.degree() - RING.gcd(cp, dcp).degree());
+    return Z.valueOf(DistinctRoots.count(RING.abs(RING.stripZeroRoots(det))));
   }
 }
-

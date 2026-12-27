@@ -1,11 +1,9 @@
 package irvine.oeis.a006;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesParser;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,21 +13,11 @@ import irvine.oeis.Sequence0;
  */
 public class A006848 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> E_NUM = RING.create(Arrays.asList(Q.ZERO, new Q(-3), Q.NEG_ONE, Q.TWO, Q.ONE));
-  private static final Polynomial<Q> E_DEN = RING.create(Arrays.asList(Q.TWO.negate(), Q.ZERO, Q.TWO));
+  private final Series<Q> mEgf = SeriesParser.parse("sqrt(sqrt((1+x)/(1-x)))*exp((-3*x-x^2+2*x^3+x^4)/(-2+2*x^2))");
   private int mN = -1;
-  private Z mF = Z.ONE;
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
-    final Polynomial<Q> exp = RING.exp(RING.series(E_NUM, E_DEN, mN), mN);
-    final Polynomial<Q> r = RING.subtract(RING.series(RING.onePlusXToTheN(1), RING.oneMinusXToTheN(1), mN), RING.one());
-    final Polynomial<Q> root = RING.sqrt(RING.sqrt1p(r, mN), mN);
-    final Polynomial<Q> egf = RING.multiply(root, exp, mN);
-    return egf.coeff(mN).multiply(mF).toZ();
+    return mEgf.coeff(++mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
   }
 }

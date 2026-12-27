@@ -1,15 +1,30 @@
 package irvine.oeis.a259;
 
+import irvine.factor.prime.Fast;
+import irvine.math.predicate.Predicates;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A259187 Primes p such that both p and p^2 are distinct-digit numbers.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A259187 extends FiniteSequence {
 
+  A259187(final boolean cube) {
+    super(1, FINITE, new Z[0]);
+    final Fast prime = new Fast();
+    // The square must have at most ten digits.
+    for (long p = 2; p < 100000; p = prime.nextPrime(p)) {
+      if (Predicates.DISTINCT_DIGITS.is(p) && Predicates.DISTINCT_DIGITS.is(p * p)
+        && (!cube || Predicates.DISTINCT_DIGITS.is(p * p * p))) {
+        add(Z.valueOf(p));
+      }
+    }
+  }
+
   /** Construct the sequence. */
   public A259187() {
-    super(1, FINITE, 2, 3, 5, 7, 13, 17, 19, 23, 29, 31, 37, 43, 53, 59, 61, 71, 73, 79, 89, 137, 179, 193, 269, 281, 367, 397, 463, 487, 509, 571, 593, 647, 709, 829, 839, 1307, 1873, 2069, 2731, 2801, 3041, 4157, 4967, 4987, 6043, 7549, 7621, 8623, 21397);
+    this(false);
   }
 }

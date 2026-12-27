@@ -1,15 +1,41 @@
 package irvine.oeis.a168;
 
+import irvine.factor.prime.Fast;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A168500 Primes n of the form 10000p+100q+r with primes p, q and r, 98&gt;p&gt;q&gt;r&gt;10.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A168500 extends FiniteSequence {
 
+  private final Fast mPrime = new Fast();
+
+  private void search(final int remaining, final long prefix, final long limit) {
+    if (remaining == 0) {
+      if (mPrime.isPrime(prefix)) {
+        add(Z.valueOf(prefix));
+      }
+    } else {
+      for (long p = 11; p < limit; p = mPrime.nextPrime(p)) {
+        search(remaining - 1, 100 * prefix + p, p);
+      }
+    }
+  }
+
+  /**
+   * Construct the sequence.
+   * @param length number of two-digit primes
+   */
+  protected A168500(final int length) {
+    super(1, FINITE, new Z[0]);
+    search(length, 0, 100);
+  }
+
   /** Construct the sequence. */
   public A168500() {
-    super(1, FINITE, 292319, 311711, 311713, 312311, 312313, 371311, 372311, 372313, 372917, 411311, 413111, 413113, 413129, 413711, 413713, 413719, 431311, 431911, 432317, 432923, 433117, 433123, 433723, 433729, 434111, 434113, 434117, 472319, 473117, 473719);
+    this(3);
   }
 }

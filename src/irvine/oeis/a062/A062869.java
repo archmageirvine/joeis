@@ -1,9 +1,7 @@
 package irvine.oeis.a062;
 
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.polynomial.WeightedDyckPaths;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,25 +11,16 @@ import irvine.oeis.Sequence0;
  */
 public class A062869 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> INNER = new PolynomialRingField<>("t", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>("z", INNER);
-  private Polynomial<Q> mRow = INNER.zero();
-  private int mN = -1;
+  private final WeightedDyckPaths mPaths = new WeightedDyckPaths(h -> (h + 1) / 2, h -> h / 2);
+  private Polynomial<Z> mRow = null;
   private int mM = 0;
 
   @Override
   public Z next() {
-    if (++mM > mRow.degree()) {
-      ++mN;
-      Polynomial<Polynomial<Q>> gf = RING.one();
-      for (int k = mN; k > 0; --k) {
-        final int a = (k + 1) / 2;
-        final int b = k / 2;
-        gf = RING.series(RING.one(), RING.subtract(RING.one(), RING.multiply(gf, INNER.monomial(new Q(a), b)).shift(1)), mN);
-      }
-      mRow = gf.coeff(mN);
+    if (mRow == null || ++mM > mRow.degree()) {
+      mRow = mPaths.next();
       mM = 0;
     }
-    return mRow.coeff(mM).toZ();
+    return mRow.coeff(mM);
   }
 }

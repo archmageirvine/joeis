@@ -1,10 +1,12 @@
 package irvine.oeis.transform;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
+import irvine.oeis.FiniteSequence;
 import irvine.oeis.Sequence;
 
 /**
@@ -14,11 +16,9 @@ import irvine.oeis.Sequence;
 public class BikTransformSequence extends AbstractSequence {
 
   private static final int DEFOFF = 1;
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> TWO = Polynomial.create(2);
   private final Sequence mSeq;
-  private Polynomial<Z> mA = RING.zero();
-  private int mN = -1;
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Z> mWords = new ArrayList<>();
 
   /**
    * Creates a new reversible, indistinct, unlabeled transform.
@@ -49,23 +49,37 @@ public class BikTransformSequence extends AbstractSequence {
    * @return BIK transform
    */
   public static Polynomial<Z> bik(final Polynomial<Z> seq) {
-    final int mN = seq.degree();
-    final Polynomial<Z> aa = seq.substitutePower(2, mN);
-    final Polynomial<Z> b1 = RING.series(RING.subtract(TWO, RING.pow(seq, 2, mN)), RING.subtract(RING.one(), seq), mN);
-    final Polynomial<Z> b2 = RING.series(RING.multiply(aa, RING.add(RING.one(), seq)), RING.subtract(RING.one(), aa), mN);
-    return RING.divide(RING.add(b1, b2), Z.TWO);
+    final BikTransformSequence transform = new BikTransformSequence(0, new FiniteSequence(seq), 1);
+    final Polynomial<Z> res = Polynomial.create(new long[0]);
+    for (int k = 0; k <= seq.degree(); ++k) {
+      res.add(transform.next());
+    }
+    return res;
   }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
+    final int n = mA.size();
+    if (n == 0) {
+      mA.add(Z.ZERO);
+      mWords.add(Z.ONE);
       return Z.ONE;
     }
     final Z an = mSeq.next();
     if (an == null) {
       return null;
     }
-    mA = RING.add(mA, RING.monomial(an, mN));
-    return bik(mA).coeff(mN);
+    mA.add(an);
+    // W = 1/(1-A) counts all words, (1+A(x))*W(x^2) the palindromes.
+    Z words = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      words = words.add(mA.get(k).multiply(mWords.get(n - k)));
+    }
+    mWords.add(words);
+    Z palindromes = (n & 1) == 0 ? mWords.get(n / 2) : Z.ZERO;
+    for (int k = 0; 2 * k < n; ++k) {
+      palindromes = palindromes.add(mA.get(n - 2 * k).multiply(mWords.get(k)));
+    }
+    return words.add(palindromes).divide2();
   }
 }

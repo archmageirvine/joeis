@@ -20,9 +20,8 @@ public class A003454 extends A003442 {
     ++mN;
     Z s = Z.ZERO;
     for (int k = 1; k <= mN; ++k) {
-      s = s.add(f(k, mN + 2).coeff(mN + 2).toZ());
+      s = s.add(rooted(k, mN + 2));
     }
     return s;
   }
 }
-

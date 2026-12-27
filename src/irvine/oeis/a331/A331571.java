@@ -1,10 +1,13 @@
 package irvine.oeis.a331;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.function.Functions;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.partition.PartitionUtils;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.set.Tricoverings;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
@@ -22,8 +25,6 @@ public class A331571 extends A188445 {
     setOffset(0);
   }
 
-  private static final Polynomial<Q> XMC = Polynomial.create(Q.NEG_ONE, Q.ONE);
-  private static final Polynomial<Q> CPX = RING.onePlusXToTheN(1);
   private int mN = -1;
   private int mM = 0;
 
@@ -38,28 +39,37 @@ public class A331571 extends A188445 {
     return new Q(Binomial.binomial(t.add(k - 1), k), PartitionUtils.per(c));
   }
 
+  private final Tricoverings mTriples = new Tricoverings(true);
+  private final List<Z> mCounts = new ArrayList<>();
+
+  @Override
+  protected Z ordered(final int n, final int k) {
+    if (n != 3) {
+      return super.ordered(n, k);
+    }
+    while (mCounts.size() <= k) {
+      int r = 0;
+      Z sum = Z.ZERO;
+      for (final Z c : mTriples.row(mCounts.size())) {
+        sum = sum.add(c.multiply(Functions.FACTORIAL.z(r++)));
+      }
+      mCounts.add(sum);
+    }
+    return mCounts.get(k);
+  }
+
+  @Override
   protected Z t(final int n, final int k) {
-    if (n == 0) {
+    if (n == 0 || k == 0) {
       return Z.ONE;
     }
-    final int m = n * k + 1;
-    final Polynomial<Q> q = RING.exp(RING.integrate(RING.negate(RING.series(RING.monomial(Q.ONE, n), CMX, m - 1))), m);
-    final Polynomial<Q> f = RING.series(RING.serlaplace(RING.series(RING.one(), CPX, m)), XMC, m);
-    Q sum = Q.ZERO;
-    for (int j = 1; j <= m; ++j) {
-      Q s = Q.ZERO;
-      final IntegerPartition part = new IntegerPartition(j);
-      int[] p;
-      while ((p = part.next()) != null) {
-        if (isMaxPart(p, n)) {
-          s = s.signedAdd((p.length & 1) == 0, d(p, n, k));
-        }
-      }
-      final int jj = j;
-      final Q t = Rationals.SINGLETON.sum(j, m, i -> q.coeff((int) (i - jj)).multiply(f.coeff((int) (i - 1))));
-      sum = sum.add(s.multiply(t));
+    // A permutation with j cycles identifies the columns in each cycle.
+    // Row order is fixed, so the resulting rows are still distinct.
+    Z sum = Z.ZERO;
+    for (int j = 1; j <= k; ++j) {
+      sum = sum.add(ordered(n, j).multiply(Functions.STIRLING1.z(k, j).abs()));
     }
-    return sum.toZ();
+    return sum.divide(Functions.FACTORIAL.z(k));
   }
 
   @Override

@@ -1,15 +1,15 @@
 package irvine.oeis.a280;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.q.Q;
 
 /**
  * A280325 Deviations in hours between A280323 tropical years and A280324 synodic (lunar) months (rounded to nearest hour).
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A280325 extends FiniteSequence {
+public class A280325 extends A280323 {
 
   /** Construct the sequence. */
   public A280325() {
-    super(1, FINITE, 261, -187, 74, -38, 36, -2, 1, 0);
+    super(q -> new Q(YEAR.multiply(q.den()).subtract(MONTH.multiply(q.num())).multiply(24), 1000000).round());
   }
 }

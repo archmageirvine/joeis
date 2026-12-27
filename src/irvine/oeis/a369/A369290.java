@@ -1,5 +1,6 @@
 package irvine.oeis.a369;
 
+import irvine.math.matrix.StableRowSumMatrices;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 import irvine.oeis.a123.A123551;
@@ -9,11 +10,11 @@ import irvine.oeis.a123.A123551;
  * @author Gregory Morse
  */
 public class A369290 extends Sequence0 {
-  private final A123551 mGraphs;
+  private final StableRowSumMatrices mGraphs;
   private int mN = -1;
 
   protected A369290(final A123551 graphs) {
-    mGraphs = graphs;
+    mGraphs = graphs.leafless();
   }
 
   /** Construct the sequence. */
@@ -23,7 +24,6 @@ public class A369290 extends Sequence0 {
 
   @Override
   public Z next() {
-    // After discarding isolates, the minimum degree is two.
-    return mGraphs.endpointFree(++mN, mN).coeff(mN);
+    return mGraphs.count(++mN);
   }
 }

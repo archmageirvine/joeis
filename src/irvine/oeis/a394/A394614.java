@@ -1,12 +1,7 @@
 package irvine.oeis.a394;
 
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -16,24 +11,23 @@ import irvine.oeis.Sequence1;
  */
 public class A394614 extends Sequence1 {
 
-  private static final Polynomial<Q> HALF = Polynomial.create(Q.HALF);
   private int mN = 0;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mA = new PolynomialRingField<>(new PolynomialRingField<>(Rationals.SINGLETON)).zero();
 
   @Override
   public Z next() {
     if (2 * ++mM >= mN) {
+      ++mN;
       mM = 0;
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, ++mN / 2);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-      mA = ring.add(
-        ring.x(),
-        ring.multiply(ring.multiply(mA, mA, mN), HALF),
-        ring.multiply(ring.multiply(PolynomialUtils.innerShift(ring, mA, 1), ring.pow(ring.series(mA, ring.subtract(ring.one(), mA), mN), 2, mN), mN), HALF)
-      );
-      //System.out.println(mA);
     }
-    return mA.coeff(mN).coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    // Lagrange inversion of x = A*(1-A/2-y*A^2/(2*(1-A)^2)).
+    // Extract y^k first; the remaining factors are (1-t/2)^(-n-k) (1-t)^(-2k).
+    final int d = mN - 1 - 2 * mM;
+    Z sum = Z.ZERO;
+    for (int i = 0; i <= d; ++i) {
+      final Z c = Binomial.binomial(mN + mM + d - i - 1, d - i);
+      sum = sum.add(c.multiply(Binomial.binomial(2L * mM + i - 1, i)).shiftLeft(i));
+    }
+    return sum.multiply(Binomial.binomial(mN + mM - 1, mM)).multiply(Functions.FACTORIAL.z(mN - 1)).shiftRight(d + mM);
   }
 }

@@ -1,15 +1,26 @@
 package irvine.oeis.a298;
 
+import java.nio.charset.Charset;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A298720 EBCDIC codes for lower case letters.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A298720 extends FiniteSequence {
 
+  A298720(final char start) {
+    super(1, FINITE, new Z[0]);
+    final Charset ebcdic = Charset.forName("IBM037");
+    for (char c = start; c < start + 26; ++c) {
+      add(Z.valueOf(Byte.toUnsignedInt(String.valueOf(c).getBytes(ebcdic)[0])));
+    }
+  }
+
   /** Construct the sequence. */
   public A298720() {
-    super(1, FINITE, 129, 130, 131, 132, 133, 134, 135, 136, 137, 145, 146, 147, 148, 149, 150, 151, 152, 153, 162, 163, 164, 165, 166, 167, 168, 169);
+    this('a');
   }
 }

@@ -2,6 +2,7 @@ package irvine.oeis.a000;
 
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -22,7 +23,6 @@ public class A000640 extends A000598 {
     }
     super.next();
     mDen = RING.subtract(mDen, RING.monomial(new Q(mA642.next()), mN));
-    return RING.coeff(mG, RING.pow(mDen, 3, mN), mN).toZ();
+    return SeriesRing.SQ.divide(mG, RING.pow(mDen, 3, mN)).coeff(mN).toZ();
   }
 }
-

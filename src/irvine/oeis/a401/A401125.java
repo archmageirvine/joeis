@@ -1,9 +1,9 @@
 package irvine.oeis.a401;
 
 import irvine.math.MemoryFunction1;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,7 +13,7 @@ import irvine.oeis.Sequence0;
  */
 public class A401125 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 0;
   private int mM = -1;
   private final MemoryFunction1<Polynomial<Z>> mP = new MemoryFunction1<>() {
@@ -36,7 +36,9 @@ public class A401125 extends Sequence0 {
           final Polynomial<Z> t3 = RING.multiply(get(n - 3), Polynomial.create(1, 4 * n - 16, 8 * n - 16, n - 1));
           final Polynomial<Z> t4 = RING.multiply(get(n - 4), Polynomial.create(6 - n, 2 * n - 13, 15 - 3 * n, 6 - 2 * n));
           final Polynomial<Z> t5 = RING.multiply(get(n - 5), Polynomial.create(0, n - 5, 10 - 2 * n, n - 5));
-          return RING.divide(RING.add(t1, t2, t3, t4, t5), Z.valueOf(n + 1));
+          final Polynomial<Z> t = RING.add(t1, t2, t3, t4, t5);
+          t.replaceAll(c -> c.divide(n + 1));
+          return t;
       }
     }
   };

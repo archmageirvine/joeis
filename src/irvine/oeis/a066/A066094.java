@@ -1,11 +1,6 @@
 package irvine.oeis.a066;
 
-import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -17,22 +12,23 @@ public class A066094 extends Sequence0 {
 
   private int mN = -1;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mGf = null;
 
   @Override
   public Z next() {
     if (++mM > mN) {
       ++mN;
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("x", Rationals.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>("z", inner);
-      final Polynomial<Q> x1 = inner.oneMinusXToTheN(1);
-      final Polynomial<Polynomial<Q>> a = ring.multiply(ring.exp(ring.monomial(x1, 1), mN), x1);
-      final Polynomial<Polynomial<Q>> exp2 = ring.exp(ring.monomial(inner.multiply(x1, Q.TWO), 1), mN);
-      final Polynomial<Polynomial<Q>> num = ring.subtract(a, ring.multiply(exp2, x1.shift(1)).shift(1));
-      final Polynomial<Polynomial<Q>> den = ring.subtract(ring.one(), ring.multiply(exp2, inner.x()));
-      mGf = ring.series(num, den, mN);
       mM = 0;
     }
-    return mGf.coeff(mN).coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ().max(Z.ONE);
+    if (mM == 0 || mM == mN) {
+      return Z.ONE;
+    }
+    // Expand 1/(1-x*exp(2*(1-x)*z)) geometrically, then extract z^n/n!.
+    Z sum = Z.ZERO;
+    for (int j = 0; j <= mM; ++j) {
+      final Z odd = Z.valueOf(2L * j + 1).pow(mN).multiply(Binomial.binomial(mN + 1, mM - j));
+      final Z even = Z.valueOf(2L * j).pow(mN - 1).multiply(Binomial.binomial(mN, mM - j)).multiply(mN);
+      sum = sum.signedAdd(((mM - j) & 1) == 0, odd.subtract(even));
+    }
+    return sum;
   }
 }

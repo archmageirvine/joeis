@@ -1,11 +1,8 @@
 package irvine.oeis.a007;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesParser;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,18 +12,11 @@ import irvine.oeis.Sequence1;
  */
 public class A007901 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C1 = RING.create(Arrays.asList(Q.ONE, new Q(-3), Q.ONE));
-  private static final Polynomial<Q> C2 = RING.create(Arrays.asList(Q.NEG_ONE, Q.FIVE, Q.NEG_ONE, new Q(-6)));
-  private static final Polynomial<Q> C3 = RING.create(Arrays.asList(Q.ONE, new Q(-7), new Q(14), new Q(-9)));
-  private static final Polynomial<Q> D1 = RING.create(Arrays.asList(Q.ZERO, Q.FOUR));
+  private final Series<Q> mGf = SeriesParser.parse("((1-3*x+x^2)*sqrt(1-4*x)-1+5*x-x^2-6*x^3)/(1-7*x+14*x^2-9*x^3)");
   private int mN = -3;
 
   @Override
   public Z next() {
-    if (++mN <= 0) {
-      return Z.ZERO;
-    }
-    return RING.coeff(RING.add(RING.multiply(C1, RING.sqrt1m(D1, mN), mN), C2), C3, mN).toZ();
+    return ++mN <= 0 ? Z.ZERO : mGf.coeff(mN).toZ();
   }
 }

@@ -1,8 +1,7 @@
 package irvine.oeis.a056;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.Arrays;
+
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -12,19 +11,37 @@ import irvine.oeis.Sequence1;
  */
 public class A056219 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
+  private Z[] mCounts = new Z[0];
+
+  private void compute(final int n) {
+    mCounts = new Z[n + 1];
+    Arrays.fill(mCounts, Z.ZERO);
+    Z[] prod = new Z[n + 1];
+    Arrays.fill(prod, Z.ZERO);
+    prod[0] = Z.ONE;
+    for (int j = 1; (long) j * (j + 1) / 2 <= n; ++j) {
+      final int shift = j * (j + 1) / 2;
+      // Multiply by 1/(1-x^j) + x.
+      final Z[] next = Arrays.copyOf(prod, n - shift + 1);
+      for (int k = j; k < next.length; ++k) {
+        next[k] = next[k].add(next[k - j]);
+      }
+      for (int k = 1; k < next.length; ++k) {
+        next[k] = next[k].add(prod[k - 1]);
+      }
+      for (int k = 0; k < next.length; ++k) {
+        mCounts[shift + k] = mCounts[shift + k].add(next[k]);
+      }
+      prod = next;
+    }
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Z sum = Z.ZERO;
-    Polynomial<Z> prod = RING.one();
-    for (int j = 1; j * (j + 1) / 2 <= mN; ++j) {
-      final Polynomial<Z> t = RING.add(RING.series(RING.one(), RING.oneMinusXToTheN(j), mN), RING.x());
-      prod = RING.multiply(prod, t, mN);
-      sum = sum.add(prod.shift(j * (j + 1) / 2).coeff(mN));
+    if (++mN >= mCounts.length) {
+      compute(2 * mN);
     }
-    return sum;
+    return mCounts[mN];
   }
 }

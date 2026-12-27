@@ -3,9 +3,9 @@ package irvine.oeis.a000;
 import java.util.ArrayList;
 
 import irvine.math.z.Z;
-import irvine.oeis.FiniteSequence;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence0;
+import irvine.oeis.Sequence1;
 import irvine.oeis.transform.BikTransformSequence;
 import irvine.oeis.transform.EulerTransform;
 
@@ -19,18 +19,17 @@ public class A000237 extends Sequence0 {
 
   protected final ArrayList<Z> mA = new ArrayList<>();
 
+  private final Sequence mTransform = new EulerTransform(new BikTransformSequence(0, new Sequence1() {
+    @Override
+    public Z next() {
+      return mA.get(mA.size() - 1);
+    }
+  }, 0).skip(1), 1);
+
   @Override
   public Z next() {
-    if (mA.isEmpty()) {
-      mA.add(Z.ZERO);
-      return Z.ZERO;
-    }
-    final Sequence et = new EulerTransform(new BikTransformSequence(new FiniteSequence(mA), 1).skip(1), 1);
-    for (int k = 1; k < mA.size(); ++k) {
-      et.next();
-    }
-    final Z newTerm = et.next();
-    mA.add(newTerm);
-    return newTerm;
+    final Z term = mA.isEmpty() ? Z.ZERO : mTransform.next();
+    mA.add(term);
+    return term;
   }
 }

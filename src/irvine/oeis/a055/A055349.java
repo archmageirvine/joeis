@@ -1,9 +1,11 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,27 +15,32 @@ import irvine.oeis.Sequence1;
  */
 public class A055349 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(RING_Y);
-  private static final Polynomial<Polynomial<Q>> Y = RING.monomial(RING_Y.x(), 0);
-  private static final Polynomial<Polynomial<Q>> XY = Y.shift(1);
-  private Polynomial<Polynomial<Q>> mGf = XY;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final ArrayList<Polynomial<Z>> mRows = new ArrayList<>();
   private int mN = 1;
   private int mM = 0;
-  private Z mF = Z.ONE;
 
-  // E.g.f. satisfies A(x, y)=xy-x*log(1-A(x, y))
-  private void step() {
-    mGf = RING.subtract(Y, RING.log1p(RING.negate(mGf), mN + 2)).shift(1);
+  {
+    mRows.add(Polynomial.create(0, 1));
   }
 
   @Override
   public Z next() {
     if (++mM > mN) {
-      mF = mF.multiply(++mN);
+      // A = x*y - x*log(1-A); differentiate (A/x) to obtain the labelled recurrence.
+      Polynomial<Z> row = RING.multiply(mRows.get(mN - 1), Z.valueOf((long) mN * (mN + 1)));
+      for (int j = 1; j < mN; ++j) {
+        final Z c = Binomial.binomial(mN + 1, j).multiply(mN - j);
+        row = RING.add(row, RING.multiply(RING.multiply(mRows.get(j - 1), mRows.get(mN - j)), c));
+      }
+      final Polynomial<Z> t = RING.empty();
+      for (final Z c : row) {
+        t.add(c.divide(mN));
+      }
+      mRows.add(t);
+      ++mN;
       mM = 1;
-      step();
     }
-    return mGf.coeff(mN).coeff(mM).multiply(mF).toZ();
+    return mRows.get(mN - 1).coeff(mM);
   }
 }

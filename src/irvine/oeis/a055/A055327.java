@@ -1,10 +1,8 @@
 package irvine.oeis.a055;
 
-import irvine.math.group.PolynomialRingField;
+import java.util.ArrayList;
+
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,37 +12,28 @@ import irvine.oeis.Sequence1;
  */
 public class A055327 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(RING_Y);
-  private static final Polynomial<Polynomial<Q>> Y = RING.monomial(RING_Y.x(), 0);
-  private Polynomial<Polynomial<Q>> mGf = Y;
+  private final ArrayList<Polynomial<Z>> mInput = new ArrayList<>();
+  private final ArrayList<Polynomial<Z>> mRows = new ArrayList<>();
+  {
+    mInput.add(Polynomial.create(0, 1));
+    mRows.add(Polynomial.create(1));
+  }
   private int mN = 0;
   private int mM = 0;
 
-  private Polynomial<Polynomial<Q>> weighTransform(final Polynomial<Polynomial<Q>> u) {
-    final int n = u.size();
-    final Polynomial<Polynomial<Q>> p = u.shift(1);
-
-    Polynomial<Polynomial<Q>> sum = RING.zero();
-    for (int k = 1; k <= n; ++k) {
-      final Polynomial<Polynomial<Q>> v = RING.divide(PolynomialUtils.innerSubstitute(RING, p.substitutePower(k, n), k, n), RING_Y.monomial(new Q(k), 0));
-      sum = RING.signedAdd((k & 1) == 1, sum, v);
-    }
-    sum = RING.exp(sum, n);
-    return RING.subtract(sum, RING.one());
-  }
-
   protected void step() {
-    mGf = RING.add(Y, weighTransform(mGf));
+    final Polynomial<Z> t = A055375.eulerRow(mInput, mRows, true);
+    mInput.add(t);
+    mRows.add(t);
   }
 
   @Override
   public Z next() {
-    if (++mM > mGf.coeff(mN).degree()) {
+    if (++mM > mInput.get(mN).degree()) {
       ++mN;
       mM = 1;
       step();
     }
-    return mGf.coeff(mN).coeff(mM).toZ();
+    return mInput.get(mN).coeff(mM);
   }
 }

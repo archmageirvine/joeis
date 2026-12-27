@@ -1,9 +1,10 @@
 package irvine.oeis.a339;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 import irvine.oeis.transform.EulerTransform;
@@ -14,7 +15,7 @@ import irvine.oeis.transform.EulerTransform;
  */
 public class A339290 extends Sequence1 {
   // After Andrew Howroyd.
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final boolean mSingleUnit;
   private final int mColors;
   private Polynomial<Q> mNetworks = RING.zero();
@@ -47,7 +48,7 @@ public class A339290 extends Sequence1 {
   public Z next() {
     ++mN;
     // Nontrivial series compositions have generating function B^2/(1+B).
-    mSeriesCount = RING.coeff(RING.multiply(mNetworks, mNetworks, mN), RING.add(RING.one(), mNetworks), mN).toZ();
+    mSeriesCount = SeriesRing.SQ.divide(RING.multiply(mNetworks, mNetworks, mN), RING.add(RING.one(), mNetworks)).coeff(mN).toZ();
     final Z parallel = mParallel.next();
     final Z count = parallel.add(mSingleUnit ? mPrevious.multiply(mColors) : mN == 1 ? Z.valueOf(mColors) : Z.ZERO);
     mPrevious = parallel;

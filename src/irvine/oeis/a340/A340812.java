@@ -1,9 +1,9 @@
 package irvine.oeis.a340;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunction2Sequence;
 
@@ -13,7 +13,7 @@ import irvine.oeis.memory.MemoryFunction2Sequence;
  */
 public class A340812 extends MemoryFunction2Sequence<Integer, Z> {
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
   private int mM = 0;
   protected final MemoryFunction2Sequence<Integer, Z> mB = new A340814();
@@ -27,10 +27,10 @@ public class A340812 extends MemoryFunction2Sequence<Integer, Z> {
   }
 
   protected Polynomial<Z> c(final Polynomial<Z> p, final int n, final int k) {
-    return RING.add(RING.subtract(p, RING.pow(p, k, n).shift(1)),
-      RING.divide(RING.sumdiv(k,
-          d -> RING.multiply(RING.pow(p.substitutePower(d.intValue(), n), k / d, n), Functions.PHI.z(d))),
-        Z.valueOf(k)).shift(1));
+    final Polynomial<Z> cycles = RING.sumdiv(k,
+      d -> RING.multiply(RING.pow(p.substitutePower(d.intValue(), n), k / d, n), Functions.PHI.z(d)));
+    cycles.replaceAll(v -> v.divide(k));
+    return RING.add(RING.subtract(p, RING.pow(p, k, n).shift(1)), cycles.shift(1));
   }
 
   @Override
@@ -50,4 +50,3 @@ public class A340812 extends MemoryFunction2Sequence<Integer, Z> {
     return get(mM, mN - mM + 2);
   }
 }
-

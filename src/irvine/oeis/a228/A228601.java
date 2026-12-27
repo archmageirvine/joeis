@@ -1,8 +1,5 @@
 package irvine.oeis.a228;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.a214.A214568;
@@ -13,32 +10,36 @@ import irvine.oeis.a214.A214568;
  */
 public class A228601 extends A214568 {
 
-  private static final Polynomial<Z> TWO = Polynomial.create(2);
-  private Polynomial<Polynomial<Z>> mA = mT;
+  private final Polynomial<Polynomial<Z>> mA = RING.empty();
   private int mN = 0;
   private int mK = 0;
-  private int mRow = 1;
+
+  /** Construct the sequence. */
+  public A228601() {
+    mA.add(INNER_RING.zero());
+    mA.add(INNER_RING.x());
+  }
 
   protected Z a(final int p, final int k) {
-    while (p > mRow) {
+    while (mA.size() <= p) {
       stepA();
     }
     return mA.coeff(p).coeff(k);
   }
 
-  private Polynomial<Polynomial<Z>> ySubstitutePower(final Polynomial<Polynomial<Z>> t, final int subs, final int maxDegree) {
-    final List<Polynomial<Z>> res = new ArrayList<>();
-    for (final Polynomial<Z> term : t) {
-      res.add(term.substitutePower(subs, maxDegree));
-    }
-    return RING.create(res);
-  }
-
   private void stepA() {
-    ++mRow;
-    t(mRow, 1); // ensures mT is updated
-    final Polynomial<Polynomial<Z>> t2 = mT.substitutePower(2, mRow);
-    mA = RING.add(RING.subtract(mT, RING.divide(RING.add(RING.pow(mT, 2, mRow), ySubstitutePower(t2, 2, mRow)), TWO)), t2);
+    final int n = mA.size();
+    t(n, 1); // Extend mT.
+    final Polynomial<Z> pair = (n & 1) == 0 ? mT.get(n / 2) : INNER_RING.zero();
+    Polynomial<Z> sum = pair.substitutePower(2);
+    for (int j = 1; j < n; ++j) {
+      sum = INNER_RING.add(sum, INNER_RING.multiply(mT.get(j), mT.get(n - j)));
+    }
+    final Polynomial<Z> row = INNER_RING.empty();
+    for (int k = 0; k <= n; ++k) {
+      row.add(mT.get(n).coeff(k).add(pair.coeff(k)).subtract(sum.coeff(k).divide2()));
+    }
+    mA.add(row);
   }
 
   @Override

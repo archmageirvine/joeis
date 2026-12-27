@@ -2,7 +2,7 @@ package irvine.oeis.a050;
 
 import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.RationalFunction;
 import irvine.math.polynomial.RationalFunctionField;
@@ -19,8 +19,8 @@ public class A050203 extends Sequence1 {
 
   // After Kok Seng Chua
 
-  private static final PolynomialRingField<Q> RING_Q = new PolynomialRingField<>("q", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING_X = new PolynomialRingField<>(RING_Q);
+  private static final PolynomialRing<Q> RING_Q = new PolynomialRing<>("q", Rationals.SINGLETON);
+  private static final PolynomialRing<Polynomial<Q>> RING_X = new PolynomialRing<>(RING_Q);
   private static final RationalFunctionField<Q> RAT = new RationalFunctionField<>(Rationals.SINGLETON);
   private final ArrayList<Z> mS = new ArrayList<>();
   {

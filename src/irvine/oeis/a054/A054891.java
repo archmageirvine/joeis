@@ -1,9 +1,10 @@
 package irvine.oeis.a054;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,7 +14,7 @@ import irvine.oeis.Sequence1;
  */
 public class A054891 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   /**
    * Cusp form of weight 1 3/2.
@@ -25,8 +26,8 @@ public class A054891 extends Sequence1 {
     final Polynomial<Z> t4 = RING.pow(t, 4, n);
     final Polynomial<Z> u = ThetaFunctions.theta4z(n);
     final Polynomial<Z> u4 = RING.pow(u, 4, n);
-    final Polynomial<Z> a = RING.divide(RING.add(RING.multiply(t4, Z.SEVEN), u4), Z.EIGHT);
-    final Polynomial<Z> b = RING.divide(RING.subtract(t4, u4), Z.valueOf(16));
+    final Polynomial<Z> a = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.add(RING.multiply(t4, Z.SEVEN), u4), Z.EIGHT), n);
+    final Polynomial<Z> b = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.subtract(t4, u4), Z.valueOf(16)), n);
     return RING.multiply(RING.multiply(RING.multiply(a, b, n), u4, n), t, n);
   }
 

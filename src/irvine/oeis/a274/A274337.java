@@ -1,15 +1,15 @@
 package irvine.oeis.a274;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a271.A271876;
 
 /**
  * A274337 Numbers n such that 2^n is not the sum of 5 positive cubes.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A274337 extends FiniteSequence {
+public class A274337 extends A271876 {
 
   /** Construct the sequence. */
   public A274337() {
-    super(1, FINITE, 0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 14);
+    super(2, 1, 5, false);
   }
 }

@@ -2,10 +2,11 @@ package irvine.oeis.a051;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -17,7 +18,7 @@ public class A051862 extends Sequence0 {
 
   // After F. Chapoton
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> THREE = RING.monomial(Q.THREE, 0);
   private static final Polynomial<Q> THREE_X = THREE.shift(1);
   private static final Polynomial<Q> T12 = RING.create(Arrays.asList(Q.ZERO, new Q(-12)));
@@ -30,7 +31,7 @@ public class A051862 extends Sequence0 {
     final Polynomial<Q> b = RING.subtract(RING.subtract(RING.multiply(RING.diff(aa).shift(1), Q.TWO), aa), RING.multiply(a, Q.TWO));
     final Polynomial<Q> bb = RING.multiply(c, b, n);
     final Polynomial<Q> cc = RING.subtract(RING.subtract(RING.multiply(RING.diff(bb).shift(1), Q.TWO), bb), b);
-    return RING.series(THREE_X, cc, n);
+    return SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(THREE_X, cc), n);
   }
 
   @Override

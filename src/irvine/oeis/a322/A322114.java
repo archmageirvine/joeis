@@ -1,10 +1,6 @@
 package irvine.oeis.a322;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.graph.ConnectedGraphTable;
 import irvine.math.z.Z;
 import irvine.oeis.a339.A339063;
 
@@ -13,17 +9,14 @@ import irvine.oeis.a339.A339063;
  * @author Gregory Morse
  */
 public class A322114 extends A339063 {
-  private static final PolynomialRingField<Q> Y = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> VERTICES = new PolynomialRingField<>(Y);
+  private final ConnectedGraphTable mCounts;
   private final boolean mLoops;
   private final boolean mParallel;
-  private int mMaxVertices = 0;
-  private int mMaxEdges = -1;
-  private Polynomial<Polynomial<Q>> mConnected = VERTICES.zero();
   private int mN = -1;
   private int mK = 0;
 
   protected A322114(final boolean loops, final boolean parallel) {
+    mCounts = new ConnectedGraphTable(loops, parallel);
     mLoops = loops;
     mParallel = parallel;
   }
@@ -39,30 +32,16 @@ public class A322114 extends A339063 {
   }
 
   @Override
-  protected Polynomial<Z> edgeOrbit(final int size, final int degreeLimit) {
-    return mParallel ? RING.series(RING.one(), RING.oneMinusXToTheN(Z.ONE, size), degreeLimit) : super.edgeOrbit(size, degreeLimit);
+  protected boolean hasMultipleEdges() {
+    return mParallel;
   }
 
   protected final void prepare(final int vertices, final int edges) {
-    if (vertices <= mMaxVertices && edges <= mMaxEdges) {
-      return;
-    }
-    mMaxVertices = Math.max(mMaxVertices, vertices);
-    mMaxEdges = Math.max(mMaxEdges, edges);
-    final Polynomial<Polynomial<Q>> all = VERTICES.empty();
-    all.add(Y.one());
-    for (int n = 1; n <= mMaxVertices; ++n) {
-      final Polynomial<Q> row = Y.empty();
-      for (final Z count : unrootedCounts(n, mMaxEdges)) {
-        row.add(new Q(count));
-      }
-      all.add(row);
-    }
-    mConnected = PolynomialUtils.inverseEuler(Y, all);
+    mCounts.prepare(vertices, edges);
   }
 
   protected final Z connected(final int vertices, final int edges) {
-    return mConnected.coeff(vertices).coeff(edges).toZ();
+    return mCounts.count(vertices, edges);
   }
 
   @Override

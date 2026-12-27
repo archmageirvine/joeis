@@ -4,11 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -23,9 +24,13 @@ public class A060041 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> FIVE = Polynomial.create(Q.FIVE);
-  private static final Polynomial<Q> C1 = Polynomial.create(Q.ONE, new Q(3125));
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
+  private final List<Z> mA = new ArrayList<>();
+  private final List<Q> mB = new ArrayList<>();
+  private final List<Z> mD = new ArrayList<>();
+  private final List<Z> mW = new ArrayList<>();
+  private final List<Z> mLog = new ArrayList<>();
+  private final List<Z> mTerms = new ArrayList<>();
   private int mN = -1;
 
   /**
@@ -72,28 +77,50 @@ public class A060041 extends AbstractSequence {
     return w;
   }
 
+  // Mirror map q = x exp(B), with A = Sum (5k)! x^k / k!^5
+  // and B = 5 Sum [x^k]A (H(5k)-H(k)) x^k / A.
+  private void update(final int n) {
+    final Z a = Functions.FACTORIAL.z(5 * n).divide(Functions.FACTORIAL.z(n).pow(5));
+    mA.add(a);
+    Q b = Rationals.SINGLETON.sum(n + 1, 5L * n, j -> new Q(1, j)).multiply(a).multiply(5);
+    for (int k = 1; k < n; ++k) {
+      b = b.subtract(mB.get(k).multiply(mA.get(n - k)));
+    }
+    mB.add(b);
+    // D = x q'/q, W = A D. Both have integral coefficients.
+    mD.add(n == 0 ? Z.ONE : b.num().multiply(n).divide(b.den()));
+    Z w = Z.ZERO;
+    for (int k = 0; k <= n; ++k) {
+      w = w.add(mD.get(k).multiply(mA.get(n - k)));
+    }
+    mW.add(w);
+    Z log = w.multiply(n);
+    for (int k = 1; k < n; ++k) {
+      log = log.subtract(mLog.get(k).multiply(mW.get(n - k)));
+    }
+    mLog.add(log);
+  }
+
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.FIVE;
+    update(++mN);
+    // Change variables from q to x in the residue:
+    // [q^n] 5/(A^2 D^3 (1-3125x)) = [x^n] 5 exp(-n B)/(W^2 (1-3125x)).
+    // Extract the latter coefficient by logarithmic differentiation.
+    final Z[] d = new Z[mN + 1];
+    final Z[] c = new Z[mN + 1];
+    c[0] = Z.FIVE;
+    Z power = Z.ONE;
+    for (int k = 1; k <= mN; ++k) {
+      power = power.multiply(3125);
+      d[k] = power.subtract(mLog.get(k).multiply2()).subtract(mD.get(k).multiply(mN));
+      Z sum = Z.ZERO;
+      for (int j = 1; j <= k; ++j) {
+        sum = sum.add(d[j].multiply(c[k - j]));
+      }
+      c[k] = sum.divide(k);
     }
-    final Q[] c1 = new Q[mN + 1];
-    for (int k = 0; k < c1.length; ++k) {
-      final Q t = new Q(Functions.FACTORIAL.z(5 * k), Functions.FACTORIAL.z(k).pow(5));
-      c1[k] = (k & 1) == 0 ? t : t.negate();
-    }
-    final Polynomial<Q> a1 = Polynomial.create(c1);
-    final Q[] c2 = new Q[mN + 1];
-    for (int k = 0; k < c2.length; ++k) {
-      final Q t0 = Rationals.SINGLETON.sum(k + 1, 5L * k, j -> new Q(1, j));
-      final Q t = t0.multiply(new Q(Functions.FACTORIAL.z(5 * k), Functions.FACTORIAL.z(k).pow(5)));
-      c2[k] = (k & 1) == 0 ? t : t.negate();
-    }
-    final Polynomial<Q> a2a = RING.multiply(Polynomial.create(c2), Q.FIVE);
-    final Polynomial<Q> a2 = RING.negate(RING.exp(RING.series(a2a, a1, mN), mN)).shift(1);
-    final Polynomial<Q> a2d = RING.pow(RING.series(RING.diff(a2).shift(1), a2, mN), 3, mN);
-    final Polynomial<Q> a3a = RING.series(FIVE, RING.multiply(RING.multiply(RING.multiply(a1, a1, mN), a2d, mN), C1, mN), mN);
-    final Polynomial<Q> a3 = RING.substitute(a3a, reversion(a2, mN), mN);
-    return Rationals.SINGLETON.sumdiv(mN, k -> a3.coeff(k.intValue()).multiply(Functions.MOBIUS.i(mN / k))).divide(mN).divide(mN).divide(mN).toZ();
+    mTerms.add(c[mN]);
+    return mN == 0 ? Z.FIVE : Integers.SINGLETON.sumdiv(mN, k -> mTerms.get(k.intValue()).multiply(Functions.MOBIUS.i(mN / k))).divide(Z.valueOf(mN).pow(3));
   }
 }

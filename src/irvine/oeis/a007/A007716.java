@@ -1,16 +1,12 @@
 package irvine.oeis.a007;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.group.SymmetricGroup;
-import irvine.math.polynomial.CycleIndex;
-import irvine.math.polynomial.HararyMultiply;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.function.Functions;
+import irvine.math.partition.IntegerPartition;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -20,27 +16,83 @@ import irvine.oeis.Sequence0;
  */
 public class A007716 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private final Map<List<Integer>, Z> mCache = new HashMap<>();
   private int mN = -1;
+
+  // A cycle of blocks of length d uses whole cycles of the permutation,
+  // each of length divisible by d. Fix the phase of the first cycle;
+  // each further cycle in this block orbit has d choices of phase.
+  private Z orbit(final List<Integer> cycles, final int pos, final int d, final List<Integer> rest) {
+    if (pos == cycles.size()) {
+      return cached(rest);
+    }
+    final int len = cycles.get(pos);
+    int end = pos;
+    while (end < cycles.size() && cycles.get(end) == len) {
+      ++end;
+      rest.add(len);
+    }
+    final int count = end - pos;
+    Z sum = orbit(cycles, end, d, rest);
+    Z ways = Z.ONE;
+    for (int j = 1; j <= count; ++j) {
+      rest.remove(rest.size() - 1);
+      if (len % d == 0) {
+        ways = ways.multiply(count - j + 1).multiply(d).divide(j);
+        sum = sum.add(ways.multiply(orbit(cycles, end, d, rest)));
+      }
+    }
+    return sum;
+  }
+
+  private Z cached(final List<Integer> cycles) {
+    if (cycles.isEmpty() || cycles.get(0) == 1) {
+      return Functions.BELL.z(cycles.size());
+    }
+    Z value = mCache.get(cycles);
+    if (value == null) {
+      value = fixed(cycles);
+      mCache.put(new ArrayList<>(cycles), value);
+    }
+    return value;
+  }
+
+  private Z fixed(final List<Integer> cycles) {
+    final int first = cycles.get(0);
+    if (first == 1) {
+      return Functions.BELL.z(cycles.size());
+    }
+    // A cycle in a fixed block can be contracted to one fixed point.
+    // This defers grouping all fixed blocks to a single Bell number.
+    final List<Integer> contracted = new ArrayList<>(cycles.subList(1, cycles.size()));
+    contracted.add(1);
+    Z sum = cached(contracted);
+    for (int d = 2; d <= first; ++d) {
+      if (first % d == 0) {
+        sum = sum.add(orbit(cycles, 1, d, new ArrayList<>()));
+      }
+    }
+    return sum;
+  }
 
   @Override
   public Z next() {
     if (++mN == 0) {
       return Z.ONE;
     }
-    final CycleIndex z = SymmetricGroup.create(mN).cycleIndex();
-    final CycleIndex z2 = z.op(HararyMultiply.OP, z);
-    final List<Polynomial<Q>> subs = new ArrayList<>(z2.maxIndex());
-    for (int k = 1; k <= z2.maxIndex(); ++k) {
-      final Q[] c = new Q[mN + 1];
-      Arrays.fill(c, Q.ZERO);
-      for (int j = 0; j < c.length; j += k) {
-        c[j] = Q.ONE;
+    // A degree-n monomial is a pair of set partitions of its n factors:
+    // equal row indices and equal column indices. Apply Burnside to the
+    // simultaneous action on the factors, not to the two index sets.
+    final IntegerPartition partitions = new IntegerPartition(mN);
+    Z sum = Z.ZERO;
+    int[] p;
+    while ((p = partitions.next()) != null) {
+      final List<Integer> cycles = new ArrayList<>(p.length);
+      for (final int i : p) {
+        cycles.add(i);
       }
-      subs.add(RING.create(Arrays.asList(c)));
+      sum = sum.add(fixed(cycles).square().multiply(IntegerPartition.permCount(p)));
     }
-    final Polynomial<Q> gf = z2.apply(subs, Z.valueOf(mN));
-    return gf.coeff(mN).toZ();
+    return sum.divide(Functions.FACTORIAL.z(mN));
   }
-
 }

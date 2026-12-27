@@ -1,15 +1,36 @@
 package irvine.oeis.a138;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a168.A168380;
 
 /**
  * A138723 Atomic numbers of the periodic table of the elements, read downwards along 18 columns, up to the 5th period.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A138723 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A138723() {
-    super(1, FINITE, 1, 3, 11, 19, 37, 4, 12, 20, 38, 21, 39, 22, 40, 23, 41, 24, 42, 25, 43, 26, 44, 27, 45, 28, 46, 29, 47, 30, 48, 5, 13, 31, 49, 6, 14, 32, 50, 7, 15, 33, 51, 8, 16, 34, 52, 9, 17, 35, 53, 2, 10, 18, 36, 54);
+    super(1, FINITE, new Z[0]);
+    final A168380 seq = new A168380();
+    final int[] ends = new int[7];
+    for (int k = 1; k < ends.length; ++k) {
+      ends[k] = seq.next().intValue();
+    }
+    for (int g = 1; g <= 18; ++g) {
+      for (int n = 1; n <= 5; ++n) {
+        if (n == 1) {
+          if (g == 1 || g == 18) {
+            add(g == 1 ? Z.ONE : Z.TWO);
+          }
+        } else if (g <= 2) {
+          add(Z.valueOf(ends[n] - 2 + g));
+        } else if (g >= 13 || n >= 4) {
+          add(Z.valueOf(ends[n + 1] - 20 + g));
+        }
+      }
+    }
   }
 }

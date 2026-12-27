@@ -1,15 +1,56 @@
 package irvine.oeis.a083;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a002.A002113;
 
 /**
  * A083764 n-th row of the following triangle contains n palindromic multiples of n beginning with n. Sequence contains the triangle by rows.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A083764 extends FiniteSequence {
 
+  private static List<Z> terms(final boolean sum, final boolean divide) {
+    final List<Z> res = new ArrayList<>();
+    // The next row would require palindromes divisible by 10.
+    for (int n = 1; n < 10; ++n) {
+      final A002113 palindromes = new A002113();
+      Z total = Z.ZERO;
+      int count = 0;
+      while (count < n) {
+        final Z p = palindromes.next();
+        if (p.mod(10) == n && p.mod(n) == 0) {
+          ++count;
+          final Z term = divide ? p.divide(n) : p;
+          if (sum) {
+            total = total.add(term);
+          } else {
+            res.add(term);
+          }
+        }
+      }
+      if (sum) {
+        res.add(total);
+      }
+    }
+    return res;
+  }
+
+  /**
+   * Construct a variant of the triangle.
+   * @param sum return row sums
+   * @param divide divide each row by its index
+   */
+  protected A083764(final boolean sum, final boolean divide) {
+    super(1, FINITE, terms(sum, divide));
+  }
+
   /** Construct the sequence. */
   public A083764() {
-    super(1, FINITE, 1, 2, 22, 3, 33, 303, 4, 44, 404, 424, 5, 55, 505, 515, 525, 6, 66, 606, 636, 666, 696, 7, 77, 707, 777, 7007, 7777, 70007, 8, 88, 808, 848, 888, 8008, 8448, 8888, 9, 99, 909, 999, 9009, 9999, 90009, 90909, 91719);
+    this(false, false);
   }
 }

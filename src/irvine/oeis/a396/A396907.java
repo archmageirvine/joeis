@@ -1,11 +1,7 @@
 package irvine.oeis.a396;
 
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.series.RationalSeriesEnum;
 import irvine.math.series.Series;
 import irvine.math.series.SeriesRing;
@@ -28,15 +24,10 @@ public class A396907 extends Sequence0 {
     if (n < 1) {
       return Z.ZERO;
     }
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("t", Rationals.SINGLETON, n);
-    final PolynomialRingField<Polynomial<Q>> fld = new PolynomialRingField<>(inner);
-    // Promote tan(x) to fld
-    final Polynomial<Polynomial<Q>> promote = fld.empty();
-    for (int k = 0; k < n; ++k) {
-      promote.add(Polynomial.create(mTanU.coeff(k)));
-    }
-    final Polynomial<Polynomial<Q>> s1 = fld.series(fld.add(fld.monomial(inner.x(), 0), promote), fld.subtract(fld.one(), fld.multiply(promote, inner.x())), n);
-    return s1.coeff(n - 1).coeff(m).multiply(Functions.FACTORIAL.z(n - 1)).multiply(Z.ONE.shiftLeft(n - 1)).toZ();
+    // With u = tan(log((1 + exp(x))/2)), extract t^m in (t + u)/(1 - t*u).
+    final Q a = m == 0 ? Q.ZERO : SQ.pow(mTanU, m - 1).coeff(n - 1);
+    final Q b = SQ.pow(mTanU, m + 1).coeff(n - 1);
+    return a.add(b).multiply(Functions.FACTORIAL.z(n - 1)).multiply(Z.ONE.shiftLeft(n - 1)).toZ();
   }
 
   @Override
@@ -48,4 +39,3 @@ public class A396907 extends Sequence0 {
     return t(mN, mM);
   }
 }
-

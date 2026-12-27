@@ -1,13 +1,7 @@
 package irvine.oeis.a000;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRing;
-import irvine.math.group.SymmetricGroup;
-import irvine.math.polynomial.CycleIndex;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -16,20 +10,25 @@ import irvine.math.z.Z;
  */
 public class A000226 extends A000081 {
 
-  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
-  private Polynomial<Q> mR;
-  private final CycleIndex mZS3 = SymmetricGroup.create(3).cycleIndex();
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  private final Series<Z> mR = rootedTrees();
+  private final Series<Z> mR2 = SERIES.substitute(mR, 2);
+  private final Series<Z> mCube = SERIES.pow(mR, 3);
+  private final Series<Z> mMixed = SERIES.multiply(mR, mR2);
+  private final Series<Z> mR3 = SERIES.substitute(mR, 3);
 
   /** Construct the sequence. */
   public A000226() {
     setOffset(3);
-    mR = RING.create(Arrays.asList(new Q(super.next()), new Q(super.next()), new Q(super.next()), new Q(super.next())));
+    for (int k = 0; k <= 3; ++k) {
+      super.next();
+    }
   }
 
   @Override
   public Z next() {
-    final int n = size();
-    mR = RING.add(mR, RING.monomial(new Q(super.next()), n));
-    return mZS3.apply(mR, n - 1).coeff(n - 1).toZ();
+    final int n = size() - 1;
+    super.next();
+    return mCube.coeff(n).add(mMixed.coeff(n).multiply(3)).add(mR3.coeff(n).multiply2()).divide(6);
   }
 }

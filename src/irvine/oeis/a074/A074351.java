@@ -1,13 +1,7 @@
 package irvine.oeis.a074;
 
-import java.util.Arrays;
-
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -17,26 +11,36 @@ import irvine.oeis.Sequence1;
  */
 public class A074351 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
   private int mN = 0;
+
+  // Permutations with all cycle lengths dividing d, by the cycle containing 1.
+  private Z dividing(final int d) {
+    final Z[] divisors = Jaguar.factor(d).divisors();
+    final Z[] counts = new Z[mN + 1];
+    counts[0] = Z.ONE;
+    for (int n = 1; n <= mN; ++n) {
+      Z sum = Z.ZERO;
+      for (final Z e : divisors) {
+        final int k = n - e.intValue();
+        if (k >= 0) {
+          sum = sum.add(counts[k].multiply(Functions.FACTORIAL.z(n - 1).divide(Functions.FACTORIAL.z(k))));
+        }
+      }
+      counts[n] = sum;
+    }
+    return counts[mN];
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Q> sum = RING.zero();
-    for (final Z dd : Jaguar.factor(mN).divisors()) {
+    Z sum = Z.ZERO;
+    for (final Z dd : Jaguar.factor(++mN).divisors()) {
       final int d = dd.intValue();
-      final int m = Functions.MOBIUS.i(mN / d);
-      if (m != 0) {
-        final Q[] c = new Q[d + 1];
-        Arrays.fill(c, Q.ZERO);
-        for (final Z ee : Jaguar.factor(d).divisors()) {
-          final int e = ee.intValue();
-          c[e] = new Q(1, e);
-        }
-        sum = RING.signedAdd(m == 1, sum, RING.exp(Polynomial.create(c), mN));
+      final int mu = Functions.MOBIUS.i(mN / d);
+      if (mu != 0) {
+        sum = sum.add(dividing(d).multiply(mu));
       }
     }
-    return sum.coeff(mN).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    return sum;
   }
 }

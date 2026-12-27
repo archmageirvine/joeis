@@ -15,6 +15,6 @@ public class A089048 extends LambdaSequence {
     super(0, n ->
       (Z.valueOf(n).compareTo(Z.THREE) < 0) ? Z.ZERO : Z.ONE.subtract(Z.valueOf(n).mod(Z.TWO))
         .multiply(Z.ONE
-        .subtract(Z.valueOf(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).mod(Z.TWO))).add(1).multiply(new Q(1, 4).multiply(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).floor().equals(Z.ZERO) ? Z.ONE : Z.ZERO));
+        .subtract(Z.valueOf(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).mod(Z.TWO))).add(1).multiply(new Q(1, 4).multiply(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).floor().isZero() ? Z.ONE : Z.ZERO));
   }
 }

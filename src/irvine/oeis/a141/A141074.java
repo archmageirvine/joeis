@@ -14,7 +14,7 @@ public class A141074 extends LambdaSequence {
   public A141074() {
     super(0, n ->
       Z.valueOf(n).pow(Z.valueOf(n).add(1)).subtract(Z.valueOf(n).add(1).pow(n)).add(1)
-        .subtract(Z.valueOf(-1).pow(Functions.PRIME.z(Z.valueOf(n).add(1)))).subtract(Z.valueOf(-1)
+        .subtract(Z.NEG_ONE.pow(Functions.PRIME.z(Z.valueOf(n).add(1)))).subtract(Z.NEG_ONE
         .pow(Z.valueOf(n).add(1))));
   }
 }

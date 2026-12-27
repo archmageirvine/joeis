@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A087904 a(n) = the number of twin primes j*(p(n)#)+-1, for 1&lt;=j&lt;(p(n+1))^2.
+ * A087904 a(n) = the number of twin primes j*p(n)# +- 1, for 1&lt;=j&lt;p(n+1)^2.
  * @author Sean A. Irvine
  */
 public class A087904 extends A000040 {

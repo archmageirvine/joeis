@@ -19,7 +19,7 @@ public class A331432 extends Triangle {
   @Override
   public Z compute(final int n, final int k) {
     final Q value = (Z.valueOf(n)
-      .compareTo(Z.valueOf(0)) < 0) ? new Q(Z.valueOf(0)) : (Z.valueOf(k).equals(Z.valueOf(0)) ? new Q(Z.NEG_ONE.pow(n).add(1), 2) : new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(k).add(1), Z.valueOf(k))).subtract(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(k)))));
+      .compareTo(Z.ZERO) < 0) ? new Q(Z.ZERO) : (Z.valueOf(k).isZero() ? new Q(Z.NEG_ONE.pow(n).add(1), 2) : new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(k).add(1), Z.valueOf(k))).subtract(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(k)))));
     if (!value.isInteger()) {
       throw new ArithmeticException("Nonintegral triangle value");
     }

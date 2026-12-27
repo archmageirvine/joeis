@@ -13,7 +13,7 @@ public class A384447 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A384447() {
     super(0, 0, 0, 1, (n, k) ->
-      Z.ONE.subtract(Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Z.ZERO)
+      Z.ONE.subtract(Z.valueOf(n).isZero() ? Z.ONE : Z.ZERO)
         .multiply(Functions.GCD.z(Z.valueOf(n), Z.valueOf(k))));
   }
 }

@@ -13,6 +13,6 @@ public class A276045 extends FilterSequence {
 
   /** Construct the sequence. */
   public A276045() {
-    super(1, new A000040(), n -> Functions.SIGMA.z(0, n.multiply(n.multiply(2).add(1))).equals(Z.valueOf(8)));
+    super(1, new A000040(), n -> Functions.SIGMA.z(0, n.multiply(n.multiply(2).add(1))).equals(Z.EIGHT));
   }
 }

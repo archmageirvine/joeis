@@ -17,6 +17,6 @@ public class A357979 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A357979() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(1), (x, p, e) -> x.multiply(Functions.PRIME.z(A357977.a(Functions.PRIME_PI.z(p))).pow(e))));
+    super(1, n -> FactorUtils.iterate(n, Z.ONE, (x, p, e) -> x.multiply(Functions.PRIME.z(A357977.a(Functions.PRIME_PI.z(p))).pow(e))));
   }
 }

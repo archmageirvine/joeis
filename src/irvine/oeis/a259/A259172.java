@@ -14,7 +14,7 @@ public class A259172 extends FilterSequence {
   /** Construct the sequence. */
   public A259172() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.pow(2).subtract(Functions.PHI.z(n)).isProbablePrime() && (Functions.OMEGA.z(n)
-        .compareTo(Z.valueOf(2)) > 0));
+      n.square().subtract(Functions.PHI.z(n)).isProbablePrime() && (Functions.OMEGA.z(n)
+        .compareTo(Z.TWO) > 0));
   }
 }

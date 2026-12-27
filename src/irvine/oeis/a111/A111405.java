@@ -13,9 +13,9 @@ public class A111405 extends LambdaSequence {
   /** Construct the sequence. */
   public A111405() {
     super(0, n ->
-      ((Z.valueOf(n).add(1).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n)
-        .add(1))).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n)
-        .add(1).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n).add(1))))
-        .subtract((Z.valueOf(n).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(n)).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n).equals(Z.ZERO) ? Z.ZERO : Functions.BIG_OMEGA.z(n))));
+      ((Z.valueOf(n).add(1).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n)
+        .add(1))).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n)
+        .add(1).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n).add(1))))
+        .subtract((Z.valueOf(n).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(n)).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(n).isZero() ? Z.ZERO : Functions.BIG_OMEGA.z(n))));
   }
 }

@@ -13,6 +13,6 @@ public class A328058 extends FilterSequence {
 
   /** Construct the sequence. */
   public A328058() {
-    super(1, new A000040(), n -> Functions.BIG_OMEGA.z(n.multiply(2).subtract(1)).equals(Z.valueOf(2)));
+    super(1, new A000040(), n -> Functions.BIG_OMEGA.z(n.multiply(2).subtract(1)).equals(Z.TWO));
   }
 }

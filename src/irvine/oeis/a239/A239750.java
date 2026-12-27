@@ -15,7 +15,7 @@ public class A239750 extends LambdaSequence {
   /** Construct the sequence. */
   public A239750() {
     super(0, n -> {
-      final Q value = (Z.valueOf(n).compareTo(Z.valueOf(2)) < 0) ? new Q(Z.valueOf(1)) : Rationals.SINGLETON.sum(0, n,
+      final Q value = (Z.valueOf(n).compareTo(Z.TWO) < 0) ? new Q(Z.ONE) : Rationals.SINGLETON.sum(0, n,
         k -> new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Z.valueOf(k).pow(n)))
         .multiply(new Q(Z.valueOf(n).subtract(1)).pow(Z.valueOf(n).subtract(k).longValueExact())));
       if (!value.isInteger()) {

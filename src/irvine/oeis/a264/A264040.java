@@ -13,6 +13,6 @@ public class A264040 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A264040() {
-    super(1, n -> (Z.valueOf(n).equals(Z.valueOf(1)) ? new Q(Z.valueOf(1)) : new Q(Functions.FACTORIAL.z(Z.valueOf(n).pow(2)), 2)).toZ());
+    super(1, n -> (Z.valueOf(n).isOne() ? new Q(Z.ONE) : new Q(Functions.FACTORIAL.z(Z.valueOf(n).square()), 2)).toZ());
   }
 }

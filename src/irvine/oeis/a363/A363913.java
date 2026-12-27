@@ -19,9 +19,9 @@ public class A363913 extends LambdaSequence {
   private static Z compute(final long n) {
     return DivisorAggregate.integer(n == 0
       ? new Q(Z.ONE)
-      : new Q(Z.valueOf(3))
+      : new Q(Z.THREE)
       .multiply(DivisorAggregate.sumQ(Z.valueOf(n), d ->
-      new Q(Z.valueOf(3))
+      new Q(Z.THREE)
       .pow(d.subtract(Z.ONE).longValueExact()))));
   }
 }

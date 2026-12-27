@@ -43,6 +43,6 @@ public class A031285 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A031285() {
-    super(0, FINITE, numerators(Z.valueOf(5), Z.valueOf(1444613)));
+    super(0, FINITE, numerators(Z.FIVE, Z.valueOf(1444613)));
   }
 }

@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A402310 allocated for Igor Zhuk.
+ * A402310 Primes p &gt;= 5, p != 7, for which the iteration of K_7(u) = (u^3 - 57*u)/56 on GF(p) collapses every element into {-1, 0, 1}.
  * @author Sean A. Irvine
  */
 public class A402310 extends Sequence1 {

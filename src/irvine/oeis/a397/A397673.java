@@ -74,7 +74,7 @@ public class A397673 extends Sequence0 {
       if (!radicand.isSquare()) {
         continue;
       }
-      if (rz.gcd(s).gcd(x).equals(Z.ONE)) {
+      if (rz.gcd(s).gcd(x).isOne()) {
         ++count;
       }
     }

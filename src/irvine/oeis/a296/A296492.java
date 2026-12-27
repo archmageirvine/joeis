@@ -12,6 +12,6 @@ public class A296492 extends ComplementaryPowerRatioSequence {
   /** Construct the sequence. */
   public A296492() {
     super(2, 1, 1, 2, new int[] {3, 4, 5},
-      (n, b) -> b.apply(n).add(Z.valueOf(2).multiply(n)));
+      (n, b) -> b.apply(n).add(Z.TWO.multiply(n)));
   }
 }

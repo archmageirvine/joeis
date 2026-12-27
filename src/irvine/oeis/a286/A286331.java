@@ -15,7 +15,7 @@ public class A286331 extends BoundedLambdaTriangle {
   public A286331() {
     super(0, 0, 0, (n, k) -> {
       final Q value = Rationals.SINGLETON.product(0, Z.valueOf(k).subtract(1).longValueExact(),
-        j -> new Q(Z.ONE.shiftLeft(n).subtract(Z.ONE.shiftLeft(j)).pow(2), Z.ONE.shiftLeft(k)
+        j -> new Q(Z.ONE.shiftLeft(n).subtract(Z.ONE.shiftLeft(j)).square(), Z.ONE.shiftLeft(k)
         .subtract(Z.ONE.shiftLeft(j))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

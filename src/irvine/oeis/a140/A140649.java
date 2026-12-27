@@ -13,8 +13,8 @@ public class A140649 extends LambdaTable {
   /** Construct the sequence. */
   public A140649() {
     super(2, 2, r -> new Integer[] {1, r}, (n, k) -> {
-      final Q value = (Z.valueOf(n).compareTo(Z.valueOf(k)) > 0) ? new Q(Z.valueOf(2)).pow(Z.valueOf(n).subtract(k)
-        .subtract(1).longValueExact()) : new Q(Z.valueOf(0));
+      final Q value = (Z.valueOf(n).compareTo(Z.valueOf(k)) > 0) ? new Q(Z.TWO).pow(Z.valueOf(n).subtract(k)
+        .subtract(1).longValueExact()) : new Q(Z.ZERO);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

@@ -14,7 +14,7 @@ public class A349749 extends FilterSequence {
   /** Construct the sequence. */
   public A349749() {
     super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(1)), n ->
-      Functions.VALUATION.z(Functions.SIGMA.z(1, n), Z.valueOf(3)).equals(Functions.VALUATION.z(n,
-        Z.valueOf(3))));
+      Functions.VALUATION.z(Functions.SIGMA.z(1, n), Z.THREE).equals(Functions.VALUATION.z(n,
+        Z.THREE)));
   }
 }

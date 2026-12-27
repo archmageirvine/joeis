@@ -12,6 +12,6 @@ public class A245717 extends LambdaTable {
 
   /** Construct the sequence. */
   public A245717() {
-    super(1, 1, r -> new Integer[] {1, r}, (n, k) -> Functions.GCD.z(Z.valueOf(n), Z.valueOf(k).pow(2)));
+    super(1, 1, r -> new Integer[] {1, r}, (n, k) -> Functions.GCD.z(Z.valueOf(n), Z.valueOf(k).square()));
   }
 }

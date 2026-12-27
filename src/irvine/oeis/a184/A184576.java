@@ -11,6 +11,6 @@ public class A184576 extends NestedPowerSeries {
 
   /** Construct the sequence. */
   public A184576() {
-    super(0, k -> Z.valueOf(4).pow(k));
+    super(0, k -> Z.FOUR.pow(k));
   }
 }

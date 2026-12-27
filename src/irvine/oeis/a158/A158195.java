@@ -15,6 +15,6 @@ public class A158195 extends FilterSequence {
   public A158195() {
     super(1, new A000040(), n ->
       Functions.DIGIT_SUM.z(10, n).isEven() && Functions.BIG_OMEGA.z(Functions.DIGIT_SUM.z(10,
-        n)).equals(Z.valueOf(2)));
+        n)).equals(Z.TWO));
   }
 }

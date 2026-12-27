@@ -14,8 +14,8 @@ public class A135595 extends LambdaSequence {
   /** Construct the sequence. */
   public A135595() {
     super(1, n ->
-      new Q(Functions.PRIME.z(n).add(Functions.PRIME.z(Z.valueOf(n).add(1))).pow(2),
+      new Q(Functions.PRIME.z(n).add(Functions.PRIME.z(Z.valueOf(n).add(1))).square(),
         Functions.PRIME.z(n)).floor().add(new Q(Functions.PRIME.z(n).add(Functions.PRIME.z(Z.valueOf(n)
-        .add(1))).pow(2), Functions.PRIME.z(Z.valueOf(n).add(1))).floor()).add(1));
+        .add(1))).square(), Functions.PRIME.z(Z.valueOf(n).add(1))).floor()).add(1));
   }
 }

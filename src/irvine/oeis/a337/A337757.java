@@ -12,6 +12,6 @@ public class A337757 extends ImplicitPowerSum {
 
   /** Construct the sequence. */
   public A337757() {
-    super(Form.POWER, (k, n) -> Binomial.binomial(k, n), k -> Binomial.binomial(k + 3, 3).multiply(Z.valueOf(4).pow(k - 1)).divide(4));
+    super(Form.POWER, (k, n) -> Binomial.binomial(k, n), k -> Binomial.binomial(k + 3, 3).multiply(Z.FOUR.pow(k - 1)).divide(4));
   }
 }

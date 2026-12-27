@@ -11,6 +11,6 @@ public class A096930 extends FilterPositionSequence {
 
   /** Construct the sequence. */
   public A096930() {
-    super(1, 1, new A096972(), Z.valueOf(9));
+    super(1, 1, new A096972(), Z.NINE);
   }
 }

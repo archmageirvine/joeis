@@ -12,6 +12,6 @@ public class A125011 extends FilterSequence {
 
   /** Construct the sequence. */
   public A125011() {
-    super(1, new A000027(), n -> A125005.count(n.longValueExact()).equals(Z.valueOf(4)));
+    super(1, new A000027(), n -> A125005.count(n.longValueExact()).equals(Z.FOUR));
   }
 }

@@ -14,6 +14,6 @@ public class A307342 extends FilterSequence {
   /** Construct the sequence. */
   public A307342() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.BIG_OMEGA.z(n).equals(Z.valueOf(4)) && (Functions.OMEGA.z(n).compareTo(Z.valueOf(1)) > 0));
+      Functions.BIG_OMEGA.z(n).equals(Z.FOUR) && (Functions.OMEGA.z(n).compareTo(Z.ONE) > 0));
   }
 }

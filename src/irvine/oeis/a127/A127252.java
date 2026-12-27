@@ -14,6 +14,6 @@ public class A127252 extends LambdaSequence {
   public A127252() {
     super(0, n ->
       (Functions.VALUATION.z(Z.valueOf(n),
-        Z.TWO).isEven() && Z.valueOf(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).isOdd()) ? Z.valueOf(-1) : Z.ONE);
+        Z.TWO).isEven() && Z.valueOf(Z.valueOf(n).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()).isOdd()) ? Z.NEG_ONE : Z.ONE);
   }
 }

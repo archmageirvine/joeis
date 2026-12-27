@@ -13,6 +13,6 @@ public class A158293 extends FilterSequence {
 
   /** Construct the sequence. */
   public A158293() {
-    super(1, new A000040(), n -> Functions.DIGIT_SUM.z(10, n).mod(Z.valueOf(10)).equals(Z.valueOf(0)));
+    super(1, new A000040(), n -> Functions.DIGIT_SUM.z(10, n).mod(Z.TEN).isZero());
   }
 }

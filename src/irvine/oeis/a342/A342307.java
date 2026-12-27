@@ -14,7 +14,7 @@ public class A342307 extends BoundedLambdaArray {
   public A342307() {
     super(2, 2, 3, 1, (n, k) ->
       Functions.FACTORIAL.z(k).multiply(Functions.BINOMIAL.z(Z.valueOf(k).subtract(1), Z.TWO))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).pow(2).add(n).add(1), Z.valueOf(k).subtract(1)))
+        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).square().add(n).add(1), Z.valueOf(k).subtract(1)))
         .multiply(Z.valueOf(n).subtract(1)));
   }
 }

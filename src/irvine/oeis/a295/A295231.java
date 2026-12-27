@@ -14,6 +14,6 @@ public class A295231 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A295231() {
-    super(0, NUM, n -> new Q(Z.NEG_ONE.pow(n + 1)).multiply(Functions.FACTORIAL.z(2 * n)).multiply(Z.TWO.pow(2 * n).add(1)).divide(Functions.BERNOULLI.q(2 * n).multiply(new Q(2).pow(4 * n - 1))));
+    super(0, NUM, n -> new Q(Z.NEG_ONE.pow(n + 1)).multiply(Functions.FACTORIAL.z(2 * n)).multiply(Z.TWO.pow(2 * n).add(1)).divide(Functions.BERNOULLI.q(2 * n).multiply(Q.TWO.pow(4 * n - 1))));
   }
 }

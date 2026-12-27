@@ -1,6 +1,5 @@
 package irvine.oeis.a125;
 
-import irvine.math.z.Z;
 import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000027;
 
@@ -12,6 +11,6 @@ public class A125008 extends FilterSequence {
 
   /** Construct the sequence. */
   public A125008() {
-    super(1, new A000027(), n -> A125005.count(n.longValueExact()).equals(Z.valueOf(1)));
+    super(1, new A000027(), n -> A125005.count(n.longValueExact()).isOne());
   }
 }

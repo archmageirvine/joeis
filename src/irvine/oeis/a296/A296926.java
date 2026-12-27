@@ -13,6 +13,6 @@ public class A296926 extends FilterSequence {
 
   /** Construct the sequence. */
   public A296926() {
-    super(1, new A000040(), n -> Functions.KRONECKER.z(Z.valueOf(-13), n).equals(Z.valueOf(1)));
+    super(1, new A000040(), n -> Functions.KRONECKER.z(Z.valueOf(-13), n).isOne());
   }
 }

@@ -13,6 +13,6 @@ public class A127700 extends FilterSequence {
 
   /** Construct the sequence. */
   public A127700() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.PARTITIONS.z(n.pow(2)).isEven());
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.PARTITIONS.z(n.square()).isEven());
   }
 }

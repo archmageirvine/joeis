@@ -12,6 +12,6 @@ public class A141663 extends LambdaTable {
 
   /** Construct the sequence. */
   public A141663() {
-    super(1, 1, r -> new Integer[] {0, r - 1}, (n, k) -> Functions.PRIME.z(n).subtract(Z.valueOf(k).pow(2)).abs());
+    super(1, 1, r -> new Integer[] {0, r - 1}, (n, k) -> Functions.PRIME.z(n).subtract(Z.valueOf(k).square()).abs());
   }
 }

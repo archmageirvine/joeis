@@ -15,10 +15,10 @@ public class A346083 extends Triangle {
       return Z.ONE;
     }
     if (k == 0) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return get(n - 1, k - 1).add(Z.NEG_ONE.pow(k).multiply(Z.TWO.multiply(k).add(1)).multiply(get(n - 1, k)));
   }

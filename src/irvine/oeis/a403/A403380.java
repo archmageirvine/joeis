@@ -13,7 +13,7 @@ public class A403380 extends LambdaSequence {
   /** Construct the sequence. */
   public A403380() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Functions.SIGMA.z(3, Z.valueOf(n)).multiply(240)
+      Z.valueOf(n).isZero() ? Z.ONE : Functions.SIGMA.z(3, Z.valueOf(n)).multiply(240)
         .subtract(Z.valueOf(480).multiply(n).multiply(Functions.SIGMA.z(1, Z.valueOf(n)))));
   }
 }

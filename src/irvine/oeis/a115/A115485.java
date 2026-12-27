@@ -11,6 +11,6 @@ public class A115485 extends MonicIrreduciblePolynomialSequence {
 
   /** Construct the sequence. */
   public A115485() {
-    super(2, n -> n, n -> Z.valueOf(7));
+    super(2, n -> n, n -> Z.SEVEN);
   }
 }

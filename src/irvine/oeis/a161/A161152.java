@@ -15,6 +15,6 @@ public class A161152 extends FilterSequence {
   public A161152() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.GCD.z(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0,
-        2)).count()), n).equals(Z.valueOf(1)));
+        2)).count()), n).isOne());
   }
 }

@@ -7,7 +7,7 @@ import irvine.oeis.DirectSequence;
 import irvine.oeis.a008.A008441;
 
 /**
- * A403303 allocated for Gaurang Kumar.
+ * A403303 Expansion of Sum_{n&gt;=0} q^(3*(2*n+2)) * Product_{j&gt;=1} ((1 - q^(2*n+2*j+2))*(1 - q^(2*n+2*j+4)) / (1 - q^(2*n+2*j+1))^2).
  * @author Sean A. Irvine
  */
 public class A403303 extends AbstractSequence {

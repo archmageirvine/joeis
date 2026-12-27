@@ -12,8 +12,8 @@ public class A290767 extends FilterSequence {
   /** Construct the sequence. */
   public A290767() {
     super(1, new A000040(), n ->
-      !(n.pow(2).add(n).add(1).isProbablePrime() || n.pow(2).add(n).subtract(1).isProbablePrime() || n
-        .pow(2).subtract(n).add(1).isProbablePrime() || n.pow(2).subtract(n)
+      !(n.square().add(n).add(1).isProbablePrime() || n.square().add(n).subtract(1).isProbablePrime() || n
+        .square().subtract(n).add(1).isProbablePrime() || n.square().subtract(n)
         .subtract(1).isProbablePrime()));
   }
 }

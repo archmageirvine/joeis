@@ -151,7 +151,7 @@ public class A098550 extends Sequence1 {
       first = Z.valueOf(k);
     }
     for (Z k = first; bound == null || k.compareTo(bound) < 0; k = k.add(p)) {
-      if (!used(k) && k.gcd(avoided).equals(Z.ONE)
+      if (!used(k) && k.gcd(avoided).isOne()
         && (mRule != Rule.PREVIOUS || newPrimeFactor(k, mPrevious))
         && (!mSquareFree || Predicates.SQUARE_FREE.is(k))) {
         return k;
@@ -162,9 +162,9 @@ public class A098550 extends Sequence1 {
 
   private static boolean newPrimeFactor(final Z term, final Z previous) {
     Z remaining = term;
-    while (!remaining.equals(Z.ONE)) {
+    while (!remaining.isOne()) {
       final Z divisor = remaining.gcd(previous);
-      if (divisor.equals(Z.ONE)) {
+      if (divisor.isOne()) {
         return true;
       }
       remaining = remaining.divide(divisor);

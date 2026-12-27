@@ -15,10 +15,10 @@ public class A158193 extends LambdaTable {
   /** Construct the sequence. */
   public A158193() {
     super(0, 0, r -> new Integer[] {0, Math.floorDiv(r, 2)}, (n, k) -> {
-      final Q value = new Q(Integers.SINGLETON.sum(0, Z.valueOf(n).subtract(Z.valueOf(2).multiply(k)).longValueExact(),
+      final Q value = new Q(Integers.SINGLETON.sum(0, Z.valueOf(n).subtract(Z.TWO.multiply(k)).longValueExact(),
         j -> Z.NEG_ONE.pow(Z.valueOf(k).add(1)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(2),
         Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(2), Z.valueOf(j).add(k).add(1)))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(2), Z.valueOf(2).multiply(k).add(j).add(2)))), 2);
+        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(2), Z.TWO.multiply(k).add(j).add(2)))), 2);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

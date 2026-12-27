@@ -15,7 +15,7 @@ public class A344824 extends BoundedLambdaArray {
   public A344824() {
     super(1, 1, 0, -1, (n, k) ->
       Integers.SINGLETON.sum(1, n,
-        j -> ((Z.valueOf(k).equals(Z.ZERO) && Z.valueOf(j).equals(Z.ONE)) ? Z.ONE : Z.valueOf(k).negate()
+        j -> ((Z.valueOf(k).isZero() && Z.valueOf(j).isOne()) ? Z.ONE : Z.valueOf(k).negate()
         .pow(Z.valueOf(j).subtract(1))).multiply(new Q(n, j).floor())));
   }
 }

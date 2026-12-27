@@ -12,6 +12,6 @@ public class A193798 extends PolynomialFusion {
 
   /** Construct the sequence. */
   public A193798() {
-    super((n, k) -> Binomial.binomial(n, k).multiply(Z.valueOf(3).pow(k.intValue())).multiply(Z.valueOf(2).pow(n - k)), (n, k) -> k == 0 || k.equals(n) ? Z.ONE : Z.ZERO);
+    super((n, k) -> Binomial.binomial(n, k).multiply(Z.THREE.pow(k.intValue())).multiply(Z.TWO.pow(n - k)), (n, k) -> k == 0 || k.equals(n) ? Z.ONE : Z.ZERO);
   }
 }

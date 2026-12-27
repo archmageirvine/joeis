@@ -13,10 +13,10 @@ public class A103114 extends LambdaSequence {
   /** Construct the sequence. */
   public A103114() {
     super(1, n ->
-      (Functions.FIBONACCI.z(n).mod(Z.THREE).equals(Z.ZERO) ? Functions.FIBONACCI.z(n)
-        .subtract(2) : (Functions.FIBONACCI.z(n).mod(Z.THREE).equals(Z.ONE) ? Functions.FIBONACCI.z(n)
+      (Functions.FIBONACCI.z(n).mod(Z.THREE).isZero() ? Functions.FIBONACCI.z(n)
+        .subtract(2) : (Functions.FIBONACCI.z(n).mod(Z.THREE).isOne() ? Functions.FIBONACCI.z(n)
         .add(2) : Functions.FIBONACCI.z(n))).subtract(Functions.FIBONACCI.z(Z.valueOf(n)
-        .mod(Z.THREE).equals(Z.ZERO) ? Z.valueOf(n).subtract(2) : (Z.valueOf(n)
-        .mod(Z.THREE).equals(Z.ONE) ? Z.valueOf(n).add(2) : Z.valueOf(n)))).abs());
+        .mod(Z.THREE).isZero() ? Z.valueOf(n).subtract(2) : (Z.valueOf(n)
+        .mod(Z.THREE).isOne() ? Z.valueOf(n).add(2) : Z.valueOf(n)))).abs());
   }
 }

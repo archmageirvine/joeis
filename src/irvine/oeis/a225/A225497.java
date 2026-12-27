@@ -17,7 +17,7 @@ public class A225497 extends LambdaSequence {
     super(1, n -> {
       final Q value = Rationals.SINGLETON.sum(1, n, k -> new Q(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1),
         Z.valueOf(k).subtract(1))).multiply(new Q(Z.valueOf(n)).pow(Z.valueOf(n)
-        .subtract(k).longValueExact())).multiply(Z.valueOf(k).pow(2)));
+        .subtract(k).longValueExact())).multiply(Z.valueOf(k).square()));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

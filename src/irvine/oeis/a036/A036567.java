@@ -17,7 +17,7 @@ public class A036567 extends Sequence0 {
   @Override
   public Z next() {
     Z m = C.pow(++mN).ceiling();
-    while (!mProduct.gcd(m).equals(Z.ONE)) {
+    while (!mProduct.gcd(m).isOne()) {
       m = m.add(1);
     }
     mProduct = mProduct.multiply(m);

@@ -14,7 +14,7 @@ public class A239227 extends FilterSequence {
   /** Construct the sequence. */
   public A239227() {
     super(1, new A000040(), n ->
-      n.mod(Z.valueOf(4)).equals(Z.valueOf(3)) && (Functions.DIGIT_SUM.z(2, n)
+      n.mod(Z.FOUR).equals(Z.THREE) && (Functions.DIGIT_SUM.z(2, n)
         .compareTo(Functions.DIGIT_SUM.z(2, n.multiply(3))) >= 0));
   }
 }

@@ -14,6 +14,6 @@ public class A133634 extends FilterSequence {
   /** Construct the sequence. */
   public A133634() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      (!n.isProbablePrime()) && Functions.BINOMIAL.z(n.add(4), n).mod(n).equals(Z.valueOf(1)));
+      (!n.isProbablePrime()) && Functions.BINOMIAL.z(n.add(4), n).mod(n).isOne());
   }
 }

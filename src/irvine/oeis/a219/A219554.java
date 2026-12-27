@@ -52,7 +52,7 @@ public class A219554 extends Sequence0 {
     }
 
     final Z[] qr = s.divideAndRemainder(Z.valueOf(a));
-    assert qr[1].equals(Z.ZERO);
+    assert qr[1].isZero();
     return qr[0];
   }
 

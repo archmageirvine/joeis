@@ -15,6 +15,6 @@ public class A111205 extends FilterSequence {
   public A111205() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       (!n.abs().isProbablePrime()) && (!n.isSquare()) && (Functions.GCD.z(n, n.sqrt().multiply(2).add(1))
-        .compareTo(Z.valueOf(1)) > 0));
+        .compareTo(Z.ONE) > 0));
   }
 }

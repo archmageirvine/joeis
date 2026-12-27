@@ -18,7 +18,7 @@ public class A288581 extends ConstantOrderRecurrence {
 
   @Override
   protected Z compute(final int n) {
-    final Q value = new Q(Z.valueOf(2)).pow(Functions.FIBONACCI.z(Z.valueOf(n).subtract(1)).longValueExact()).multiply(a(n - 1)).add(a(n - 2));
+    final Q value = new Q(Z.TWO).pow(Functions.FIBONACCI.z(Z.valueOf(n).subtract(1)).longValueExact()).multiply(a(n - 1)).add(a(n - 2));
     if (!value.isInteger()) {
       throw new ArithmeticException("Nonintegral recurrence term");
     }

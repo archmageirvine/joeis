@@ -18,6 +18,6 @@ public class A186236 extends LogDerivativeTransform {
 
   private A186236(final A027907 model) {
     super(new LambdaSequence(1, n -> Integers.SINGLETON.sum((n + 2) / 3, n, j ->
-      model.a(j, Math.min(n - j, 3 * j - n)).pow(2).multiply(n).divide(j))));
+      model.a(j, Math.min(n - j, 3 * j - n)).square().multiply(n).divide(j))));
   }
 }

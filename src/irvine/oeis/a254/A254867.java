@@ -15,6 +15,6 @@ public class A254867 extends FilterSequence {
   public A254867() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.PRIME.z(n).add(n).isProbablePrime() && Functions.PRIME.z(n).add(n
-        .pow(2)).isProbablePrime());
+        .square()).isProbablePrime());
   }
 }

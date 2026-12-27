@@ -15,6 +15,6 @@ public class A178570 extends FilterSequence {
   public A178570() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.PRIME.z(n.add(1)).mod(Functions.PRIME.z(n.add(2))
-        .subtract(Functions.PRIME.z(n))).equals(Z.valueOf(1)));
+        .subtract(Functions.PRIME.z(n))).isOne());
   }
 }

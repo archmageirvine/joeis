@@ -15,6 +15,6 @@ public class A351319 extends LambdaSequence {
     super(1, n ->
       new Q(n, (Z.valueOf(n).subtract(Z.valueOf(n).sqrt().square())
         .compareTo(Z.valueOf(n).sqrt()) > 0 ? Z.valueOf(n).sqrt().add(1) : Z.valueOf(n).sqrt())
-        .pow(2)).floor());
+        .square()).floor());
   }
 }

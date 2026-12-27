@@ -15,7 +15,7 @@ public class A116883 extends FilterSequence {
   /** Construct the sequence. */
   public A116883() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      new Q(n).compareTo(new Q(Z.valueOf(4)).pow(Functions.VALUATION.z(n,
-        Z.valueOf(2)).longValueExact())) >= 0);
+      new Q(n).compareTo(new Q(Z.FOUR).pow(Functions.VALUATION.z(n,
+        Z.TWO).longValueExact())) >= 0);
   }
 }

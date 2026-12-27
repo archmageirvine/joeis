@@ -13,6 +13,6 @@ public class A355474 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A355474() {
-    super(1, 1, 1, 1, (m, n) -> Integers.SINGLETON.sum(1, m, i -> Integers.SINGLETON.sum(1, Z.valueOf(n).min(Z.valueOf(i)).longValueExact(), j -> Functions.GCD.z(Z.valueOf(i), Z.valueOf(j)).equals(Z.ONE) ? Z.ONE : Z.ZERO)));
+    super(1, 1, 1, 1, (m, n) -> Integers.SINGLETON.sum(1, m, i -> Integers.SINGLETON.sum(1, Z.valueOf(n).min(Z.valueOf(i)).longValueExact(), j -> Functions.GCD.z(Z.valueOf(i), Z.valueOf(j)).isOne() ? Z.ONE : Z.ZERO)));
   }
 }

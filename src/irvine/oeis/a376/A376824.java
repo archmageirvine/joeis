@@ -14,7 +14,7 @@ public class A376824 extends IndexedExpressionSequence {
 
   /** Construct the sequence. */
   public A376824() {
-    super(1, (n, s) -> s[1].a(n).subtract(Z.valueOf(4).multiply(s[2].a(n))).add(Z.valueOf(6).multiply(s[0].a(n))).subtract(4),
+    super(1, (n, s) -> s[1].a(n).subtract(Z.FOUR.multiply(s[2].a(n))).add(Z.SIX.multiply(s[0].a(n))).subtract(4),
       source(0, new A179043()), source(1, new A184272()), source(1, new A184278()));
   }
 }

@@ -3,6 +3,7 @@ package irvine.oeis;
 import java.util.TreeMap;
 
 import irvine.math.z.Z;
+import irvine.util.string.StringUtils;
 
 /**
  * A sequence reporting the position of <code>n</code> in a sequence.  It assumes
@@ -14,6 +15,8 @@ public class InverseSequence extends AbstractSequence {
 
   private static final int DEFOFF = 1;
   private static final int BIT_LIMIT = 50;
+  private final boolean mVerbose = "true".equals(System.getProperty("oeis.verbose"));
+  private final long mVerboseMod = Long.parseLong(System.getProperty("oeis.verbose.mod", "1000000"));
   private final Sequence mS;
   protected final TreeMap<Long, Long> mMap = new TreeMap<>();
   protected long mN;
@@ -87,6 +90,9 @@ public class InverseSequence extends AbstractSequence {
       // to reach that value.  So we simply discard big values.
       if (s.bitLength() < BIT_LIMIT) {
         mMap.putIfAbsent(s.longValueExact(), mM);
+      }
+      if (mVerbose && mM % mVerboseMod == 0) {
+        StringUtils.message("Inverse search completed to " + mM);
       }
     }
     return Z.valueOf(mMap.remove(mN));

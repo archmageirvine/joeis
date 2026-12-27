@@ -15,6 +15,6 @@ public class A121503 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A121503() {
-    super(0, NUM, n -> new Q(4).subtract(Rationals.SINGLETON.sum(0, n, k -> new Q(Functions.CATALAN.z(k).multiply(Z.TWO.pow(k + 1).add(1)), Z.valueOf(16).pow(k))).divide(4)));
+    super(0, NUM, n -> Q.FOUR.subtract(Rationals.SINGLETON.sum(0, n, k -> new Q(Functions.CATALAN.z(k).multiply(Z.TWO.pow(k + 1).add(1)), Z.valueOf(16).pow(k))).divide(4)));
   }
 }

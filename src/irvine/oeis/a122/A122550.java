@@ -17,7 +17,7 @@ public class A122550 extends LambdaSequence {
       final Z p2 = Functions.PRIME.z(Z.valueOf(n).add(1));
       final Z p3 = Functions.PRIME.z(Z.valueOf(n).add(2));
       final Z y = p3.subtract(p1);
-      return Functions.SQRT.z(p2.pow(2).add(y.pow(2)));
+      return Functions.SQRT.z(p2.square().add(y.square()));
     });
   }
 }

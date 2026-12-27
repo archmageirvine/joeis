@@ -11,6 +11,6 @@ public class A400304 extends BinomialKernelSequence {
 
   /** Construct the sequence. */
   public A400304() {
-    super((n, k) -> n + k, (n, k) -> k, (n, k) -> Z.valueOf(4).pow(k - 1));
+    super((n, k) -> n + k, (n, k) -> k, (n, k) -> Z.FOUR.pow(k - 1));
   }
 }

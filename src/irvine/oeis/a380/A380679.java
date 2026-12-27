@@ -11,8 +11,8 @@ public class A380679 extends ImplicitSeriesSum {
 
   /** Construct the sequence. */
   public A380679() {
-    super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.pow(SQ.add(SQ.monomial(new Q(1), 0), SQ.x()), exact(new
-      Q(k).multiply(new Q(3).multiply(new Q(k)).add(new Q(1))).divide(new Q(2))).longValueExact()), SQ.powE(a,
-      new Q(k).multiply(new Q(k).add(new Q(1))).divide(new Q(2)))));
+    super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.pow(SQ.add(SQ.monomial(Q.ONE, 0), SQ.x()), exact(new
+      Q(k).multiply(Q.THREE.multiply(new Q(k)).add(Q.ONE)).divide(Q.TWO)).longValueExact()), SQ.powE(a,
+      new Q(k).multiply(new Q(k).add(Q.ONE)).divide(Q.TWO))));
   }
 }

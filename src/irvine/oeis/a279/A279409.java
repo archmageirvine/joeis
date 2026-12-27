@@ -13,7 +13,7 @@ public class A279409 extends LambdaTable {
   /** Construct the sequence. */
   public A279409() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) ->
-      Z.valueOf(k).equals(Z.ONE) ? (Z.valueOf(n).equals(Z.ONE) ? Z.ONE : new Q(n,
+      Z.valueOf(k).isOne() ? (Z.valueOf(n).isOne() ? Z.ONE : new Q(n,
         2).floor()) : new Q(new Q(n, 2).floor().multiply(k).min(new Q(k, 2).floor().multiply(n)),
         2).floor());
   }

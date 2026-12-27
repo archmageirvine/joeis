@@ -21,7 +21,7 @@ public class A262260 extends TupleTransformSequence {
 
   /** Construct the sequence. */
   public A262260() {
-    super(0, (n, s) -> quotient(s[1].subtract(s[0]).add(1), Z.valueOf(2)), "",
+    super(0, (n, s) -> quotient(s[1].subtract(s[0]).add(1), Z.TWO), "",
       new A001316().skip(1), new A006046().skip(1));
   }
 }

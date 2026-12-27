@@ -12,6 +12,6 @@ public class A228832 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A228832() {
-    super(0, 0, 0, (n, k) -> Functions.BINOMIAL.z(Z.valueOf(n).multiply(k), Z.valueOf(k).pow(2)));
+    super(0, 0, 0, (n, k) -> Functions.BINOMIAL.z(Z.valueOf(n).multiply(k), Z.valueOf(k).square()));
   }
 }

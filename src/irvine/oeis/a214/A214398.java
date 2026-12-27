@@ -13,6 +13,6 @@ public class A214398 extends LambdaTable {
   /** Construct the sequence. */
   public A214398() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) ->
-      Functions.BINOMIAL.z(Z.valueOf(k).pow(2).add(n).subtract(k).subtract(1), Z.valueOf(n).subtract(k)));
+      Functions.BINOMIAL.z(Z.valueOf(k).square().add(n).subtract(k).subtract(1), Z.valueOf(n).subtract(k)));
   }
 }

@@ -14,7 +14,7 @@ public class A373676 extends FilterSequence {
   /** Construct the sequence. */
   public A373676() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.equals(Z.valueOf(1)) || ((!Predicates.PRIME_POWER.is(n)) && Predicates.PRIME_POWER.is(n
+      n.isOne() || ((!Predicates.PRIME_POWER.is(n)) && Predicates.PRIME_POWER.is(n
         .subtract(1))));
   }
 }

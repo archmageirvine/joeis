@@ -13,6 +13,6 @@ public class A274546 extends FilterSequence {
 
   /** Construct the sequence. */
   public A274546() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> (!n.mod(Z.valueOf(5)).equals(Z.valueOf(0))) && Predicates.SQUARE_FREE.is(n));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> (!n.mod(Z.FIVE).isZero()) && Predicates.SQUARE_FREE.is(n));
   }
 }

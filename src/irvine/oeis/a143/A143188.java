@@ -14,9 +14,9 @@ public class A143188 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A143188() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = Z.valueOf(n).subtract(k).multiply(k).equals(Z.valueOf(0)) ? new Q(Z.valueOf(1)) : ((Z.valueOf(k)
-        .compareTo(new Q(n, 2).floor()) <= 0) ? new Q(Z.valueOf(3).subtract(Z.NEG_ONE.pow(k)).multiply(k)
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))), 2) : new Q(Z.valueOf(3)
+      final Q value = Z.valueOf(n).subtract(k).multiply(k).isZero() ? new Q(Z.ONE) : ((Z.valueOf(k)
+        .compareTo(new Q(n, 2).floor()) <= 0) ? new Q(Z.THREE.subtract(Z.NEG_ONE.pow(k)).multiply(k)
+        .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))), 2) : new Q(Z.THREE
         .subtract(Z.NEG_ONE.pow(Z.valueOf(n).subtract(k))).multiply(Z.valueOf(n).subtract(k))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(n).subtract(k))), 2));
       if (!value.isInteger()) {

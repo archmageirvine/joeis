@@ -15,9 +15,9 @@ public class A354181 extends FilterSequence {
   /** Construct the sequence. */
   public A354181() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      !new Q(Functions.SIGMA.z(0, n)).equals(new Q(Z.valueOf(2))
-        .pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n), Z.valueOf(2)).longValueExact())
-        .multiply(new Q(Z.valueOf(3)).pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n),
-        Z.valueOf(3)).longValueExact()))));
+      !new Q(Functions.SIGMA.z(0, n)).equals(new Q(Z.TWO)
+        .pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n), Z.TWO).longValueExact())
+        .multiply(new Q(Z.THREE).pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n),
+        Z.THREE).longValueExact()))));
   }
 }

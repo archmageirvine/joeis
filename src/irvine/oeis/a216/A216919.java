@@ -13,6 +13,6 @@ public class A216919 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A216919() {
-    super(1, 0, 1, 1, (m, n) -> Integers.SINGLETON.product(2, m, k -> Functions.GCD.z(Z.valueOf(k), Z.valueOf(n)).equals(Z.ONE) ? Z.valueOf(k) : Z.ONE));
+    super(1, 0, 1, 1, (m, n) -> Integers.SINGLETON.product(2, m, k -> Functions.GCD.z(Z.valueOf(k), Z.valueOf(n)).isOne() ? Z.valueOf(k) : Z.ONE));
   }
 }

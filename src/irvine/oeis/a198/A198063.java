@@ -12,7 +12,7 @@ public class A198063 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A198063() {
     super(0, 0, 0, (n, k) ->
-      Z.valueOf(k).pow(2).multiply(2).multiply(n).subtract(Z.TWO.multiply(k).multiply(Z.valueOf(n)
-        .pow(2))).add(Z.valueOf(n).pow(3)));
+      Z.valueOf(k).square().multiply(2).multiply(n).subtract(Z.TWO.multiply(k).multiply(Z.valueOf(n)
+        .square())).add(Z.valueOf(n).pow(3)));
   }
 }

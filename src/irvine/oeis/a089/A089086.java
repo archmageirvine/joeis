@@ -12,6 +12,6 @@ public class A089086 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A089086() {
-    super(0, n -> Functions.GCD.z(Z.valueOf(n).pow(2).subtract(5), Z.valueOf(n).pow(2).add(5)));
+    super(0, n -> Functions.GCD.z(Z.valueOf(n).square().subtract(5), Z.valueOf(n).square().add(5)));
   }
 }

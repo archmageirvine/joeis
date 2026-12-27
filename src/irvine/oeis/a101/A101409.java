@@ -16,9 +16,9 @@ public class A101409 extends BoundedLambdaTriangle {
   public A101409() {
     super(1, 1, 1, (n, k) -> {
       final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(k).subtract(1).longValueExact(), i -> new Q(Z.valueOf(k)
-        .add(i), Z.valueOf(2).multiply(n).subtract(k).add(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(k)
-        .subtract(1), Z.valueOf(i))).multiply(Functions.BINOMIAL.z(Z.valueOf(3).multiply(n)
-        .subtract(Z.valueOf(2).multiply(k)).add(i).subtract(1), Z.valueOf(n).subtract(k))));
+        .add(i), Z.TWO.multiply(n).subtract(k).add(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(k)
+        .subtract(1), Z.valueOf(i))).multiply(Functions.BINOMIAL.z(Z.THREE.multiply(n)
+        .subtract(Z.TWO.multiply(k)).add(i).subtract(1), Z.valueOf(n).subtract(k))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

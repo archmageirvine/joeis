@@ -13,7 +13,7 @@ public class A275246 extends LambdaSequence {
   /** Construct the sequence. */
   public A275246() {
     super(1, n ->
-      Z.valueOf(n).equals(Z.ONE) ? Z.EIGHT : Functions.PRIME.z(Z.TWO.multiply(n).subtract(2))
+      Z.valueOf(n).isOne() ? Z.EIGHT : Functions.PRIME.z(Z.TWO.multiply(n).subtract(2))
         .multiply(Functions.PRIME.z(Z.TWO.multiply(n).subtract(1))));
   }
 }

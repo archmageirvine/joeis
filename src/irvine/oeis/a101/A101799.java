@@ -15,6 +15,6 @@ public class A101799 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A101799() {
-    super(0, n -> LaguerrePolynomials.p(0, n + 1, new Q(-1)).multiply(Functions.FACTORIAL.z(n + 1)).multiply(Integers.SINGLETON.product(0, n, p -> Functions.FACTORIAL.z(p).square())).num());
+    super(0, n -> LaguerrePolynomials.p(0, n + 1, Q.NEG_ONE).multiply(Functions.FACTORIAL.z(n + 1)).multiply(Integers.SINGLETON.product(0, n, p -> Functions.FACTORIAL.z(p).square())).num());
   }
 }

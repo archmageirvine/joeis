@@ -14,10 +14,10 @@ public class A110392 extends LambdaSequence {
   /** Construct the sequence. */
   public A110392() {
     super(0, n -> {
-      final Q value = new Q(Functions.FIBONACCI.z(Z.valueOf(2).multiply(n).add(1).pow(2).add(1)).multiply(2)
-        .subtract(Functions.FIBONACCI.z(Z.valueOf(2).multiply(n).add(1).pow(2))),
-        Functions.FIBONACCI.z(Z.valueOf(2).multiply(n).add(2)).multiply(2)
-        .subtract(Functions.FIBONACCI.z(Z.valueOf(2).multiply(n).add(1))));
+      final Q value = new Q(Functions.FIBONACCI.z(Z.TWO.multiply(n).add(1).square().add(1)).multiply(2)
+        .subtract(Functions.FIBONACCI.z(Z.TWO.multiply(n).add(1).square())),
+        Functions.FIBONACCI.z(Z.TWO.multiply(n).add(2)).multiply(2)
+        .subtract(Functions.FIBONACCI.z(Z.TWO.multiply(n).add(1))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

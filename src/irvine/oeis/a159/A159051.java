@@ -13,6 +13,6 @@ public class A159051 extends FilterSequence {
 
   /** Construct the sequence. */
   public A159051() {
-    super(1, new LambdaSequence(2, Z::valueOf), n -> Functions.FIBONACCI.z(n.subtract(2)).mod(n).equals(Z.valueOf(0)));
+    super(1, new LambdaSequence(2, Z::valueOf), n -> Functions.FIBONACCI.z(n.subtract(2)).mod(n).isZero());
   }
 }

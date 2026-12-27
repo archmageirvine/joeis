@@ -15,6 +15,6 @@ public class A350743 extends LambdaSequence {
   public A350743() {
     super(1, n ->
       Integers.SINGLETON.sum(1, n, k -> Functions.SIGMA.z(k, Z.valueOf(n))
-        .mod(Z.valueOf(k)).equals(Z.ZERO) ? Z.ONE : Z.ZERO));
+        .mod(Z.valueOf(k)).isZero() ? Z.ONE : Z.ZERO));
   }
 }

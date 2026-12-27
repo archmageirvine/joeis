@@ -16,7 +16,7 @@ public class A299905 extends BoundedLambdaArray {
   public A299905() {
     super(0, 0, 0, 1, (n, k) -> {
       final Q value = Rationals.SINGLETON.sum(2, Z.valueOf(k).min(Z.valueOf(n)).longValueExact(), j -> new Q(1, 2)
-        .multiply(Z.valueOf(j).subtract(1)).multiply(Functions.FACTORIAL.z(j).pow(2))
+        .multiply(Z.valueOf(j).subtract(1)).multiply(Functions.FACTORIAL.z(j).square())
         .multiply(Functions.STIRLING2.z(Z.valueOf(k).add(1), Z.valueOf(j).add(1)))
         .multiply(Functions.STIRLING2.z(Z.valueOf(n).add(1), Z.valueOf(j).add(1))));
       if (!value.isInteger()) {

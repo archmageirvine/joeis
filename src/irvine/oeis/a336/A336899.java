@@ -13,6 +13,6 @@ public class A336899 extends LambdaSequence {
   /** Construct the sequence. */
   public A336899() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : new Q(n, Z.FOUR.pow(n).subtract(Z.ONE.shiftLeft(n))).den());
+      Z.valueOf(n).isZero() ? Z.ONE : new Q(n, Z.FOUR.pow(n).subtract(Z.ONE.shiftLeft(n))).den());
   }
 }

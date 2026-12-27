@@ -14,9 +14,9 @@ public class A134066 extends LambdaTable {
   public A134066() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) ->
       Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(3)
-        .subtract(Z.valueOf(k).equals(Z.ZERO) ? Z.ONE : Z.ZERO)
-        .subtract(Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Z.ZERO)
-        .add(Z.valueOf(k).equals(Z.ZERO) ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))
+        .subtract(Z.valueOf(k).isZero() ? Z.ONE : Z.ZERO)
+        .subtract(Z.valueOf(n).isZero() ? Z.ONE : Z.ZERO)
+        .add(Z.valueOf(k).isZero() ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))
         .multiply(2)).subtract(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))));
   }
 }

@@ -15,7 +15,7 @@ public class A210658 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A210658() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = Rationals.SINGLETON.sum(k, n, i -> new Q(Functions.BINOMIAL.z(Z.valueOf(2).multiply(i),
+      final Q value = Rationals.SINGLETON.sum(k, n, i -> new Q(Functions.BINOMIAL.z(Z.TWO.multiply(i),
         Z.valueOf(i)), Z.valueOf(i).add(1)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

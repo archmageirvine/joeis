@@ -11,6 +11,6 @@ public class A174281 extends FilterSequence {
 
   /** Construct the sequence. */
   public A174281() {
-    super(1, new A000040(), n -> n.pow(2).multiply(20).add(n.multiply(32)).add(13).isProbablePrime());
+    super(1, new A000040(), n -> n.square().multiply(20).add(n.multiply(32)).add(13).isProbablePrime());
   }
 }

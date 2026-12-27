@@ -15,6 +15,6 @@ public class A111119 extends LambdaSequence {
   public A111119() {
     super(1, n ->
       Integers.SINGLETON.product(1, n, k -> Functions.GCD.z(Z.valueOf(n),
-        Z.valueOf(k)).equals(Z.ONE) ? Functions.FIBONACCI.z(k) : Z.ONE));
+        Z.valueOf(k)).isOne() ? Functions.FIBONACCI.z(k) : Z.ONE));
   }
 }

@@ -13,6 +13,6 @@ public class A211191 extends FilterSequence {
 
   /** Construct the sequence. */
   public A211191() {
-    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(11)), n -> !Predicates.SQUARE_FREE.is(n.pow(2).add(4)));
+    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(11)), n -> !Predicates.SQUARE_FREE.is(n.square().add(4)));
   }
 }

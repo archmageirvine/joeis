@@ -13,11 +13,11 @@ public class A235199 extends MultiplicativeSequence {
   /** Construct the sequence. */
   public A235199() {
     super(0, (self, p, e) -> {
-      if (p.equals(Z.valueOf(5))) {
-        return Z.valueOf(7).pow(e);
+      if (p.equals(Z.FIVE)) {
+        return Z.SEVEN.pow(e);
       }
-      if (p.equals(Z.valueOf(7))) {
-        return Z.valueOf(5).pow(e);
+      if (p.equals(Z.SEVEN)) {
+        return Z.FIVE.pow(e);
       }
       if (p.compareTo(Z.FIVE) < 0) {
         return p.pow(e);

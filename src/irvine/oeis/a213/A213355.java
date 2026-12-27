@@ -28,7 +28,7 @@ public class A213355 extends CachedSequence {
   public A213355() {
     super(1, (self, n) -> {
       // The first digit sum must itself qualify for index n-1.
-      final Z min = n.equals(Z.ONE) ? Z.ZERO : self.a(n.subtract(1));
+      final Z min = n.isOne() ? Z.ZERO : self.a(n.subtract(1));
       final Z lower = Z.TEN.pow(min.divide(9)).multiply(min.mod(9) + 1).subtract(1);
       final Fast prime = new Fast();
       for (Z p = prime.nextPrime(lower.subtract(1).max(Z.ONE)); ; p = prime.nextPrime(skip(p, min))) {

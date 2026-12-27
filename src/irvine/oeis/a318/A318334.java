@@ -12,6 +12,6 @@ public class A318334 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A318334() {
-    super(0, HenselRoot.periodic(10, 1, Z.valueOf(7), 5, 10).digits(0));
+    super(0, HenselRoot.periodic(10, 1, Z.SEVEN, 5, 10).digits(0));
   }
 }

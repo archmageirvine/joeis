@@ -156,7 +156,7 @@ public class A400180 extends Sequence1 {
   }
 
   private static long hinduCalendarYear(final Q t) {
-    return new Q(0).add(t.subtract(new Q(HINDU_EPOCH)).divide(SIDEREAL_YEAR).subtract(solarLongitude(t).divide(Q360))).round().longValueExact();
+    return Q.ZERO.add(t.subtract(new Q(HINDU_EPOCH)).divide(SIDEREAL_YEAR).subtract(solarLongitude(t).divide(Q360))).round().longValueExact();
   }
 
   private static Q dailyMotion(final long date) {
@@ -195,8 +195,8 @@ public class A400180 extends Sequence1 {
   private static Q sunrise(final long date) {
     return SUNRISE_CACHE.computeIfAbsent(date, d -> {
       final Q toDays = new Q(1577917828L, 1582237828L * 360);
-      final Q correction = ascensionalDifference(new Q(d)).add(dailyMotion(d).multiply(risingSign(new Q(d))).divide(new Q(4)));
-      return new Q(d).add(new Q(6).multiply(HOUR)).subtract(equationOfTime(d)).add(toDays.multiply(correction));
+      final Q correction = ascensionalDifference(new Q(d)).add(dailyMotion(d).multiply(risingSign(new Q(d))).divide(Q.FOUR));
+      return new Q(d).add(Q.SIX.multiply(HOUR)).subtract(equationOfTime(d)).add(toDays.multiply(correction));
     });
   }
 
@@ -220,7 +220,7 @@ public class A400180 extends Sequence1 {
     final Q approx = new Q(HINDU_EPOCH).add(SIDEREAL_YEAR.multiply(new Q(year + LUNAR_ERA).add(yearFraction)));
     final Q lag = modRange(solarLongitude(approx).divide(Q360).subtract(yearFraction), QNEG_HALF, Q.HALF);
     final long ingress = approx.subtract(SIDEREAL_YEAR.multiply(lag)).floor().longValueExact();
-    final long ingressDay = lunarDayAt(new Q(ingress).add(new Q(6).multiply(HOUR)));
+    final long ingressDay = lunarDayAt(new Q(ingress).add(Q.SIX.multiply(HOUR)));
     final long elapsed;
     if (ingressDay > 3 && ingressDay < 27) {
       elapsed = ingressDay;

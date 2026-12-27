@@ -25,7 +25,7 @@ public class A104557 extends Triangle {
       return Functions.FACTORIAL.z(n);
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return get(n - 1, k).multiply(n).add(get(n - 2, k - 2));
   }

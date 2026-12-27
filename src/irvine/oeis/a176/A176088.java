@@ -12,6 +12,6 @@ public class A176088 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A176088() {
-    super(0, 0, 1, 1, (n, k) -> new Q(Z.valueOf(10).pow(n), Z.valueOf(10).pow(k).subtract(1)).ceiling());
+    super(0, 0, 1, 1, (n, k) -> new Q(Z.TEN.pow(n), Z.TEN.pow(k).subtract(1)).ceiling());
   }
 }

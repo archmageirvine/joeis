@@ -11,6 +11,6 @@ public class A163138 extends NonlinearExponentialSequence {
 
   /** Construct the sequence. */
   public A163138() {
-    super(0, (k, b) -> SZ.pow(SZ.add(SZ.monomial(Z.valueOf(2).pow(k), 0), b), k));
+    super(0, (k, b) -> SZ.pow(SZ.add(SZ.monomial(Z.TWO.pow(k), 0), b), k));
   }
 }

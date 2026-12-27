@@ -19,7 +19,7 @@ public class A135208 extends AbstractSequence {
   public A135208() {
     super(0);
     mN = 0;
-    mA1 = Z.valueOf(1);
+    mA1 = Z.ONE;
   }
 
   @Override

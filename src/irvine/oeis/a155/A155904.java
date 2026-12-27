@@ -11,8 +11,8 @@ public class A155904 extends PrimeAndTwoSummands {
 
   /** Construct the sequence. */
   public A155904() {
-    super(1, n -> 2 * n - 1, k -> Z.valueOf(2).pow(k + 1L),
-      k -> Z.valueOf(2).pow(k + 1L), n -> 5, 1, true,
+    super(1, n -> 2 * n - 1, k -> Z.TWO.pow(k + 1L),
+      k -> Z.TWO.pow(k + 1L), n -> 5, 1, true,
       null);
   }
 }

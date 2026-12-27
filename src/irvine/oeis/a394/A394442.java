@@ -15,7 +15,7 @@ public class A394442 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A394442() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = Rationals.SINGLETON.sum(0, k, j -> new Q(Z.valueOf(2)).pow(Z.valueOf(n)
+      final Q value = Rationals.SINGLETON.sum(0, k, j -> new Q(Z.TWO).pow(Z.valueOf(n)
         .subtract(j).longValueExact()).multiply(Functions.FACTORIAL.z(j))
         .multiply(Functions.STIRLING2.z(Z.valueOf(n), Z.valueOf(j))));
       if (!value.isInteger()) {

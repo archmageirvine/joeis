@@ -18,8 +18,8 @@ public class A089435 extends BoundedLambdaTriangle {
       final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n).add(k).subtract(2), Z.valueOf(k))
         .multiply(Integers.SINGLETON.sum(0, new Q(Z.valueOf(n).subtract(k).subtract(2),
         2).floor().longValueExact(), i -> Functions.BINOMIAL.z(Z.valueOf(n).add(k).add(i).subtract(2),
-        Z.valueOf(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(3).multiply(n).subtract(3).subtract(k)
-        .subtract(i), Z.valueOf(2).multiply(n).subtract(1).add(i))))), Z.valueOf(n).subtract(1));
+        Z.valueOf(i)).multiply(Functions.BINOMIAL.z(Z.THREE.multiply(n).subtract(3).subtract(k)
+        .subtract(i), Z.TWO.multiply(n).subtract(1).add(i))))), Z.valueOf(n).subtract(1));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

@@ -22,7 +22,7 @@ public class A258222 extends UpperLeftTriangle implements DirectArray {
     @Override
     protected Q compute(final Long x, final Long y, final Long t, final Long k) {
       return
-        y > x || y < 0 ? new Q(0) : (x == 0 ? new Q(1) : get(x - 1, y - 1, 0L, k).multiply(t == 1L ? new Q(k * x + y).divide(y) : new Q(1)).add(get(x - 1, y + 1, 1L, k)));
+        y > x || y < 0 ? Q.ZERO : (x == 0 ? Q.ONE : get(x - 1, y - 1, 0L, k).multiply(t == 1L ? new Q(k * x + y).divide(y) : Q.ONE).add(get(x - 1, y + 1, 1L, k)));
     }
   };
 

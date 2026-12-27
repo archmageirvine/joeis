@@ -12,8 +12,8 @@ public class A304034 extends PrimeAndTwoSummands {
 
   /** Construct the sequence. */
   public A304034() {
-    super(1, n -> n, k -> Z.valueOf(2).pow(k + 1L),
-      k -> Z.valueOf(3).pow(k + 1L), n -> 1 + (n & 1), 1, false,
+    super(1, n -> n, k -> Z.TWO.pow(k + 1L),
+      k -> Z.THREE.pow(k + 1L), n -> 1 + (n & 1), 1, false,
       Predicates.SQUARE_FREE::is);
   }
 }

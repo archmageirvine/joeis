@@ -1,7 +1,6 @@
 package irvine.oeis.a267;
 
 import irvine.math.function.Functions;
-import irvine.math.z.Z;
 import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
@@ -13,6 +12,6 @@ public class A267067 extends FilterSequence {
 
   /** Construct the sequence. */
   public A267067() {
-    super(1, new A000040(), n -> Functions.MOBIUS.z(n.subtract(2)).equals(Z.valueOf(1)));
+    super(1, new A000040(), n -> Functions.MOBIUS.z(n.subtract(2)).isOne());
   }
 }

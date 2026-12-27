@@ -11,6 +11,6 @@ public class A382310 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A382310() {
-    super(0, 0, 0, 1, (n, k) -> Z.valueOf(n).pow(2).subtract(Z.FOUR.multiply(k)).abs());
+    super(0, 0, 0, 1, (n, k) -> Z.valueOf(n).square().subtract(Z.FOUR.multiply(k)).abs());
   }
 }

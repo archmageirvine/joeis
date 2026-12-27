@@ -21,7 +21,7 @@ public class A364378 extends Sequence1 {
       return Z.TWO;
     }
     final Z palindrome = mPalindromes.next();
-    mInsertTwo = palindrome.equals(Z.ONE);
+    mInsertTwo = palindrome.isOne();
     // Any binary word is a valid Jacobsthal word. A digit 2 requires
     // every lower digit to be zero, so 2 can only occur alone in a palindrome.
     Z sum = Z.ZERO;

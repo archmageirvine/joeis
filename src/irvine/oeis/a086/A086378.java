@@ -110,7 +110,7 @@ public class A086378 extends Sequence1 {
     // Remove common factors from a, b and d
     private Quad reduce() {
       final Z g = mA.abs().gcd(mB.abs()).gcd(mD);
-      if (!g.equals(Z.ONE)) {
+      if (!g.isOne()) {
         return new Quad(mA.divide(g), mB.divide(g), mD.divide(g), mN);
       }
       return this;

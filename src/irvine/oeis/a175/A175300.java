@@ -20,7 +20,7 @@ public class A175300 extends AbstractSequence {
   /** Construct the sequence */
   public A175300() {
     super(1);
-    mA1 = Z.valueOf(1);
+    mA1 = Z.ONE;
   }
 
   @Override

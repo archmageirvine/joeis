@@ -13,8 +13,8 @@ public class A152493 extends FilterSequence {
   /** Construct the sequence. */
   public A152493() {
     super(0, new LambdaSequence(0, Z::valueOf), n ->
-      Z.valueOf(Z.valueOf(2).pow(n).add(Z.valueOf(5)
+      Z.valueOf(Z.TWO.pow(n).add(Z.FIVE
         .pow(n)).toString(10).chars().filter(_digit -> _digit == Character.forDigit(0,
-        10)).count()).equals(Z.valueOf(0)));
+        10)).count()).isZero());
   }
 }

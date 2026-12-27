@@ -37,7 +37,7 @@ public class A159140 extends AbstractSequence {
 
   private static void add(final Map<List<Integer>, Z> sum, final Map<List<Integer>, Z> row, final Z weight) {
     for (final Map.Entry<List<Integer>, Z> entry : row.entrySet()) {
-      final Z value = weight.equals(Z.ONE) ? entry.getValue() : entry.getValue().multiply(weight);
+      final Z value = weight.isOne() ? entry.getValue() : entry.getValue().multiply(weight);
       sum.merge(entry.getKey(), value, Z::add);
     }
   }

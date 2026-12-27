@@ -13,6 +13,6 @@ public class A192459 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A192459() {
-    super(0, n -> new Q(1, 3).multiply(Z.valueOf(2).pow(Z.valueOf(n).add(1)).multiply(Functions.FACTORIAL.z(Z.valueOf(n).add(1))).add(Functions.MULTIFACTORIAL.z(Z.valueOf(2).multiply(n).subtract(1).longValueExact()))).toZ());
+    super(0, n -> new Q(1, 3).multiply(Z.TWO.pow(Z.valueOf(n).add(1)).multiply(Functions.FACTORIAL.z(Z.valueOf(n).add(1))).add(Functions.MULTIFACTORIAL.z(Z.TWO.multiply(n).subtract(1).longValueExact()))).toZ());
   }
 }

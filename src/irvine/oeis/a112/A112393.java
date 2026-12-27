@@ -14,6 +14,6 @@ public class A112393 extends FilterSequence {
   /** Construct the sequence. */
   public A112393() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.BIG_OMEGA.z(n).equals(Z.valueOf(2)) && n.multiply(3).subtract(2).isSquare());
+      Functions.BIG_OMEGA.z(n).equals(Z.TWO) && n.multiply(3).subtract(2).isSquare());
   }
 }

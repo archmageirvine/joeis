@@ -15,7 +15,7 @@ public class A375937 extends FilterSequence {
   public A375937() {
     super(1, new A005408(), n -> {
       Z x = n;
-      while (!x.equals(Z.ONE)) {
+      while (!x.isOne()) {
         x = Functions.COLLATZ.z(x).makeOdd();
         if (x.compareTo(n) > 0) {
           return false;

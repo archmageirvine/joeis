@@ -15,8 +15,8 @@ public class A371920 extends FilterSequence {
   public A371920() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       (Functions.SIGMA.z(1, n).subtract(n.multiply(2))
-        .compareTo(Z.valueOf(0)) > 0) && (Functions.SIGMA.z(1, Functions.SIGMA.z(1, n).subtract(n
+        .compareTo(Z.ZERO) > 0) && (Functions.SIGMA.z(1, Functions.SIGMA.z(1, n).subtract(n
         .multiply(2))).subtract(Functions.SIGMA.z(1, n).subtract(n.multiply(2)).multiply(2))
-        .compareTo(Z.valueOf(0)) > 0));
+        .compareTo(Z.ZERO) > 0));
   }
 }

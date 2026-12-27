@@ -12,6 +12,6 @@ public class A271499 extends FilterSequence {
 
   /** Construct the sequence. */
   public A271499() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> !Z.valueOf(Z.valueOf(n.bitCount()).abs().bitCount()).equals(Z.valueOf(1)));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> !Z.valueOf(Z.valueOf(n.bitCount()).abs().bitCount()).isOne());
   }
 }

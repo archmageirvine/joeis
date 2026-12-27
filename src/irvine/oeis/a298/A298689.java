@@ -14,6 +14,6 @@ public class A298689 extends ImplicitSeriesSum {
   public A298689() {
     super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(new Q(Binomial.binomial(exact(new Q(k).pow(exact(new
       Q(2)).longValueExact())).longValueExact(), exact(new Q(k)).longValueExact())), 0), SQ.powE(a, new
-      Q(k).pow(exact(new Q(2)).longValueExact()))));
+      Q(k).pow(exact(Q.TWO).longValueExact()))));
   }
 }

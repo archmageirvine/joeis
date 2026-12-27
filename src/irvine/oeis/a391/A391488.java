@@ -12,7 +12,7 @@ public class A391488 extends LambdaTable {
   /** Construct the sequence. */
   public A391488() {
     super(1, 1, r -> new Integer[] {0, r - 1}, (n, k) ->
-      Z.valueOf(k).equals(Z.ZERO) ? Z.valueOf(n) : Z.valueOf(n).subtract(k).multiply(Z.valueOf(k).add(1)
+      Z.valueOf(k).isZero() ? Z.valueOf(n) : Z.valueOf(n).subtract(k).multiply(Z.valueOf(k).add(1)
         .pow(n).subtract(Z.valueOf(k).pow(n).multiply(2)).add(Z.valueOf(k).subtract(1).pow(n))));
   }
 }

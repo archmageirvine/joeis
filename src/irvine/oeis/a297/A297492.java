@@ -12,7 +12,7 @@ public class A297492 extends LambdaSequence {
   /** Construct the sequence. */
   public A297492() {
     super(1, n ->
-      Functions.PRIME.z(n).pow(4).multiply(5).subtract(Functions.PRIME.z(n).pow(2).multiply(9))
+      Functions.PRIME.z(n).pow(4).multiply(5).subtract(Functions.PRIME.z(n).square().multiply(9))
         .subtract(Functions.PRIME.z(n).multiply(5)).subtract(1));
   }
 }

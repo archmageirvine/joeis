@@ -8,7 +8,7 @@ import irvine.math.z.ZUtils;
 import irvine.oeis.Sequence1;
 
 /**
- * A403734 allocated for Aied Sulaiman.
+ * A403734 a(n) is the largest integer k such that every integer from 1 to k is a difference of two positive divisors of 2*n.
  * @author Sean A. Irvine
  */
 public class A403734 extends Sequence1 {

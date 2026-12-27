@@ -14,6 +14,6 @@ public class A158582 extends FilterSequence {
   public A158582() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0, 2)).count())
-        .compareTo(Z.valueOf(1)) > 0);
+        .compareTo(Z.ONE) > 0);
   }
 }

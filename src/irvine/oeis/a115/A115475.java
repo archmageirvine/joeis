@@ -11,6 +11,6 @@ public class A115475 extends MonicIrreduciblePolynomialSequence {
 
   /** Construct the sequence. */
   public A115475() {
-    super(4, n -> n, n -> Z.valueOf(2));
+    super(4, n -> n, n -> Z.TWO);
   }
 }

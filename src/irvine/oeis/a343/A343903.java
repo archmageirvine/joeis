@@ -22,6 +22,6 @@ public class A343903 extends LambdaSequence {
       ? 1
       : 0)
       .multiply(Z.valueOf(n)).mod(d.add(Z.ONE)
-      .pow(2)));
+      .square()));
   }
 }

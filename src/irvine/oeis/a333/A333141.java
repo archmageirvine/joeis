@@ -11,6 +11,6 @@ public class A333141 extends PartitionProductSum {
 
   /** Construct the sequence. */
   public A333141() {
-    super(Factor.UNRESTRICTED, j -> 1, k -> (long) k * k, k -> k, k -> Z.valueOf(k).pow(2));
+    super(Factor.UNRESTRICTED, j -> 1, k -> (long) k * k, k -> k, k -> Z.valueOf(k).square());
   }
 }

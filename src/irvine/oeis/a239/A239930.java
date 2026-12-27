@@ -20,7 +20,7 @@ public class A239930 extends LambdaSequence {
       Z.valueOf(d.isSquare()
       ? 1
       : 0)
-      .add(Z.valueOf(Z.valueOf(4)
+      .add(Z.valueOf(Z.FOUR
       .multiply(d)
       .add(Z.ONE).isSquare()
       ? 1

@@ -12,6 +12,6 @@ public class A176983 extends FilterSequence {
 
   /** Construct the sequence. */
   public A176983() {
-    super(1, new A000040(), n -> Functions.NEXT_PRIME.z(n.pow(2)).subtract(n.pow(2)).isSquare());
+    super(1, new A000040(), n -> Functions.NEXT_PRIME.z(n.square()).subtract(n.square()).isSquare());
   }
 }

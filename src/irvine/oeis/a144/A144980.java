@@ -13,6 +13,6 @@ public class A144980 extends FilterSequence {
 
   /** Construct the sequence. */
   public A144980() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> n.add(1).mod(Functions.DIGIT_SUM.z(10, n)).equals(Z.valueOf(0)));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> n.add(1).mod(Functions.DIGIT_SUM.z(10, n)).isZero());
   }
 }

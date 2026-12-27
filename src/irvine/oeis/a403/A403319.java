@@ -4,7 +4,7 @@ import irvine.math.lattice.DiamondPolytypeLattice;
 import irvine.oeis.CoordinationShellSequence;
 
 /**
- * A403319 allocated for James Baker.
+ * A403319 Coordination sequence for the cubic-layer atoms of the 8H (ABACBABC) stacking of diamond that lie next to a hexagonal layer and are bonded to the middle cubic layer.
  * @author Sean A. Irvine
  */
 public class A403319 extends CoordinationShellSequence {

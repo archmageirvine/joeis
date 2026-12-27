@@ -23,7 +23,7 @@ public class A292263 extends CachedSequence {
     if (n.compareTo(Z.TWO) <= 0) {
       return n.subtract(1);
     }
-    final int r = n.mod(Z.valueOf(6)).intValueExact();
+    final int r = n.mod(Z.SIX).intValueExact();
     return a(mShift.a(n)).multiply2().add(r == 1 || r == 5 ? 1 : 0);
   }
 }

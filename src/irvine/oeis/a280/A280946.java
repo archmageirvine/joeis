@@ -15,6 +15,6 @@ public class A280946 extends FilterSequence {
   public A280946() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.GCD.z(n, Functions.SIGMA.z(0, n)
-        .subtract(1)).equals(Z.valueOf(1)) && !Functions.SIGMA.z(0, n).equals(Z.valueOf(2)));
+        .subtract(1)).isOne() && !Functions.SIGMA.z(0, n).equals(Z.TWO));
   }
 }

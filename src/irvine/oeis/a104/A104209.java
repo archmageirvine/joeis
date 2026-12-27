@@ -15,8 +15,8 @@ public class A104209 extends LambdaSequence {
   public A104209() {
     super(0, n ->
       Integers.SINGLETON.sum(0, Z.TWO.multiply(n).longValueExact(), k -> Integers.SINGLETON.sum(0, k,
-        j -> Z.valueOf(-1).pow(Z.valueOf(k).subtract(j)).multiply(Functions.BINOMIAL.z(Z.valueOf(k),
-        Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(j).pow(2).add(n).subtract(1),
+        j -> Z.NEG_ONE.pow(Z.valueOf(k).subtract(j)).multiply(Functions.BINOMIAL.z(Z.valueOf(k),
+        Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(j).square().add(n).subtract(1),
         Z.valueOf(n))))));
   }
 }

@@ -20,7 +20,7 @@ public class A175505 extends LambdaSequence {
 
   private A175505(final DirectSequence a007947) {
     super(1, n ->
-      new Q(Z.TWO.multiply(n)).add(new Q(Z.valueOf(-1).pow(Functions.OMEGA.z(n))
+      new Q(Z.TWO.multiply(n)).add(new Q(Z.NEG_ONE.pow(Functions.OMEGA.z(n))
         .multiply(a007947.a(Z.valueOf(n))), n)).divide(3).num());
   }
 }

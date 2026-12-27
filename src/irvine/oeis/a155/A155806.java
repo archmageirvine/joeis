@@ -12,7 +12,7 @@ public class A155806 extends ImplicitSeriesSum {
 
   /** Construct the sequence. */
   public A155806() {
-    super(1, true, k -> new Q(k), (k, a) -> SQ.multiply(SQ.monomial(new Q(1).divide(new Q(Functions.FACTORIAL.z(exact(new
-      Q(k)).longValueExact()))), 0), SQ.powE(a, new Q(k).pow(exact(new Q(2)).longValueExact()))));
+    super(1, true, k -> new Q(k), (k, a) -> SQ.multiply(SQ.monomial(Q.ONE.divide(new Q(Functions.FACTORIAL.z(exact(new
+      Q(k)).longValueExact()))), 0), SQ.powE(a, new Q(k).pow(exact(Q.TWO).longValueExact()))));
   }
 }

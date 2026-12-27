@@ -15,12 +15,12 @@ public class A189804 extends LambdaTable {
   /** Construct the sequence. */
   public A189804() {
     super(0, 0, r -> new Integer[] {0, 3 * r}, (n, k) -> {
-      final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(3).multiply(n).subtract(k).longValueExact(),
-        j -> new Q(Functions.FACTORIAL.z(k)).divide(new Q(Z.valueOf(2)).pow(Z.valueOf(k).add(j)
-        .subtract(Z.valueOf(2).multiply(n)).longValueExact()).multiply(new Q(Z.valueOf(3))
+      final Q value = Rationals.SINGLETON.sum(0, Z.THREE.multiply(n).subtract(k).longValueExact(),
+        j -> new Q(Functions.FACTORIAL.z(k)).divide(new Q(Z.TWO).pow(Z.valueOf(k).add(j)
+        .subtract(Z.TWO.multiply(n)).longValueExact()).multiply(new Q(Z.THREE)
         .pow(Z.valueOf(n).subtract(j).longValueExact()))).multiply(Functions.BINOMIAL.z(Z.valueOf(n),
-        Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(j), Z.valueOf(2).multiply(j).add(k)
-        .subtract(Z.valueOf(3).multiply(n)))));
+        Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(j), Z.TWO.multiply(j).add(k)
+        .subtract(Z.THREE.multiply(n)))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

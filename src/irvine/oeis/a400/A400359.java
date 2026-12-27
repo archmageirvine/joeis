@@ -12,6 +12,6 @@ public class A400359 extends DecimalExpansionSequence {
 
   /** Construct the sequence. */
   public A400359() {
-    super(0, CR.valueOf(9).subtract((CR.FIVE).multiply((CR.THREE).sqrt())).subtract(CR.valueOf(7).multiply(CR.valueOf(6).sqrt()).divide(CR.TWO)).add(CR.valueOf(6).multiply(CR.SQRT2)));
+    super(0, CR.NINE.subtract((CR.FIVE).multiply((CR.THREE).sqrt())).subtract(CR.SEVEN.multiply(CR.SIX.sqrt()).divide(CR.TWO)).add(CR.SIX.multiply(CR.SQRT2)));
   }
 }

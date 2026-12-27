@@ -12,8 +12,8 @@ public class A198064 extends LambdaTable {
   /** Construct the sequence. */
   public A198064() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) ->
-      Z.valueOf(k).pow(4).subtract(Z.valueOf(k).pow(3).multiply(2).multiply(n)).add(Z.valueOf(k).pow(2)
-        .multiply(4).multiply(Z.valueOf(n).pow(2))).subtract(Z.THREE.multiply(k).multiply(Z.valueOf(n)
+      Z.valueOf(k).pow(4).subtract(Z.valueOf(k).pow(3).multiply(2).multiply(n)).add(Z.valueOf(k).square()
+        .multiply(4).multiply(Z.valueOf(n).square())).subtract(Z.THREE.multiply(k).multiply(Z.valueOf(n)
         .pow(3))).add(Z.valueOf(n).pow(4)));
   }
 }

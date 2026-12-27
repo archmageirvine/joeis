@@ -20,7 +20,7 @@ public class A220098 extends LambdaSequence {
 
   private A220098(final DirectSequence a053615) {
     super(1, n ->
-      a053615.a(new Q(new Q(Functions.SQRT.z(Z.valueOf(n).multiply(8)).add(1), 2).floor().pow(2),
+      a053615.a(new Q(new Q(Functions.SQRT.z(Z.valueOf(n).multiply(8)).add(1), 2).floor().square(),
         2).floor().add(n)));
   }
 }

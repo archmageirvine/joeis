@@ -20,9 +20,9 @@ public class A113181 extends LambdaSequence {
 
   private static Z compute(final long n) {
     return DivisorAggregate.integer(new Q(Binomial.binomial(2 * n, n))
-      .divide(new Q(Z.valueOf(4)))
+      .divide(new Q(Z.FOUR))
       .add(new Q(Z.ONE)
-      .divide(new Q(Z.valueOf(4)
+      .divide(new Q(Z.FOUR
       .multiply(Z.valueOf(n))))
       .multiply(new Q(DivisorAggregate.sum(Z.TWO.multiply(Z.valueOf(n)), d ->
       Functions.PHI.z(d.longValueExact())
@@ -30,6 +30,6 @@ public class A113181 extends LambdaSequence {
       .divide(d)
       .subtract(Z.ONE).longValueExact(), new Q(Z.valueOf(n))
       .divide(new Q(d)).floor().longValueExact())
-      .pow(2)))))));
+      .square()))))));
   }
 }

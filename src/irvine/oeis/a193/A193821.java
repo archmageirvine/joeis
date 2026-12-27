@@ -12,6 +12,6 @@ public class A193821 extends PolynomialFusion {
 
   /** Construct the sequence. */
   public A193821() {
-    super((n, k) -> Binomial.binomial(n, k).multiply(Z.valueOf(2).pow(n - k)), (n, k) -> Z.ONE);
+    super((n, k) -> Binomial.binomial(n, k).multiply(Z.TWO.pow(n - k)), (n, k) -> Z.ONE);
   }
 }

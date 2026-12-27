@@ -12,6 +12,6 @@ public class A138943 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A138943() {
-    super(new A128030(), k -> Z.valueOf(16).pow(k.longValueExact()).subtract(Z.valueOf(3).pow(k.longValueExact())).divide(13));
+    super(new A128030(), k -> Z.valueOf(16).pow(k.longValueExact()).subtract(Z.THREE.pow(k.longValueExact())).divide(13));
   }
 }

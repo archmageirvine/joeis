@@ -11,6 +11,6 @@ public class A216247 extends A193363 {
 
   /** Construct the sequence. */
   public A216247() {
-    super(Z::valueOf, k -> Z.valueOf(k).pow(2), 2);
+    super(Z::valueOf, k -> Z.valueOf(k).square(), 2);
   }
 }

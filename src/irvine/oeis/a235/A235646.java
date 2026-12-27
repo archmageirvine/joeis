@@ -14,8 +14,8 @@ public class A235646 extends FilterSequence {
   /** Construct the sequence. */
   public A235646() {
     super(1, new A000040(), n ->
-      Functions.BIG_OMEGA.z(n.multiply(2).add(1)).equals(Z.valueOf(2)) && Functions.BIG_OMEGA.z(n
-        .multiply(4).add(3)).equals(Z.valueOf(3)) && Functions.BIG_OMEGA.z(n.multiply(8)
-        .add(7)).equals(Z.valueOf(4)));
+      Functions.BIG_OMEGA.z(n.multiply(2).add(1)).equals(Z.TWO) && Functions.BIG_OMEGA.z(n
+        .multiply(4).add(3)).equals(Z.THREE) && Functions.BIG_OMEGA.z(n.multiply(8)
+        .add(7)).equals(Z.FOUR));
   }
 }

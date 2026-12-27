@@ -13,6 +13,6 @@ public class A305402 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A305402() {
-    super(0, 0, 0, (n, k) -> ((Z.valueOf(n).equals(Z.ZERO) && Z.valueOf(k).equals(Z.ZERO)) ? new Q(Z.ONE) : new Q(Z.NEG_ONE.pow(k)).multiply(new Q(Z.TWO).pow(Z.valueOf(k).subtract(n).add(1).longValueExact())).multiply(n).multiply(Functions.FACTORIAL.z(Z.TWO.multiply(n).subtract(k).subtract(1))).divide(Functions.FACTORIAL.z(k).multiply(Functions.FACTORIAL.z(Z.valueOf(n).subtract(k))))).toZ());
+    super(0, 0, 0, (n, k) -> ((Z.valueOf(n).isZero() && Z.valueOf(k).isZero()) ? new Q(Z.ONE) : new Q(Z.NEG_ONE.pow(k)).multiply(new Q(Z.TWO).pow(Z.valueOf(k).subtract(n).add(1).longValueExact())).multiply(n).multiply(Functions.FACTORIAL.z(Z.TWO.multiply(n).subtract(k).subtract(1))).divide(Functions.FACTORIAL.z(k).multiply(Functions.FACTORIAL.z(Z.valueOf(n).subtract(k))))).toZ());
   }
 }

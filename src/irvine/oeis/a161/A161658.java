@@ -13,7 +13,7 @@ public class A161658 extends LambdaSequence {
   /** Construct the sequence. */
   public A161658() {
     super(1, n ->
-      Z.valueOf(n).equals(Z.ONE) ? Z.ZERO : Z.valueOf(n).subtract(Z.valueOf(n)
+      Z.valueOf(n).isOne() ? Z.ZERO : Z.valueOf(n).subtract(Z.valueOf(n)
         .mod(Functions.BIG_OMEGA.z(n))));
   }
 }

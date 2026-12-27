@@ -13,6 +13,6 @@ public class A353886 extends FilterSequence {
 
   /** Construct the sequence. */
   public A353886() {
-    super(1, new LambdaSequence(0, Z::valueOf), n -> Predicates.SQUARE_FREE.is(n.pow(2).add(n).add(1)));
+    super(1, new LambdaSequence(0, Z::valueOf), n -> Predicates.SQUARE_FREE.is(n.square().add(n).add(1)));
   }
 }

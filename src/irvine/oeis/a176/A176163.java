@@ -17,6 +17,6 @@ public class A176163 extends ConstantOrderRecurrence {
 
   @Override
   protected Z compute(final int n) {
-    return new Q(1, Z.valueOf(n).subtract(1).pow(2)).multiply(a(n - 1).pow(2)).floor();
+    return new Q(1, Z.valueOf(n).subtract(1).square()).multiply(a(n - 1).square()).floor();
   }
 }

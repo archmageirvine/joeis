@@ -16,10 +16,10 @@ public class A338022 extends BoundedLambdaTriangle {
   public A338022() {
     super(1, 1, 1, (n, k) -> {
       final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(n).subtract(k).longValueExact(),
-        i -> new Q(Functions.BINOMIAL.z(Z.valueOf(2).multiply(k).subtract(1), Z.valueOf(n).subtract(i)
+        i -> new Q(Functions.BINOMIAL.z(Z.TWO.multiply(k).subtract(1), Z.valueOf(n).subtract(i)
         .subtract(1)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(i).subtract(1), Z.valueOf(i)))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(i).subtract(1), Z.valueOf(n).subtract(k)
-        .subtract(i))), Z.valueOf(2).multiply(k).subtract(1)));
+        .subtract(i))), Z.TWO.multiply(k).subtract(1)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

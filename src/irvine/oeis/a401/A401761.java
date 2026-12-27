@@ -3,7 +3,7 @@ package irvine.oeis.a401;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A401761 allocated for Hoang Xuan Thanh.
+ * A401761 Lexicographically earliest increasing sequence of positive integers with a(1)=1, a(2)=2 such that no term equals -4*a(k) + 5*a(k+2) for any k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A401761 extends GfSequence {

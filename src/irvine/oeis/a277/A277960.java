@@ -13,6 +13,6 @@ public class A277960 extends FilterSequence {
 
   /** Construct the sequence. */
   public A277960() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.DIGIT_MAX.z(10, n.pow(2)).equals(Z.valueOf(3)));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.DIGIT_MAX.z(10, n.square()).equals(Z.THREE));
   }
 }

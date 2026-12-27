@@ -13,6 +13,6 @@ public class A330965 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A330965() {
-    super(0, 0, 0, -1, (n, k) -> new Q(Z.valueOf(k).multiply(n).add(1).multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n), Z.valueOf(n))), Z.valueOf(n).add(1)).toZ());
+    super(0, 0, 0, -1, (n, k) -> new Q(Z.valueOf(k).multiply(n).add(1).multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n), Z.valueOf(n))), Z.valueOf(n).add(1)).toZ());
   }
 }

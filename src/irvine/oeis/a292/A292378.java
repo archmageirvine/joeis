@@ -11,7 +11,7 @@ public class A292378 extends IndexedExpressionSequence {
 
   /** Construct the sequence. */
   public A292378() {
-    super(1, (n, s) -> Z.valueOf(1).add(s[1].a(n).subtract(s[0].a(n))),
+    super(1, (n, s) -> Z.ONE.add(s[1].a(n).subtract(s[0].a(n))),
       source(1, new A292375()), source(1, new A292377()));
   }
 }

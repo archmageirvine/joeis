@@ -15,7 +15,7 @@ public class A271550 extends FilterSequence {
   /** Construct the sequence. */
   public A271550() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Predicates.SQUARE_FREE.is(n) && Functions.BIG_OMEGA.z(n).equals(Z.valueOf(2)) && Functions.PHI.z(n)
+      Predicates.SQUARE_FREE.is(n) && Functions.BIG_OMEGA.z(n).equals(Z.TWO) && Functions.PHI.z(n)
         .add(1).isProbablePrime());
   }
 }

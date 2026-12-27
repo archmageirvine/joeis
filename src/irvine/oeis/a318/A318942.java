@@ -19,7 +19,7 @@ public class A318942 extends Triangle {
   public Z compute(final int row, final int col) {
     final int n = row + 1;
     final int k = col + 1;
-    return Z.valueOf(k).equals(Z.ONE) ? Functions.FIBONACCI.z(Z.TWO.multiply(n)
+    return Z.valueOf(k).isOne() ? Functions.FIBONACCI.z(Z.TWO.multiply(n)
       .subtract(1)) : (Z.valueOf(n).equals(Z.valueOf(k)) ? Z.ONE : (Z.valueOf(n).equals(Z.valueOf(k)
       .add(1)) ? get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact() - 1),
       Math.toIntExact(k - 1)).multiply(2).add(get(Math.toIntExact(Z.valueOf(n)

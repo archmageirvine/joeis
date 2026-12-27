@@ -16,7 +16,7 @@ public class A262227 extends BoundedLambdaTriangle {
   public A262227() {
     super(0, 0, 0, (n, k) -> {
       final Q value = new Q(Integers.SINGLETON.sum(1, Z.valueOf(k).add(1).longValueExact(), i -> Z.NEG_ONE
-        .pow(Z.valueOf(k).subtract(i).add(1)).multiply(Z.valueOf(2).multiply(i).subtract(1).pow(n))
+        .pow(Z.valueOf(k).subtract(i).add(1)).multiply(Z.TWO.multiply(i).subtract(1).pow(n))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(1), Z.valueOf(k).subtract(i).add(1))))
         .subtract(Z.NEG_ONE.pow(k).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)))), 2);
       if (!value.isInteger()) {

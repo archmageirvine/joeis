@@ -14,7 +14,7 @@ public class A257283 extends FilterSequence {
   /** Construct the sequence. */
   public A257283() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      !n.mod(Z.valueOf(3)).equals(Z.valueOf(0)) && (Functions.DIGIT_MAX.z(3, n.pow(2))
-        .compareTo(Z.valueOf(2)) < 0));
+      !n.mod(Z.THREE).isZero() && (Functions.DIGIT_MAX.z(3, n.square())
+        .compareTo(Z.TWO) < 0));
   }
 }

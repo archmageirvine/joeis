@@ -13,6 +13,6 @@ public class A309397 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A309397() {
-    super(2, new A001008(), (n, v) -> Functions.GCD.z(Z.valueOf(n).pow(2), v));
+    super(2, new A001008(), (n, v) -> Functions.GCD.z(Z.valueOf(n).square(), v));
   }
 }

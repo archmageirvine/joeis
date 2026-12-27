@@ -15,10 +15,10 @@ public class A372690 extends FilterSequence {
   /** Construct the sequence. */
   public A372690() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      new Q(Functions.SIGMA.z(0, n)).equals(new Q(Z.valueOf(2))
+      new Q(Functions.SIGMA.z(0, n)).equals(new Q(Z.TWO)
         .pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n),
-        Z.valueOf(2)).longValueExact())) && new Q(Functions.SIGMA.z(0, n
-        .add(1))).equals(new Q(Z.valueOf(2)).pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n.add(1)),
-        Z.valueOf(2)).longValueExact())));
+        Z.TWO).longValueExact())) && new Q(Functions.SIGMA.z(0, n
+        .add(1))).equals(new Q(Z.TWO).pow(Functions.VALUATION.z(Functions.SIGMA.z(0, n.add(1)),
+        Z.TWO).longValueExact())));
   }
 }

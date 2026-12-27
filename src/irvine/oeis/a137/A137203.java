@@ -12,6 +12,6 @@ public class A137203 extends FilterIndexSequence {
 
   /** Construct the sequence. */
   public A137203() {
-    super(0, new A108852(), 0, n -> Z.valueOf(n).pow(2));
+    super(0, new A108852(), 0, n -> Z.valueOf(n).square());
   }
 }

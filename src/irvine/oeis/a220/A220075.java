@@ -14,7 +14,7 @@ public class A220075 extends BoundedLambdaTriangle {
   public A220075() {
     super(1, 1, 1, (n, k) ->
       Integers.SINGLETON.sum(1, k, i -> Z.valueOf(n).subtract(i)
-        .add(1).equals(Z.ONE) ? Z.valueOf(n) : (Z.valueOf(n).subtract(i)
+        .add(1).isOne() ? Z.valueOf(n) : (Z.valueOf(n).subtract(i)
         .add(1).equals(Z.valueOf(n)) ? Z.valueOf(n).subtract(1) : Z.valueOf(n).subtract(i).add(1)
         .multiply(2).subtract(n).subtract((Z.valueOf(n).subtract(i).add(1).multiply(2)
         .compareTo(Z.valueOf(n).add(1)) <= 0) ? Z.TWO : Z.ONE).abs())));

@@ -16,7 +16,7 @@ public class A108458 extends BoundedLambdaTriangle {
   public A108458() {
     super(1, 0, 0, (n, k) -> {
       final Q value = Rationals.SINGLETON.sum(0, k,
-        i -> (Z.valueOf(n).equals(Z.valueOf(k)) ? new Q(Z.valueOf(1)) : new Q(Z.valueOf(i))
+        i -> (Z.valueOf(n).equals(Z.valueOf(k)) ? new Q(Z.ONE) : new Q(Z.valueOf(i))
         .pow(Z.valueOf(n).subtract(k).longValueExact())).multiply(Functions.STIRLING2.z(Z.valueOf(k),
         Z.valueOf(i))));
       if (!value.isInteger()) {

@@ -16,6 +16,6 @@ public class A091495 extends FilterSequence {
   /** Construct the sequence. */
   public A091495() {
     super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(1)), n ->
-      Predicates.SQUARE_FREE.is(n) && (new Q(n, Functions.PHI.z(n)).compareTo(new Q(Z.valueOf(2))) > 0));
+      Predicates.SQUARE_FREE.is(n) && (new Q(n, Functions.PHI.z(n)).compareTo(new Q(Z.TWO)) > 0));
   }
 }

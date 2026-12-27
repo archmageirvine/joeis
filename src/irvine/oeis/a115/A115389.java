@@ -15,6 +15,6 @@ public class A115389 extends LambdaSequence {
   public A115389() {
     super(1, n ->
       new Q(Z.ONE).add(new Q(Z.TWO.multiply(n)).multiply(Rationals.SINGLETON.sum(1, n,
-        k -> new Q(Z.valueOf(-1).pow(Z.valueOf(n).add(k).add(1)), k)))).den());
+        k -> new Q(Z.NEG_ONE.pow(Z.valueOf(n).add(k).add(1)), k)))).den());
   }
 }

@@ -14,6 +14,6 @@ public class A382750 extends FilterSequence {
   /** Construct the sequence. */
   public A382750() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.VALUATION.z(n, Z.valueOf(3)).mod(Z.valueOf(4)).compareTo(Z.valueOf(2)) < 0);
+      Functions.VALUATION.z(n, Z.THREE).mod(Z.FOUR).compareTo(Z.TWO) < 0);
   }
 }

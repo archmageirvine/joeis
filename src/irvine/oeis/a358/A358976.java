@@ -13,6 +13,6 @@ public class A358976 extends FilterSequence {
 
   /** Construct the sequence. */
   public A358976() {
-    super(1, new A001477(), n -> n.gcd(ZUtils.factorialBaseList(n).stream().reduce(Z.ZERO, Z::add)).equals(Z.ONE));
+    super(1, new A001477(), n -> n.gcd(ZUtils.factorialBaseList(n).stream().reduce(Z.ZERO, Z::add)).isOne());
   }
 }

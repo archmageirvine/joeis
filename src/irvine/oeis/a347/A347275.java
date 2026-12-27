@@ -17,6 +17,6 @@ public class A347275 extends LambdaSequence {
     super(0, n ->
       (Z.valueOf(n).compareTo(Z.ONE) <= 0) ? Z.TWO.multiply(n).add(1) : Integers.SINGLETON.sum(1,
         Functions.SQRT.z(n).longValueExact(), i -> new Q(n, i).floor()).add(n).multiply(2)
-        .subtract(Functions.SQRT.z(n).pow(2)).subtract(1));
+        .subtract(Functions.SQRT.z(n).square()).subtract(1));
   }
 }

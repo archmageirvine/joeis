@@ -13,6 +13,6 @@ public class A162990 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A162990() {
-    super(1, 1, 1, (n, m) -> new Q(Functions.FACTORIAL.z(Z.valueOf(n).add(1)), m).pow(2).toZ());
+    super(1, 1, 1, (n, m) -> new Q(Functions.FACTORIAL.z(Z.valueOf(n).add(1)), m).square().toZ());
   }
 }

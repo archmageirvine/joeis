@@ -11,6 +11,6 @@ public class A265770 extends PrimeRatioApproximations {
 
   /** Construct the sequence. */
   public A265770() {
-    super(new Q(6), Side.BOTH, true);
+    super(Q.SIX, Side.BOTH, true);
   }
 }

@@ -13,6 +13,6 @@ public class A154333 extends LambdaSequence {
   /** Construct the sequence. */
   public A154333() {
     super(1, n ->
-      Z.valueOf(n).pow(3).subtract(Functions.SQRT.z(Z.valueOf(n).pow(3).subtract(1)).pow(2)));
+      Z.valueOf(n).pow(3).subtract(Functions.SQRT.z(Z.valueOf(n).pow(3).subtract(1)).square()));
   }
 }

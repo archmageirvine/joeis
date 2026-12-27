@@ -15,7 +15,7 @@ public class A166245 extends FilterSequence {
   public A166245() {
     super(1, new A000027(), n -> {
       Z x = n;
-      while (!x.equals(Z.ONE)) {
+      while (!x.isOne()) {
         x = x.isEven() ? x.divide2() : Functions.COLLATZ.z(x).divide2();
         if (x.compareTo(n) > 0) {
           return false;

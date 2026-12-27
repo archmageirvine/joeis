@@ -15,6 +15,6 @@ public class A214971 extends LambdaSequence {
   public A214971() {
     super(1, n ->
       Z.ONE.shiftLeft(1).multiply(n).subtract(1).add(new Q(Z.valueOf(n).subtract(1)
-        .add(Functions.SQRT.z(Z.valueOf(n).subtract(1).pow(2).multiply(5))), Z.ONE.shiftLeft(1)).floor()));
+        .add(Functions.SQRT.z(Z.valueOf(n).subtract(1).square().multiply(5))), Z.ONE.shiftLeft(1)).floor()));
   }
 }

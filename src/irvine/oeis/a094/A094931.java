@@ -17,10 +17,10 @@ public class A094931 extends LambdaSequence {
       final Q value = (new Q(Functions.PRIME.z(Z.valueOf(n).subtract(3)).add(Functions.PRIME.z(Z.valueOf(n).subtract(2)))
         .add(Functions.PRIME.z(Z.valueOf(n).subtract(1))).add(Functions.PRIME.z(n)), 4)
         .subtract(Functions.PRIME.z(Z.valueOf(n).subtract(2)))
-        .compareTo(new Q(Z.valueOf(0))) > 0) ? new Q(Z.valueOf(4))
+        .compareTo(new Q(Z.ZERO)) > 0) ? new Q(Z.FOUR)
         .multiply(new Q(Functions.PRIME.z(Z.valueOf(n).subtract(3)).add(Functions.PRIME.z(Z.valueOf(n)
         .subtract(2))).add(Functions.PRIME.z(Z.valueOf(n).subtract(1))).add(Functions.PRIME.z(n)), 4)
-        .subtract(Functions.PRIME.z(Z.valueOf(n).subtract(2)))) : new Q(Z.valueOf(0));
+        .subtract(Functions.PRIME.z(Z.valueOf(n).subtract(2)))) : new Q(Z.ZERO);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

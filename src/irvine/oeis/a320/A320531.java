@@ -13,9 +13,9 @@ public class A320531 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A320531() {
     super(0, 0, 0, 1, (n, k) -> {
-      final Q value = (Z.valueOf(k).compareTo(Z.valueOf(0)) > 0) ? new Q(Z.valueOf(n)).multiply(new Q(Z.valueOf(k))
+      final Q value = (Z.valueOf(k).compareTo(Z.ZERO) > 0) ? new Q(Z.valueOf(n)).multiply(new Q(Z.valueOf(k))
         .pow(Z.valueOf(n)
-        .subtract(1).longValueExact())) : new Q((Z.valueOf(k).equals(Z.valueOf(0)) && Z.valueOf(n).equals(Z.valueOf(1))) ? Z.valueOf(1) : Z.valueOf(0));
+        .subtract(1).longValueExact())) : new Q((Z.valueOf(k).isZero() && Z.valueOf(n).isOne()) ? Z.ONE : Z.ZERO);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

@@ -13,6 +13,6 @@ public class A376823 extends MultiTransformSequence {
 
   /** Construct the sequence. */
   public A376823() {
-    super(1, (self, n) -> self.s(0).subtract(Z.valueOf(3).multiply(self.s(1))).add(3), "", new A184278(), new A179043());
+    super(1, (self, n) -> self.s(0).subtract(Z.THREE.multiply(self.s(1))).add(3), "", new A184278(), new A179043());
   }
 }

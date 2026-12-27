@@ -13,6 +13,6 @@ public class A096175 extends FilterSequence {
 
   /** Construct the sequence. */
   public A096175() {
-    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(2)), n -> Functions.BIG_OMEGA.z(n.pow(3).subtract(1)).equals(Z.valueOf(2)));
+    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(2)), n -> Functions.BIG_OMEGA.z(n.pow(3).subtract(1)).equals(Z.TWO));
   }
 }

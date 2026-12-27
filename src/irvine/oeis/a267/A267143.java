@@ -15,6 +15,6 @@ public class A267143 extends FilterSequence {
 
   /** Construct the sequence. */
   public A267143() {
-    super(1, new A000040().skip(1), q -> FactorUtils.iterate(q.subtract(1), new Q(0), (x, p, e) -> x.add(new Q(Z.valueOf(e), p))).isInteger());
+    super(1, new A000040().skip(1), q -> FactorUtils.iterate(q.subtract(1), Q.ZERO, (x, p, e) -> x.add(new Q(Z.valueOf(e), p))).isInteger());
   }
 }

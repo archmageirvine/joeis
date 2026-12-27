@@ -15,6 +15,6 @@ public class A157009 extends FilterSequence {
   public A157009() {
     super(1, new A000040(), n ->
       Functions.DIGIT_MAX.z(10, n).multiply(2).subtract(Functions.DIGIT_SUM.z(10,
-        n)).abs().equals(Z.valueOf(3)));
+        n)).abs().equals(Z.THREE));
   }
 }

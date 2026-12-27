@@ -18,8 +18,8 @@ public class A402175 extends Sequence1 {
 
   // After Felix Huber
 
-  private static final Z FOUR = Z.valueOf(4);
-  private static final Z TWO = Z.valueOf(2);
+  private static final Z FOUR = Z.FOUR;
+  private static final Z TWO = Z.TWO;
   // Current search bound.
   private Z mT = Z.ONE;
   private final Map<Z, Boolean> mB = new HashMap<>();

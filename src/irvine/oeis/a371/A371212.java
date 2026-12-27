@@ -11,6 +11,6 @@ public class A371212 extends DirichletInverseFunction {
 
   /** Construct the sequence. */
   public A371212() {
-    super(n -> n.compareTo(Z.valueOf(4)) > 0 ? Z.NEG_ONE : Z.ZERO);
+    super(n -> n.compareTo(Z.FOUR) > 0 ? Z.NEG_ONE : Z.ZERO);
   }
 }

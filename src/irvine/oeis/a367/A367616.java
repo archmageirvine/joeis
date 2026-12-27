@@ -13,10 +13,10 @@ public class A367616 extends LambdaSequence {
   public A367616() {
     super(1, n ->
       (Z.valueOf(n).subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).subtract(Z.valueOf(n)
-        .subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).mod(Z.valueOf(10)).multiply(10))
+        .subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).mod(Z.TEN).multiply(10))
         .compareTo(Z.ZERO) > 0) ? Z.valueOf(n)
         .subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).subtract(Z.valueOf(n)
-        .subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).mod(Z.valueOf(10))
-        .multiply(10)) : Z.valueOf(-1));
+        .subtract(Z.valueOf(Z.valueOf(n).toString().charAt(0) - '0')).mod(Z.TEN)
+        .multiply(10)) : Z.NEG_ONE);
   }
 }

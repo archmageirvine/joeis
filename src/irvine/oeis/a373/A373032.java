@@ -17,10 +17,10 @@ public class A373032 extends LambdaSequence {
 
   private static Z compute(final long n) {
     return DivisorAggregate.sum(Z.valueOf(n), d ->
-      d.pow(2)
+      d.square()
       .compareTo(Z.valueOf(n)) < 0
       ? Z.NEG_ONE.pow(d.add(Z.ONE).longValueExact())
-      .multiply(d.pow(2))
+      .multiply(d.square())
       : Z.ZERO);
   }
 }

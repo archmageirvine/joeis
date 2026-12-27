@@ -19,7 +19,7 @@ public class A346651 extends LambdaSequence {
     return DivisorAggregate.sum(Z.valueOf(20)
       .multiply(Z.valueOf(n))
       .subtract(Z.valueOf(16)), d ->
-      Z.valueOf(d.mod(Z.valueOf(10))
+      Z.valueOf(d.mod(Z.TEN)
       .compareTo(Z.TWO) == 0
       ? 1
       : 0));

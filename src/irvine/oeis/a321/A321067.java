@@ -17,7 +17,7 @@ public class A321067 extends A096033 {
     final boolean even = d.isEven();
     final Z s = (even ? d.divide2() : d).sqrt();
     Z t = s.add(s.square().multiply2().sqrt()).add(1);
-    while (!s.gcd(t).equals(Z.ONE) || (even ? s.isEven() == t.isEven() : t.isEven())) {
+    while (!s.gcd(t).isOne() || (even ? s.isEven() == t.isEven() : t.isEven())) {
       t = t.add(1);
     }
     return s.multiply(t).multiply(even ? 2 : 1);

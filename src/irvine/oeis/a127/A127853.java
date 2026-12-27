@@ -15,7 +15,7 @@ public class A127853 extends FilterSequence {
   /** Construct the sequence. */
   public A127853() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      new Q(Z.valueOf(1)).add(new Q(n.multiply(n.add(1)), 2))
-        .divide(Functions.FACTORIAL.z(n)).num().equals(Z.valueOf(1)));
+      new Q(Z.ONE).add(new Q(n.multiply(n.add(1)), 2))
+        .divide(Functions.FACTORIAL.z(n)).num().isOne());
   }
 }

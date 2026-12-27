@@ -15,9 +15,9 @@ public class A275518 extends LambdaSequence {
   /** Construct the sequence. */
   public A275518() {
     super(1, n -> {
-      final Q value = new Q(Z.valueOf(2).pow(Z.valueOf(n).subtract(1)).add(1).subtract(Functions.FACTORIAL.z(n)))
+      final Q value = new Q(Z.TWO.pow(Z.valueOf(n).subtract(1)).add(1).subtract(Functions.FACTORIAL.z(n)))
         .add(new Q(Functions.FACTORIAL.z(n)).multiply(Rationals.SINGLETON.sum(1, n,
-        i -> new Q(Z.valueOf(2).pow(Z.valueOf(i).subtract(1)).subtract(1), Functions.FACTORIAL.z(i)))));
+        i -> new Q(Z.TWO.pow(Z.valueOf(i).subtract(1)).subtract(1), Functions.FACTORIAL.z(i)))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

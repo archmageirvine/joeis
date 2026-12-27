@@ -15,7 +15,7 @@ public class A155908 extends LambdaTable {
   /** Construct the sequence. */
   public A155908() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = Z.valueOf(n).equals(Z.valueOf(0)) ? new Q(Z.valueOf(1)) : new Q(Integers.SINGLETON.sum(0,
+      final Q value = Z.valueOf(n).isZero() ? new Q(Z.ONE) : new Q(Integers.SINGLETON.sum(0,
         Z.valueOf(k).add(1).longValueExact(), j -> Z.NEG_ONE.pow(Z.valueOf(k).subtract(j).add(1))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(1), Z.valueOf(j))).multiply(Z.valueOf(j).pow(n))),
         Z.valueOf(n).add(1)).add(new Q(Integers.SINGLETON.sum(0, Z.valueOf(n).subtract(k)

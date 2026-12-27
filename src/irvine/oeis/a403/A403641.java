@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403641 allocated for Edward Schmidt.
+ * A403641 Square roots of the central entries in primitive 3 X 3 magic squares of nine distinct positive integers with exactly six square entries and two complete lines of squares through the center.
  * @author Sean A. Irvine
  */
 public class A403641 extends Sequence1 {

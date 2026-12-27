@@ -17,6 +17,6 @@ public class A346063 extends LambdaSequence {
   }
 
   private A346063(final DirectSequence a039634) {
-    super(1, n -> Functions.PRIME_PI.z(a039634.a(Functions.PRIME.z(n).pow(2).subtract(1))));
+    super(1, n -> Functions.PRIME_PI.z(a039634.a(Functions.PRIME.z(n).square().subtract(1))));
   }
 }

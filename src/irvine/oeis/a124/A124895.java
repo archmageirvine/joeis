@@ -12,6 +12,6 @@ public class A124895 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A124895() {
-    super(1, 1, 1, (n, k) -> Functions.MOBIUS.z(Z.valueOf(n).pow(2).add(Z.valueOf(k).pow(2))));
+    super(1, 1, 1, (n, k) -> Functions.MOBIUS.z(Z.valueOf(n).square().add(Z.valueOf(k).square())));
   }
 }

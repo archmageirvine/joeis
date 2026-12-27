@@ -16,9 +16,9 @@ public class A222059 extends LambdaSequence {
   /** Construct the sequence. */
   public A222059() {
     super(0, n -> {
-      final Q value = Rationals.SINGLETON.sum(0, n, k -> new Q(Integers.SINGLETON.sum(0, k, i -> Z.valueOf(-1).pow(i)
+      final Q value = Rationals.SINGLETON.sum(0, n, k -> new Q(Integers.SINGLETON.sum(0, k, i -> Z.NEG_ONE.pow(i)
         .multiply(Functions.BINOMIAL.z(Z.valueOf(k), Z.valueOf(i))).multiply(Z.valueOf(i).pow(n)))
-        .multiply(Z.valueOf(-1).pow(k)), Functions.FACTORIAL.z(k)).multiply(Rationals.SINGLETON.sum(1, k,
+        .multiply(Z.NEG_ONE.pow(k)), Functions.FACTORIAL.z(k)).multiply(Rationals.SINGLETON.sum(1, k,
         i -> new Q(1, i))).multiply(Functions.FACTORIAL.z(n)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

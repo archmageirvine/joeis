@@ -13,6 +13,6 @@ public class A309581 extends FilterSequence {
 
   /** Construct the sequence. */
   public A309581() {
-    super(1, new A000040(), n -> QuadraticFibonacci.zeros(2, n).equals(Z.valueOf(2)));
+    super(1, new A000040(), n -> QuadraticFibonacci.zeros(2, n).equals(Z.TWO));
   }
 }

@@ -14,7 +14,7 @@ public class A343638 extends LambdaSequence {
   /** Construct the sequence. */
   public A343638() {
     super(0, n -> {
-      final Q value = new Q(Functions.DIGIT_SUM.z(10, Z.valueOf(3).multiply(n)), 3);
+      final Q value = new Q(Functions.DIGIT_SUM.z(10, Z.THREE.multiply(n)), 3);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

@@ -15,7 +15,7 @@ public class A331757 extends LambdaSequence {
   /** Construct the sequence. */
   public A331757() {
     super(1, n ->
-      Z.valueOf(n).equals(Z.ONE) ? Z.EIGHT : Z.valueOf(n).add(3).multiply(n).add(Integers.SINGLETON.sum(2,
+      Z.valueOf(n).isOne() ? Z.EIGHT : Z.valueOf(n).add(3).multiply(n).add(Integers.SINGLETON.sum(2,
         new Q(n, 2).floor().longValueExact(), i -> Functions.PHI.z(i).multiply(Z.valueOf(n).add(1)
         .subtract(i)).multiply(Z.valueOf(n).add(1).add(i)))).add(Integers.SINGLETON.sum(new Q(n,
         2).floor().add(1).longValueExact(), n, i -> Functions.PHI.z(i).multiply(Z.valueOf(n).add(1)

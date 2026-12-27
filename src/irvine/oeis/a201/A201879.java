@@ -13,6 +13,6 @@ public class A201879 extends FilterSequence {
 
   /** Construct the sequence. */
   public A201879() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.SIGMA.z(2, n).subtract(n.pow(2)).isSquare());
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.SIGMA.z(2, n).subtract(n.square()).isSquare());
   }
 }

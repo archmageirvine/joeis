@@ -18,6 +18,6 @@ public class A302187 extends LambdaSequence {
       Integers.SINGLETON.sum(0, n, i -> Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(i))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(i), new Q(i, 2).floor()))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(i), new Q(Z.valueOf(n).subtract(i),
-        2).floor()).pow(2))));
+        2).floor()).square())));
   }
 }

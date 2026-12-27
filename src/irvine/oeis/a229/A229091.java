@@ -16,8 +16,8 @@ public class A229091 extends LambdaSequence {
   public A229091() {
     super(1, n -> {
       final Q value = new Q(Functions.BELL.z(n).subtract(Functions.BELL.z(Z.valueOf(n).add(1))))
-        .add(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(-1).pow(j))
-        .multiply(new Q(Z.ONE.shiftLeft(j)).multiply(new Q(Z.valueOf(2).multiply(n).subtract(j).add(1),
+        .add(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.NEG_ONE.pow(j))
+        .multiply(new Q(Z.ONE.shiftLeft(j)).multiply(new Q(Z.TWO.multiply(n).subtract(j).add(1),
         Z.valueOf(j).add(1))).subtract(1)).multiply(Functions.BELL.z(Z.valueOf(n).subtract(j)))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(j)))));
       if (!value.isInteger()) {

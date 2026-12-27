@@ -13,11 +13,11 @@ public class A234840 extends MultiplicativeSequence {
   /** Construct the sequence. */
   public A234840() {
     super(0, (self, p, e) -> {
-      if (p.equals(Z.valueOf(2))) {
-        return Z.valueOf(3).pow(e);
+      if (p.equals(Z.TWO)) {
+        return Z.THREE.pow(e);
       }
-      if (p.equals(Z.valueOf(3))) {
-        return Z.valueOf(2).pow(e);
+      if (p.equals(Z.THREE)) {
+        return Z.TWO.pow(e);
       }
       final Z index = Functions.PRIME_PI.z(p).add(1);
       return Functions.PRIME.z(self.a(index).subtract(1)).pow(e);

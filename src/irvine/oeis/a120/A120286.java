@@ -15,6 +15,6 @@ public class A120286 extends LambdaSequence {
   public A120286() {
     super(1, n ->
       Rationals.SINGLETON.sum(1, n, k -> Rationals.SINGLETON.sum(1, k, i -> new Q(1, Z.valueOf(i)
-        .pow(2)))).num());
+        .square()))).num());
   }
 }

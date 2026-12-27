@@ -18,8 +18,8 @@ public class A091958 extends LambdaTable {
       final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n).add(1), Z.valueOf(k)).multiply(Integers.SINGLETON.sum(0,
         new Q(n, 3).floor().subtract(k).longValueExact(), j -> Z.NEG_ONE.pow(j)
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(1).subtract(k), Z.valueOf(j)))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n).subtract(Z.valueOf(3).multiply(k))
-        .subtract(Z.valueOf(3).multiply(j)), Z.valueOf(n))))), Z.valueOf(n).add(1));
+        .multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n).subtract(Z.THREE.multiply(k))
+        .subtract(Z.THREE.multiply(j)), Z.valueOf(n))))), Z.valueOf(n).add(1));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

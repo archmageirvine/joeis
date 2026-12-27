@@ -14,6 +14,6 @@ public class A100651 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A100651() {
-    super(0, NUM, n -> new Q(1).subtract(Rationals.SINGLETON.sum(1, n, i -> Functions.BERNOULLI.q(i).abs())));
+    super(0, NUM, n -> Q.ONE.subtract(Rationals.SINGLETON.sum(1, n, i -> Functions.BERNOULLI.q(i).abs())));
   }
 }

@@ -14,6 +14,6 @@ public class A217442 extends FilterSequence {
   /** Construct the sequence. */
   public A217442() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.mod(Functions.SIGMA.z(0, Functions.PRIME.z(n).subtract(1))).equals(Z.valueOf(0)));
+      n.mod(Functions.SIGMA.z(0, Functions.PRIME.z(n).subtract(1))).isZero());
   }
 }

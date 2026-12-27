@@ -15,7 +15,7 @@ public class A174600 extends BoundedLambdaTriangle {
     super(1, 1, 1, (n, k) ->
       !new Q(Z.valueOf(n).add(1), 2).floor().mod(Z.TWO).equals(new Q(k, 2).floor()
         .mod(Z.TWO)) ? Z.ONE : (Z.valueOf(n).subtract(k)
-        .mod(Z.TWO).equals(Z.ZERO) ? ((new Q(Z.valueOf(k)).compareTo(new Q(Z.valueOf(n).subtract(k), 2)
-        .pow(2)) > 0) ? Z.ONE : Z.ZERO) : Z.ZERO));
+        .mod(Z.TWO).isZero() ? ((new Q(Z.valueOf(k)).compareTo(new Q(Z.valueOf(n).subtract(k), 2)
+        .square()) > 0) ? Z.ONE : Z.ZERO) : Z.ZERO));
   }
 }

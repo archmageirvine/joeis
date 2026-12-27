@@ -13,8 +13,8 @@ public class A373026 extends LambdaSequence {
   /** Construct the sequence. */
   public A373026() {
     super(1, n -> {
-      final Z m = Z.valueOf(n).pow(2).multiply(3).add(Z.TWO.multiply(n)).subtract(1);
-      return m.add(1).subtract(Functions.SQRT.z(m).pow(2));
+      final Z m = Z.valueOf(n).square().multiply(3).add(Z.TWO.multiply(n)).subtract(1);
+      return m.add(1).subtract(Functions.SQRT.z(m).square());
     });
   }
 }

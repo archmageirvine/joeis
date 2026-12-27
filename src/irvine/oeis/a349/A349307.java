@@ -14,6 +14,6 @@ public class A349307 extends FilterPositionSequence {
   /** Construct the sequence. */
   public A349307() {
     super(1, 1, new Combiner(1, new A072911(), new A072911().skip(1), (u, v) -> u.equals(v) && u
-            .compareTo(Z.valueOf(1)) > 0 ? Z.ONE : Z.ZERO), 1);
+            .compareTo(Z.ONE) > 0 ? Z.ONE : Z.ZERO), 1);
   }
 }

@@ -11,7 +11,7 @@ public class A224786 extends ImplicitSeriesSum {
 
   /** Construct the sequence. */
   public A224786() {
-    super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(new Q(1), 0), SQ.pow(SQ.subtract(a,
+    super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(Q.ONE, 0), SQ.pow(SQ.subtract(a,
       SQ.multiply(SQ.monomial(new Q(k), 0), SQ.x())), exact(new Q(k)).longValueExact())));
   }
 }

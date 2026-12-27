@@ -25,7 +25,7 @@ public class A134645 extends LambdaSequence {
       .pow(n)))
       .multiply(Rationals.SINGLETON.sum(0, 2 * n, d ->
       new Q(Functions.FACTORIAL.z((6 * n) - (2 * d))
-      .multiply(Z.valueOf(6)
+      .multiply(Z.SIX
       .pow(d)))
       .divide(new Q(Functions.FACTORIAL.z(d)
       .multiply(Functions.FACTORIAL.z((3 * n) - d))

@@ -15,7 +15,7 @@ public class A374930 extends LambdaSequence {
   public A374930() {
     super(3, n -> {
       final Q value = new Q(Functions.SIGMA.z(5, Z.valueOf(n)).multiply(31).subtract(Z.valueOf(n).add(1).multiply(70)
-        .multiply(Functions.SIGMA.z(3, Z.valueOf(n)))).add(Z.valueOf(n).pow(2).multiply(40)
+        .multiply(Functions.SIGMA.z(3, Z.valueOf(n)))).add(Z.valueOf(n).square().multiply(40)
         .add(Z.valueOf(60).multiply(n)).add(9).multiply(Functions.SIGMA1.z(Z.valueOf(n)))), 1920);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

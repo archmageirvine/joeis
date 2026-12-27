@@ -15,8 +15,8 @@ public class A250131 extends LambdaSequence {
   public A250131() {
     super(1, n -> {
       final Z sd = Functions.DIGIT_SUM.z(10, Z.THREE.pow(n));
-      final Q value = new Q(sd).divide(new Q(Z.valueOf(3)).pow(Functions.VALUATION.z(sd, Z.valueOf(3)).longValueExact())
-        .multiply(new Q(Z.valueOf(2)).pow(Functions.VALUATION.z(sd, Z.valueOf(2)).longValueExact())));
+      final Q value = new Q(sd).divide(new Q(Z.THREE).pow(Functions.VALUATION.z(sd, Z.THREE).longValueExact())
+        .multiply(new Q(Z.TWO).pow(Functions.VALUATION.z(sd, Z.TWO).longValueExact())));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

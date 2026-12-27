@@ -28,6 +28,6 @@ public class A252765 extends LambdaSequence {
       .divide(new Q(Functions.FACTORIAL.z(d.longValueExact())
       .pow(n)
       .multiply(Z.valueOf(n)
-      .pow(2))))));
+      .square())))));
   }
 }

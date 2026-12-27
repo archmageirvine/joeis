@@ -12,6 +12,6 @@ public class A386481 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A386481() {
-    super(0, 0, 0, 1, (k, n) -> Z.valueOf(k).equals(Z.ZERO) ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n), Z.TWO).multiply(Z.valueOf(k).pow(2)).add(Z.valueOf(k).subtract(1).multiply(n)).add(1));
+    super(0, 0, 0, 1, (k, n) -> Z.valueOf(k).isZero() ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n), Z.TWO).multiply(Z.valueOf(k).square()).add(Z.valueOf(k).subtract(1).multiply(n)).add(1));
   }
 }

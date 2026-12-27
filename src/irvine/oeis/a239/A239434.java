@@ -17,9 +17,9 @@ public class A239434 extends LambdaSequence {
 
   private static Z compute(final long n) {
     return DivisorAggregate.sum(Z.valueOf(n), f ->
-      Z.valueOf(f.pow(2)
+      Z.valueOf(f.square()
       .compareTo(Z.valueOf(n)) <= 0 && Z.valueOf(n)
-      .subtract(f.pow(2)).mod(Z.valueOf(10)
+      .subtract(f.square()).mod(Z.TEN
       .multiply(f))
       .compareTo(Z.ZERO) == 0
       ? 1

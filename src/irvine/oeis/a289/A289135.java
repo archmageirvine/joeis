@@ -13,7 +13,7 @@ public class A289135 extends SimpleTransformSequence {
   /** Construct the sequence. */
   public A289135() {
     super(1, new A109953(), v -> {
-      final Q value = new Q(v.pow(2).add(2), 3);
+      final Q value = new Q(v.square().add(2), 3);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

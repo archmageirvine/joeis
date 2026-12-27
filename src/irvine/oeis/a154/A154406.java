@@ -12,6 +12,6 @@ public class A154406 extends FilterSequence {
 
   /** Construct the sequence. */
   public A154406() {
-    super(1, new A000040(), n -> n.mod(Z.valueOf(9)).equals(Z.valueOf(1)) && n.subtract(2).isProbablePrime());
+    super(1, new A000040(), n -> n.mod(Z.NINE).isOne() && n.subtract(2).isProbablePrime());
   }
 }

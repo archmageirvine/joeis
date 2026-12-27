@@ -12,6 +12,6 @@ public class A122482 extends FilterSequence {
 
   /** Construct the sequence. */
   public A122482() {
-    super(1, new A000040(), k -> Z.valueOf(1).add(k.multiply(4)).add(k.square().multiply(12)).isPrime());
+    super(1, new A000040(), k -> Z.ONE.add(k.multiply(4)).add(k.square().multiply(12)).isPrime());
   }
 }

@@ -13,6 +13,6 @@ public class A274206 extends LambdaSequence {
   /** Construct the sequence. */
   public A274206() {
     super(1, n ->
-      Z.valueOf(n).mod(Z.valueOf(10).pow(Functions.VALUATION.z(Z.valueOf(n), Z.valueOf(10)).add(1))));
+      Z.valueOf(n).mod(Z.TEN.pow(Functions.VALUATION.z(Z.valueOf(n), Z.TEN).add(1))));
   }
 }

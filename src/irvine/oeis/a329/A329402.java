@@ -13,6 +13,6 @@ public class A329402 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A329402() {
-    super(1, n -> new Q(Functions.SIGMA.z(0, Z.valueOf(n).pow(2).multiply(4)), 2).ceiling());
+    super(1, n -> new Q(Functions.SIGMA.z(0, Z.valueOf(n).square().multiply(4)), 2).ceiling());
   }
 }

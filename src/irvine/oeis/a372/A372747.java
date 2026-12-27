@@ -18,8 +18,8 @@ public class A372747 extends CompositionEquation {
 
   @Override
   protected Z determine(final int n) {
-    return solve(n, 5, SQ.subtract(SQ.multiply(SQ.divide(SQ.negate(SQ.monomial(new Q(1), 0)), new Q(5)),
-      RationalSeriesEnum.LOG1P.s(SQ.subtract(SQ.subtract(SQ.monomial(new Q(1), 0), SQ.multiply(SQ.monomial(new
+    return solve(n, 5, SQ.subtract(SQ.multiply(SQ.divide(SQ.negate(SQ.monomial(Q.ONE, 0)), Q.FIVE),
+      RationalSeriesEnum.LOG1P.s(SQ.subtract(SQ.subtract(SQ.monomial(Q.ONE, 0), SQ.multiply(SQ.monomial(new
       Q(5), 0), SQ.x())), SQ.one()))), iterate(5)));
   }
 }

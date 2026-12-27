@@ -57,7 +57,7 @@ public class A034791 extends CachedSequence {
       }
       if (accept(candidate, prime)) {
         for (int k = 2; k <= mCount; ++k) {
-          if (candidate.gcd(a(k)).equals(Z.ONE)) {
+          if (candidate.gcd(a(k)).isOne()) {
             mProducts.add(candidate.multiply(a(k)));
           }
         }

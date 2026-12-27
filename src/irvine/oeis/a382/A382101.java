@@ -15,6 +15,6 @@ public class A382101 extends LambdaArray {
 
   /** Construct the sequence. */
   public A382101() {
-    super(0, 0, 0, -1, (n, k) -> n == 0 ? Z.ONE : LaguerrePolynomials.p((k - 1) * n + 1, n - 1, new Q(-1)).multiply(Functions.FACTORIAL.z(n - 1)).num());
+    super(0, 0, 0, -1, (n, k) -> n == 0 ? Z.ONE : LaguerrePolynomials.p((k - 1) * n + 1, n - 1, Q.NEG_ONE).multiply(Functions.FACTORIAL.z(n - 1)).num());
   }
 }

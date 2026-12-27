@@ -14,7 +14,7 @@ public class A272475 extends FilterSequence {
   /** Construct the sequence. */
   public A272475() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      !Functions.GCD.z(Z.valueOf(2).pow(n).subtract(1), Z.valueOf(3).pow(n)
-        .subtract(1)).equals(Z.valueOf(1)));
+      !Functions.GCD.z(Z.TWO.pow(n).subtract(1), Z.THREE.pow(n)
+        .subtract(1)).isOne());
   }
 }

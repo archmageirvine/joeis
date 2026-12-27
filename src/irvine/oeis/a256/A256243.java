@@ -15,7 +15,7 @@ public class A256243 extends LambdaSequence {
   public A256243() {
     super(1, n -> {
       final Z s = Functions.SQRT.z(n);
-      final Q value = new Q((!s.subtract(n).mod(Z.valueOf(2)).isZero() ? s.add(1) : s.add(2)).pow(2).subtract(n), 2);
+      final Q value = new Q((!s.subtract(n).mod(Z.TWO).isZero() ? s.add(1) : s.add(2)).square().subtract(n), 2);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

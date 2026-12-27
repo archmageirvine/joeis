@@ -14,7 +14,7 @@ public class A176229 extends FilterSequence {
   /** Construct the sequence. */
   public A176229() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.isProbablePrime() && Functions.BIG_OMEGA.z(n.add(2)).equals(Z.valueOf(2)) && n
+      n.isProbablePrime() && Functions.BIG_OMEGA.z(n.add(2)).equals(Z.TWO) && n
         .add(4).isProbablePrime());
   }
 }

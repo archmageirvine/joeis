@@ -29,12 +29,12 @@ public class A258851 extends AbstractSequence implements DirectSequence {
 
   @Override
   public Z a(final long n) {
-    return (n <= 1) ? Z.ZERO : FactorUtils.iterate(n, new Q(0), (x, p, e) -> x.add(new Q(Functions.PRIME_PI.z(p).multiply(e), p))).multiply(n).num();
+    return (n <= 1) ? Z.ZERO : FactorUtils.iterate(n, Q.ZERO, (x, p, e) -> x.add(new Q(Functions.PRIME_PI.z(p).multiply(e), p))).multiply(n).num();
   }
 
   @Override
   public Z a(final Z n) {
-    return (n.compareTo(Z.ONE) <= 0) ? Z.ZERO : FactorUtils.iterate(n, new Q(0), (x, p, e) -> x.add(new Q(Functions.PRIME_PI.z(p).multiply(e), p))).multiply(n).num();
+    return (n.compareTo(Z.ONE) <= 0) ? Z.ZERO : FactorUtils.iterate(n, Q.ZERO, (x, p, e) -> x.add(new Q(Functions.PRIME_PI.z(p).multiply(e), p))).multiply(n).num();
   }
 
 }

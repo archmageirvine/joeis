@@ -11,6 +11,6 @@ public class A173481 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A173481() {
-    super(1, n -> Z.valueOf(n).lcm(Z.valueOf(10).pow((long) n)));
+    super(1, n -> Z.valueOf(n).lcm(Z.TEN.pow((long) n)));
   }
 }

@@ -14,8 +14,8 @@ public class A388015 extends FilterSequence {
   /** Construct the sequence. */
   public A388015() {
     super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(1)), n ->
-      n.mod(Z.valueOf(3)).equals(Z.valueOf(0)) && (!n
-        .mod(Z.valueOf(5)).equals(Z.valueOf(0))) && (Functions.SIGMA.z(1, n.pow(2)).multiply(3)
-        .compareTo(n.pow(2).multiply(5)) >= 0));
+      n.mod(Z.THREE).isZero() && (!n
+        .mod(Z.FIVE).isZero()) && (Functions.SIGMA.z(1, n.square()).multiply(3)
+        .compareTo(n.square().multiply(5)) >= 0));
   }
 }

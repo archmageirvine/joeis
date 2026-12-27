@@ -15,6 +15,6 @@ public class A373991 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A373991() {
-    super(0, n -> (n <= 1) ? Z.ONE : FactorUtils.iterate(n, new Q(0), (x, p, e) -> x.add(new Q(Functions.PRIMORIAL.z(p).multiply(e), p.square()))).multiply(n).num().mod(3) == 0 ? Z.ONE : Z.ZERO);
+    super(0, n -> (n <= 1) ? Z.ONE : FactorUtils.iterate(n, Q.ZERO, (x, p, e) -> x.add(new Q(Functions.PRIMORIAL.z(p).multiply(e), p.square()))).multiply(n).num().mod(3) == 0 ? Z.ONE : Z.ZERO);
   }
 }

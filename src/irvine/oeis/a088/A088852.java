@@ -13,8 +13,8 @@ public class A088852 extends LambdaSequence {
   /** Construct the sequence. */
   public A088852() {
     super(1, n -> {
-      final Q value = new Q(4, 3).multiply(new Q(Z.valueOf(4)).pow(Z.valueOf(n).pow(2).subtract(n).longValueExact())
-        .subtract(new Q(Z.valueOf(4)).pow(Z.valueOf(n).pow(2).subtract(Z.valueOf(2)
+      final Q value = new Q(4, 3).multiply(new Q(Z.FOUR).pow(Z.valueOf(n).square().subtract(n).longValueExact())
+        .subtract(new Q(Z.FOUR).pow(Z.valueOf(n).square().subtract(Z.TWO
         .multiply(n)).longValueExact())));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

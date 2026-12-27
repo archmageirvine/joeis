@@ -14,6 +14,6 @@ public class A332801 extends LambdaSequence {
   public A332801() {
     super(1, n ->
       Integers.SINGLETON.sum(2, Z.valueOf(n).subtract(1).longValueExact(), k -> Z.valueOf(n)
-        .mod(Z.valueOf(k)).mod(Z.TWO).equals(Z.ZERO) ? Z.ONE : Z.ZERO));
+        .mod(Z.valueOf(k)).mod(Z.TWO).isZero() ? Z.ONE : Z.ZERO));
   }
 }

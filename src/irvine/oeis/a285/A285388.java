@@ -14,7 +14,7 @@ public class A285388 extends LambdaSequence {
   /** Construct the sequence. */
   public A285388() {
     super(1, n ->
-      new Q(Z.TWO).pow(Z.ONE.subtract(Z.valueOf(n).pow(2).multiply(2)).longValueExact()).multiply(n)
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).pow(2).multiply(2), Z.valueOf(n).pow(2))).num());
+      new Q(Z.TWO).pow(Z.ONE.subtract(Z.valueOf(n).square().multiply(2)).longValueExact()).multiply(n)
+        .multiply(Functions.BINOMIAL.z(Z.valueOf(n).square().multiply(2), Z.valueOf(n).square())).num());
   }
 }

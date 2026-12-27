@@ -11,6 +11,6 @@ public class A365372 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A365372() {
-    super(1, 1, 1, 1, (n, k) -> Z.valueOf(n).pow(2).multiply(k).subtract(1).multiply(n));
+    super(1, 1, 1, 1, (n, k) -> Z.valueOf(n).square().multiply(k).subtract(1).multiply(n));
   }
 }

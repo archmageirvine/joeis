@@ -19,7 +19,7 @@ public class A301517 extends FilterPositionSequence {
   public A301517() {
     super(1, 1, new A162296(), (k, v) -> {
       final Q quot = new Q(v, A048250.a(k));
-      return quot.isInteger() && quot.compareTo(new Q(1)) >= 0;
+      return quot.isInteger() && quot.compareTo(Q.ONE) >= 0;
     });
   }
 }

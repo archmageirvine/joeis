@@ -18,6 +18,6 @@ public class A376923 extends Triangle {
     if (k == 0) {
       return Z.ONE.shiftLeft(n);
     }
-    return new Q(get(n - 1, k)).add(new Q(Z.valueOf(2)).pow(Z.valueOf(n).subtract(1).longValueExact()).multiply(get(n - 2, k - 1))).toZ();
+    return new Q(get(n - 1, k)).add(new Q(Z.TWO).pow(Z.valueOf(n).subtract(1).longValueExact()).multiply(get(n - 2, k - 1))).toZ();
   }
 }

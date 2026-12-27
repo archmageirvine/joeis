@@ -14,6 +14,6 @@ public class A135718 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A135718() {
-    super(2, n -> FactorUtils.iterate(n, Z.valueOf(-1), (x, p, e) -> x.equals(Z.NEG_ONE) ? p.pow(e + 1) : Functions.MIN.z(x, p.pow(e + 1))));
+    super(2, n -> FactorUtils.iterate(n, Z.NEG_ONE, (x, p, e) -> x.equals(Z.NEG_ONE) ? p.pow(e + 1) : Functions.MIN.z(x, p.pow(e + 1))));
   }
 }

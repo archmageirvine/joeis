@@ -16,7 +16,7 @@ public class A122138 extends FilterSequence {
   /** Construct the sequence. */
   public A122138() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      new Q(Integers.SINGLETON.sum(1, n.longValueExact(), k -> Functions.PRIME.z(k).pow(2)),
+      new Q(Integers.SINGLETON.sum(1, n.longValueExact(), k -> Functions.PRIME.z(k).square()),
         Integers.SINGLETON.product(1, n.longValueExact(),
         k -> Functions.PRIME.z(k))).num().isProbablePrime());
   }

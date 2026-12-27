@@ -12,7 +12,7 @@ public class A267032 extends LambdaSequence {
   /** Construct the sequence. */
   public A267032() {
     super(0, n ->
-      Z.valueOf(10).pow(Z.TWO.multiply(n).add(1)).sqrt().add(1).pow(2).subtract(Z.valueOf(10).pow(Z.TWO
+      Z.TEN.pow(Z.TWO.multiply(n).add(1)).sqrt().add(1).square().subtract(Z.TEN.pow(Z.TWO
         .multiply(n).add(1))));
   }
 }

@@ -16,6 +16,6 @@ public class A154233 extends Triangle {
 
   @Override
   public Z compute(final int n, final int k) {
-    return (Z.valueOf(k).equals(Z.ZERO) || Z.valueOf(k).equals(Z.valueOf(n))) ? Z.ONE : get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(k)).add(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact()))).add(Z.valueOf(n).pow(2).add(n).subtract(1).multiply(get(Math.toIntExact(Z.valueOf(n).subtract(2).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact()))));
+    return (Z.valueOf(k).isZero() || Z.valueOf(k).equals(Z.valueOf(n))) ? Z.ONE : get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(k)).add(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact()))).add(Z.valueOf(n).square().add(n).subtract(1).multiply(get(Math.toIntExact(Z.valueOf(n).subtract(2).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact()))));
   }
 }

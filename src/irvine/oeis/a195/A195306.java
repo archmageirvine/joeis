@@ -11,6 +11,6 @@ public class A195306 extends CentroidPhilo {
 
   /** Construct the sequence. */
   public A195306() {
-    super(1, CR.valueOf(9), CR.valueOf(16), Measure.C);
+    super(1, CR.NINE, CR.valueOf(16), Measure.C);
   }
 }

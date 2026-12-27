@@ -17,6 +17,6 @@ public class A132007 extends Triangle {
   @Override
   public Z compute(final int n, final int k) {
     return ((Z.valueOf(k).compareTo(Z.ZERO) < 0) || (Z.valueOf(n)
-      .compareTo(Z.valueOf(k)) < 0)) ? Z.ZERO : ((Z.valueOf(n).equals(Z.ZERO) && Z.valueOf(k).equals(Z.ZERO)) ? Z.ONE : (Z.valueOf(k).equals(Z.ZERO) ? get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact())) : get(Math.toIntExact(n), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact())).add(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact())).multiply(n))));
+      .compareTo(Z.valueOf(k)) < 0)) ? Z.ZERO : ((Z.valueOf(n).isZero() && Z.valueOf(k).isZero()) ? Z.ONE : (Z.valueOf(k).isZero() ? get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact())) : get(Math.toIntExact(n), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact())).add(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(k).subtract(1).longValueExact())).multiply(n))));
   }
 }

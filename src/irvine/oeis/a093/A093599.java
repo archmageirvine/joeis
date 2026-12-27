@@ -13,6 +13,6 @@ public class A093599 extends FilterSequence {
 
   /** Construct the sequence. */
   public A093599() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.MOBIUS.z(n).equals(Z.valueOf(-1)) && (!n.isProbablePrime()));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.MOBIUS.z(n).equals(Z.NEG_ONE) && (!n.isProbablePrime()));
   }
 }

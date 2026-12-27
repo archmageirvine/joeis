@@ -12,7 +12,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403643 allocated for Edward Schmidt.
+ * A403643 Number of unordered pairs of distinct increasing arithmetic progressions of three squares with middle term A403641(n)^2 that occur on two lines through the center of a magic square counted by A403642(n).
  * @author Sean A. Irvine
  */
 public class A403643 extends Sequence0 {

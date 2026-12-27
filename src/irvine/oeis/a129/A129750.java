@@ -13,7 +13,7 @@ public class A129750 extends LambdaSequence {
   /** Construct the sequence. */
   public A129750() {
     super(1, n ->
-      Functions.PRIME.z(Z.valueOf(n).add(1)).mod(Z.valueOf(10)).subtract(Functions.PRIME.z(n)
-        .mod(Z.valueOf(10))).abs());
+      Functions.PRIME.z(Z.valueOf(n).add(1)).mod(Z.TEN).subtract(Functions.PRIME.z(n)
+        .mod(Z.TEN)).abs());
   }
 }

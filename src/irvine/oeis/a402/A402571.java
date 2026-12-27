@@ -46,7 +46,7 @@ public class A402571 extends Sequence0 {
       final String w = entry.getValue();
       final Z y1 = z.multiply(Z.TWO);
       next.put(y1, (char) ('0' + g(y1)) + w);
-      if (z.compareTo(Z.valueOf(4)) > 0 && z.mod(Z.SIX).equals(Z.FOUR)) {
+      if (z.compareTo(Z.FOUR) > 0 && z.mod(Z.SIX).equals(Z.FOUR)) {
         final Z y2 = z.subtract(Z.ONE).divide(Z.THREE);
         next.put(y2, (char) ('0' + g(y2)) + w);
       }

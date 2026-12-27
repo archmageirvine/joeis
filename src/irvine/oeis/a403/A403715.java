@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403715 allocated for Yinon Werner.
+ * A403715 Number of subsets of {1..n} such that no nonempty subset has a product that is a perfect square.
  * @author Sean A. Irvine
  */
 public class A403715 extends Sequence0 {

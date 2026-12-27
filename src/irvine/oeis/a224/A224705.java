@@ -14,6 +14,6 @@ public class A224705 extends FilterSequence {
   /** Construct the sequence. */
   public A224705() {
     super(1, new LambdaSequence(2, Z::valueOf), n ->
-      (!n.isProbablePrime()) && n.mod(Functions.BIG_OMEGA.z(n).pow(2)).equals(Z.valueOf(0)));
+      (!n.isProbablePrime()) && n.mod(Functions.BIG_OMEGA.z(n).square()).isZero());
   }
 }

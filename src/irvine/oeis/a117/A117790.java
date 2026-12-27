@@ -3,7 +3,6 @@ package irvine.oeis.a117;
 
 import irvine.math.function.Functions;
 import irvine.math.predicate.Predicates;
-import irvine.math.z.Z;
 import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000204;
 
@@ -15,6 +14,6 @@ public class A117790 extends FilterSequence {
 
   /** Construct the sequence. */
   public A117790() {
-    super(1, new A000204(), v -> v.equals(Z.ONE) || Predicates.PRIME.is(Functions.DIGIT_SUM.z(v)));
+    super(1, new A000204(), v -> v.isOne() || Predicates.PRIME.is(Functions.DIGIT_SUM.z(v)));
   }
 }

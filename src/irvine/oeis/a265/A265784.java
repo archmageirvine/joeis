@@ -11,6 +11,6 @@ public class A265784 extends PrimeRatioApproximations {
 
   /** Construct the sequence. */
   public A265784() {
-    super(CR.valueOf(5).sqrt(), Side.LOWER, true);
+    super(CR.FIVE.sqrt(), Side.LOWER, true);
   }
 }

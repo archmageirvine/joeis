@@ -13,10 +13,10 @@ public class A301848 extends LambdaSequence {
   /** Construct the sequence. */
   public A301848() {
     super(0, n ->
-      (Z.TWO.multiply(n).equals(Z.ZERO) ? Z.ZERO : (Z.TWO
+      (Z.TWO.multiply(n).isZero() ? Z.ZERO : (Z.TWO
         .multiply(n).testBit(Math.toIntExact(Functions.VALUATION.z(Z.TWO.multiply(n), Z.TWO)
         .add(1).longValueExact())) ? Z.ONE : Z.ZERO)).subtract((Z.TWO.multiply(n)
-        .subtract(1).equals(Z.ZERO) ? Z.ZERO : (Z.TWO.multiply(n)
+        .subtract(1).isZero() ? Z.ZERO : (Z.TWO.multiply(n)
         .subtract(1).testBit(Math.toIntExact(Functions.VALUATION.z(Z.TWO.multiply(n).subtract(1), Z.TWO)
         .add(1).longValueExact())) ? Z.ONE : Z.ZERO)).multiply(2)).add(3));
   }

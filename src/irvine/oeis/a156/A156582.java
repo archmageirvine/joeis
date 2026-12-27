@@ -14,8 +14,8 @@ public class A156582 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A156582() {
     super(0, 0, 0, -1, (n, k) -> {
-      final Q value = Z.valueOf(k).equals(Z.valueOf(0)) ? new Q(Functions.FACTORIAL.z(n)) : new Q(Z.valueOf(k).add(2))
-        .pow(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(2)).longValueExact());
+      final Q value = Z.valueOf(k).isZero() ? new Q(Functions.FACTORIAL.z(n)) : new Q(Z.valueOf(k).add(2))
+        .pow(Functions.BINOMIAL.z(Z.valueOf(n), Z.TWO).longValueExact());
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

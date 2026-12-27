@@ -13,7 +13,7 @@ public class A255398 extends FilterSequence {
   /** Construct the sequence. */
   public A255398() {
     super(1, new LambdaSequence(0, Z::valueOf), n ->
-      Z.valueOf(n.pow(2).toString(10).chars().filter(_digit -> _digit == Character.forDigit(1,
-        10)).count()).equals(Z.valueOf(0)));
+      Z.valueOf(n.square().toString(10).chars().filter(_digit -> _digit == Character.forDigit(1,
+        10)).count()).isZero());
   }
 }

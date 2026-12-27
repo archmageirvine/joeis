@@ -29,6 +29,6 @@ public class A402444 extends Sequence1 {
     final int k = Long.SIZE - Long.numberOfLeadingZeros(mN - 2);
     final long l = 1L << k;
     final long lowbit = mN & -mN;
-    return Z.valueOf(mN / lowbit).multiply(Z.valueOf(l).multiply(Z.valueOf(mN).add(1)).subtract(Z.valueOf(3).pow(k)).add(s(l + 1 - mN)));
+    return Z.valueOf(mN / lowbit).multiply(Z.valueOf(l).multiply(Z.valueOf(mN).add(1)).subtract(Z.THREE.pow(k)).add(s(l + 1 - mN)));
   }
 }

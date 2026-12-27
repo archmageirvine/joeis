@@ -15,7 +15,7 @@ public class A137227 extends LambdaTable {
   /** Construct the sequence. */
   public A137227() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = Z.valueOf(k).equals(Z.valueOf(0)) ? new Q(Functions.FACTORIAL.z(n)) : (Z.valueOf(k).equals(Z.valueOf(1)) ? new Q(Z.valueOf(n)).pow(Z.valueOf(n).subtract(1).longValueExact()) : new Q(1, n).multiply(new Q(Functions.FIBONACCI.z(k).pow(Z.valueOf(n).add(1)).multiply(Z.valueOf(n).pow(n))).subtract(new Q(Functions.FACTORIAL.z(n).multiply(Functions.FIBONACCI.z(k).subtract(1))).multiply(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(n).pow(j).multiply(Functions.FIBONACCI.z(k).pow(j)), Functions.FACTORIAL.z(j)))))));
+      final Q value = Z.valueOf(k).isZero() ? new Q(Functions.FACTORIAL.z(n)) : (Z.valueOf(k).isOne() ? new Q(Z.valueOf(n)).pow(Z.valueOf(n).subtract(1).longValueExact()) : new Q(1, n).multiply(new Q(Functions.FIBONACCI.z(k).pow(Z.valueOf(n).add(1)).multiply(Z.valueOf(n).pow(n))).subtract(new Q(Functions.FACTORIAL.z(n).multiply(Functions.FIBONACCI.z(k).subtract(1))).multiply(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(n).pow(j).multiply(Functions.FIBONACCI.z(k).pow(j)), Functions.FACTORIAL.z(j)))))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

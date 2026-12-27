@@ -13,7 +13,7 @@ public class A173755 extends LambdaTable {
   /** Construct the sequence. */
   public A173755() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = new Q(Z.NEG_ONE.pow(Z.valueOf(n).subtract(k))).multiply(new Q(Z.valueOf(2)).pow(Z.valueOf(2)
+      final Q value = new Q(Z.NEG_ONE.pow(Z.valueOf(n).subtract(k))).multiply(new Q(Z.TWO).pow(Z.TWO
         .multiply(k)
         .subtract(Z.valueOf(k).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
         2)).count()).longValueExact()));

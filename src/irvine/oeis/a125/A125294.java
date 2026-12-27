@@ -14,7 +14,7 @@ public class A125294 extends LambdaSequence {
   /** Construct the sequence. */
   public A125294() {
     super(1, n ->
-      new Q(Integers.SINGLETON.sum(1, n, k -> Z.valueOf(k).pow(2)), Integers.SINGLETON.product(1, n,
-        k -> Z.valueOf(k).pow(2))).num());
+      new Q(Integers.SINGLETON.sum(1, n, k -> Z.valueOf(k).square()), Integers.SINGLETON.product(1, n,
+        k -> Z.valueOf(k).square())).num());
   }
 }

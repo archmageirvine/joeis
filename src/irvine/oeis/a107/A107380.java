@@ -15,6 +15,6 @@ public class A107380 extends FilterSequence {
   public A107380() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.PRIME.z(n).add(n).mod(Z.valueOf(11)).add(Functions.PRIME.z(n.add(1)).add(n).add(1)
-        .mod(Z.valueOf(11))).equals(Z.valueOf(0)));
+        .mod(Z.valueOf(11))).isZero());
   }
 }

@@ -21,6 +21,6 @@ public class A337841 extends Triangle {
     if (k == n) {
       return Z.valueOf(n).add(1);
     }
-    return new Q(get(n - 1, k).multiply(Z.valueOf(2).multiply(n).subtract(2)).multiply(Z.valueOf(2).multiply(n).subtract(1)), Z.valueOf(n).subtract(1).multiply(Z.valueOf(n).add(2)).subtract(Z.valueOf(k).subtract(1).multiply(Z.valueOf(k).add(2)))).toZ();
+    return new Q(get(n - 1, k).multiply(Z.TWO.multiply(n).subtract(2)).multiply(Z.TWO.multiply(n).subtract(1)), Z.valueOf(n).subtract(1).multiply(Z.valueOf(n).add(2)).subtract(Z.valueOf(k).subtract(1).multiply(Z.valueOf(k).add(2)))).toZ();
   }
 }

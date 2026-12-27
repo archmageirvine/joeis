@@ -14,7 +14,7 @@ public class A349748 extends FilterSequence {
   /** Construct the sequence. */
   public A349748() {
     super(1, new LambdaSequence(0, Z::valueOf), n ->
-      n.isProbablePrime() && (Functions.GCD.z(Z.valueOf(2).pow(n).subtract(1), Z.valueOf(5).pow(n)
-        .subtract(1)).compareTo(Z.valueOf(1)) > 0));
+      n.isProbablePrime() && (Functions.GCD.z(Z.TWO.pow(n).subtract(1), Z.FIVE.pow(n)
+        .subtract(1)).compareTo(Z.ONE) > 0));
   }
 }

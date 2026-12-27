@@ -151,7 +151,7 @@ public class A401592 extends Sequence1 {
     do {
       power = polyMod(polyMul(power, Z.TWO), den);
       ++e;
-    } while (!power.equals(Z.ONE));
+    } while (!power.isOne());
 
     final Z xePlusOne = Z.ONE.shiftLeft(e).add(Z.ONE);
     final Z cPoly = polyMul(num, polyDiv(xePlusOne, den));

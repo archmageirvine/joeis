@@ -18,7 +18,7 @@ public class A351775 extends AbstractSequence {
   public A351775() {
     super(0);
     mN = 0;
-    mA1 = Z.valueOf(2);
+    mA1 = Z.TWO;
   }
 
   @Override

@@ -11,6 +11,6 @@ public class A115484 extends MonicIrreduciblePolynomialSequence {
 
   /** Construct the sequence. */
   public A115484() {
-    super(5, n -> n, n -> Z.valueOf(5));
+    super(5, n -> n, n -> Z.FIVE);
   }
 }

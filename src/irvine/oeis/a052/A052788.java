@@ -16,6 +16,6 @@ public class A052788 extends EulerTransform {
 
   @Override
   protected Z advance() {
-    return mN == 1 ? Z.valueOf(5) : mBs.get(mN - 1).multiply(5);
+    return mN == 1 ? Z.FIVE : mBs.get(mN - 1).multiply(5);
   }
 }

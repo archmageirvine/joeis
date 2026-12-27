@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A401954 allocated for Vasileios Iliopoulos.
+ * A401954 Number of key comparisons to sort all n! permutations of n elements by Yaroslavskiy's dual-pivot quicksort.
  * @author Sean A. Irvine
  */
 public class A401954 extends Sequence0 {

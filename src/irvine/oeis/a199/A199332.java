@@ -12,6 +12,6 @@ public class A199332 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A199332() {
-    super(1, 1, 1, (n, k) -> (Z.valueOf(n).isOdd() ? new Q(Z.valueOf(n).add(1).pow(2), 4) : new Q(Z.valueOf(n).pow(2), 4).add(k)).toZ());
+    super(1, 1, 1, (n, k) -> (Z.valueOf(n).isOdd() ? new Q(Z.valueOf(n).add(1).square(), 4) : new Q(Z.valueOf(n).square(), 4).add(k)).toZ());
   }
 }

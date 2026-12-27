@@ -14,9 +14,9 @@ public class A141673 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A141673() {
     super(1, 1, 1, (n, k) -> {
-      final Q value = Z.valueOf(k).equals(Z.valueOf(1)) ? new Q(Z.valueOf(n)) : (Z.valueOf(n)
-        .mod(Z.valueOf(k)).equals(Z.valueOf(0)) ? new Q(Functions.MOBIUS.z(n).multiply(n),
-        k) : new Q(Z.valueOf(0)));
+      final Q value = Z.valueOf(k).isOne() ? new Q(Z.valueOf(n)) : (Z.valueOf(n)
+        .mod(Z.valueOf(k)).isZero() ? new Q(Functions.MOBIUS.z(n).multiply(n),
+        k) : new Q(Z.ZERO));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

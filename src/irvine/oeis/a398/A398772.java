@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A398772 Irregular triangle read by rows: row n is the continued fraction of the n-th record low of g(x) = (x - y)/x, where y is the first value below x in the trajectory of x under T(x) = x/2 (x even), (3x+1)/2 (x odd).
+ * A398772 Irregular triangle read by rows: row 1 is the continued fraction of g(1) = 0, and row n &gt; 1 is that of the (n-1)-th record low over x &gt; 1 of g(x) = (x - y)/x, where y is the first value after x in the trajectory of x under T(x) = x/2 (x even), (3x+1)/2 (x odd) that is below x or equal to 1.
  * @author Sean A. Irvine
  */
 public class A398772 extends Sequence1 {

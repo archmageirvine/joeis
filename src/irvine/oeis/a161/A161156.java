@@ -16,6 +16,6 @@ public class A161156 extends FilterSequence {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.GCD.z(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0,
         2)).count()),
-        n).equals(Z.valueOf(1)) && Functions.GCD.z(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()), n).equals(Z.valueOf(1)) && !Functions.GCD.z(Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(2, n))), n).equals(Z.valueOf(1)));
+        n).isOne() && Functions.GCD.z(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count()), n).isOne() && !Functions.GCD.z(Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(2, n))), n).isOne());
   }
 }

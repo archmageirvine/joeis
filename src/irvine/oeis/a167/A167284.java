@@ -14,8 +14,8 @@ public class A167284 extends LambdaTable {
   /** Construct the sequence. */
   public A167284() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) -> {
-      final Q value = (Z.valueOf(k).mod(Z.valueOf(n)).equals(Z.valueOf(0)) && Z.valueOf(k)
-        .mod(Functions.PHI.z(Z.valueOf(n))).equals(Z.valueOf(0))) ? new Q(Z.valueOf(1)) : new Q(Z.valueOf(k).mod(Z.valueOf(n))).pow(Z.valueOf(k).mod(Functions.PHI.z(Z.valueOf(n))).longValueExact());
+      final Q value = (Z.valueOf(k).mod(Z.valueOf(n)).isZero() && Z.valueOf(k)
+        .mod(Functions.PHI.z(Z.valueOf(n))).isZero()) ? new Q(Z.ONE) : new Q(Z.valueOf(k).mod(Z.valueOf(n))).pow(Z.valueOf(k).mod(Functions.PHI.z(Z.valueOf(n))).longValueExact());
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

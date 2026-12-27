@@ -16,6 +16,6 @@ public class A340740 extends LambdaSequence {
   public A340740() {
     super(1, n ->
       Integers.SINGLETON.sum(1, new Q(n, 2).floor().longValueExact(), i -> Functions.GCD.z(Z.valueOf(i),
-        Z.valueOf(n)).equals(Z.ONE) ? Z.valueOf(n).mod(Z.valueOf(i)) : Z.ZERO));
+        Z.valueOf(n)).isOne() ? Z.valueOf(n).mod(Z.valueOf(i)) : Z.ZERO));
   }
 }

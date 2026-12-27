@@ -14,7 +14,7 @@ public class A245576 extends FilterSequence {
   /** Construct the sequence. */
   public A245576() {
     super(1, new A000040(), n ->
-      (Functions.DIGIT_MIN.z(10, n).compareTo(Z.valueOf(0)) > 0) && (Functions.DIGIT_MIN.z(10, n.pow(2))
-        .compareTo(Z.valueOf(0)) > 0));
+      (Functions.DIGIT_MIN.z(10, n).compareTo(Z.ZERO) > 0) && (Functions.DIGIT_MIN.z(10, n.square())
+        .compareTo(Z.ZERO) > 0));
   }
 }

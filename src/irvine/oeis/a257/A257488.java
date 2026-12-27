@@ -16,7 +16,7 @@ public class A257488 extends LambdaTable {
   public A257488() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) -> {
       final Q value = new Q(Z.valueOf(k)).multiply(Rationals.SINGLETON.sum(0, Z.valueOf(n).subtract(k).longValueExact(),
-        i -> new Q(Functions.BINOMIAL.z(Z.valueOf(2).multiply(i).add(Z.valueOf(2).multiply(k)),
+        i -> new Q(Functions.BINOMIAL.z(Z.TWO.multiply(i).add(Z.TWO.multiply(k)),
         Z.valueOf(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(i).subtract(1), Z.valueOf(k)
         .subtract(1))), Z.valueOf(i).add(k))));
       if (!value.isInteger()) {

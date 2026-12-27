@@ -12,6 +12,6 @@ public class A398482 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A398482() {
-    super(0, 0, 0, (n, k) -> new Q(Z.valueOf(n).pow(k)).multiply(new Q(Z.valueOf(1).add(n)).pow(Z.valueOf(n).subtract(k).longValueExact())).toZ());
+    super(0, 0, 0, (n, k) -> new Q(Z.valueOf(n).pow(k)).multiply(new Q(Z.ONE.add(n)).pow(Z.valueOf(n).subtract(k).longValueExact())).toZ());
   }
 }

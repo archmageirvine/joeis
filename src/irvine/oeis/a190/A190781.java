@@ -21,7 +21,7 @@ public class A190781 extends LambdaSequence {
 
   private A190781(final DirectSequence a032908, final DirectSequence a061447, final DirectSequence a106729) {
     super(1, n ->
-      Functions.GCD.z(a061447.a(Z.valueOf(10).multiply(n).subtract(5)), a032908.a(Z.valueOf(n))
+      Functions.GCD.z(a061447.a(Z.TEN.multiply(n).subtract(5)), a032908.a(Z.valueOf(n))
         .multiply(a106729.a(Z.valueOf(n).subtract(1))).add(1)));
   }
 }

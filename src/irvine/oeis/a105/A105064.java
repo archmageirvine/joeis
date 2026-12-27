@@ -17,7 +17,7 @@ public class A105064 extends Triangle {
 
   @Override
   public Z compute(final int n, final int k) {
-    return Z.valueOf(k).equals(Z.ZERO) ? Z.ONE : get(Math.toIntExact(n), Math.toIntExact(Z.valueOf(k)
+    return Z.valueOf(k).isZero() ? Z.ONE : get(Math.toIntExact(n), Math.toIntExact(Z.valueOf(k)
       .subtract(1).longValueExact())).add(Z.valueOf(k).add(1).multiply(Functions.FACTORIAL.z(n)));
   }
 }

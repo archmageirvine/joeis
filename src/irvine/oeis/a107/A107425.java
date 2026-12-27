@@ -14,7 +14,7 @@ public class A107425 extends FilterSequence {
   /** Construct the sequence. */
   public A107425() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.PRIME.z(n).add(n).mod(Z.valueOf(7)).add(Functions.PRIME.z(n.add(1)).add(n).add(1)
-        .mod(Z.valueOf(7))).equals(Z.valueOf(0)));
+      Functions.PRIME.z(n).add(n).mod(Z.SEVEN).add(Functions.PRIME.z(n.add(1)).add(n).add(1)
+        .mod(Z.SEVEN)).isZero());
   }
 }

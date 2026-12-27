@@ -12,6 +12,6 @@ public class A347661 extends FixedPartPartition {
 
   /** Construct the sequence. */
   public A347661() {
-    super(0, new LambdaSequence(0, n -> Z.valueOf(2).pow(n)), 6, false, true);
+    super(0, new LambdaSequence(0, n -> Z.TWO.pow(n)), 6, false, true);
   }
 }

@@ -31,7 +31,7 @@ public class A116485 extends Sequence0 {
   private static void add(final Z[] sum, final Z[] term, final Z weight) {
     for (int k = 0; k < term.length; ++k) {
       if (!term[k].isZero()) {
-        sum[k] = sum[k].add(weight.equals(Z.ONE) ? term[k] : term[k].multiply(weight));
+        sum[k] = sum[k].add(weight.isOne() ? term[k] : term[k].multiply(weight));
       }
     }
   }

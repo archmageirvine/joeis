@@ -15,7 +15,7 @@ public class A358597 extends LambdaSequence {
   public A358597() {
     super(0, n -> {
       final Q value = Rationals.SINGLETON.product(1, n, i -> Rationals.SINGLETON.product(i, n, j -> new Q(Z.valueOf(i)
-        .add(j).add(Z.valueOf(2).multiply(n)), Z.valueOf(i).add(j))));
+        .add(j).add(Z.TWO.multiply(n)), Z.valueOf(i).add(j))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

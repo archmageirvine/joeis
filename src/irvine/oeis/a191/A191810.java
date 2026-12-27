@@ -13,6 +13,6 @@ public class A191810 extends ImplicitSeriesSum {
   /** Construct the sequence. */
   public A191810() {
     super(1, false, k -> new Q(k), (k, a) -> SQ.powE(a, new Q(Binomial.binomial(exact(new Q(k).add(new
-      Q(3))).longValueExact(), exact(new Q(4)).longValueExact()))));
+      Q(3))).longValueExact(), exact(Q.FOUR).longValueExact()))));
   }
 }

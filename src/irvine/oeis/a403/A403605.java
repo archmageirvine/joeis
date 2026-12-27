@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403605 allocated for Allan Bickle.
+ * A403605 Irregular triangle read by rows: T(n,m) is the maximum irregularity of a graph with n vertices and m edges, n &gt;= 1, 0 &lt;= m &lt;= n*(n-1)/2.
  * @author Sean A. Irvine
  */
 public class A403605 extends Sequence1 {

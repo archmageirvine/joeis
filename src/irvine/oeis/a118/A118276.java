@@ -11,6 +11,6 @@ public class A118276 extends A023117 {
 
   /** Construct the sequence. */
   public A118276() {
-    super(CR.PHI.pow(2));
+    super(CR.PHI.square());
   }
 }

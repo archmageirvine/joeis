@@ -18,7 +18,7 @@ public class A363419 extends BoundedLambdaArray {
       final Q value = new Q(1, n).multiply(Integers.SINGLETON.sum(0, new Q(k, 2).floor().longValueExact(), j -> Z.NEG_ONE
         .pow(Z.valueOf(k).add(j)).multiply(Functions.BINOMIAL.z(Z.valueOf(n).negate().multiply(k),
         Z.valueOf(j))).multiply(Functions.BINOMIAL.z(Z.valueOf(n).negate().multiply(k), Z.valueOf(k)
-        .subtract(Z.valueOf(2).multiply(j))))));
+        .subtract(Z.TWO.multiply(j))))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

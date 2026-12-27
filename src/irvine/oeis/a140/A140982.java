@@ -14,10 +14,10 @@ public class A140982 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A140982() {
     super(3, 2, 2, (n, k) -> {
-      final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).pow(2).multiply(2)
+      final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).square().multiply(2)
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k).subtract(1)))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k).subtract(2))), Z.valueOf(n).subtract(1)
-        .multiply(Z.valueOf(n).pow(2)));
+        .multiply(Z.valueOf(n).square()));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

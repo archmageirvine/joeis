@@ -1,6 +1,5 @@
 package irvine.oeis.a368;
 
-import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 import irvine.oeis.PrimeIndexChoices;
 
@@ -12,6 +11,6 @@ public class A368101 extends HeinzPartitionSequence {
 
   /** Construct the sequence. */
   public A368101() {
-    super(true, p -> PrimeIndexChoices.positions(p).equals(Z.ONE));
+    super(true, p -> PrimeIndexChoices.positions(p).isOne());
   }
 }

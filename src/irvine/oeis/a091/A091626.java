@@ -15,7 +15,7 @@ public class A091626 extends LambdaSequence {
   /** Construct the sequence. */
   public A091626() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Integers.SINGLETON.sum(1,
+      Z.valueOf(n).isZero() ? Z.ONE : Integers.SINGLETON.sum(1,
         Functions.SQRT.z(n).longValueExact(), i -> new Q(n, i).floor()).add(n)
         .subtract(new Q(Functions.SQRT.z(n).multiply(Functions.SQRT.z(n).subtract(1)), 2).floor()));
   }

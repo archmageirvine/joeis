@@ -12,6 +12,6 @@ public class A156622 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A156622() {
-    super(1, new A061418(), v -> Z.valueOf(3).multiply(v).subtract(5));
+    super(1, new A061418(), v -> Z.THREE.multiply(v).subtract(5));
   }
 }

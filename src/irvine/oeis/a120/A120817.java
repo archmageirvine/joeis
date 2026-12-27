@@ -12,6 +12,6 @@ public class A120817 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A120817() {
-    super(0, HenselRoot.polynomial(10, 1, Z.valueOf(2), 0, -1, 0, 0, 0, 1).digits(0));
+    super(0, HenselRoot.polynomial(10, 1, Z.TWO, 0, -1, 0, 0, 0, 1).digits(0));
   }
 }

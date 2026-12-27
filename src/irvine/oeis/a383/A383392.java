@@ -15,6 +15,6 @@ public class A383392 extends FilterSequence {
   public A383392() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Functions.SIGMA.z(1, n).add(Functions.SIGMA.z(1, n.add(Functions.SIGMA.z(1, n))))
-        .mod(n).equals(Z.valueOf(0)));
+        .mod(n).isZero());
   }
 }

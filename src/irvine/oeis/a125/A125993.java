@@ -13,6 +13,6 @@ public class A125993 extends FilterSequence {
 
   /** Construct the sequence. */
   public A125993() {
-    super(1, new A001477(), k -> ShortGame.equivalent(k, Z.valueOf(2)));
+    super(1, new A001477(), k -> ShortGame.equivalent(k, Z.TWO));
   }
 }

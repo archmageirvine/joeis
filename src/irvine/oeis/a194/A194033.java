@@ -15,7 +15,7 @@ public class A194033 extends LambdaSequence {
   public A194033() {
     super(1, n -> {
       final Z x = Functions.SQRT.z(n);
-      final Z y = Z.valueOf(n).subtract(x.pow(2));
+      final Z y = Z.valueOf(n).subtract(x.square());
       final Z z = y.min(new Q(y, 2).add(1).floor());
       return Functions.BINOMIAL.z(x.add(z), Z.TWO).add(y).add(1);
     });

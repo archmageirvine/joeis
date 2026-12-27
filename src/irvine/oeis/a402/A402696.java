@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402696 allocated for Moses Wambugu Wahome.
+ * A402696 Number of maximum sized subsets of {1..n} such that all sums x+y of elements x&lt;=y are distinct except possibly one.
  * @author Sean A. Irvine
  */
 public class A402696 extends Sequence1 {

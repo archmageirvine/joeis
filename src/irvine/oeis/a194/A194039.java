@@ -12,6 +12,6 @@ public class A194039 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A194039() {
-    super(1, n -> DivisorAggregate.sum(Z.valueOf(n).pow(2).add(Z.ONE), d -> !(d.isProbablePrime()) ? d : Z.ZERO));
+    super(1, n -> DivisorAggregate.sum(Z.valueOf(n).square().add(Z.ONE), d -> !(d.isProbablePrime()) ? d : Z.ZERO));
   }
 }

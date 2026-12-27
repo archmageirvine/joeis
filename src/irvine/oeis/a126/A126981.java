@@ -11,6 +11,6 @@ public class A126981 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A126981() {
-    super(0, n -> Z.valueOf(10).pow(n).multiply(2).sqrt().pow(2));
+    super(0, n -> Z.TEN.pow(n).multiply(2).sqrt().square());
   }
 }

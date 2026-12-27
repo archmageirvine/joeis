@@ -14,9 +14,9 @@ public class A382136 extends LambdaSequence {
   /** Construct the sequence. */
   public A382136() {
     super(0, n -> {
-      final Q value = Z.valueOf(n).equals(Z.valueOf(0)) ? new Q(Z.valueOf(1)) : new Q(Functions.BINOMIAL.z(Z.valueOf(2)
-        .multiply(n).add(1), Z.valueOf(n).subtract(1)).pow(2).multiply(4)
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n), Z.valueOf(n).subtract(1))), Z.valueOf(n)
+      final Q value = Z.valueOf(n).isZero() ? new Q(Z.ONE) : new Q(Functions.BINOMIAL.z(Z.TWO
+        .multiply(n).add(1), Z.valueOf(n).subtract(1)).square().multiply(4)
+        .multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n), Z.valueOf(n).subtract(1))), Z.valueOf(n)
         .pow(3));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

@@ -14,7 +14,7 @@ public class A373153 extends LambdaSequence {
   public A373153() {
     super(1, n -> {
       final Z u = Functions.VALUATION.z(Z.valueOf(n), Z.TWO).subtract(Functions.VALUATION.z(Z.valueOf(n), Z.THREE)).mod(Z.THREE);
-      return Z.TWO.equals(u) ? Z.valueOf(-1) : u;
+      return Z.TWO.equals(u) ? Z.NEG_ONE : u;
     });
   }
 }

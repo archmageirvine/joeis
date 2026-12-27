@@ -32,7 +32,7 @@ public class A402204 extends Sequence0 {
     }
 
     // Upper bound for the largest prime of height mN.
-    final Z bound = Z.valueOf(6).shiftLeft(mN).subtract(1);
+    final Z bound = Z.SIX.shiftLeft(mN).subtract(1);
     while (Z.valueOf(mP).compareTo(bound) <= 0) {
       final long p = mP;
       mP = mPrimes.nextPrime(p);

@@ -23,7 +23,7 @@ public class A330506 extends LambdaSequence {
       d.mod(Z.TWO)
       .compareTo(Z.ZERO) != 0
       ? new Q(Functions.MULTIFACTORIAL.z(2, d.subtract(Z.TWO).longValueExact())
-      .pow(2))
+      .square())
       .divide(new Q(Functions.FACTORIAL.z(d.longValueExact())))
       : new Q(Z.ZERO))));
   }

@@ -14,7 +14,7 @@ public class A342809 extends FilterSequence {
   /** Construct the sequence. */
   public A342809() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.subtract(1).isProbablePrime() && new Q(n, 5).floor().add((n.mod(Z.valueOf(5))
-        .compareTo(Z.valueOf(2)) > 0) ? Z.ONE : Z.ZERO).isProbablePrime());
+      n.subtract(1).isProbablePrime() && new Q(n, 5).floor().add((n.mod(Z.FIVE)
+        .compareTo(Z.TWO) > 0) ? Z.ONE : Z.ZERO).isProbablePrime());
   }
 }

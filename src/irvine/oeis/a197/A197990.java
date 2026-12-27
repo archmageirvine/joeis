@@ -13,8 +13,8 @@ public class A197990 extends LambdaSequence {
   /** Construct the sequence. */
   public A197990() {
     super(0, n ->
-      (Z.valueOf(n).compareTo(Z.ONE) <= 0) ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n).pow(2)
-        .subtract(n).subtract(1), Z.valueOf(n).subtract(1)).multiply(n).add(Z.valueOf(-1).pow(n)
+      (Z.valueOf(n).compareTo(Z.ONE) <= 0) ? Z.ONE : Functions.BINOMIAL.z(Z.valueOf(n).square()
+        .subtract(n).subtract(1), Z.valueOf(n).subtract(1)).multiply(n).add(Z.NEG_ONE.pow(n)
         .multiply(n)));
   }
 }

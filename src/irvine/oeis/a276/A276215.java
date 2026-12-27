@@ -11,6 +11,6 @@ public class A276215 extends PowerRankSequence {
 
   /** Construct the sequence. */
   public A276215() {
-    super(1, 1, -1, CR.valueOf(6).divide(CR.valueOf(2)).sqrt());
+    super(1, 1, -1, CR.SIX.divide(CR.TWO).sqrt());
   }
 }

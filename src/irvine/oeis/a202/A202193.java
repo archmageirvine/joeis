@@ -20,7 +20,7 @@ public class A202193 extends Triangle {
       return Z.ONE;
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return get(n - 1, k).add(get(n - 1, k - 1)).add(get(n - 2, k)).add(get(n - 3, k)).add(get(n - 4, k));
   }

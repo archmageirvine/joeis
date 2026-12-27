@@ -14,7 +14,7 @@ public class A117438 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A117438() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n).subtract(k), Z.valueOf(k)))
+      final Q value = new Q(Functions.BINOMIAL.z(Z.TWO.multiply(n).subtract(k), Z.valueOf(k)))
         .multiply(new Q(Z.valueOf(-4)).pow(Z.valueOf(n).subtract(k).longValueExact()));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

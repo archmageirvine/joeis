@@ -11,6 +11,6 @@ public class A233409 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A233409() {
-    super(1, new A375497(), v -> v.pow(2).multiply(4));
+    super(1, new A375497(), v -> v.square().multiply(4));
   }
 }

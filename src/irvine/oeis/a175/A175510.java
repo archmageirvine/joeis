@@ -12,7 +12,7 @@ public class A175510 extends IndexedExpressionSequence {
 
   /** Construct the sequence. */
   public A175510() {
-    super(1, (n, s) -> s[0].a(2 * n).subtract(Z.valueOf(2).multiply(s[0].a(n))),
+    super(1, (n, s) -> s[0].a(2 * n).subtract(Z.TWO.multiply(s[0].a(n))),
       source(1, new A001097()));
   }
 }

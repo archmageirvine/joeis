@@ -12,6 +12,6 @@ public class A161613 extends FilterSequence {
 
   /** Construct the sequence. */
   public A161613() {
-    super(1, new A000040(), k -> k.multiply(2).add(Z.valueOf(5).multiply(3).multiply(7).multiply(11).multiply(13).multiply(17).multiply(19).multiply(23).multiply(29).multiply(31).multiply(37)).isPrime());
+    super(1, new A000040(), k -> k.multiply(2).add(Z.FIVE.multiply(3).multiply(7).multiply(11).multiply(13).multiply(17).multiply(19).multiply(23).multiply(29).multiply(31).multiply(37)).isPrime());
   }
 }

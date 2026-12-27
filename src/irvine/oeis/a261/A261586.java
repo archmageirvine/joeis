@@ -13,6 +13,6 @@ public class A261586 extends FilterSequence {
 
   /** Construct the sequence. */
   public A261586() {
-    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(1)), n -> Functions.DIGIT_SUM.z(2, n).equals(Functions.DIGIT_SUM.z(2, n.pow(2))));
+    super(1, new LambdaSequence(0, k -> Z.valueOf(k).multiply(2).add(1)), n -> Functions.DIGIT_SUM.z(2, n).equals(Functions.DIGIT_SUM.z(2, n.square())));
   }
 }

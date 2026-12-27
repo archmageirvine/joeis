@@ -13,6 +13,6 @@ public class A257693 extends FilterSequence {
 
   /** Construct the sequence. */
   public A257693() {
-    super(1, new A000027(), n -> ZUtils.factorialBaseList(n).stream().filter(d -> !d.isZero()).min(Z::compareTo).orElse(Z.ZERO).equals(Z.valueOf(3)));
+    super(1, new A000027(), n -> ZUtils.factorialBaseList(n).stream().filter(d -> !d.isZero()).min(Z::compareTo).orElse(Z.ZERO).equals(Z.THREE));
   }
 }

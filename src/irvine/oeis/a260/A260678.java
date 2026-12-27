@@ -12,6 +12,6 @@ public class A260678 extends FilterSequence {
 
   /** Construct the sequence. */
   public A260678() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> !n.add(Z.valueOf(17).subtract(n).pow(2)).isProbablePrime());
+    super(1, new LambdaSequence(1, Z::valueOf), n -> !n.add(Z.valueOf(17).subtract(n).square()).isProbablePrime());
   }
 }

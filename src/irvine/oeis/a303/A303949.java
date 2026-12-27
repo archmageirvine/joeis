@@ -13,8 +13,8 @@ public class A303949 extends PrimeAndTwoSummands {
 
   /** Construct the sequence. */
   public A303949() {
-    super(1, n -> 2 * n + 1, k -> Z.valueOf(2).pow(k),
-      k -> Z.valueOf(5).pow(k), n -> 1, 2, false,
+    super(1, n -> 2 * n + 1, k -> Z.TWO.pow(k),
+      k -> Z.FIVE.pow(k), n -> 1, 2, false,
       k -> Predicates.SQUARE_FREE.is(k) && Functions.OMEGA.i(k) <= 3);
   }
 }

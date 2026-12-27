@@ -16,6 +16,6 @@ public class A384361 extends ConstantOrderRecurrence {
 
   @Override
   protected Z compute(final int n) {
-    return a(n - 1).multiply(2851130928467L).mod(Z.valueOf(10).pow(15));
+    return a(n - 1).multiply(2851130928467L).mod(Z.TEN.pow(15));
   }
 }

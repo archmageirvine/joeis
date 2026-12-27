@@ -11,6 +11,6 @@ public class A025763 extends GfSequence {
 
   /** Construct the sequence. */
   public A025763() {
-    super(0, SQ.divide(SQ.monomial(new Q(10), 0), SQ.add(SQ.monomial(new Q(9), 0), SQ.powE(SQ.oneMinusXToTheN(new Q(100), 1), new Q(1, 10)))));
+    super(0, SQ.divide(SQ.monomial(Q.TEN, 0), SQ.add(SQ.monomial(Q.NINE, 0), SQ.powE(SQ.oneMinusXToTheN(new Q(100), 1), new Q(1, 10)))));
   }
 }

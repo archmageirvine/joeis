@@ -14,9 +14,9 @@ public class A122955 extends FilterSequence {
   /** Construct the sequence. */
   public A122955() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      (Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(10, Z.valueOf(5).pow(n))))
-        .compareTo(Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(10, Z.valueOf(5).pow(n
-        .subtract(1)))))) > 0) && (Functions.DIGIT_SUM.z(10, Z.valueOf(5).pow(n))
-        .compareTo(Functions.DIGIT_SUM.z(10, Z.valueOf(5).pow(n.subtract(1)))) < 0));
+      (Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(10, Z.FIVE.pow(n))))
+        .compareTo(Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(10, Z.FIVE.pow(n
+        .subtract(1)))))) > 0) && (Functions.DIGIT_SUM.z(10, Z.FIVE.pow(n))
+        .compareTo(Functions.DIGIT_SUM.z(10, Z.FIVE.pow(n.subtract(1)))) < 0));
   }
 }

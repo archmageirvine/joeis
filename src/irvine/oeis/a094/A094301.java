@@ -16,6 +16,6 @@ public class A094301 extends ConstantOrderRecurrence {
 
   @Override
   protected Z compute(final int n) {
-    return a(n - 1).subtract(a(n - 2)).add(a(n - 3).pow(2));
+    return a(n - 1).subtract(a(n - 2)).add(a(n - 3).square());
   }
 }

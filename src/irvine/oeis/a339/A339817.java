@@ -15,7 +15,7 @@ public class A339817 extends FilterSequence {
   /** Construct the sequence. */
   public A339817() {
     super(1, new LambdaSequence(2, Z::valueOf), n ->
-      Predicates.SQUARE_FREE.is(n) && (Functions.VALUATION.z(Functions.PHI.z(n), Z.valueOf(2))
-        .compareTo(Functions.VALUATION.z(n.subtract(1), Z.valueOf(2))) <= 0));
+      Predicates.SQUARE_FREE.is(n) && (Functions.VALUATION.z(Functions.PHI.z(n), Z.TWO)
+        .compareTo(Functions.VALUATION.z(n.subtract(1), Z.TWO)) <= 0));
   }
 }

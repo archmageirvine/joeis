@@ -16,7 +16,7 @@ public class A188066 extends BoundedLambdaTriangle {
   public A188066() {
     super(1, 1, 1, (n, k) -> {
       final Q value = new Q(Functions.FACTORIAL.z(n), Functions.FACTORIAL.z(k)).multiply(Integers.SINGLETON.sum(0, k,
-        j -> Functions.BINOMIAL.z(Z.valueOf(k), Z.valueOf(j)).multiply(Functions.BINOMIAL.z(Z.valueOf(7)
+        j -> Functions.BINOMIAL.z(Z.valueOf(k), Z.valueOf(j)).multiply(Functions.BINOMIAL.z(Z.SEVEN
         .multiply(j), Z.valueOf(n))).multiply(Z.NEG_ONE.pow(Z.valueOf(k).subtract(j)))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

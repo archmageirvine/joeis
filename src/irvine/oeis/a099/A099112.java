@@ -15,11 +15,11 @@ public class A099112 extends LambdaSequence {
   /** Construct the sequence. */
   public A099112() {
     super(1, n -> {
-      final Q value = new Q(1, 3).subtract(new Q(1, 12).multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n),
-        Z.valueOf(n)).pow(3)).divide(Functions.BINOMIAL.z(Z.valueOf(6).multiply(n), Z.valueOf(3)
-        .multiply(n)))).multiply(Rationals.SINGLETON.product(1, Z.valueOf(2).multiply(n).longValueExact(),
-        i -> Rationals.SINGLETON.product(1, Z.valueOf(2).multiply(n).longValueExact(),
-        j -> Rationals.SINGLETON.product(1, Z.valueOf(2).multiply(n).longValueExact(),
+      final Q value = new Q(1, 3).subtract(new Q(1, 12).multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n),
+        Z.valueOf(n)).pow(3)).divide(Functions.BINOMIAL.z(Z.SIX.multiply(n), Z.THREE
+        .multiply(n)))).multiply(Rationals.SINGLETON.product(1, Z.TWO.multiply(n).longValueExact(),
+        i -> Rationals.SINGLETON.product(1, Z.TWO.multiply(n).longValueExact(),
+        j -> Rationals.SINGLETON.product(1, Z.TWO.multiply(n).longValueExact(),
         k -> new Q(Z.valueOf(i).add(j).add(k).subtract(1), Z.valueOf(i).add(j).add(k).subtract(2))))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

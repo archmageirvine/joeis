@@ -15,7 +15,7 @@ public class A239548 extends FilterSequence {
   public A239548() {
     super(1, new LambdaSequence(2, Z::valueOf), n ->
       n.isProbablePrime() && (Functions.GCD.z(Functions.FIBONACCI.z(n.subtract(1))
-        .add(Functions.FIBONACCI.z(n.add(1))), Z.valueOf(2).pow(n).subtract(1))
-        .compareTo(Z.valueOf(1)) > 0));
+        .add(Functions.FIBONACCI.z(n.add(1))), Z.TWO.pow(n).subtract(1))
+        .compareTo(Z.ONE) > 0));
   }
 }

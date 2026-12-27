@@ -20,7 +20,7 @@ public class A277191 extends LambdaSequence {
 
   private A277191(final DirectSequence a000035, final DirectSequence a002828) {
     super(0, n ->
-      Integers.SINGLETON.sum(Z.valueOf(n).pow(2).longValueExact(), Z.valueOf(n).add(1).pow(2)
+      Integers.SINGLETON.sum(Z.valueOf(n).square().longValueExact(), Z.valueOf(n).add(1).square()
         .subtract(1).longValueExact(), i -> a000035.a(a002828.a(Z.valueOf(i)))));
   }
 }

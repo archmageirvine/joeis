@@ -16,6 +16,6 @@ public class A329649 extends LambdaSequence {
     super(1, n ->
       Integers.SINGLETON.sum(1, Z.TWO.multiply(n).subtract(Z.valueOf(n).mod(Z.TWO)).longValueExact(),
         i -> Functions.KRONECKER.z(Z.TWO.multiply(n).subtract(Z.valueOf(n).mod(Z.TWO)), Z.valueOf(i))
-        .multiply(Z.valueOf(i).pow(2))));
+        .multiply(Z.valueOf(i).square())));
   }
 }

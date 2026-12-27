@@ -15,7 +15,7 @@ public class A102316 extends Triangle {
       return Z.ONE;
     }
     if (k == 0) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return get(n, k - 1).add(Z.valueOf(k).add(1).multiply(get(n - 1, k)));
   }

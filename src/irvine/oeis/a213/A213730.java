@@ -18,6 +18,6 @@ public class A213730 extends LambdaSequence {
 
   private A213730(final DirectSequence a179016, final DirectSequence a213729) {
     super(0, n ->
-      a179016.a(Z.valueOf(n).add(1)).add(Z.valueOf(-1).pow(a213729.a(Z.valueOf(n).add(1)))));
+      a179016.a(Z.valueOf(n).add(1)).add(Z.NEG_ONE.pow(a213729.a(Z.valueOf(n).add(1)))));
   }
 }

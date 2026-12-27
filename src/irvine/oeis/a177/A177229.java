@@ -13,6 +13,6 @@ public class A177229 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A177229() {
     super(0, 0, 0, (n, k) ->
-      (Z.valueOf(k).equals(Z.ZERO) || Z.valueOf(k).equals(Z.valueOf(n))) ? Z.FOUR : Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).negate());
+      (Z.valueOf(k).isZero() || Z.valueOf(k).equals(Z.valueOf(n))) ? Z.FOUR : Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).negate());
   }
 }

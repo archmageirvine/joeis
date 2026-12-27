@@ -14,7 +14,7 @@ public class A220747 extends LambdaSequence {
   /** Construct the sequence. */
   public A220747() {
     super(0, n -> {
-      final Q value = new Q(Functions.MULTIFACTORIAL.z(2, Z.valueOf(2).multiply(n).add(1).longValueExact()),
+      final Q value = new Q(Functions.MULTIFACTORIAL.z(2, Z.TWO.multiply(n).add(1).longValueExact()),
         Functions.MULTIFACTORIAL.z(2, new Q(Z.valueOf(n).subtract(1), 3).floor().multiply(2)
         .add(1).longValueExact()));
       if (!value.isInteger()) {

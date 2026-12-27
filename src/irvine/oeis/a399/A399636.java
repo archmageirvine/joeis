@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A399636 Number of weighted permutations of [n], where cycles are given weights 1, 1, 1/2, 1/3, 1/4, 1/5 ... .
+ * A399636 Sum of weights of permutations of [n], where cycles of length k are given weight 1/max(1,k-1) and the weight of a permutation is the product of the weights of its cycles.
  * @author Sean A. Irvine
  */
 public class A399636 extends Sequence0 {

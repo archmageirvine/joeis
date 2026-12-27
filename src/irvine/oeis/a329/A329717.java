@@ -12,6 +12,6 @@ public class A329717 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A329717() {
-    super(1, new A001221(), (n, v) -> v.multiply(Z.valueOf(-1).pow(v)).add(n));
+    super(1, new A001221(), (n, v) -> v.multiply(Z.NEG_ONE.pow(v)).add(n));
   }
 }

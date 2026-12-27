@@ -14,6 +14,6 @@ public class A399435 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A399435() {
-    super(1, NUM, n -> new Q(1).subtract(new Q(Functions.FIBONACCI.z(n + 2)).divide(Z.TWO.pow(n))));
+    super(1, NUM, n -> Q.ONE.subtract(new Q(Functions.FIBONACCI.z(n + 2)).divide(Z.TWO.pow(n))));
   }
 }

@@ -12,6 +12,6 @@ public class A092059 extends FilterSequence {
 
   /** Construct the sequence. */
   public A092059() {
-    super(0, new A000040(), n -> Functions.PRIME.z(n).pow(2).multiply(2).subtract(1).isProbablePrime());
+    super(0, new A000040(), n -> Functions.PRIME.z(n).square().multiply(2).subtract(1).isProbablePrime());
   }
 }

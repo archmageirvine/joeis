@@ -10,6 +10,6 @@ public class A388016 extends SimpleTransformSequence {
 
   /** Construct the sequence. */
   public A388016() {
-    super(1, new A388015(), v -> v.pow(2));
+    super(1, new A388015(), v -> v.square());
   }
 }

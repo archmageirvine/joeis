@@ -19,7 +19,7 @@ public class A286453 extends LambdaSequence {
 
   private A286453(final DirectSequence a061395, final DirectSequence a286465) {
     super(1, n -> {
-      final Q value = new Q(1, 2).multiply(a061395.a(Z.valueOf(n)).add(a286465.a(Z.valueOf(n))).pow(2).add(2)
+      final Q value = new Q(1, 2).multiply(a061395.a(Z.valueOf(n)).add(a286465.a(Z.valueOf(n))).square().add(2)
         .subtract(a061395.a(Z.valueOf(n))).subtract(a286465.a(Z.valueOf(n)).multiply(3)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

@@ -17,7 +17,7 @@ public class A186722 extends LambdaSequence {
     super(1, n -> {
       final Z p = Functions.PRIME.z(n);
       return Rationals.SINGLETON.sum(1, p.subtract(1).longValueExact(), k -> new Q(1, Z.valueOf(k)
-        .pow(2))).num();
+        .square())).num();
     });
   }
 }

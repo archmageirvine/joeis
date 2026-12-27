@@ -13,9 +13,9 @@ public class A401152 extends LambdaTable {
   /** Construct the sequence. */
   public A401152() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) ->
-      Z.valueOf(n).mod(Z.TWO).equals(Z.ONE) ? Functions.KRONECKER.z(Z.valueOf(k),
-        Z.valueOf(n)) : (Functions.GCD.z(Z.valueOf(k), Z.valueOf(n)).equals(Z.ONE) ? ((Z.valueOf(n)
-        .mod(Z.FOUR).equals(Z.ZERO) && Z.valueOf(k)
-        .mod(Z.FOUR).equals(Z.THREE)) ? Z.valueOf(-1) : Z.ONE) : Z.ZERO));
+      Z.valueOf(n).mod(Z.TWO).isOne() ? Functions.KRONECKER.z(Z.valueOf(k),
+        Z.valueOf(n)) : (Functions.GCD.z(Z.valueOf(k), Z.valueOf(n)).isOne() ? ((Z.valueOf(n)
+        .mod(Z.FOUR).isZero() && Z.valueOf(k)
+        .mod(Z.FOUR).equals(Z.THREE)) ? Z.NEG_ONE : Z.ONE) : Z.ZERO));
   }
 }

@@ -17,6 +17,6 @@ public class A116030 extends FilterSequence {
       Functions.REVERSE.z(10, Functions.SIGMA.z(1, n)
         .subtract(Functions.PHI.z(n))).equals(Functions.SIGMA.z(1, n)
         .subtract(Functions.PHI.z(n))) && (Functions.SIGMA.z(1, n).subtract(Functions.PHI.z(n))
-        .compareTo(Z.valueOf(2)) > 0));
+        .compareTo(Z.TWO) > 0));
   }
 }

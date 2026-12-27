@@ -22,7 +22,7 @@ public class A265943 extends LambdaSequence {
     return DivisorAggregate.integer(n < 1
       ? new Q(Z.ZERO)
       : DivisorAggregate.sumQ(Z.valueOf(n), d ->
-      new Q(Z.valueOf(3))
+      new Q(Z.THREE)
       .pow(d.subtract(Z.valueOf(n)
       .divide(d)).longValueExact())
       .multiply(new Q(Binomial.binomial(d.longValueExact(), Z.valueOf(n)

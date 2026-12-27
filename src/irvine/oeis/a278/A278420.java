@@ -19,7 +19,7 @@ public class A278420 extends TupleTransformSequence {
 
   /** Construct the sequence. */
   public A278420() {
-    super(0, (n, s) -> quotient(s[0].square().add(s[1].square()), Z.valueOf(2)), "",
+    super(0, (n, s) -> quotient(s[0].square().add(s[1].square()), Z.TWO), "",
       new A278399(), new A278400());
   }
 }

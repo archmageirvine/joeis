@@ -15,6 +15,6 @@ public class A302867 extends LambdaSequence {
     super(1, n ->
       Integers.SINGLETON.sum(1, n, k -> Z.valueOf(n).mod(Z.valueOf(k))
         .multiply(Z.valueOf(k).isProbablePrime() ? Z.ONE : Z.ZERO).multiply((Z.valueOf(n)
-        .compareTo(Z.valueOf(k).pow(2).add(k)) <= 0) ? Z.ONE : Z.ZERO)));
+        .compareTo(Z.valueOf(k).square().add(k)) <= 0) ? Z.ONE : Z.ZERO)));
   }
 }

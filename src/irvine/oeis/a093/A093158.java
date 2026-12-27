@@ -14,6 +14,6 @@ public class A093158 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A093158() {
-    super(0, n -> Functions.HARMONIC.q(n + 1).multiply(n + 2).add(1).multiply(3).multiply(new Q(2).pow(3 - n)).divide(Z.valueOf(n + 1).multiply(Z.valueOf(n + 2).pow(3)).multiply(Z.valueOf(n + 3).square())).num());
+    super(0, n -> Functions.HARMONIC.q(n + 1).multiply(n + 2).add(1).multiply(3).multiply(Q.TWO.pow(3 - n)).divide(Z.valueOf(n + 1).multiply(Z.valueOf(n + 2).pow(3)).multiply(Z.valueOf(n + 3).square())).num());
   }
 }

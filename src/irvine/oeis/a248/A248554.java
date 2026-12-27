@@ -16,6 +16,6 @@ public class A248554 extends FilterSequence {
   public A248554() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       Integers.SINGLETON.sum(1, n.longValueExact(), i -> Functions.PRIME.z(i)
-        .mod(Z.valueOf(9))).isProbablePrime());
+        .mod(Z.NINE)).isProbablePrime());
   }
 }

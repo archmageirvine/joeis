@@ -13,7 +13,7 @@ public class A367951 extends ProlongableMorphismSequence {
 
   /** Construct the sequence. */
   public A367951() {
-    super(1, Z.ONE, v -> v.equals(Z.ONE) ? List.of(v, v.add(2))
+    super(1, Z.ONE, v -> v.isOne() ? List.of(v, v.add(2))
       : List.of(v.subtract(2), v, v, v.add(2)));
   }
 }

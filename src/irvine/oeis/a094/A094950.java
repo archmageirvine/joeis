@@ -1,10 +1,11 @@
 package irvine.oeis.a094;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.factor.prime.Fast;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A094950 Number of integer coefficients in n-th Bernoulli polynomial (including zeros).
@@ -50,7 +51,7 @@ public class A094950 extends Sequence0 {
     int total = 0;
     for (int k = 0; k <= n; ++k) {
       final Z d = mDenominators.get(k);
-      if (d.equals(Z.ONE) || mPascal.get(k).mod(d).isZero()) {
+      if (d.isOne() || mPascal.get(k).mod(d).isZero()) {
         ++total;
       }
     }

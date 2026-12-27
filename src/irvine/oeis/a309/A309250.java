@@ -10,7 +10,7 @@ import irvine.oeis.Sequence1;
 public class A309250 extends Sequence1 {
   private Z mIndex = Z.ZERO;
   private Z mRemaining = Z.ZERO;
-  private Z mBlock = Z.valueOf(4);
+  private Z mBlock = Z.FOUR;
   private Z mMultiplicity = Z.ONE;
 
   @Override

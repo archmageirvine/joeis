@@ -14,6 +14,6 @@ public class A103585 extends FilterTransformSequence {
 
   /** Construct the sequence. */
   public A103585() {
-    super(1, (self, n) -> new Q(self.s(0).subtract(n), 2).equals(new Q(1)) ? Z.valueOf(n).modZ(4) : null, "", new A102370());
+    super(1, (self, n) -> new Q(self.s(0).subtract(n), 2).equals(Q.ONE) ? Z.valueOf(n).modZ(4) : null, "", new A102370());
   }
 }

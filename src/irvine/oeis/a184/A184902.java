@@ -13,6 +13,6 @@ public class A184902 extends FilterSequence {
 
   /** Construct the sequence. */
   public A184902() {
-    super(1, new A000040(), n -> Functions.JACOBI.z(n, Z.valueOf(43)).equals(Z.valueOf(-1)));
+    super(1, new A000040(), n -> Functions.JACOBI.z(n, Z.valueOf(43)).equals(Z.NEG_ONE));
   }
 }

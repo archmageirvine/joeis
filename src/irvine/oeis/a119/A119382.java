@@ -16,6 +16,6 @@ public class A119382 extends FilterSequence {
   public A119382() {
     super(1, new LambdaSequence(2, Z::valueOf), n ->
       new Q(Functions.PRIME.z(n.subtract(1)).add(Functions.PRIME.z(n.add(2))),
-        Functions.PRIME.z(n)).equals(new Q(Z.valueOf(2))));
+        Functions.PRIME.z(n)).equals(new Q(Z.TWO)));
   }
 }

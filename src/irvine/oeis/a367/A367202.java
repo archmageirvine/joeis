@@ -14,6 +14,6 @@ public class A367202 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A367202() {
-    super(1, n -> FactorUtils.iterate(n, new Q(0), (x, p, e) -> x.add(new Q(Functions.RAD.z(n), p).pow(e))).num());
+    super(1, n -> FactorUtils.iterate(n, Q.ZERO, (x, p, e) -> x.add(new Q(Functions.RAD.z(n), p).pow(e))).num());
   }
 }

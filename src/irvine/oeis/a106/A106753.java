@@ -13,7 +13,7 @@ public class A106753 extends FilterSequence {
   /** Construct the sequence. */
   public A106753() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      (n.negate().mod(Z.valueOf(4)).equals(Z.valueOf(0)) || n.negate()
-        .mod(Z.valueOf(4)).equals(Z.valueOf(1))) && (!n.isSquare()));
+      (n.negate().mod(Z.FOUR).isZero() || n.negate()
+        .mod(Z.FOUR).isOne()) && (!n.isSquare()));
   }
 }

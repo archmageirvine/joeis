@@ -13,6 +13,6 @@ public class A103579 extends FilterSequence {
   /** Construct the sequence. */
   public A103579() {
     super(1, new A000040(), n ->
-      n.multiply(2).add(1).isProbablePrime() && !n.mod(Z.valueOf(4)).equals(Z.valueOf(3)));
+      n.multiply(2).add(1).isProbablePrime() && !n.mod(Z.FOUR).equals(Z.THREE));
   }
 }

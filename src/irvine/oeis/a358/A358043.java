@@ -13,6 +13,6 @@ public class A358043 extends FilterSequence {
 
   /** Construct the sequence. */
   public A358043() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.PHI.z(n).mod(Z.valueOf(8)).equals(Z.valueOf(0)));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.PHI.z(n).mod(Z.EIGHT).isZero());
   }
 }

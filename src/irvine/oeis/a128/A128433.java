@@ -14,6 +14,6 @@ public class A128433 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A128433() {
     super(0, 0, 0, (n, k) ->
-      ((Z.valueOf(k).equals(Z.ZERO) || Z.valueOf(k).equals(Z.valueOf(n))) ? new Q(Z.ONE) : new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Z.valueOf(k).pow(k))).multiply(new Q(Z.valueOf(n).subtract(k)).pow(Z.valueOf(n).subtract(k).longValueExact())).divide(Z.valueOf(n).pow(n))).num());
+      ((Z.valueOf(k).isZero() || Z.valueOf(k).equals(Z.valueOf(n))) ? new Q(Z.ONE) : new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Z.valueOf(k).pow(k))).multiply(new Q(Z.valueOf(n).subtract(k)).pow(Z.valueOf(n).subtract(k).longValueExact())).divide(Z.valueOf(n).pow(n))).num());
   }
 }

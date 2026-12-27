@@ -15,6 +15,6 @@ public class A290310 extends LambdaTable {
   public A290310() {
     super(0, 0, r -> new Integer[] {0, 2 * r}, (n, k) ->
       Integers.SINGLETON.sum(0, k, i -> Functions.BINOMIAL.z(Z.TWO.multiply(n).subtract(i), Z.valueOf(k)
-        .subtract(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(i)).pow(2))));
+        .subtract(i)).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(i)).square())));
   }
 }

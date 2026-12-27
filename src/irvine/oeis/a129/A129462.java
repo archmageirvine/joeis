@@ -17,10 +17,10 @@ public class A129462 extends Triangle {
   @Override
   public Z compute(final int n, final int k) {
     return ((Z.valueOf(k).compareTo(Z.ZERO) < 0) || (Z.valueOf(k)
-      .compareTo(Z.valueOf(n)) > 0)) ? Z.ZERO : (Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Z.valueOf(n)
+      .compareTo(Z.valueOf(n)) > 0)) ? Z.ZERO : (Z.valueOf(n).isZero() ? Z.ONE : Z.valueOf(n)
       .subtract(1).multiply(2).multiply(Z.valueOf(n).subtract(2)).subtract(1)
       .multiply(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(k)))
-      .subtract(Z.valueOf(n).subtract(1).multiply(Z.valueOf(n).subtract(3)).pow(2)
+      .subtract(Z.valueOf(n).subtract(1).multiply(Z.valueOf(n).subtract(3)).square()
       .multiply(get(Math.toIntExact(Z.valueOf(n).subtract(2).longValueExact()), Math.toIntExact(k))))
       .add(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()), Math.toIntExact(Z.valueOf(k)
       .subtract(1).longValueExact()))));

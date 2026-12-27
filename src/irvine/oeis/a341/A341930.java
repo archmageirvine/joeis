@@ -13,6 +13,6 @@ public class A341930 extends CertifiedDecimalExpansionSequence {
 
   /** Construct the sequence. */
   public A341930() {
-    super(new A249270().getCR().add(new A340469().getCR()).divide(CR.valueOf(2)));
+    super(new A249270().getCR().add(new A340469().getCR()).divide(CR.TWO));
   }
 }

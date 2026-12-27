@@ -13,6 +13,6 @@ public class A275994 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A275994() {
-    super(1, NUM, n -> new Q(1).subtract(new Q(1, 4).pow(n)).multiply(Functions.BERNOULLI.q(2 * n)).divide(n * (2 * n - 1)));
+    super(1, NUM, n -> Q.ONE.subtract(new Q(1, 4).pow(n)).multiply(Functions.BERNOULLI.q(2 * n)).divide(n * (2 * n - 1)));
   }
 }

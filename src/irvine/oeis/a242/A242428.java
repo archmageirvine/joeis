@@ -19,7 +19,7 @@ public class A242428 extends LambdaSequence {
         .multiply(new Q(Functions.FACTORIAL.z(i).multiply(Functions.STIRLING2.z(Z.valueOf(n),
         Z.valueOf(i)).subtract(1)), 2)
         .subtract(Z.valueOf(i).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
-        2)).count()).add(new Q(Z.valueOf(3).multiply(i), 2).ceiling()).add(1))).subtract(n).subtract(1);
+        2)).count()).add(new Q(Z.THREE.multiply(i), 2).ceiling()).add(1))).subtract(n).subtract(1);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

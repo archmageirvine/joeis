@@ -20,6 +20,6 @@ public class A123244 extends Triangle {
     if (n == 1 && k == 1) {
       return Z.ONE;
     }
-    return Z.TWO.multiply(n).subtract(1).multiply(get(n - 1, k)).add(Z.valueOf(n).subtract(1).pow(2).multiply(get(n - 2, k - 2)));
+    return Z.TWO.multiply(n).subtract(1).multiply(get(n - 1, k)).add(Z.valueOf(n).subtract(1).square().multiply(get(n - 2, k - 2)));
   }
 }

@@ -15,9 +15,9 @@ public class A365664 extends LambdaSequence {
   public A365664() {
     super(10, n -> {
       final Q value = new Q(Functions.SIGMA.z(7, Z.valueOf(n)).multiply(5).subtract(Z.valueOf(126).multiply(n)
-        .subtract(441).multiply(Functions.SIGMA.z(5, Z.valueOf(n)))).add(Z.valueOf(n).pow(2)
+        .subtract(441).multiply(Functions.SIGMA.z(5, Z.valueOf(n)))).add(Z.valueOf(n).square()
         .multiply(756).subtract(Z.valueOf(4410).multiply(n)).add(4935).multiply(Functions.SIGMA.z(3,
-        Z.valueOf(n)))).subtract(Z.valueOf(n).pow(3).multiply(840).subtract(Z.valueOf(n).pow(2)
+        Z.valueOf(n)))).subtract(Z.valueOf(n).pow(3).multiply(840).subtract(Z.valueOf(n).square()
         .multiply(5880)).add(Z.valueOf(9870).multiply(n)).subtract(3229)
         .multiply(Functions.SIGMA1.z(Z.valueOf(n)))), 967680);
       if (!value.isInteger()) {

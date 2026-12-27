@@ -13,6 +13,6 @@ public class A217319 extends FilterSequence {
 
   /** Construct the sequence. */
   public A217319() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.VALUATION.z(n, Z.valueOf(4)).isOdd());
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.VALUATION.z(n, Z.FOUR).isOdd());
   }
 }

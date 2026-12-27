@@ -20,7 +20,7 @@ public class A152296 extends LambdaSequence {
 
   private static Z compute(final long n) {
     return DivisorAggregate.integer(new Q(Z.TWO)
-      .pow(Z.valueOf(3).negate()
+      .pow(Z.THREE.negate()
       .multiply(Z.valueOf(n)).longValueExact())
       .multiply(Rationals.SINGLETON.sum(0, n, d ->
       new Q(Z.NEG_ONE.pow(d)
@@ -30,7 +30,7 @@ public class A152296 extends LambdaSequence {
       .divide(new Q(Functions.FACTORIAL.z(d)
       .multiply(Functions.FACTORIAL.z((3 * n) - d))
       .multiply(Functions.FACTORIAL.z(n - d)))
-      .multiply(new Q(Z.valueOf(6))
+      .multiply(new Q(Z.SIX)
       .pow(n - d))))));
   }
 }

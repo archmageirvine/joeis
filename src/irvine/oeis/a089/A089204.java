@@ -14,6 +14,6 @@ public class A089204 extends LambdaTriangle {
 
   /** Construct the sequence. */
   public A089204() {
-    super(1, 2, 2, (n, k) -> new Q(1).subtract(new Q(Functions.FACTORIAL.z(n), Functions.FACTORIAL.z(n - k).multiply(Z.valueOf(n).pow(k)))).num());
+    super(1, 2, 2, (n, k) -> Q.ONE.subtract(new Q(Functions.FACTORIAL.z(n), Functions.FACTORIAL.z(n - k).multiply(Z.valueOf(n).pow(k)))).num());
   }
 }

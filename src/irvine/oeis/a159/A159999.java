@@ -15,7 +15,7 @@ public class A159999 extends LambdaSequence {
     super(1, n -> {
       long count = 1;
       Z x = Z.valueOf(n);
-      while (!x.equals(Z.ONE)) {
+      while (!x.isOne()) {
         x = Functions.COLLATZ.z(x);
         if (x.compareTo(n) <= 0) {
           ++count;

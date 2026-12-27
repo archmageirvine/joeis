@@ -39,7 +39,7 @@ public class A086817 extends Sequence0 {
     final long key = key(a, b);
     final Z old = map.get(key);
     final Z sum = old == null ? value : old.add(value);
-    if (sum.equals(Z.ZERO)) {
+    if (sum.isZero()) {
       map.remove(key);
     } else {
       map.put(key, sum);

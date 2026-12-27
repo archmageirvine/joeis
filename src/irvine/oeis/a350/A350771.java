@@ -14,7 +14,7 @@ public class A350771 extends LambdaTable {
   /** Construct the sequence. */
   public A350771() {
     super(1, 1, r -> new Integer[] {0, r - 1}, (n, k) -> {
-      final Q value = new Q(Z.valueOf(2)).pow(Z.valueOf(n).subtract(k).subtract(1).longValueExact())
+      final Q value = new Q(Z.TWO).pow(Z.valueOf(n).subtract(k).subtract(1).longValueExact())
         .add(Z.ONE.shiftLeft(k)).subtract(2).multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1),
         Z.valueOf(k)));
       if (!value.isInteger()) {

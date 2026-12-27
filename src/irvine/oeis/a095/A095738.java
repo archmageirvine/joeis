@@ -14,7 +14,7 @@ public class A095738 extends FilterSequence {
   /** Construct the sequence. */
   public A095738() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      (Functions.OMEGA.z(n).compareTo(Z.valueOf(1)) > 0) && Functions.GCD.z(n, Functions.SIGMA.z(1,
-        n)).equals(Z.valueOf(1)));
+      (Functions.OMEGA.z(n).compareTo(Z.ONE) > 0) && Functions.GCD.z(n, Functions.SIGMA.z(1,
+        n)).isOne());
   }
 }

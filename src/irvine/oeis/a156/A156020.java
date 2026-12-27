@@ -20,7 +20,7 @@ public class A156020 extends LambdaSequence {
 
   private A156020(final DirectSequence a002485, final DirectSequence a002486) {
     super(1, n ->
-      Z.valueOf(n).equals(Z.ONE) ? Z.ONE : new Q(a002485.a(Z.TWO.multiply(n)), a002486.a(Z.TWO
+      Z.valueOf(n).isOne() ? Z.ONE : new Q(a002485.a(Z.TWO.multiply(n)), a002486.a(Z.TWO
         .multiply(n))).subtract(new Q(a002485.a(Z.TWO.multiply(n).subtract(2)), a002486.a(Z.TWO
         .multiply(n).subtract(2)))).den());
   }

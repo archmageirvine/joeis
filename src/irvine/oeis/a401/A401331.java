@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401331 allocated for Aarnav Ravi.
+ * A401331 Number of n-step self-avoiding walks on the square lattice that start with a step down and in which each later step either continues straight or turns 90 degrees counterclockwise.
  * @author Sean A. Irvine
  */
 public class A401331 extends Sequence1 {

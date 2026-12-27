@@ -12,6 +12,6 @@ public class A292681 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A292681() {
-    super(0, n -> BinaryIntegerAutomaton.local(Z.valueOf(n).shiftLeft(1), 3, Z.valueOf(6)));
+    super(0, n -> BinaryIntegerAutomaton.local(Z.valueOf(n).shiftLeft(1), 3, Z.SIX));
   }
 }

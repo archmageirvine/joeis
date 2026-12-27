@@ -21,7 +21,7 @@ public class A222562 extends Sequence1 {
     while (true) {
       mN = mN.add(1);
       Z max = mN;
-      for (Z x = mN; !x.equals(Z.ONE); x = Functions.COLLATZ.z(x)) {
+      for (Z x = mN; !x.isOne(); x = Functions.COLLATZ.z(x)) {
         max = max.max(x);
       }
       if (mMaxima.add(max) && max.equals(mN)) {

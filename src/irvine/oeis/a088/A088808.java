@@ -18,6 +18,6 @@ public class A088808 extends LambdaSequence {
 
   private A088808(final DirectSequence a050291) {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ZERO : Z.ONE.shiftLeft(n).subtract(a050291.a(Z.valueOf(n))));
+      Z.valueOf(n).isZero() ? Z.ZERO : Z.ONE.shiftLeft(n).subtract(a050291.a(Z.valueOf(n))));
   }
 }

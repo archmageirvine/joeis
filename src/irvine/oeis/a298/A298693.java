@@ -13,7 +13,7 @@ public class A298693 extends ImplicitSeriesSum {
   /** Construct the sequence. */
   public A298693() {
     super(1, false, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(new Q(Binomial.binomial(exact(new Q(k).multiply(new
-      Q(k).add(new Q(1)))).longValueExact(), exact(new Q(k)).longValueExact())).divide(new Q(k).add(new Q(1))),
-      0), SQ.powE(a, new Q(k).multiply(new Q(k).add(new Q(1))))));
+      Q(k).add(Q.ONE))).longValueExact(), exact(new Q(k)).longValueExact())).divide(new Q(k).add(Q.ONE)),
+      0), SQ.powE(a, new Q(k).multiply(new Q(k).add(Q.ONE)))));
   }
 }

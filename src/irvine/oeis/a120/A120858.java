@@ -11,7 +11,7 @@ import irvine.oeis.triangle.UpperLeftTriangle;
  */
 public class A120858 extends UpperLeftTriangle {
 
-  private static final CR SLOPE = CR.THREE.add(CR.valueOf(8).sqrt());
+  private static final CR SLOPE = CR.THREE.add(CR.EIGHT.sqrt());
   private final IrrationalBeattySequence mFirst = new IrrationalBeattySequence(1, SLOPE.divide(SLOPE.subtract(CR.ONE)));
   private final IrrationalBeattySequence mStep = new IrrationalBeattySequence(1, SLOPE);
 

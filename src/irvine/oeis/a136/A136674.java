@@ -18,7 +18,7 @@ public class A136674 extends Triangle {
   public Z compute(final int n, final int k) {
     return ((Z.valueOf(k).compareTo(Z.ZERO) < 0) || (Z.valueOf(k)
       .compareTo(Z.valueOf(n)) > 0)) ? Z.ZERO : (Z.valueOf(k).equals(Z.valueOf(n)) ? Z.NEG_ONE
-      .pow(n) : (Z.valueOf(k).equals(Z.ZERO) ? Z.THREE.subtract(n) : get(Math.toIntExact(Z.valueOf(n)
+      .pow(n) : (Z.valueOf(k).isZero() ? Z.THREE.subtract(n) : get(Math.toIntExact(Z.valueOf(n)
       .subtract(1).longValueExact()), Math.toIntExact(k)).multiply(2)
       .subtract(get(Math.toIntExact(Z.valueOf(n).subtract(2).longValueExact()), Math.toIntExact(k)))
       .subtract(get(Math.toIntExact(Z.valueOf(n).subtract(1).longValueExact()),

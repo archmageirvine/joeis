@@ -12,7 +12,7 @@ public class A245641 extends FilterSequence {
   /** Construct the sequence. */
   public A245641() {
     super(1, new A000040(), n ->
-      n.pow(2).multiply(8).subtract(1).isProbablePrime() && n.pow(3).multiply(24)
+      n.square().multiply(8).subtract(1).isProbablePrime() && n.pow(3).multiply(24)
         .subtract(1).isProbablePrime());
   }
 }

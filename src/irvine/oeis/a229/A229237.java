@@ -15,7 +15,7 @@ public class A229237 extends LambdaSequence {
   /** Construct the sequence. */
   public A229237() {
     super(0, n -> {
-      final Q value = Rationals.SINGLETON.sum(0, n, k -> new Q(Z.valueOf(4).multiply(n).subtract(k).add(1))
+      final Q value = Rationals.SINGLETON.sum(0, n, k -> new Q(Z.FOUR.multiply(n).subtract(k).add(1))
         .pow(Z.valueOf(k).subtract(1).longValueExact()).multiply(Z.NEG_ONE.pow(Z.valueOf(n).subtract(k)))
         .multiply(Functions.STIRLING1.z(Z.valueOf(n), Z.valueOf(k))));
       if (!value.isInteger()) {

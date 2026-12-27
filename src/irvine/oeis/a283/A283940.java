@@ -11,6 +11,6 @@ public class A283940 extends BeattyRankArray {
 
   /** Construct the sequence. */
   public A283940() {
-    super(CR.valueOf(3).sqrt(), false);
+    super(CR.THREE.sqrt(), false);
   }
 }

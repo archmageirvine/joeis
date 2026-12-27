@@ -16,6 +16,6 @@ public class A178345 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A178345() {
-    super(0, n -> new Q(Z.TWO.pow(Integers.SINGLETON.sum(1, n, k -> Z.valueOf(n / k)).longValueExact())).divide(Rationals.SINGLETON.sum(0, n, m -> new Q(1).divide(Functions.FACTORIAL.z(m).multiply(Functions.FACTORIAL.z(2 * n - m + 1)))).multiply(Functions.FACTORIAL.z(n).square())).num());
+    super(0, n -> new Q(Z.TWO.pow(Integers.SINGLETON.sum(1, n, k -> Z.valueOf(n / k)).longValueExact())).divide(Rationals.SINGLETON.sum(0, n, m -> Q.ONE.divide(Functions.FACTORIAL.z(m).multiply(Functions.FACTORIAL.z(2 * n - m + 1)))).multiply(Functions.FACTORIAL.z(n).square())).num());
   }
 }

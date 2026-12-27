@@ -13,7 +13,7 @@ public class A382461 extends LambdaSequence {
   /** Construct the sequence. */
   public A382461() {
     super(0, n ->
-      Z.valueOf(10).pow(new Q(Z.ONE.shiftLeft(n), 9).floor()).multiply(Z.ONE.shiftLeft(n).add(1)
+      Z.TEN.pow(new Q(Z.ONE.shiftLeft(n), 9).floor()).multiply(Z.ONE.shiftLeft(n).add(1)
         .subtract(new Q(Z.ONE.shiftLeft(n), 9).floor().multiply(9))).subtract(1));
   }
 }

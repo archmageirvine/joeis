@@ -17,7 +17,7 @@ public class A103536 extends LambdaSequence {
     super(3, n -> {
       final Q value = new Q(Integers.SINGLETON.sum(1, n, j -> Functions.FIBONACCI.z(Functions.GCD.z(Z.valueOf(j),
         Z.valueOf(n)).multiply(2).subtract(1)).add(Functions.FIBONACCI.z(Functions.GCD.z(Z.valueOf(j),
-        Z.valueOf(n)).multiply(2).add(1)))), Z.valueOf(2).multiply(n)).add(new Q(Functions.FIBONACCI.z(n),
+        Z.valueOf(n)).multiply(2).add(1)))), Z.TWO.multiply(n)).add(new Q(Functions.FIBONACCI.z(n),
         2)).subtract(1);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

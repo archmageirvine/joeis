@@ -16,7 +16,7 @@ public class A246256 extends LambdaTable {
   public A246256() {
     super(0, 0, r -> new Integer[] {0, Math.floorDiv(r, 2)}, (n, k) ->
       Integers.SINGLETON.product(0, new Q(n, 2).floor().subtract(k).longValueExact(), j -> Z.TWO
-        .multiply(j).subtract(1).pow(2)).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.TWO.multiply(k)
+        .multiply(j).subtract(1).square()).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.TWO.multiply(k)
         .add(Z.valueOf(n).mod(Z.TWO)))));
   }
 }

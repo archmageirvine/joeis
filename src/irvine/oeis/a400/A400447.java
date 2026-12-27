@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400447 allocated for Rishabh Oberoi.
+ * A400447 Maximum difference between successive terms in the subsequence of integers which are divisible by exactly one of the first n primes.
  * @author Sean A. Irvine
  */
 public class A400447 extends Sequence1 {

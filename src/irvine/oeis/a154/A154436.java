@@ -19,6 +19,6 @@ public class A154436 extends LambdaSequence {
 
   private A154436(final DirectSequence a003188, final DirectSequence a054429) {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ZERO : a054429.a(a003188.a(a054429.a(Z.valueOf(n)))));
+      Z.valueOf(n).isZero() ? Z.ZERO : a054429.a(a003188.a(a054429.a(Z.valueOf(n)))));
   }
 }

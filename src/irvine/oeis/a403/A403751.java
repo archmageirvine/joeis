@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000720;
 
 /**
- * A403751 allocated for S. I. Dimitrov.
+ * A403751 Numbers k such that sigma(k) = phi(k) + pi(k) + omega(k)^5.
  * @author Sean A. Irvine
  */
 public class A403751 extends Sequence1 {

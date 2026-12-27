@@ -14,7 +14,7 @@ public class A105571 extends FilterSequence {
   /** Construct the sequence. */
   public A105571() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.BIG_OMEGA.z(n.add(2)).equals(Z.valueOf(2)) && Functions.BIG_OMEGA.z(n
-        .subtract(2)).equals(Z.valueOf(2)));
+      Functions.BIG_OMEGA.z(n.add(2)).equals(Z.TWO) && Functions.BIG_OMEGA.z(n
+        .subtract(2)).equals(Z.TWO));
   }
 }

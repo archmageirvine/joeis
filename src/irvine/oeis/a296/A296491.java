@@ -12,6 +12,6 @@ public class A296491 extends ComplementaryRatioSumSequence {
   /** Construct the sequence. */
   public A296491() {
     super(1, 1, 1, 2, new int[] {3, 4, 5},
-      (n, b) -> b.apply(n).add(Z.valueOf(2).multiply(n)));
+      (n, b) -> b.apply(n).add(Z.TWO.multiply(n)));
   }
 }

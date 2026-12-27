@@ -16,10 +16,10 @@ public class A135299 extends Triangle {
       return Z.ONE;
     }
     if (k == 0) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     if (k == n) {
-      return new Q(Z.valueOf(4).pow(n), 2).toZ();
+      return new Q(Z.FOUR.pow(n), 2).toZ();
     }
     return get(n - 1, k - 1).add(get(n - 1, k));
   }

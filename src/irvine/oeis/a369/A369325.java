@@ -15,7 +15,7 @@ public class A369325 extends LambdaSequence {
   /** Construct the sequence. */
   public A369325() {
     super(0, n -> {
-      final Q value = new Q(Z.valueOf(1).subtract(Z.valueOf(-1).pow(n)), 2).add(Z.ONE.shiftLeft(n)
+      final Q value = new Q(Z.ONE.subtract(Z.NEG_ONE.pow(n)), 2).add(Z.ONE.shiftLeft(n)
         .multiply(Integers.SINGLETON.sum(0, new Q(Z.valueOf(n).subtract(2), 2).floor().longValueExact(),
         i -> Functions.BINOMIAL.z(Z.valueOf(n).subtract(i).multiply(2).subtract(3), Z.valueOf(n)
         .subtract(1)))));

@@ -13,6 +13,6 @@ public class A155819 extends LambdaSequence {
   /** Construct the sequence. */
   public A155819() {
     super(1, n ->
-      Functions.PRIME.z(Z.valueOf(n).add(1)).pow(2).add(Functions.PRIME.z(n).multiply(2)).add(1));
+      Functions.PRIME.z(Z.valueOf(n).add(1)).square().add(Functions.PRIME.z(n).multiply(2)).add(1));
   }
 }

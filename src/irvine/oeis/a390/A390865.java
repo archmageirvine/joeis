@@ -15,6 +15,6 @@ public class A390865 extends MultiplicativeSequence {
 
   /** Construct the sequence. */
   public A390865() {
-    super(1, (p, e) -> Z.ONE.add(Rationals.SINGLETON.sumdiv(e, d -> (d < e) ? new Q(p).pow(e - d - 1) : new Q(0)).multiply(p.subtract(1)).num()));
+    super(1, (p, e) -> Z.ONE.add(Rationals.SINGLETON.sumdiv(e, d -> (d < e) ? new Q(p).pow(e - d - 1) : Q.ZERO).multiply(p.subtract(1)).num()));
   }
 }

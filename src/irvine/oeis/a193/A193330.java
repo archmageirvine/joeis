@@ -12,6 +12,6 @@ public class A193330 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A193330() {
-    super(0, n -> Functions.BIG_OMEGA.z(Z.valueOf(n).pow(2).add(1)));
+    super(0, n -> Functions.BIG_OMEGA.z(Z.valueOf(n).square().add(1)));
   }
 }

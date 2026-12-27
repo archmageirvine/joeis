@@ -13,6 +13,6 @@ public class A138530 extends LambdaTable {
   /** Construct the sequence. */
   public A138530() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) ->
-      Z.valueOf(k).equals(Z.ONE) ? Z.valueOf(n) : Functions.DIGIT_SUM.z(k, Z.valueOf(n)));
+      Z.valueOf(k).isOne() ? Z.valueOf(n) : Functions.DIGIT_SUM.z(k, Z.valueOf(n)));
   }
 }

@@ -14,7 +14,7 @@ public class A367469 extends LambdaSequence {
   /** Construct the sequence. */
   public A367469() {
     super(1, n -> {
-      final Q value = new Q(Z.valueOf(2).multiply(n).subtract(1).multiply(Functions.BELL.z(n)), 2)
+      final Q value = new Q(Z.TWO.multiply(n).subtract(1).multiply(Functions.BELL.z(n)), 2)
         .subtract(new Q(Functions.BELL.z(Z.valueOf(n).add(1)), 2))
         .add(new Q(Functions.BELL.z(Z.valueOf(n).subtract(1)), 2));
       if (!value.isInteger()) {

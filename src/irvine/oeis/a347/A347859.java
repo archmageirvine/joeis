@@ -13,8 +13,8 @@ public class A347859 extends LambdaSequence {
   /** Construct the sequence. */
   public A347859() {
     super(0, n ->
-      (Z.valueOf(n).mod(Z.TWO).equals(Z.ZERO) && new Q(n, 2).floor().isProbablePrime()) ? new Q(n,
-        2).floor() : ((Z.valueOf(n).subtract(1).mod(Z.TWO).equals(Z.ZERO) && new Q(Z.valueOf(n)
+      (Z.valueOf(n).mod(Z.TWO).isZero() && new Q(n, 2).floor().isProbablePrime()) ? new Q(n,
+        2).floor() : ((Z.valueOf(n).subtract(1).mod(Z.TWO).isZero() && new Q(Z.valueOf(n)
         .subtract(1), 2).floor().isProbablePrime()) ? new Q(Z.valueOf(n).subtract(1).multiply(3),
         2).floor() : Z.valueOf(n)));
   }

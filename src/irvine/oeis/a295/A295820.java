@@ -15,7 +15,7 @@ public class A295820 extends LambdaSequence {
   public A295820() {
     super(0, n ->
       Integers.SINGLETON.sum(0, Functions.SQRT.z(n).longValueExact(), i -> Integers.SINGLETON.sum(0,
-        Functions.SQRT.z(Z.valueOf(n).subtract(Z.valueOf(i).pow(2))).longValueExact(),
-        j -> Functions.GCD.z(Z.valueOf(i), Z.valueOf(j)).equals(Z.ONE) ? Z.ONE : Z.ZERO)));
+        Functions.SQRT.z(Z.valueOf(n).subtract(Z.valueOf(i).square())).longValueExact(),
+        j -> Functions.GCD.z(Z.valueOf(i), Z.valueOf(j)).isOne() ? Z.ONE : Z.ZERO)));
   }
 }

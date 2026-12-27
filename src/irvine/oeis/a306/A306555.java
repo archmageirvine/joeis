@@ -12,6 +12,6 @@ public class A306555 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A306555() {
-    super(1, HenselRoot.power(10, 1, Z.valueOf(7), 3, Z.valueOf(-1), Z.valueOf(13)).digits(1));
+    super(1, HenselRoot.power(10, 1, Z.SEVEN, 3, Z.NEG_ONE, Z.valueOf(13)).digits(1));
   }
 }

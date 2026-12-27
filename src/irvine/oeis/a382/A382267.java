@@ -17,7 +17,7 @@ public class A382267 extends LambdaSequence {
   public A382267() {
     super(2, n -> {
       final FactorSequence fs = Jaguar.factor(n);
-      return new Q(fs.omega()).divide(FactorUtils.iterate(fs, new Q(0), (x, p, e) -> x.add(new Q(1, e)))).den();
+      return new Q(fs.omega()).divide(FactorUtils.iterate(fs, Q.ZERO, (x, p, e) -> x.add(new Q(1, e)))).den();
     });
   }
 }

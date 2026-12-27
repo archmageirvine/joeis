@@ -13,7 +13,7 @@ public class A325843 extends BinomialTransform {
 
   /** Construct the sequence. */
   public A325843() {
-    super(1, new LambdaSequence(0, n -> BinomialTransformTerms.nearest(CR.valueOf(6).sqrt().multiply(n))), 0, true);
+    super(1, new LambdaSequence(0, n -> BinomialTransformTerms.nearest(CR.SIX.sqrt().multiply(n))), 0, true);
     super.next();
   }
 }

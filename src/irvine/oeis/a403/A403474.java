@@ -12,6 +12,6 @@ public class A403474 extends RootSequence {
 
   /** Construct the sequence. */
   public A403474() {
-    super(0, new LambdaSequence(1, k -> Binomial.binomial(5 * k, k).pow(2)), 1, 5);
+    super(0, new LambdaSequence(1, k -> Binomial.binomial(5 * k, k).square()), 1, 5);
   }
 }

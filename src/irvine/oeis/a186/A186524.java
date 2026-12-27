@@ -13,6 +13,6 @@ public class A186524 extends FilterSequence {
 
   /** Construct the sequence. */
   public A186524() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> n.mod(Z.valueOf(7)).equals(Functions.PRIME.z(n).mod(Z.valueOf(7))));
+    super(1, new LambdaSequence(1, Z::valueOf), n -> n.mod(Z.SEVEN).equals(Functions.PRIME.z(n).mod(Z.SEVEN)));
   }
 }

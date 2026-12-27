@@ -11,6 +11,6 @@ public class A373214 extends A023117 {
 
   /** Construct the sequence. */
   public A373214() {
-    super(CR.valueOf(3).log());
+    super(CR.THREE.log());
   }
 }

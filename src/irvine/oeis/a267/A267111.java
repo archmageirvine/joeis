@@ -19,7 +19,7 @@ public class A267111 extends CachedSequence {
 
   @Override
   protected Z compute(final Z n) {
-    if (n.equals(Z.ONE)) {
+    if (n.isOne()) {
       return Z.ONE;
     }
     final Z c = mConway.a(n);

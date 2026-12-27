@@ -19,7 +19,7 @@ public class A400015 extends Sequence1 {
   /** Construct the sequence. */
   public A400015() {
     mN = Z.FOUR.pow(mK - 1).add(10);
-    mRevN = Z.TEN.multiply(Z.valueOf(4).pow(mK - 2)).add(1);
+    mRevN = Z.TEN.multiply(Z.FOUR.pow(mK - 2)).add(1);
     final int len = mK - 4;
     mDigits = new int[len];
     mNWeights = new Z[len];
@@ -64,7 +64,7 @@ public class A400015 extends Sequence1 {
       mNWeights[i] = p;
       p = p.multiply(4);
     }
-    p = Z.valueOf(4).pow(mK - 3);
+    p = Z.FOUR.pow(mK - 3);
     for (int i = 0; i < len; ++i) {
       mRevWeights[i] = p;
       p = p.divide(4);

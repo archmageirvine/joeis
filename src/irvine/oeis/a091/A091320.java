@@ -16,8 +16,8 @@ public class A091320 extends BoundedLambdaTriangle {
   public A091320() {
     super(1, 1, 1, (n, k) -> {
       final Q value = new Q(1, n).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)))
-        .multiply(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(2)).pow(Z.valueOf(n).add(1)
-        .subtract(Z.valueOf(2).multiply(k)).add(j).longValueExact())
+        .multiply(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.TWO).pow(Z.valueOf(n).add(1)
+        .subtract(Z.TWO.multiply(k)).add(j).longValueExact())
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(j)))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(k), Z.valueOf(k).subtract(1).subtract(j)))));
       if (!value.isInteger()) {

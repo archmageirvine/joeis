@@ -14,6 +14,6 @@ public class A255219 extends FilterSequence {
   /** Construct the sequence. */
   public A255219() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.MOBIUS.z(n).add(Functions.MOBIUS.z(Functions.PHI.z(n))).abs().equals(Z.valueOf(2)));
+      Functions.MOBIUS.z(n).add(Functions.MOBIUS.z(Functions.PHI.z(n))).abs().equals(Z.TWO));
   }
 }

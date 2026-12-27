@@ -19,7 +19,7 @@ public class A359249 extends LambdaSequence {
     return DivisorAggregate.sum(Z.valueOf(n), p ->
       Z.valueOf(p.isProbablePrime() && Z.valueOf(n)
       .divide(p)
-      .pow(2)
+      .square()
       .add(Z.ONE).isProbablePrime()
       ? 1
       : 0));

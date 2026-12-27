@@ -13,6 +13,6 @@ public class A354596 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A354596() {
     super(0, 0, 0, -1, (n, k) ->
-      Z.valueOf(k).pow(2).add(Z.TWO.multiply(n).subtract(4).multiply(new Q(k, 2).floor().pow(2))));
+      Z.valueOf(k).square().add(Z.TWO.multiply(n).subtract(4).multiply(new Q(k, 2).floor().square())));
   }
 }

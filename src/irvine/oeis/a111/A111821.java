@@ -11,6 +11,6 @@ public class A111821 extends RadixPartitions {
 
   /** Construct the sequence. */
   public A111821() {
-    super(n -> 5, n -> Z.valueOf(5).pow(n).multiply(4));
+    super(n -> 5, n -> Z.FIVE.pow(n).multiply(4));
   }
 }

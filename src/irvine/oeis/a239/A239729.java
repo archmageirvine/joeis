@@ -16,6 +16,6 @@ public class A239729 extends LambdaSequence {
   public A239729() {
     super(1,
       n ->
-      IntegerPartition.count(Math.toIntExact(n), p -> p.length > 0 && (Z.valueOf(2).multiply(Z.valueOf(Arrays.stream(p).filter(v -> v == p[p.length - 1]).count())).compareTo(Z.valueOf(p.length).add(Z.valueOf(1))) == 0)));
+      IntegerPartition.count(Math.toIntExact(n), p -> p.length > 0 && (Z.TWO.multiply(Z.valueOf(Arrays.stream(p).filter(v -> v == p[p.length - 1]).count())).compareTo(Z.valueOf(p.length).add(Z.ONE)) == 0)));
   }
 }

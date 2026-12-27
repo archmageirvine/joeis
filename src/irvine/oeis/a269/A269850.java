@@ -15,6 +15,6 @@ public class A269850 extends LambdaSequence {
   public A269850() {
     super(1, n ->
       Integers.SINGLETON.sum(1, n, k -> Functions.PRIME.z(Z.valueOf(k).add(1))
-        .subtract(Functions.PRIME.z(k)).mod(Z.THREE).equals(Z.ZERO) ? Z.ONE : Z.ZERO));
+        .subtract(Functions.PRIME.z(k)).mod(Z.THREE).isZero() ? Z.ONE : Z.ZERO));
   }
 }

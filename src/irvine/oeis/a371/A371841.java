@@ -17,7 +17,7 @@ public class A371841 extends CompositionEquation {
 
   @Override
   protected Z determine(final int n) {
-    return solve(n, 6, SQ.subtract(SQ.add(SQ.add(SQ.x(), SQ.multiply(SQ.monomial(new Q(6), 0), SQ.pow(SQ.x(),
+    return solve(n, 6, SQ.subtract(SQ.add(SQ.add(SQ.x(), SQ.multiply(SQ.monomial(Q.SIX, 0), SQ.pow(SQ.x(),
       2))), SQ.multiply(SQ.monomial(new Q(36), 0), SQ.pow(SQ.x(), 3))), iterate(6)));
   }
 }

@@ -14,12 +14,12 @@ public class A197654 extends LambdaTable {
   /** Construct the sequence. */
   public A197654() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = new Q(Z.valueOf(k).pow(4).add(Z.valueOf(k).pow(3).multiply(2).multiply(Z.valueOf(1).subtract(n)))
-        .add(Z.valueOf(k).pow(2).multiply(2).multiply(Z.valueOf(2).add(n).add(Z.valueOf(n).pow(2)
-        .multiply(2)))).add(Z.valueOf(3).add(n).subtract(Z.valueOf(n).pow(2)).subtract(Z.valueOf(n)
+      final Q value = new Q(Z.valueOf(k).pow(4).add(Z.valueOf(k).pow(3).multiply(2).multiply(Z.ONE.subtract(n)))
+        .add(Z.valueOf(k).square().multiply(2).multiply(Z.TWO.add(n).add(Z.valueOf(n).square()
+        .multiply(2)))).add(Z.THREE.add(n).subtract(Z.valueOf(n).square()).subtract(Z.valueOf(n)
         .pow(3).multiply(3)).multiply(k)).add(Z.valueOf(n).pow(4)).add(Z.valueOf(n).pow(3))
-        .add(Z.valueOf(n).pow(2)).add(n).add(1).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))
-        .pow(5)), Z.valueOf(1).add(k).pow(4));
+        .add(Z.valueOf(n).square()).add(n).add(1).multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k))
+        .pow(5)), Z.ONE.add(k).pow(4));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

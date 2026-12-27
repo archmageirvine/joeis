@@ -14,6 +14,6 @@ public class A123391 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A123391() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(0), (x, p, e) -> x.add(Predicates.PRIME.is(e) ? e : 0)));
+    super(1, n -> FactorUtils.iterate(n, Z.ZERO, (x, p, e) -> x.add(Predicates.PRIME.is(e) ? e : 0)));
   }
 }

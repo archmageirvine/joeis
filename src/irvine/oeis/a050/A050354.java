@@ -26,7 +26,7 @@ public class A050354 extends CachedSequence {
   protected Z compute(final Z n) {
     Z sum = Z.ONE;
     for (final Z d : Jaguar.factor(n).divisors()) {
-      if (!d.equals(Z.ONE) && !d.equals(n)) {
+      if (!d.isOne() && !d.equals(n)) {
         sum = sum.add(a(d).multiply(mWeight));
       }
     }

@@ -13,7 +13,7 @@ public class A164295 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A164295() {
     super(1, 1, 1, (n, k) ->
-      (Z.valueOf(n).mod(Z.valueOf(k)).equals(Z.ZERO) ? Z.ONE : Z.ZERO).add(Functions.GCD.z(Z.valueOf(n),
-        Z.valueOf(k)).equals(Z.ONE) ? Z.ONE : Z.ZERO));
+      (Z.valueOf(n).mod(Z.valueOf(k)).isZero() ? Z.ONE : Z.ZERO).add(Functions.GCD.z(Z.valueOf(n),
+        Z.valueOf(k)).isOne() ? Z.ONE : Z.ZERO));
   }
 }

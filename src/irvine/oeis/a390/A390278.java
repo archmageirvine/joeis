@@ -13,6 +13,6 @@ public class A390278 extends FilterSequence {
 
   /** Construct the sequence. */
   public A390278() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.MOBIUS.z(n).compareTo(Z.valueOf(0)) <= 0);
+    super(1, new LambdaSequence(1, Z::valueOf), n -> Functions.MOBIUS.z(n).compareTo(Z.ZERO) <= 0);
   }
 }

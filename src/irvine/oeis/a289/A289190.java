@@ -13,6 +13,6 @@ public class A289190 extends FilterSequence {
 
   /** Construct the sequence. */
   public A289190() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> new Q(n.pow(2), 10).floor().isProbablePrime());
+    super(1, new LambdaSequence(1, Z::valueOf), n -> new Q(n.square(), 10).floor().isProbablePrime());
   }
 }

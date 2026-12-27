@@ -12,7 +12,7 @@ public class A303997 extends PrimeAndTwoSummands {
 
   /** Construct the sequence. */
   public A303997() {
-    super(1, n -> 2 * n, k -> Z.valueOf(3).pow(k),
+    super(1, n -> 2 * n, k -> Z.THREE.pow(k),
       k -> Binomial.binomial(2 * k, k), n -> 1, 1, false,
       null);
   }

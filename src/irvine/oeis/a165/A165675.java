@@ -19,7 +19,7 @@ public class A165675 extends Triangle {
       return Functions.FACTORIAL.z(n);
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return Z.valueOf(n).subtract(k).add(1).multiply(get(n - 1, k)).add(get(n - 1, k - 1));
   }

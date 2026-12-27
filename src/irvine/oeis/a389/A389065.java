@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a052.A052485;
 
 /**
- * A389065 Numbers that are neither prime powers nor powerful.
+ * A389065 Numbers that are neither powers of primes nor powerful.
  * @author Sean A. Irvine
  */
 public class A389065 extends FilterSequence {

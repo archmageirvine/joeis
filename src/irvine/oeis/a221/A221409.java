@@ -46,7 +46,7 @@ public class A221409 extends Sequence0 {
         sum = sum.add(new Q((j & 1) == 0 ? coeff : coeff.negate(), kf.multiply(Functions.FACTORIAL.z(j))));
       }
     }
-    if (!sum.den().equals(Z.ONE)) {
+    if (!sum.den().isOne()) {
       throw new ArithmeticException("Nonintegral coefficient");
     }
     mTerms.add(sum.num());

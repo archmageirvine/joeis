@@ -43,7 +43,7 @@ public class A323021 extends AbstractSequence {
         } else if (e >= 2) {
           generators.add(lift(mModulus, q, q.subtract(1)));
           if (e >= 3) {
-            generators.add(lift(mModulus, q, Z.valueOf(5)));
+            generators.add(lift(mModulus, q, Z.FIVE));
           }
         }
       }

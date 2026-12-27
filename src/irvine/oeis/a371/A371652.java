@@ -16,11 +16,11 @@ public class A371652 extends LambdaSequence {
   public A371652() {
     super(1, n -> {
       final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(n).subtract(1).longValueExact(), k -> new Q(Z.valueOf(k)
-        .pow(2).multiply(145).add(Z.valueOf(104).multiply(k)).add(18)
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(k), Z.valueOf(k)))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(3).multiply(k), Z.valueOf(k)).pow(2)), Z.valueOf(2)
-        .multiply(k).add(1))).divide(Z.valueOf(6).multiply(n).multiply(Z.valueOf(2).multiply(n)
-        .subtract(1)).multiply(Functions.BINOMIAL.z(Z.valueOf(3).multiply(n), Z.valueOf(n))));
+        .square().multiply(145).add(Z.valueOf(104).multiply(k)).add(18)
+        .multiply(Functions.BINOMIAL.z(Z.TWO.multiply(k), Z.valueOf(k)))
+        .multiply(Functions.BINOMIAL.z(Z.THREE.multiply(k), Z.valueOf(k)).square()), Z.TWO
+        .multiply(k).add(1))).divide(Z.SIX.multiply(n).multiply(Z.TWO.multiply(n)
+        .subtract(1)).multiply(Functions.BINOMIAL.z(Z.THREE.multiply(n), Z.valueOf(n))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

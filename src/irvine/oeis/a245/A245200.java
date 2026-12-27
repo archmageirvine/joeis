@@ -14,7 +14,7 @@ public class A245200 extends LambdaSequence {
   public A245200() {
     super(3, n -> {
       final Z p = Functions.PRIME.z(n);
-      return p.mod(Z.THREE).equals(Z.ONE) ? p.multiply(2).add(1) : p.add(1);
+      return p.mod(Z.THREE).isOne() ? p.multiply(2).add(1) : p.add(1);
     });
   }
 }

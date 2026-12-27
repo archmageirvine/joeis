@@ -3,7 +3,7 @@ package irvine.oeis.a402;
 import irvine.oeis.InverseSequence;
 
 /**
- * A402947 allocated for Roman Anishchenko.
+ * A402947 Smallest m such that A402788(m) = n.
  * @author Sean A. Irvine
  */
 public class A402947 extends InverseSequence {

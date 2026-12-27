@@ -14,6 +14,6 @@ public class A401307 extends Triangle {
     if (n == 0) {
       return Z.ONE;
     }
-    return Z.FOUR.multiply(n).subtract(Z.TWO.multiply(k)).subtract(1).multiply(get(n - 1, k - 1)).add(Z.TWO.multiply(n).subtract(k).subtract(1).multiply(get(n - 1, k))).subtract(Z.TWO.multiply(n).subtract(k).subtract(1).pow(2).multiply(get(n - 2, k - 2)));
+    return Z.FOUR.multiply(n).subtract(Z.TWO.multiply(k)).subtract(1).multiply(get(n - 1, k - 1)).add(Z.TWO.multiply(n).subtract(k).subtract(1).multiply(get(n - 1, k))).subtract(Z.TWO.multiply(n).subtract(k).subtract(1).square().multiply(get(n - 2, k - 2)));
   }
 }

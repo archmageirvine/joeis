@@ -13,6 +13,6 @@ public class A136176 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A136176() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(0), (x, p, e) -> x.add(n % e == 0 ? 1 : 0)));
+    super(1, n -> FactorUtils.iterate(n, Z.ZERO, (x, p, e) -> x.add(n % e == 0 ? 1 : 0)));
   }
 }

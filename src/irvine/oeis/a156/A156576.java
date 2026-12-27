@@ -15,7 +15,7 @@ public class A156576 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A156576() {
     super(0, 0, 0, -1, (n, k) -> {
-      final Q value = Z.valueOf(k).equals(Z.valueOf(0)) ? new Q(Functions.FACTORIAL.z(n)) : new Q(Integers.SINGLETON.product(1, n, j -> Z.valueOf(1).subtract(Z.valueOf(j).add(1).multiply(Z.valueOf(k).add(1).pow(j))).add(Z.valueOf(k).add(1).pow(Z.valueOf(j).add(1)).multiply(j))), Z.valueOf(k).pow(Z.valueOf(2).multiply(n)));
+      final Q value = Z.valueOf(k).isZero() ? new Q(Functions.FACTORIAL.z(n)) : new Q(Integers.SINGLETON.product(1, n, j -> Z.ONE.subtract(Z.valueOf(j).add(1).multiply(Z.valueOf(k).add(1).pow(j))).add(Z.valueOf(k).add(1).pow(Z.valueOf(j).add(1)).multiply(j))), Z.valueOf(k).pow(Z.TWO.multiply(n)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

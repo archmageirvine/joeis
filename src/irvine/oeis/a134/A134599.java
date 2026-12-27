@@ -14,6 +14,6 @@ public class A134599 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A134599() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(0), (x, p, e) -> x.add(Functions.DIGIT_SUM.z(3, p).multiply(e))));
+    super(1, n -> FactorUtils.iterate(n, Z.ZERO, (x, p, e) -> x.add(Functions.DIGIT_SUM.z(3, p).multiply(e))));
   }
 }

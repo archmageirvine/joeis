@@ -18,7 +18,7 @@ public class A258469 extends Sequence1 {
       final Z start = mIndex;
       final Z length = mLengths.next();
       mIndex = mIndex.add(length);
-      if (length.equals(Z.ONE)) {
+      if (length.isOne()) {
         return start;
       }
     }

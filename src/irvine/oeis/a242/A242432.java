@@ -17,7 +17,7 @@ public class A242432 extends LambdaSequence {
     super(1, n -> {
       final Q value = new Q(Z.valueOf(-2).subtract(n)).add(Rationals.SINGLETON.sum(0, n,
         i -> new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(i))).multiply(new Q((Z.valueOf(i)
-        .compareTo(Z.valueOf(1)) < 0) ? Z.valueOf(0) : Functions.BIG_OMEGA.z(Z.valueOf(i)))
+        .compareTo(Z.ONE) < 0) ? Z.ZERO : Functions.BIG_OMEGA.z(Z.valueOf(i)))
         .add(new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(i)).subtract(1).multiply(i), 2))
         .add(2))));
       if (!value.isInteger()) {

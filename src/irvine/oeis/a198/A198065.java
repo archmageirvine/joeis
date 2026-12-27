@@ -13,7 +13,7 @@ public class A198065 extends LambdaTable {
   public A198065() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) ->
       Z.THREE.multiply(n).multiply(Z.valueOf(k).pow(4)).subtract(Z.valueOf(k).pow(3).multiply(6)
-        .multiply(Z.valueOf(n).pow(2))).add(Z.valueOf(k).pow(2).multiply(7).multiply(Z.valueOf(n)
+        .multiply(Z.valueOf(n).square())).add(Z.valueOf(k).square().multiply(7).multiply(Z.valueOf(n)
         .pow(3))).subtract(Z.FOUR.multiply(k).multiply(Z.valueOf(n).pow(4))).add(Z.valueOf(n).pow(5)));
   }
 }

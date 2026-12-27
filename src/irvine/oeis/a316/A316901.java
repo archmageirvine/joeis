@@ -1,6 +1,5 @@
 package irvine.oeis.a316;
 
-import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
@@ -11,6 +10,6 @@ public class A316901 extends HeinzPartitionSequence {
 
   /** Construct the sequence. */
   public A316901() {
-    super(false, p -> A316888.coprime(p) && A316855.reciprocalSum(p).num().equals(Z.ONE));
+    super(false, p -> A316888.coprime(p) && A316855.reciprocalSum(p).num().isOne());
   }
 }

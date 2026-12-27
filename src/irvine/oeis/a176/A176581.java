@@ -13,6 +13,6 @@ public class A176581 extends LambdaSequence {
   public A176581() {
     super(0, n ->
       Z.valueOf(n).pow(3).add((Z.valueOf(n).pow(3).isZero() ? Z.ZERO : Z.valueOf(n).pow(3)
-        .subtract(1).sqrt().add(1)).pow(2)));
+        .subtract(1).sqrt().add(1)).square()));
   }
 }

@@ -12,8 +12,8 @@ public class A296235 extends ImplicitSeriesSum {
 
   /** Construct the sequence. */
   public A296235() {
-    super(1, true, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(new Q(k).add(new Q(1)).pow(exact(new Q(2).multiply(new
-      Q(k)).subtract(new Q(1))).longValueExact()).divide(new Q(Functions.FACTORIAL.z(exact(new
+    super(1, true, k -> new Q(k), (k, a) -> SQ.divide(SQ.monomial(new Q(k).add(Q.ONE).pow(exact(Q.TWO.multiply(new
+      Q(k)).subtract(Q.ONE)).longValueExact()).divide(new Q(Functions.FACTORIAL.z(exact(new
       Q(k)).longValueExact()))), 0), SQ.powE(a, new Q(k))));
   }
 }

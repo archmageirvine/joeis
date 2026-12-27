@@ -14,6 +14,6 @@ public class A115568 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A115568() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(1), (x, p, e) -> Predicates.FIBONACCI.is(e) && Z.valueOf(e).compareTo(x) > 0 ? Z.valueOf(e) : x));
+    super(1, n -> FactorUtils.iterate(n, Z.ONE, (x, p, e) -> Predicates.FIBONACCI.is(e) && Z.valueOf(e).compareTo(x) > 0 ? Z.valueOf(e) : x));
   }
 }

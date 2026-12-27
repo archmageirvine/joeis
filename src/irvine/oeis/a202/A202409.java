@@ -15,8 +15,8 @@ public class A202409 extends BoundedLambdaTriangle {
   public A202409() {
     super(1, 1, 1, (n, k) -> {
       final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).pow(3).multiply(k).multiply(Z.valueOf(n)
-        .pow(2).add(n).subtract(Z.valueOf(k).multiply(n)).subtract(k).add(Z.valueOf(k).pow(2))),
-        Z.valueOf(n).subtract(k).add(1).pow(2).multiply(n));
+        .square().add(n).subtract(Z.valueOf(k).multiply(n)).subtract(k).add(Z.valueOf(k).square())),
+        Z.valueOf(n).subtract(k).add(1).square().multiply(n));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403293 allocated for Janaka Rodrigo.
+ * A403293 a(n) is the number of moves required in the Tower of Hanoi puzzle with 3 pegs to transfer n disks with disks initially placed as described in the Comments and finishing with all disks on the first peg.
  * @author Sean A. Irvine
  */
 public class A403293 extends Sequence1 {

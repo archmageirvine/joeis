@@ -38,7 +38,7 @@ public class A128644 extends SimpleTransformSequence {
     if (qm1.mod(p).isZero()) {
       return Z.FOUR;
     }
-    if (p.mod(q).equals(Z.ONE)) {
+    if (p.mod(q).isOne()) {
       return q.add(9).divide2();
     }
     return p.add(1).mod(q).isZero() ? Z.THREE : Z.TWO;

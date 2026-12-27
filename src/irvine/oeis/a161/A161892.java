@@ -15,8 +15,8 @@ public class A161892 extends LambdaSequence {
   /** Construct the sequence. */
   public A161892() {
     super(2, n ->
-      Rationals.SINGLETON.sum(2, n, k -> new Q(Functions.PRIME_PI.z(Z.valueOf(k).add(1).pow(2))
-        .subtract(Functions.PRIME_PI.z(Z.valueOf(k).pow(2))), Functions.PRIME_PI.z(Z.valueOf(k).add(1)
-        .pow(2)).multiply(Functions.PRIME_PI.z(Z.valueOf(k).pow(2))))).num());
+      Rationals.SINGLETON.sum(2, n, k -> new Q(Functions.PRIME_PI.z(Z.valueOf(k).add(1).square())
+        .subtract(Functions.PRIME_PI.z(Z.valueOf(k).square())), Functions.PRIME_PI.z(Z.valueOf(k).add(1)
+        .square()).multiply(Functions.PRIME_PI.z(Z.valueOf(k).square())))).num());
   }
 }

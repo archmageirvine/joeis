@@ -13,7 +13,7 @@ public class A089083 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A089083() {
     super(1, 1, 1, (n, k) ->
-      new Q(Z.valueOf(k).multiply(n), 2).floor().pow(2).multiply(new Q(Z.valueOf(k).multiply(n),
-        2).ceiling().pow(2)));
+      new Q(Z.valueOf(k).multiply(n), 2).floor().square().multiply(new Q(Z.valueOf(k).multiply(n),
+        2).ceiling().square()));
   }
 }

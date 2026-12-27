@@ -17,7 +17,7 @@ public class A200756 extends LambdaTable {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) -> {
       final Q value = new Q(Z.valueOf(k)).multiply(Rationals.SINGLETON.sum(k, n,
         i -> new Q(Functions.BINOMIAL.z(Z.valueOf(i), Z.valueOf(n).subtract(i))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(k).negate().add(Z.valueOf(2).multiply(i)).subtract(1),
+        .multiply(Functions.BINOMIAL.z(Z.valueOf(k).negate().add(Z.TWO.multiply(i)).subtract(1),
         Z.valueOf(i).subtract(1))), i)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

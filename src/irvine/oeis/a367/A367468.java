@@ -14,7 +14,7 @@ public class A367468 extends LambdaTable {
   /** Construct the sequence. */
   public A367468() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) -> {
-      final Q value = Z.valueOf(k).equals(Z.valueOf(1)) ? new Q(Z.valueOf(n).subtract(1)) : new Q(Z.valueOf(2)
+      final Q value = Z.valueOf(k).isOne() ? new Q(Z.valueOf(n).subtract(1)) : new Q(Z.TWO
         .multiply(n).subtract(1).multiply(Functions.STIRLING2.z(Z.valueOf(n), Z.valueOf(k))), 2)
         .subtract(new Q(Functions.STIRLING2.z(Z.valueOf(n).add(1), Z.valueOf(k)), 2))
         .add(new Q(Functions.STIRLING2.z(Z.valueOf(n).subtract(1), Z.valueOf(k).subtract(2)), 2));

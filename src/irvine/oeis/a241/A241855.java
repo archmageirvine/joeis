@@ -13,7 +13,7 @@ public class A241855 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A241855() {
     super(1, 1, 0, 1, (n, k) -> {
-      final Q value = new Q(Functions.PRIME.z(n).pow(2).pow(k).subtract(1), Functions.PRIME.z(n).pow(2).subtract(1));
+      final Q value = new Q(Functions.PRIME.z(n).square().pow(k).subtract(1), Functions.PRIME.z(n).square().subtract(1));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

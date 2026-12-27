@@ -14,7 +14,7 @@ public class A178456 extends FilterSequence {
   /** Construct the sequence. */
   public A178456() {
     super(1, new A000040(), n ->
-      (Functions.OMEGA.z(n.subtract(1)).compareTo(Z.valueOf(2)) > 0) || (Functions.OMEGA.z(n.add(1))
-        .compareTo(Z.valueOf(2)) > 0));
+      (Functions.OMEGA.z(n.subtract(1)).compareTo(Z.TWO) > 0) || (Functions.OMEGA.z(n.add(1))
+        .compareTo(Z.TWO) > 0));
   }
 }

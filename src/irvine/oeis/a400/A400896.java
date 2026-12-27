@@ -13,6 +13,6 @@ public class A400896 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A400896() {
-    super(1, NUM, n -> new Q(1).subtract(new Q(n * (n - 1) + 2, Z.TWO.pow(n))));
+    super(1, NUM, n -> Q.ONE.subtract(new Q(n * (n - 1) + 2, Z.TWO.pow(n))));
   }
 }

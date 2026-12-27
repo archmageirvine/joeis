@@ -16,12 +16,12 @@ public class A337992 extends LambdaSequence {
   public A337992() {
     super(0, n -> {
       final Q value = Rationals.SINGLETON.sum(0, n, k -> Z.valueOf(n).equals(Z.valueOf(k)) ? new Q(Z.ONE.shiftLeft(n)
-        .multiply(Z.valueOf(2).pow(Z.valueOf(n).add(1)).subtract(1))) : new Q(Z.valueOf(2)
-        .pow(Z.valueOf(2).multiply(k).add(1))).multiply(Rationals.SINGLETON.sum(0, Z.valueOf(n)
-        .subtract(k).longValueExact(), j -> new Q(Z.NEG_ONE.pow(j)).multiply(new Q(Z.valueOf(2))
+        .multiply(Z.TWO.pow(Z.valueOf(n).add(1)).subtract(1))) : new Q(Z.TWO
+        .pow(Z.TWO.multiply(k).add(1))).multiply(Rationals.SINGLETON.sum(0, Z.valueOf(n)
+        .subtract(k).longValueExact(), j -> new Q(Z.NEG_ONE.pow(j)).multiply(new Q(Z.TWO)
         .pow(Z.valueOf(n).subtract(k).subtract(j).longValueExact()))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).add(1), Z.valueOf(j)))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n).subtract(j).subtract(k),
+        .multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n).subtract(j).subtract(k),
         Z.valueOf(n))))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

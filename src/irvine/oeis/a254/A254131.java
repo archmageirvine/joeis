@@ -12,6 +12,6 @@ public class A254131 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A254131() {
-    super(1, 1, 1, 1, (n, k) -> new Q(Z.valueOf(3).pow(n).subtract(Z.valueOf(2).pow(Z.valueOf(n).add(1))).multiply(Z.valueOf(6).multiply(k).subtract(3).add(Z.NEG_ONE.pow(n).multiply(2))).add(1), 6).toZ());
+    super(1, 1, 1, 1, (n, k) -> new Q(Z.THREE.pow(n).subtract(Z.TWO.pow(Z.valueOf(n).add(1))).multiply(Z.SIX.multiply(k).subtract(3).add(Z.NEG_ONE.pow(n).multiply(2))).add(1), 6).toZ());
   }
 }

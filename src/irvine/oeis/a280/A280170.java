@@ -14,7 +14,7 @@ public class A280170 extends FilterSequence {
   /** Construct the sequence. */
   public A280170() {
     super(1, new A000040(), n ->
-      (!Predicates.SQUARE_FREE.is(Z.valueOf(2).pow(n.subtract(1))
-        .subtract(1))) && (!Predicates.SQUARE_FREE.is(Z.valueOf(2).pow(n.add(1)).subtract(1))));
+      (!Predicates.SQUARE_FREE.is(Z.TWO.pow(n.subtract(1))
+        .subtract(1))) && (!Predicates.SQUARE_FREE.is(Z.TWO.pow(n.add(1)).subtract(1))));
   }
 }

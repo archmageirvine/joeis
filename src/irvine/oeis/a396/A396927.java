@@ -4,7 +4,7 @@ package irvine.oeis.a396;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A396927 Breadth-first search (BFS) layer sizes of the Coxeter group of the 5-dimensional right-corner orthoscheme with five pairwise distinct leg lengths.
+ * A396927 Number of elements of word-length n in the reflection group of a 5-dimensional orthoscheme with generic edge lengths.
  * @author Georg Fischer
  */
 public class A396927 extends HolonomicRecurrence {

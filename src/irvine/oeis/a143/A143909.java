@@ -15,8 +15,8 @@ public class A143909 extends FilterSequence {
   public A143909() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       (Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0, 2)).count())
-        .compareTo(Z.valueOf(0)) > 0) && Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(2, n)))
+        .compareTo(Z.ZERO) > 0) && Z.valueOf(Math.max(1, Functions.DIGIT_LENGTH.i(2, n)))
         .mod(Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(0,
-        2)).count())).equals(Z.valueOf(0)));
+        2)).count())).isZero());
   }
 }

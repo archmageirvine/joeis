@@ -12,6 +12,6 @@ public class A107279 extends LambdaSequence {
   /** Construct the sequence. */
   public A107279() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ZERO : (Z.valueOf(n).isEven() ? Z.TWO : (Z.valueOf(n).isProbablePrime() ? Z.ONE : Z.ZERO)));
+      Z.valueOf(n).isZero() ? Z.ZERO : (Z.valueOf(n).isEven() ? Z.TWO : (Z.valueOf(n).isProbablePrime() ? Z.ONE : Z.ZERO)));
   }
 }

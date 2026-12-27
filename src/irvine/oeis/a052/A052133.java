@@ -22,6 +22,6 @@ public class A052133 extends CachedSequence {
     if (n.signum() <= 0) {
       return Z.ZERO;
     }
-    return n.equals(Z.ONE) ? Z.ONE : mB.a(n).multiply(a(n.subtract(1))).add(a(n.subtract(2)));
+    return n.isOne() ? Z.ONE : mB.a(n).multiply(a(n.subtract(1))).add(a(n.subtract(2)));
   }
 }

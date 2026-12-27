@@ -16,6 +16,6 @@ public class A227898 extends LambdaSequence {
     super(1, n ->
       Integers.SINGLETON.sum(1, Functions.PRIME_PI.z(Z.valueOf(n).subtract(1)).longValueExact(),
         i -> (Functions.PRIME.z(i).add(6).isProbablePrime() && Z.valueOf(n)
-        .subtract(Functions.PRIME.z(i)).pow(2).add(n).isProbablePrime()) ? Z.ONE : Z.ZERO));
+        .subtract(Functions.PRIME.z(i)).square().add(n).isProbablePrime()) ? Z.ONE : Z.ZERO));
   }
 }

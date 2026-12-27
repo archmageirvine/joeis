@@ -13,6 +13,6 @@ public class A103932 extends RationalLambdaSequence {
 
   /** Construct the sequence. */
   public A103932() {
-    super(1, NUM, n -> n == 0 ? new Q(0) : Functions.HARMONIC.q(n).square().subtract(Functions.HARMONIC.q(n - 1).square()));
+    super(1, NUM, n -> n == 0 ? Q.ZERO : Functions.HARMONIC.q(n).square().subtract(Functions.HARMONIC.q(n - 1).square()));
   }
 }

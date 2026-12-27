@@ -14,11 +14,11 @@ public class A334642 extends LambdaSequence {
   /** Construct the sequence. */
   public A334642() {
     super(0, n -> {
-      final Q value = Z.valueOf(n).equals(Z.valueOf(0)) ? new Q(Z.valueOf(0)) : new Q(Functions.BINOMIAL.z(Z.valueOf(3)
+      final Q value = Z.valueOf(n).isZero() ? new Q(Z.ZERO) : new Q(Functions.BINOMIAL.z(Z.THREE
         .multiply(n), Z.valueOf(n)).multiply(2), Z.valueOf(n).add(1))
-        .subtract(new Q(Functions.BINOMIAL.z(Z.valueOf(3).multiply(n).add(1), Z.valueOf(n)), Z.valueOf(n)
+        .subtract(new Q(Functions.BINOMIAL.z(Z.THREE.multiply(n).add(1), Z.valueOf(n)), Z.valueOf(n)
         .add(1))).add(new Q(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1).multiply(3), Z.valueOf(n)
-        .subtract(1)).multiply(4), n)).subtract((Z.valueOf(n).equals(Z.valueOf(1)) ? Z.ONE : Z.ZERO)
+        .subtract(1)).multiply(4), n)).subtract((Z.valueOf(n).isOne() ? Z.ONE : Z.ZERO)
         .multiply(2));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

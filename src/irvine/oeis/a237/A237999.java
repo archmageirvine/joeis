@@ -12,6 +12,6 @@ public class A237999 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A237999() {
-    super(0, n -> RestrictedPartitionCoefficient.count(Z.valueOf(2).pow(Math.toIntExact(n)).subtract(n * (n + 1) / 2), Math.toIntExact(n)));
+    super(0, n -> RestrictedPartitionCoefficient.count(Z.TWO.pow(Math.toIntExact(n)).subtract(n * (n + 1) / 2), Math.toIntExact(n)));
   }
 }

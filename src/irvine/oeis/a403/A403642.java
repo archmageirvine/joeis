@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403642 allocated for Edward Schmidt.
+ * A403642 Number of primitive 3 X 3 magic squares of nine distinct positive integers with central entry A403641(n)^2, exactly six square entries and two complete lines of squares through the center, up to rotation and reflection.
  * @author Sean A. Irvine
  */
 public class A403642 extends Sequence1 {

@@ -15,6 +15,6 @@ public class A367505 extends BoundedLambdaTriangle {
     super(0, 0, 0, (n, k) -> n == 0 ? Z.ONE
       : Functions.BINOMIAL.z(Z.valueOf(n).subtract(1), Z.valueOf(n).subtract(k))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(n).subtract(k)))
-        .add(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1), Z.valueOf(n).subtract(k).subtract(1)).pow(2)));
+        .add(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1), Z.valueOf(n).subtract(k).subtract(1)).square()));
   }
 }

@@ -13,6 +13,6 @@ public class A373286 extends LambdaSequence {
   /** Construct the sequence. */
   public A373286() {
     super(1, n ->
-      Integers.SINGLETON.product(1, n, k -> Z.valueOf(k).pow(2).mod(Z.valueOf(n)).max(Z.ONE)));
+      Integers.SINGLETON.product(1, n, k -> Z.valueOf(k).square().mod(Z.valueOf(n)).max(Z.ONE)));
   }
 }

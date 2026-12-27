@@ -16,7 +16,7 @@ public class A292770 extends LambdaSequence {
     super(1, n -> {
       final Q value = Functions.SIGMA.z(1, Z.valueOf(n))
         .add(Functions.PHI.z(Z.valueOf(n))).isEven() ? new Q(Functions.SIGMA.z(1, Z.valueOf(n))
-        .add(Functions.PHI.z(Z.valueOf(n))), 2) : new Q(Z.valueOf(-1));
+        .add(Functions.PHI.z(Z.valueOf(n))), 2) : new Q(Z.NEG_ONE);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

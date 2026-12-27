@@ -459,6 +459,8 @@ public class SeriesParser {
         return Q.valueOf(Functions.MOBIUS.z(z));
       case "phi":
         return Q.valueOf(Functions.PHI.z(z));
+      case "prime":
+        return Q.valueOf(Functions.PRIME.z(z));
       default:
         return null;
     }

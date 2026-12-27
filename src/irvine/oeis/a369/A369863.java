@@ -14,6 +14,6 @@ public class A369863 extends FilterSequence {
   /** Construct the sequence. */
   public A369863() {
     super(1, new LambdaSequence(3, Z::valueOf), n ->
-      n.abs().isProbablePrime() && Functions.JACOBI.z(Z.valueOf(-21), n).equals(Z.valueOf(-1)));
+      n.abs().isProbablePrime() && Functions.JACOBI.z(Z.valueOf(-21), n).equals(Z.NEG_ONE));
   }
 }

@@ -15,7 +15,7 @@ public class A140826 extends FilterSequence {
   /** Construct the sequence. */
   public A140826() {
     super(1, new LambdaSequence(3, Z::valueOf), n ->
-      new Q(n.pow(2).add(n).subtract(Functions.SIGMA.z(1, n).multiply(2)), n.multiply(2)
+      new Q(n.square().add(n).subtract(Functions.SIGMA.z(1, n).multiply(2)), n.multiply(2)
         .subtract(Functions.SIGMA.z(0, n).multiply(2))).isInteger());
   }
 }

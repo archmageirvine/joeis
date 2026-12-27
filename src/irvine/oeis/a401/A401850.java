@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A401850 allocated for Mahmoud Ahmed.
+ * A401850 Number of sets {u, v, w} of vectors in Z^3 with u + v + w = 0 and |u|^2 = |v|^2 = |w|^2 = 2*n.
  * @author Sean A. Irvine
  */
 public class A401850 extends Sequence1 {

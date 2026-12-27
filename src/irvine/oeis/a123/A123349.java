@@ -13,6 +13,6 @@ public class A123349 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A123349() {
-    super(0, 0, 0, -1, (m, n) -> Integers.SINGLETON.sum(0, n, i -> Functions.BINOMIAL.z(Z.valueOf(m).add(i).subtract(1), Z.valueOf(i)).pow(2)));
+    super(0, 0, 0, -1, (m, n) -> Integers.SINGLETON.sum(0, n, i -> Functions.BINOMIAL.z(Z.valueOf(m).add(i).subtract(1), Z.valueOf(i)).square()));
   }
 }

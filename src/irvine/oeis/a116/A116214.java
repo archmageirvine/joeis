@@ -13,7 +13,7 @@ public class A116214 extends FilterSequence {
   /** Construct the sequence. */
   public A116214() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      n.pow(2).add(n).subtract(1).isProbablePrime() && n.pow(2).add(n.multiply(3))
+      n.square().add(n).subtract(1).isProbablePrime() && n.square().add(n.multiply(3))
         .add(1).isProbablePrime());
   }
 }

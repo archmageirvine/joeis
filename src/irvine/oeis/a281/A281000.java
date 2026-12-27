@@ -14,8 +14,8 @@ public class A281000 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A281000() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n).add(1), Z.valueOf(2).multiply(k).add(1))
-        .multiply(Functions.BINOMIAL.z(Z.valueOf(2).multiply(n).subtract(Z.valueOf(2).multiply(k)),
+      final Q value = new Q(Functions.BINOMIAL.z(Z.TWO.multiply(n).add(1), Z.TWO.multiply(k).add(1))
+        .multiply(Functions.BINOMIAL.z(Z.TWO.multiply(n).subtract(Z.TWO.multiply(k)),
         Z.valueOf(n).subtract(k))), Z.valueOf(n).add(1).subtract(k));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");

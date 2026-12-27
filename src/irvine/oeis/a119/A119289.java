@@ -1,7 +1,6 @@
 package irvine.oeis.a119;
 
 import irvine.math.function.Functions;
-import irvine.math.z.Z;
 import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
@@ -15,6 +14,6 @@ public class A119289 extends FilterSequence {
   public A119289() {
     super(1, new A000040(), n ->
       Functions.PRIME_PI.z(n.multiply(10).add(9)).subtract(Functions.PRIME_PI.z(n
-        .multiply(10))).equals(Z.valueOf(0)));
+        .multiply(10))).isZero());
   }
 }

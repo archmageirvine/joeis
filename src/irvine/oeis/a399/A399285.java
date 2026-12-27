@@ -12,6 +12,6 @@ public class A399285 extends DecimalExpansionSequence {
 
   /** Construct the sequence */
   public A399285() {
-    super(0, CR.PI.multiply(CR.E).divide(CR.TWO.multiply(CR.PI).exp().subtract(CR.ONE)).add(CR.PI.multiply(CR.ZERO.subtract(CR.ONE).exp()).divide(CR.ONE.subtract(CR.ZERO.subtract(CR.TWO.multiply(CR.PI)).exp()))).subtract(CR.ONE).divide(CR.TWO));
+    super(0, CR.PI.multiply(CR.E).divide(CR.TWO.multiply(CR.PI).exp().subtract(CR.ONE)).add(CR.PI.multiply(CR.ONE.negate().exp()).divide(CR.ONE.subtract(CR.TWO.multiply(CR.PI).negate().exp()))).subtract(CR.ONE).divide(CR.TWO));
   }
 }

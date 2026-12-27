@@ -22,7 +22,7 @@ public class A333609 extends AbstractSequence {
     mN = mN.add(1);
     Z k = mN;
     long steps = 0;
-    while (!k.equals(Z.ONE)) {
+    while (!k.isOne()) {
       k = mPhi.a(k);
       ++steps;
     }

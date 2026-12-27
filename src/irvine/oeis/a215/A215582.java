@@ -19,7 +19,7 @@ public class A215582 extends LambdaSequence {
         i -> Z.valueOf(i).add(j).add(k).equals(Z.valueOf(n)) ? new Q(Functions.FACTORIAL.z(n),
         Functions.FACTORIAL.z(i).multiply(Functions.FACTORIAL.z(j)).multiply(Functions.FACTORIAL.z(k)))
         .multiply(Z.NEG_ONE.pow(k)).multiply(Z.ONE.shiftLeft(i).add(Z.ONE.shiftLeft(j)).subtract(1)
-        .pow(n)) : new Q(Z.valueOf(0)))));
+        .pow(n)) : new Q(Z.ZERO))));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

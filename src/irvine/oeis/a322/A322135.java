@@ -14,6 +14,6 @@ public class A322135 extends BoundedLambdaArray {
   public A322135() {
     super(1, 1, 1, 1, (n, k) ->
       Integers.SINGLETON.sum(0, Z.valueOf(k).subtract(1).longValueExact(), i -> Z.valueOf(n).add(i)
-        .pow(2)));
+        .square()));
   }
 }

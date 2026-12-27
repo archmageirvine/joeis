@@ -16,13 +16,13 @@ public class A291879 extends LambdaSequence {
   public A291879() {
     super(0, n -> {
       final Q value = new Q(Integers.SINGLETON.product(1, Z.valueOf(n).subtract(1).longValueExact(),
-        k -> Functions.FACTORIAL.z(k)).pow(5).multiply(Integers.SINGLETON.product(1, Z.valueOf(3)
-        .multiply(n).subtract(1).longValueExact(), k -> Functions.FACTORIAL.z(k)).pow(2))
-        .multiply(Integers.SINGLETON.product(1, Z.valueOf(5).multiply(n).subtract(1).longValueExact(),
-        k -> Functions.FACTORIAL.z(k))), Integers.SINGLETON.product(1, Z.valueOf(2).multiply(n)
+        k -> Functions.FACTORIAL.z(k)).pow(5).multiply(Integers.SINGLETON.product(1, Z.THREE
+        .multiply(n).subtract(1).longValueExact(), k -> Functions.FACTORIAL.z(k)).square())
+        .multiply(Integers.SINGLETON.product(1, Z.FIVE.multiply(n).subtract(1).longValueExact(),
+        k -> Functions.FACTORIAL.z(k))), Integers.SINGLETON.product(1, Z.TWO.multiply(n)
         .subtract(1).longValueExact(), k -> Functions.FACTORIAL.z(k)).pow(4)
-        .multiply(Integers.SINGLETON.product(1, Z.valueOf(4).multiply(n).subtract(1).longValueExact(),
-        k -> Functions.FACTORIAL.z(k)).pow(2)));
+        .multiply(Integers.SINGLETON.product(1, Z.FOUR.multiply(n).subtract(1).longValueExact(),
+        k -> Functions.FACTORIAL.z(k)).square()));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

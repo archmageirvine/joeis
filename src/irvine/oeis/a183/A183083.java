@@ -11,6 +11,6 @@ public class A183083 extends BeattyTreeSequence {
 
   /** Construct the sequence. */
   public A183083() {
-    super(CR.valueOf(8).sqrt().subtract(CR.ONE), 1, 2, false);
+    super(CR.EIGHT.sqrt().subtract(CR.ONE), 1, 2, false);
   }
 }

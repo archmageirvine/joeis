@@ -15,7 +15,7 @@ public class A242224 extends LambdaTable {
   public A242224() {
     super(1, 1, r -> new Integer[] {1, r}, (n, k) -> {
       final Q value = new Q(Z.valueOf(n).multiply(k).multiply(Functions.GCD.z(Z.valueOf(n), Z.valueOf(k)).add(2)),
-        Functions.GCD.z(Z.valueOf(n), Z.valueOf(k)).pow(2));
+        Functions.GCD.z(Z.valueOf(n), Z.valueOf(k)).square());
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

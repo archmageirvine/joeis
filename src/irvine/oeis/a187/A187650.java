@@ -14,7 +14,7 @@ public class A187650 extends LambdaSequence {
   /** Construct the sequence. */
   public A187650() {
     super(0, n ->
-      Integers.SINGLETON.sum(0, n, k -> Z.valueOf(-1).pow(Z.valueOf(n).subtract(k))
+      Integers.SINGLETON.sum(0, n, k -> Z.NEG_ONE.pow(Z.valueOf(n).subtract(k))
         .multiply(Functions.STIRLING1.z(Z.TWO.multiply(k), Z.valueOf(k)).abs())));
   }
 }

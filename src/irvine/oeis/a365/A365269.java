@@ -15,6 +15,6 @@ public class A365269 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A365269() {
-    super(0, n -> Rationals.SINGLETON.product(1, n, k -> LaguerrePolynomials.p(0, k, new Q(-1)).multiply(Functions.FACTORIAL.z(k))).num());
+    super(0, n -> Rationals.SINGLETON.product(1, n, k -> LaguerrePolynomials.p(0, k, Q.NEG_ONE).multiply(Functions.FACTORIAL.z(k))).num());
   }
 }

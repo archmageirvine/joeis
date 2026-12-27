@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A085546 Starting term of the smallest n-chain of numbers whose squares are permutations of the same digits.
+ * A085546 Smallest positive integer k such that there are exactly n squares that are anagrams of k^2 (no leading zeros, including k^2 itself).
  * @author Sean A. Irvine
  */
 public class A085546 extends Sequence1 {

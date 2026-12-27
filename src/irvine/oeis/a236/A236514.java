@@ -14,7 +14,7 @@ public class A236514 extends FilterSequence {
   public A236514() {
     super(1, new A000040(), n ->
       Z.valueOf(n.toString(2).chars().filter(_digit -> _digit == Character.forDigit(1, 2)).count())
-        .compareTo(Z.valueOf(n.pow(2).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
+        .compareTo(Z.valueOf(n.square().toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
         2)).count())) >= 0);
   }
 }

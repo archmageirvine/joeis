@@ -14,6 +14,6 @@ public class A100650 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A100650() {
-    super(0, n -> new Q(1).subtract(Rationals.SINGLETON.sum(1, n, i -> Functions.BERNOULLI.q(i))).den());
+    super(0, n -> Q.ONE.subtract(Rationals.SINGLETON.sum(1, n, i -> Functions.BERNOULLI.q(i))).den());
   }
 }

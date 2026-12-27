@@ -13,6 +13,6 @@ public class A104855 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A104855() {
-    super(0, 0, 0, (n, k) -> new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Functions.BINOMIAL.z(Z.valueOf(k), new Q(k, 2).ceiling()))).multiply(new Q(Z.valueOf(4)).pow(Z.valueOf(n).subtract(k).longValueExact())).toZ());
+    super(0, 0, 0, (n, k) -> new Q(Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)).multiply(Functions.BINOMIAL.z(Z.valueOf(k), new Q(k, 2).ceiling()))).multiply(new Q(Z.FOUR).pow(Z.valueOf(n).subtract(k).longValueExact())).toZ());
   }
 }

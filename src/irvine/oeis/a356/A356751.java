@@ -14,7 +14,7 @@ public class A356751 extends FilterSequence {
   /** Construct the sequence. */
   public A356751() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Integers.SINGLETON.sum(1, n.longValueExact(), i -> Z.valueOf(i).pow(2).subtract(i)
-        .add(n).isProbablePrime() ? Z.valueOf(1) : Z.valueOf(0)).multiply(2).compareTo(n) > 0);
+      Integers.SINGLETON.sum(1, n.longValueExact(), i -> Z.valueOf(i).square().subtract(i)
+        .add(n).isProbablePrime() ? Z.ONE : Z.ZERO).multiply(2).compareTo(n) > 0);
   }
 }

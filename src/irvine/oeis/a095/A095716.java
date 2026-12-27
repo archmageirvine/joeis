@@ -16,7 +16,7 @@ public class A095716 extends AbstractSequence {
   /** Construct the sequence */
   public A095716() {
     super(0);
-    mA1 = Z.valueOf(1);
+    mA1 = Z.ONE;
   }
 
   @Override

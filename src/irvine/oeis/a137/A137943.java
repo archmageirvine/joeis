@@ -14,7 +14,7 @@ public class A137943 extends LambdaTable {
   /** Construct the sequence. */
   public A137943() {
     super(1, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = new Q(Functions.FACTORIAL.z(n), Functions.FACTORIAL.z(k)).negate().multiply(new Q(Z.valueOf(2))
+      final Q value = new Q(Functions.FACTORIAL.z(n), Functions.FACTORIAL.z(k)).negate().multiply(new Q(Z.TWO)
         .pow(Z.valueOf(n).subtract(k).add(2).longValueExact()).add(Z.NEG_ONE.pow(Z.valueOf(n)
         .subtract(k)).multiply(Z.valueOf(n).subtract(k).multiply(3).add(5)))).divide(9);
       if (!value.isInteger()) {

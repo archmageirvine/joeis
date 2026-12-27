@@ -41,7 +41,7 @@ public class A326438 extends AbstractSequence {
     }
     // Only the factor for the signature of n changes.
     final Z choices = mCounts.next().add(mMaximal ? 0 : 1);
-    final Z other = choices.equals(Z.ONE) ? mProduct : mProduct.divide(choices.subtract(1));
+    final Z other = choices.isOne() ? mProduct : mProduct.divide(choices.subtract(1));
     mProduct = other.multiply(choices);
     return mIncludeLast ? other : mProduct;
   }

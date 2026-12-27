@@ -12,6 +12,6 @@ public class A307539 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A307539() {
-    super(0, n -> (Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Functions.PRIME.z(n)).pow(n));
+    super(0, n -> (Z.valueOf(n).isZero() ? Z.ONE : Functions.PRIME.z(n)).pow(n));
   }
 }

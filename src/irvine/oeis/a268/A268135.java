@@ -14,6 +14,6 @@ public class A268135 extends FilterSequence {
   /** Construct the sequence. */
   public A268135() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      Functions.DIGIT_SUM.z(10, n).mod(Functions.DIGIT_SUM.z(10, n.pow(2))).equals(Z.valueOf(0)));
+      Functions.DIGIT_SUM.z(10, n).mod(Functions.DIGIT_SUM.z(10, n.square())).isZero());
   }
 }

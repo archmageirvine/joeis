@@ -15,6 +15,6 @@ public class A238598 extends LambdaSequence {
   public A238598() {
     super(0, n ->
       new Q(Functions.SQRT.z(Z.FOUR.multiply(n).add(8)), 2).ceiling()
-        .subtract(Z.valueOf(n).equals(Z.ONE) ? Z.ONE : Z.ZERO));
+        .subtract(Z.valueOf(n).isOne() ? Z.ONE : Z.ZERO));
   }
 }

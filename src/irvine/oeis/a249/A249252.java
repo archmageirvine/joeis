@@ -11,6 +11,6 @@ public class A249252 extends LinearContinuantRows {
 
   /** Construct the sequence. */
   public A249252() {
-    super(0, 0, n -> 1, 2, n -> Z.valueOf(0), n -> Z.valueOf(2));
+    super(0, 0, n -> 1, 2, n -> Z.ZERO, n -> Z.TWO);
   }
 }

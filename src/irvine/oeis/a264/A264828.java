@@ -14,6 +14,6 @@ public class A264828 extends FilterSequence {
   /** Construct the sequence. */
   public A264828() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
-      (!n.isProbablePrime()) && (!Functions.BIG_OMEGA.z(n).equals(Z.valueOf(2)) || n.isOdd()));
+      (!n.isProbablePrime()) && (!Functions.BIG_OMEGA.z(n).equals(Z.TWO) || n.isOdd()));
   }
 }

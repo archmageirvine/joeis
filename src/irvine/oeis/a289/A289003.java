@@ -11,6 +11,6 @@ public class A289003 extends ReciprocalBeattyRatio {
 
   /** Construct the sequence. */
   public A289003() {
-    super(CR.valueOf(7).sqrt().subtract(CR.ONE));
+    super(CR.SEVEN.sqrt().subtract(CR.ONE));
   }
 }

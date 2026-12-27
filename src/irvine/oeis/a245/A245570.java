@@ -13,6 +13,6 @@ public class A245570 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A245570() {
-    super(1, 1, 1, 1, (n, k) -> new Q(n, Functions.GCD.z(Z.valueOf(n), Z.valueOf(10).pow(k))).toZ());
+    super(1, 1, 1, 1, (n, k) -> new Q(n, Functions.GCD.z(Z.valueOf(n), Z.TEN.pow(k))).toZ());
   }
 }

@@ -8,7 +8,7 @@ import irvine.util.array.LongDynamicLongArray;
 import irvine.util.string.StringUtils;
 
 /**
- * A087911 Smallest prime p that is a palindrome in n different bases &lt; p.
+ * A087911 Smallest prime p that is a palindrome in exactly n different bases 1 &lt;= b &lt; p.
  * @author Sean A. Irvine
  */
 public class A087911 extends Sequence1 {

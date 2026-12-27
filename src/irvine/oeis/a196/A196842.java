@@ -14,7 +14,7 @@ public class A196842 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A196842() {
     super(0, 0, 0, (n, k) ->
-      (Z.valueOf(n).equals(Z.ONE) && Z.valueOf(k).equals(Z.ONE)) ? Z.ONE : Integers.SINGLETON.sum(0, k,
+      (Z.valueOf(n).isOne() && Z.valueOf(k).isOne()) ? Z.ONE : Integers.SINGLETON.sum(0, k,
         m -> Z.valueOf(-3).pow(m).multiply(Functions.STIRLING1.z(Z.valueOf(n).add(2), Z.valueOf(n).add(2)
         .subtract(k).add(m)).abs())));
   }

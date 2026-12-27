@@ -13,9 +13,9 @@ public class A401816 extends LambdaSequence {
   /** Construct the sequence. */
   public A401816() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Functions.SIGMA.z(7, Z.valueOf(n)).multiply(480)
+      Z.valueOf(n).isZero() ? Z.ONE : Functions.SIGMA.z(7, Z.valueOf(n)).multiply(480)
         .subtract(Z.valueOf(28224).multiply(n).multiply(Functions.SIGMA.z(5, Z.valueOf(n))))
-        .add(Z.valueOf(n).pow(2).multiply(362880).multiply(Functions.SIGMA.z(3, Z.valueOf(n))))
+        .add(Z.valueOf(n).square().multiply(362880).multiply(Functions.SIGMA.z(3, Z.valueOf(n))))
         .subtract(Z.valueOf(n).pow(3).multiply(725760).multiply(Functions.SIGMA.z(1, Z.valueOf(n)))));
   }
 }

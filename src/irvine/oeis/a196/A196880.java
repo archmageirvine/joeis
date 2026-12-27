@@ -11,6 +11,6 @@ public class A196880 extends RadixPartitions {
 
   /** Construct the sequence. */
   public A196880() {
-    super(n -> 2, n -> Z.valueOf(n).pow(2));
+    super(n -> 2, n -> Z.valueOf(n).square());
   }
 }

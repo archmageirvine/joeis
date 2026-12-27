@@ -15,27 +15,24 @@ public final class IndependencePolynomial {
   private IndependencePolynomial(final Graph graph) {
     mGraph = graph;
     mCounts = new long[graph.order() + 1];
-    mCounts[0] = 0;
+    mCounts[0] = 1;
   }
 
-  private void search(final boolean[] included, final int[] set, final int count, final int current) {
+  private void search(final boolean[] included, final int count, final int current) {
     for (int v = current + 1; v < mGraph.order(); ++v) {
-      if (!mGraph.isAdjacent(v, v)) {
-        int u = -1;
-        boolean ok = true;
-        while ((u = mGraph.nextVertex(v, u)) >= 0 && u < v) {
-          if (included[u]) {
-            ok = false;
-            break;
-          }
+      boolean ok = true;
+      int u = -1;
+      while ((u = mGraph.nextVertex(v, u)) >= 0 && u < v) {
+        if (included[u]) {
+          ok = false;
+          break;
         }
-        if (ok) {
-          included[v] = true;
-          set[count] = v;
-          ++mCounts[count];
-          search(included, set, count + 1, v);
-          included[v] = false;
-        }
+      }
+      if (ok) {
+        included[v] = true;
+        ++mCounts[count + 1];
+        search(included, count + 1, v);
+        included[v] = false;
       }
     }
   }
@@ -47,7 +44,7 @@ public final class IndependencePolynomial {
    */
   public static Polynomial<Z> getPolynomial(final Graph graph) {
     final IndependencePolynomial ip = new IndependencePolynomial(graph);
-    ip.search(new boolean[graph.order()], new int[graph.order()], 0, -1);
+    ip.search(new boolean[graph.order()], 0, -1);
     return Polynomial.create(ip.mCounts);
   }
 }

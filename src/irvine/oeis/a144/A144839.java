@@ -12,6 +12,6 @@ public class A144839 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A144839() {
-    super(1, n -> Functions.LUCAS.z(Z.valueOf(7).pow(n)));
+    super(1, n -> Functions.LUCAS.z(Z.SEVEN.pow(n)));
   }
 }

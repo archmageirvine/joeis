@@ -114,7 +114,7 @@ public class A402447 extends DecimalExpansionSequence {
       h0 = nh0;
       h1 = nh1;
     }
-    final Z upper = h1.add(ceilDivide(b1.multiply(h1), q).multiply(Z.valueOf(4)));
+    final Z upper = h1.add(ceilDivide(b1.multiply(h1), q).multiply(Z.FOUR));
     return new Z[] {h0, upper};
   }
 

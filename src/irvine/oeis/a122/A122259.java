@@ -15,8 +15,8 @@ public class A122259 extends FilterSequence {
   /** Construct the sequence. */
   public A122259() {
     super(1, new A000040(), n ->
-      !new Q(n.subtract(1)).equals(new Q(Z.valueOf(2)).pow(Functions.VALUATION.z(n.subtract(1),
-        Z.valueOf(2)).longValueExact()).multiply(new Q(Z.valueOf(3)).pow(Functions.VALUATION.z(n
-        .subtract(1), Z.valueOf(3)).longValueExact()))));
+      !new Q(n.subtract(1)).equals(new Q(Z.TWO).pow(Functions.VALUATION.z(n.subtract(1),
+        Z.TWO).longValueExact()).multiply(new Q(Z.THREE).pow(Functions.VALUATION.z(n
+        .subtract(1), Z.THREE).longValueExact()))));
   }
 }

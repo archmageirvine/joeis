@@ -235,7 +235,7 @@ public class A402575 extends Sequence1 {
   }
 
   private static void factor(final Z n, final List<Z> factors) {
-    if (n.equals(Z.ONE)) {
+    if (n.isOne()) {
       return;
     }
     final FactorSequence fs = Jaguar.factor(n);
@@ -248,7 +248,7 @@ public class A402575 extends Sequence1 {
 
 
   private static Z minimizePeriod(final int n, final Z period, final List<long[][]> cache) {
-    if (period.equals(Z.ONE)) {
+    if (period.isOne()) {
       return Z.ONE;
     }
     final List<Z> factors = new ArrayList<>();

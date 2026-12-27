@@ -16,6 +16,6 @@ public class A234542 extends FilterSequence {
   public A234542() {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       new Q(Functions.SIGMA.z(1, Functions.SIGMA.z(1, n).subtract(n).subtract(3)), Functions.PHI.z(n
-        .subtract(Functions.PHI.z(n)).add(3))).equals(new Q(Z.valueOf(3))));
+        .subtract(Functions.PHI.z(n)).add(3))).equals(new Q(Z.THREE)));
   }
 }

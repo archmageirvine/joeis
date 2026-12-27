@@ -15,7 +15,7 @@ public class A186410 extends LambdaSequence {
   public A186410() {
     super(0, n -> {
       final Q value = new Q(Z.valueOf(n)).add(new Q(4, 5).multiply(Rationals.SINGLETON.sum(1, Z.valueOf(n)
-        .subtract(1).longValueExact(), i -> new Q(Z.valueOf(5))
+        .subtract(1).longValueExact(), i -> new Q(Z.FIVE)
         .pow(Z.valueOf(i).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
         2)).count()))));
       if (!value.isInteger()) {

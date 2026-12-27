@@ -13,7 +13,7 @@ public class A348676 extends LambdaTable {
   /** Construct the sequence. */
   public A348676() {
     super(0, 0, r -> new Integer[] {0, r}, (n, k) -> {
-      final Q value = new Q(Z.valueOf(2)).pow(Z.valueOf(n)
+      final Q value = new Q(Z.TWO).pow(Z.valueOf(n)
         .subtract(Z.valueOf(k).toString(2).chars().filter(_digit -> _digit == Character.forDigit(1,
         2)).count()).longValueExact());
       if (!value.isInteger()) {

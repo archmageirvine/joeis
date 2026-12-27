@@ -13,7 +13,7 @@ public class A116912 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A116912() {
-    super(1, n -> FactorUtils.iterate(n, Z.valueOf(1), (x, p, e) -> {
+    super(1, n -> FactorUtils.iterate(n, Z.ONE, (x, p, e) -> {
       final long p6 = p.mod(6);
       if (p6 == 1) {
         return p.add(4).pow(e).multiply(x);

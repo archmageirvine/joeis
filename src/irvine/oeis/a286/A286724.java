@@ -15,8 +15,8 @@ public class A286724 extends Triangle {
       return Z.ONE;
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
-    return get(n - 1, k - 1).add(Z.TWO.multiply(n).subtract(1).multiply(2).multiply(get(n - 1, k))).subtract(Z.valueOf(n).subtract(1).pow(2).multiply(4).multiply(get(n - 2, k)));
+    return get(n - 1, k - 1).add(Z.TWO.multiply(n).subtract(1).multiply(2).multiply(get(n - 1, k))).subtract(Z.valueOf(n).subtract(1).square().multiply(4).multiply(get(n - 2, k)));
   }
 }

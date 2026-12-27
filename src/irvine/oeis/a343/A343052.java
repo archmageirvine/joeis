@@ -13,8 +13,8 @@ public class A343052 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A343052() {
     super(3, 3, 3, 1, (n, k) -> {
-      final Q value = new Q(Z.valueOf(1).add(n).add(Z.valueOf(k).mod(Z.valueOf(2)).multiply(Z.valueOf(1)
-        .subtract(Z.valueOf(n).mod(Z.valueOf(2))))).multiply(n), 2);
+      final Q value = new Q(Z.ONE.add(n).add(Z.valueOf(k).mod(Z.TWO).multiply(Z.ONE
+        .subtract(Z.valueOf(n).mod(Z.TWO)))).multiply(n), 2);
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

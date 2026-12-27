@@ -19,7 +19,7 @@ public class A282849 extends LambdaSequence {
   private static Z compute(final long n) {
     return DivisorAggregate.sum(Z.valueOf(n), k ->
       Z.valueOf(DivisorAggregate.integer(new Q(Z.valueOf(n)
-      .add(k.pow(2)))
+      .add(k.square()))
       .divide(new Q(k))).isProbablePrime()
       ? 1
       : 0));

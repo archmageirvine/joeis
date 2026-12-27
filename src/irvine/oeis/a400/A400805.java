@@ -5,7 +5,7 @@ import irvine.oeis.a403.A403007;
 import irvine.oeis.a403.A403111;
 
 /**
- * A400805 allocated for Robert Israel.
+ * A400805 Numbers that are the area + hypotenuse of a primitive Pythagorean triple and the area - hypotenuse of another primitive Pythagorean triple.
  * @author Sean A. Irvine
  */
 public class A400805 extends IntersectionSequence {

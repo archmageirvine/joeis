@@ -14,6 +14,6 @@ public class A368759 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A368759() {
-    super(0, 0, 0, -1, (n, k) -> new Q(Functions.FACTORIAL.z(n)).multiply(new Q(Z.valueOf(1)).add(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(j).pow(k), Functions.FACTORIAL.z(j))))).toZ());
+    super(0, 0, 0, -1, (n, k) -> new Q(Functions.FACTORIAL.z(n)).multiply(new Q(Z.ONE).add(Rationals.SINGLETON.sum(0, n, j -> new Q(Z.valueOf(j).pow(k), Functions.FACTORIAL.z(j))))).toZ());
   }
 }

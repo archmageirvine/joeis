@@ -18,6 +18,6 @@ public class A121744 extends FilterSequence {
     super(1, new LambdaSequence(1, Z::valueOf), n ->
       new Q(Integers.SINGLETON.sum(1, n.longValueExact(), k -> Functions.PRIME.z(k)).add(1),
         Integers.SINGLETON.product(1, n.longValueExact(),
-        k -> Functions.PRIME.z(k))).num().equals(Z.valueOf(1)));
+        k -> Functions.PRIME.z(k))).num().isOne());
   }
 }

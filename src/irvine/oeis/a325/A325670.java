@@ -12,7 +12,7 @@ public class A325670 extends InverseBinomialTransformSequence {
 
   /** Construct the sequence. */
   public A325670() {
-    super(1, new IrrationalBeattySequence(0, CR.valueOf(6).sqrt()), 0);
+    super(1, new IrrationalBeattySequence(0, CR.SIX.sqrt()), 0);
     skip(1);
   }
 }

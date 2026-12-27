@@ -14,7 +14,7 @@ public class A393537 extends LambdaSequence {
   /** Construct the sequence. */
   public A393537() {
     super(0, n ->
-      Z.valueOf(n).equals(Z.ZERO) ? Z.ONE : Functions.PRIME.z(n).pow(n)
+      Z.valueOf(n).isZero() ? Z.ONE : Functions.PRIME.z(n).pow(n)
         .multiply(Integers.SINGLETON.product(Z.valueOf(n).add(1).longValueExact(), Z.TWO.multiply(n)
         .subtract(1).longValueExact(), i -> Functions.PRIME.z(i))));
   }

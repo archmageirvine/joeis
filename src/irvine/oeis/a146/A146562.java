@@ -13,6 +13,6 @@ public class A146562 extends FilterPositionSequence {
 
   /** Construct the sequence. */
   public A146562() {
-    super(1, 1, new A064353(), (k, v) -> (k & 1) == 1 && !v.equals(Z.ONE) || (k & 1) == 0 && !v.equals(Z.THREE));
+    super(1, 1, new A064353(), (k, v) -> (k & 1) == 1 && !v.isOne() || (k & 1) == 0 && !v.equals(Z.THREE));
   }
 }

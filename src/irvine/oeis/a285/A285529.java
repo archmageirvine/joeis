@@ -15,8 +15,8 @@ public class A285529 extends LambdaTable {
   public A285529() {
     super(1, 1, r -> new Integer[] {0, r - 1}, (n, k) -> {
       final Q value = new Q(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1), Z.valueOf(k)).multiply(n))
-        .multiply(new Q(Z.valueOf(2)).pow(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1),
-        Z.valueOf(2)).longValueExact()));
+        .multiply(new Q(Z.TWO).pow(Functions.BINOMIAL.z(Z.valueOf(n).subtract(1),
+        Z.TWO).longValueExact()));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

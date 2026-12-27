@@ -13,7 +13,7 @@ public class A165441 extends BoundedLambdaArray {
   /** Construct the sequence. */
   public A165441() {
     super(1, 1, 1, 1, (n, k) ->
-      new Q(1, Z.valueOf(n).min(Z.valueOf(k)).pow(2)).subtract(new Q(1, Z.valueOf(n).max(Z.valueOf(k))
-        .pow(2))).den());
+      new Q(1, Z.valueOf(n).min(Z.valueOf(k)).square()).subtract(new Q(1, Z.valueOf(n).max(Z.valueOf(k))
+        .square())).den());
   }
 }

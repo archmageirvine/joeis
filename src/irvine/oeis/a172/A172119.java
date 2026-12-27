@@ -16,7 +16,7 @@ public class A172119 extends BoundedLambdaTriangle {
   public A172119() {
     super(0, 0, 0, (n, k) -> {
       final Q value = Rationals.SINGLETON.sum(0, new Q(Z.valueOf(n).subtract(k), Z.valueOf(k)
-        .add(1)).floor().longValueExact(), j -> new Q(Z.NEG_ONE.pow(j)).multiply(new Q(Z.valueOf(2))
+        .add(1)).floor().longValueExact(), j -> new Q(Z.NEG_ONE.pow(j)).multiply(new Q(Z.TWO)
         .pow(Z.valueOf(n).subtract(k).subtract(Z.valueOf(k).add(1).multiply(j)).longValueExact()))
         .multiply(Functions.BINOMIAL.z(Z.valueOf(n).subtract(k).subtract(Z.valueOf(k).multiply(j)),
         Z.valueOf(n).subtract(k).subtract(Z.valueOf(k).add(1).multiply(j)))));

@@ -13,6 +13,6 @@ public class A373318 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A373318() {
-    super(1, n -> new Q(Functions.PHI.z(n), Z.valueOf(n).pow(2)).num());
+    super(1, n -> new Q(Functions.PHI.z(n), Z.valueOf(n).square()).num());
   }
 }

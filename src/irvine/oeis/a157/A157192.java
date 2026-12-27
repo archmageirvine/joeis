@@ -14,7 +14,7 @@ public class A157192 extends BoundedLambdaTriangle {
   /** Construct the sequence. */
   public A157192() {
     super(0, 0, 0, (n, k) -> {
-      final Q value = (Z.valueOf(k).equals(Z.valueOf(0)) || Z.valueOf(k).equals(Z.valueOf(n))) ? new Q(Z.valueOf(1)) : ((Z.valueOf(k).compareTo(new Q(n, 2).floor()) <= 0) ? new Q(Functions.PRIME.z(k)).multiply(new Q(Z.valueOf(2)).pow(Z.valueOf(n).add(k).subtract(2).longValueExact())).add(Z.valueOf(n).mod(Z.valueOf(2))) : new Q(Functions.PRIME.z(Z.valueOf(n).subtract(k))).multiply(new Q(Z.valueOf(2)).pow(Z.valueOf(n).subtract(k).add(n).subtract(2).longValueExact())).add(Z.valueOf(n).mod(Z.valueOf(2))));
+      final Q value = (Z.valueOf(k).isZero() || Z.valueOf(k).equals(Z.valueOf(n))) ? new Q(Z.ONE) : ((Z.valueOf(k).compareTo(new Q(n, 2).floor()) <= 0) ? new Q(Functions.PRIME.z(k)).multiply(new Q(Z.TWO).pow(Z.valueOf(n).add(k).subtract(2).longValueExact())).add(Z.valueOf(n).mod(Z.TWO)) : new Q(Functions.PRIME.z(Z.valueOf(n).subtract(k))).multiply(new Q(Z.TWO).pow(Z.valueOf(n).subtract(k).add(n).subtract(2).longValueExact())).add(Z.valueOf(n).mod(Z.TWO)));
       if (!value.isInteger()) {
         throw new ArithmeticException("Nonintegral coefficient");
       }

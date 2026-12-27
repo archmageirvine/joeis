@@ -11,6 +11,6 @@ public class A276883 extends BeattySumsComplement {
 
   /** Construct the sequence. */
   public A276883() {
-    super(CR.TWO.add(CR.valueOf(3).sqrt()));
+    super(CR.TWO.add(CR.THREE.sqrt()));
   }
 }

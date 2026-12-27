@@ -17,6 +17,6 @@ public class A100854 extends LambdaSequence {
   }
 
   private A100854(final DirectSequence a002376) {
-    super(1, n -> a002376.a(Z.valueOf(n).pow(2)));
+    super(1, n -> a002376.a(Z.valueOf(n).square()));
   }
 }

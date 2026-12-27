@@ -13,7 +13,7 @@ public class A098025 extends FilterSequence {
   /** Construct the sequence. */
   public A098025() {
     super(1, new A000040(), n ->
-      n.mod(Z.valueOf(4)).equals(Z.valueOf(1)) && n.multiply(2).subtract(1).isProbablePrime() && n
-        .multiply(2).subtract(1).mod(Z.valueOf(4)).equals(Z.valueOf(1)));
+      n.mod(Z.FOUR).isOne() && n.multiply(2).subtract(1).isProbablePrime() && n
+        .multiply(2).subtract(1).mod(Z.FOUR).isOne());
   }
 }

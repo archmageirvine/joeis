@@ -20,7 +20,7 @@ public class A321747 extends LambdaSequence {
 
   private A321747(final DirectSequence a008480, final DirectSequence a056239) {
     super(1, n ->
-      Z.valueOf(-1).pow(a056239.a(Z.valueOf(n)).subtract(Functions.BIG_OMEGA.z(n)))
+      Z.NEG_ONE.pow(a056239.a(Z.valueOf(n)).subtract(Functions.BIG_OMEGA.z(n)))
         .multiply(a008480.a(Z.valueOf(n))));
   }
 }

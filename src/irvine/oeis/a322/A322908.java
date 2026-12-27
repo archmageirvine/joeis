@@ -13,7 +13,7 @@ public class A322908 extends LambdaSequence {
   /** Construct the sequence. */
   public A322908() {
     super(1, n -> {
-      final Q value = new Q(Z.valueOf(-1).pow(Z.valueOf(n).subtract(1)).multiply(Z.valueOf(3).multiply(n).add(1)
+      final Q value = new Q(Z.NEG_ONE.pow(Z.valueOf(n).subtract(1)).multiply(Z.THREE.multiply(n).add(1)
         .multiply(Z.valueOf(n).add(1).pow(Z.valueOf(n).subtract(1))).subtract(Z.valueOf(n).subtract(1)
         .pow(n))), 4);
       if (!value.isInteger()) {

@@ -12,6 +12,6 @@ public class A224718 extends FilterSequence {
 
   /** Construct the sequence. */
   public A224718() {
-    super(1, new A000040(), n -> !Predicates.SQUARE_FREE.is(n.pow(2).add(1)));
+    super(1, new A000040(), n -> !Predicates.SQUARE_FREE.is(n.square().add(1)));
   }
 }

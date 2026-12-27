@@ -14,6 +14,6 @@ public class A096490 extends FilterSequence {
 
   /** Construct the sequence. */
   public A096490() {
-    super(1, new LambdaSequence(1, Z::valueOf), n -> new Q(Functions.SIGMA.z(2, n), n.pow(2)).compareTo(new Q(3, 2)) >= 0);
+    super(1, new LambdaSequence(1, Z::valueOf), n -> new Q(Functions.SIGMA.z(2, n), n.square()).compareTo(new Q(3, 2)) >= 0);
   }
 }

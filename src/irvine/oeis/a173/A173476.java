@@ -12,6 +12,6 @@ public class A173476 extends BoundedLambdaTriangle {
 
   /** Construct the sequence. */
   public A173476() {
-    super(0, 0, 0, (n, k) -> Functions.FACTORIAL.z(Z.valueOf(n).subtract(k)).subtract(Functions.FACTORIAL.z(k)).pow(2).add(1));
+    super(0, 0, 0, (n, k) -> Functions.FACTORIAL.z(Z.valueOf(n).subtract(k)).subtract(Functions.FACTORIAL.z(k)).square().add(1));
   }
 }

@@ -13,6 +13,6 @@ public class A358190 extends PolynomialRootExpansionSequence {
   /** Construct the sequence. */
   public A358190() {
     super(1, Polynomial.create(-1, -2, 0, 0, 1),
-      CR.valueOf(1), CR.valueOf(2));
+      CR.ONE, CR.TWO);
   }
 }

@@ -18,12 +18,12 @@ public class A372625 extends LambdaSequence {
 
   private static Z compute(final long n) {
     return DivisorAggregate.integer(DivisorAggregate.sumQ(Z.valueOf(n), d ->
-      d.pow(2)
+      d.square()
       .compareTo(Z.valueOf(n)) <= 0
       ? new Q(Z.NEG_ONE)
       .pow(d.add(Z.valueOf(n)
       .divide(d)).longValueExact())
-      .multiply(new Q(d.pow(2)))
+      .multiply(new Q(d.square()))
       : new Q(Z.ZERO)));
   }
 }

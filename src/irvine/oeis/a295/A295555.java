@@ -18,10 +18,10 @@ public class A295555 extends Triangle {
       return Z.ONE;
     }
     if (k == 0) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     if (k == n) {
-      return Z.valueOf(1);
+      return Z.ONE;
     }
     return get(n - 3, k - 3).add(get(n - 3, k - 2)).add(get(n - 3, k - 1)).add(get(n - 3, k));
   }

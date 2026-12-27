@@ -15,9 +15,9 @@ public class A218383 extends LambdaSequence {
   /** Construct the sequence. */
   public A218383() {
     super(1, n -> {
-      final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(n).subtract(1).longValueExact(), i -> new Q(Z.valueOf(-1)
-        .pow(Z.valueOf(n).subtract(i).subtract(1)).multiply(Z.valueOf(2).pow(Z.ONE.shiftLeft(i))
-        .subtract(1))).multiply(Rationals.SINGLETON.product(1, i, j -> new Q(Z.valueOf(2)
+      final Q value = Rationals.SINGLETON.sum(0, Z.valueOf(n).subtract(1).longValueExact(), i -> new Q(Z.NEG_ONE
+        .pow(Z.valueOf(n).subtract(i).subtract(1)).multiply(Z.TWO.pow(Z.ONE.shiftLeft(i))
+        .subtract(1))).multiply(Rationals.SINGLETON.product(1, i, j -> new Q(Z.TWO
         .pow(Z.valueOf(n).subtract(j).add(1)).subtract(1), Z.ONE.shiftLeft(j).subtract(1))))
         .multiply(Integers.SINGLETON.product(1, Z.valueOf(n).subtract(i).longValueExact(),
         j -> Z.ONE.shiftLeft(j).subtract(1))));

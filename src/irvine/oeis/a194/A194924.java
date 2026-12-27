@@ -17,6 +17,6 @@ public class A194924 extends LambdaSequence {
     super(2, n ->
       Z.valueOf(n).equals(Z.TWO) ? Z.ONE : Integers.SINGLETON.sum(1, new Q(n, 2).floor().longValueExact(),
         k -> Functions.GCD.z(Z.valueOf(k), Z.valueOf(n)
-        .subtract(k)).equals(Z.ONE) ? Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)) : Z.ZERO));
+        .subtract(k)).isOne() ? Functions.BINOMIAL.z(Z.valueOf(n), Z.valueOf(k)) : Z.ZERO));
   }
 }

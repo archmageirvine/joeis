@@ -13,6 +13,6 @@ public class A256140 extends BoundedLambdaArray {
 
   /** Construct the sequence. */
   public A256140() {
-    super(0, 0, 0, 1, (n, k) -> (Z.valueOf(k).equals(Z.valueOf(0)) ? new Q(Z.valueOf(1)) : new Q(Z.valueOf(n)).pow(Functions.DIGIT_SUM.z(2, Z.valueOf(k)).longValueExact())).toZ());
+    super(0, 0, 0, 1, (n, k) -> (Z.valueOf(k).isZero() ? new Q(Z.ONE) : new Q(Z.valueOf(n)).pow(Functions.DIGIT_SUM.z(2, Z.valueOf(k)).longValueExact())).toZ());
   }
 }

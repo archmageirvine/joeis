@@ -1,15 +1,64 @@
 package irvine.oeis.a400;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A400771 Squares visited by knight moves on a diagonally numbered Q1 board and always taking the available unvisited square with the shortest Euclidean distance to the starting square (1,1). In the case of a tie, first squares with the shortest distance to the Q1 bisecting line are preferred, second the square with smaller row index is preferred. Starting square is labeled 1.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
 public class A400771 extends FiniteSequence {
 
+  private static int label(final int x, final int y) {
+    return (x + y) * (x + y + 1) / 2 + y + 1;
+  }
+
+  /**
+   * Construct the sequence.
+   * @param diagonal prefer distance to the diagonal over distance to the starting square
+   */
+  protected A400771(final boolean diagonal) {
+    super(1, FINITE, new Z[0]);
+    final Set<Integer> seen = new HashSet<>();
+    int x = 0;
+    int y = 0;
+    while (true) {
+      final int square = label(x, y);
+      seen.add(square);
+      add(Z.valueOf(square));
+      int bestX = -1;
+      int bestY = -1;
+      int first = Integer.MAX_VALUE;
+      int second = Integer.MAX_VALUE;
+      for (int u = Math.max(0, x - 2); u <= x + 2; ++u) {
+        for (int v = Math.max(0, y - 2); v <= y + 2; ++v) {
+          if (Math.abs((u - x) * (v - y)) == 2 && !seen.contains(label(u, v))) {
+            final int d = u * u + v * v;
+            final int e = Math.abs(u - v);
+            final int a = diagonal ? e : d;
+            final int b = diagonal ? d : e;
+            if (a < first || (a == first && (b < second || (b == second && v < bestY)))) {
+              first = a;
+              second = b;
+              bestX = u;
+              bestY = v;
+            }
+          }
+        }
+      }
+      if (bestX < 0) {
+        break;
+      }
+      x = bestX;
+      y = bestY;
+    }
+  }
+
   /** Construct the sequence. */
   public A400771() {
-    super(1, FINITE, 1, 8, 6, 2, 13, 3, 4, 9, 12, 19, 5, 7, 24, 33, 14, 18, 11, 31, 25, 17, 40, 30, 59, 50, 42, 20, 28, 34, 15, 35, 26, 10, 27, 52, 41, 49, 23, 32, 39, 16, 38, 70, 60, 51, 43, 21, 44, 75, 62, 53, 45, 76, 63, 73, 84, 99, 61, 71, 58, 29, 57, 48, 22, 47, 82, 97, 85, 74, 64, 36, 65, 102, 87, 130, 86, 72, 83, 98, 114, 101, 89, 54, 88, 100, 113, 127, 110, 69, 37, 68, 109, 96, 112, 129, 115, 132, 147, 163, 144, 126, 141, 95, 111, 128, 146, 131, 117, 77, 91, 103, 66, 104, 150, 166, 116, 133, 90, 55);
+    this(false);
   }
 }

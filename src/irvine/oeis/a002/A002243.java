@@ -1,16 +1,16 @@
 package irvine.oeis.a002;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.FinitePolygonalPartitions;
 
 /**
  * A002243 Numbers that are not the sum of 3 distinct triangular numbers.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A002243 extends FiniteSequence {
+public class A002243 extends FinitePolygonalPartitions {
 
   /** Construct the sequence. */
   public A002243() {
-    super(1, FINITE, 1, 2, 3, 5, 6, 8, 12, 15, 20, 23, 33, 78);
+    super(1, 3, 3, 0, true, (n, c) -> c == 0);
   }
 }
-

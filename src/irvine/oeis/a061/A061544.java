@@ -1,9 +1,7 @@
 package irvine.oeis.a061;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000169;
 
@@ -15,23 +13,18 @@ public class A061544 extends A000169 {
 
   // E.g.f.: W6(x) = - 1/5806080*T(x)^6*( - 3669120 - 145514880*T(x) - 826813440*T(x)^2 - 160242624*T(x)^3 + 549065304*T(x)^4 - 1423242144*T(x)^5 + 1649073392*T(x)^6 - 1408032768*T(x)^7 + 881917344*T(x)^8 - 418233349*T(x)^9 + 147585749*T(x)^10 - 37755372*T(x)^11 + 6581528*T(x)^12 - 696620*T(x)^13 + 33000*T(x)^14)/(( - 1 + T(x))^18)
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private final Polynomial<Q> mT = RING.empty();
-  private Z mF = Z.ONE;
-  private int mN = 0;
-  {
-    mT.add(Q.ZERO);
-  }
+  private final Series<Z> mGf;
   private final long mDen;
-  private final int mDenPower;
-  private final int mNumPower;
-  private final long[] mCoeffs;
+  private int mN = 0;
 
   protected A061544(final long den, final int denPower, final int numPower, final long... coeffs) {
     mDen = den;
-    mDenPower = denPower;
-    mNumPower = numPower;
-    mCoeffs = coeffs;
+    final SeriesRing<Z> ring = SeriesRing.SZ;
+    final Z[] num = new Z[coeffs.length];
+    for (int k = 0; k < coeffs.length; ++k) {
+      num[k] = Z.valueOf(coeffs[k]);
+    }
+    mGf = ring.divide(ring.shift(ring.create(num), numPower), ring.pow(ring.oneMinusXToTheN(1), denPower));
   }
 
   /** Construct the sequence. */
@@ -41,19 +34,15 @@ public class A061544 extends A000169 {
 
   @Override
   public Z next() {
-    mF = mF.multiply(++mN);
-    mT.add(new Q(super.next(), mF));
-    if (mN < mNumPower) {
-      return Z.ZERO;
+    // Lagrange inversion for T = x*exp(T):
+    // n! [x^n] T^k = k * (n-1)! * n^(n-k) / (n-k)!.
+    ++mN;
+    Z scale = super.next();
+    Z sum = Z.ZERO;
+    for (int k = 1; k <= mN; ++k) {
+      sum = sum.add(mGf.coeff(k).multiply(k).multiply(scale));
+      scale = scale.multiply(mN - k).divide(mN);
     }
-    Polynomial<Q> num = RING.zero();
-    Polynomial<Q> tp = RING.one();
-    for (final long c : mCoeffs) {
-      num = RING.add(num, RING.multiply(tp, new Q(c)));
-      tp = RING.multiply(tp, mT, mN);
-    }
-    num = RING.multiply(num, RING.pow(mT, mNumPower, mN), mN);
-    final Polynomial<Q> den = RING.pow(RING.subtract(RING.one(), mT), mDenPower, mN);
-    return RING.coeff(num, den, mN).multiply(mF).toZ().divide(mDen);
+    return sum.divide(mDen);
   }
 }

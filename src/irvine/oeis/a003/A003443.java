@@ -18,7 +18,6 @@ public class A003443 extends A003442 {
   @Override
   public Z next() {
     ++mN;
-    return f(mN, mN + 4).coeff(mN + 4).toZ();
+    return rooted(mN, mN + 4);
   }
 }
-

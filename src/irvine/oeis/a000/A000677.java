@@ -4,9 +4,10 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 import irvine.oeis.Sequence0;
@@ -18,7 +19,7 @@ import irvine.oeis.transform.EulerTransform;
  */
 public class A000677 extends Sequence0 implements Serializable {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> NUM = Polynomial.create(0, 0, 1);
   private static final Polynomial<Z> DEN = Polynomial.create(1, -1);
 
@@ -29,7 +30,7 @@ public class A000677 extends Sequence0 implements Serializable {
   private Polynomial<Z> munch(final int m) {
     final ArrayList<Polynomial<Z>> rr = new ArrayList<>();
     rr.add(RING.x());
-    rr.add(RING.series(NUM, DEN, m));
+    rr.add(SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(NUM, DEN), m));
 
     final Z[] r = new Z[m];
     Z[] s = new Z[m];

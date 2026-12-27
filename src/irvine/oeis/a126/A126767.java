@@ -1,15 +1,16 @@
 package irvine.oeis.a126;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a034.A034927;
 
 /**
  * A126767 Map the sentence "What is the next number in this sequence?" to numbers by translating each letter to its position in the alphabet (a -&gt; 1, b -&gt; 2, ..., z -&gt; 26) and then adding the numbers corresponding to the letters in each word.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A126767 extends FiniteSequence {
+public class A126767 extends A034927 {
 
   /** Construct the sequence. */
   public A126767() {
-    super(1, FINITE, 52, 28, 33, 63, 73, 23, 56, 89);
+    super(true);
   }
 }

@@ -29,7 +29,10 @@ public class PolyhedralFaces extends FiniteSequence {
     TRIAKIS_OCTAHEDRON(),
     TETRAKIS_HEXAHEDRON(),
     DELTOIDAL_ICOSITETRAHEDRON(),
-    DISDYAKIS_DODECAHEDRON();
+    DISDYAKIS_DODECAHEDRON(),
+    CUBOCTAHEDRON(0, 1, 1),
+    RHOMBIC_DODECAHEDRON(),
+    TRIAKIS_TETRAHEDRON();
 
     private final int[] mSeed;
 
@@ -54,8 +57,12 @@ public class PolyhedralFaces extends FiniteSequence {
         case PENTAGONAL_ICOSITETRAHEDRON:
         case SNUB_CUBE:
           return distance <= 10;
+        case CUBOCTAHEDRON:
         case TRUNCATED_OCTAHEDRON:
           return distance == 2;
+        case TRIAKIS_TETRAHEDRON:
+          // Cube edges plus the six edges of the inscribed tetrahedron.
+          return dot == 1 || (dot == -1 && a[0] * a[1] * a[2] == 1);
         case TRUNCATED_TETRAHEDRON:
           return distance == 8;
         default:
@@ -135,7 +142,8 @@ public class PolyhedralFaces extends FiniteSequence {
             v[j] = -1;
           }
         }
-        if (weight(v) != 2 || graph == Graph.DELTOIDAL_ICOSITETRAHEDRON || graph == Graph.DISDYAKIS_DODECAHEDRON) {
+        if (graph == Graph.TRIAKIS_TETRAHEDRON ? weight(v) == 3
+          : weight(v) != 2 || graph == Graph.DELTOIDAL_ICOSITETRAHEDRON || graph == Graph.DISDYAKIS_DODECAHEDRON) {
           points.add(v);
         }
       }
@@ -168,34 +176,54 @@ public class PolyhedralFaces extends FiniteSequence {
         faces.add(square);
       }
     }
-    final long[] dual = new long[faces.size()];
+    return orbits(faces, sym, 2);
+  }
+
+  private static long[] edges(final long[] adj, final List<int[]> sym) {
+    final List<Long> edges = new ArrayList<>();
+    for (int i = 0; i < adj.length; ++i) {
+      for (long t = adj[i] & ((1L << i) - 1); t != 0; t &= t - 1) {
+        edges.add((1L << i) | Long.lowestOneBit(t));
+      }
+    }
+    return orbits(edges, sym, 1);
+  }
+
+  // Adjacent faces share two vertices; adjacent edges share one.
+  private static long[] orbits(final List<Long> cells, final List<int[]> sym, final int common) {
+    final long[] dual = new long[cells.size()];
     for (int i = 0; i < dual.length; ++i) {
       for (int j = 0; j < i; ++j) {
-        if (Long.bitCount(faces.get(i) & faces.get(j)) == 2) {
+        if (Long.bitCount(cells.get(i) & cells.get(j)) == common) {
           dual[i] |= 1L << j;
           dual[j] |= 1L << i;
         }
       }
     }
-    final List<int[]> rotations = new ArrayList<>();
+    final List<int[]> permutations = new ArrayList<>();
     for (final int[] p : sym) {
       final int[] q = new int[dual.length];
       for (int i = 0; i < dual.length; ++i) {
         long set = 0;
-        for (long t = faces.get(i); t != 0; t &= t - 1) {
+        for (long t = cells.get(i); t != 0; t &= t - 1) {
           set |= 1L << p[Long.numberOfTrailingZeros(t)];
         }
-        q[i] = faces.indexOf(set);
+        q[i] = cells.indexOf(set);
       }
-      rotations.add(q);
+      permutations.add(q);
     }
-    return ConnectedSubsets.orbits(dual, rotations);
+    return ConnectedSubsets.orbits(dual, permutations);
   }
 
-  private static long[] count(final Graph graph, final Group group) {
+  private static long[] count(final Graph graph, final Group group, final boolean edges) {
     if (graph == Graph.ICOSAHEDRON || graph == Graph.DODECAHEDRON) {
       final boolean dual = graph == Graph.DODECAHEDRON;
-      final long[] counts = ConnectedSubsets.orbits(Arrays.stream(dual ? PlatonicGraphs.DODECAHEDRON : PlatonicGraphs.ICOSAHEDRON).asLongStream().toArray(), PlatonicGraphs.symmetries(dual, group == Group.ROTATIONS));
+      final long[] adj = Arrays.stream(dual ? PlatonicGraphs.DODECAHEDRON : PlatonicGraphs.ICOSAHEDRON).asLongStream().toArray();
+      final List<int[]> sym = PlatonicGraphs.symmetries(dual, group == Group.ROTATIONS);
+      if (edges) {
+        return edges(adj, sym);
+      }
+      final long[] counts = ConnectedSubsets.orbits(adj, sym);
       return Arrays.copyOfRange(counts, 1, counts.length);
     }
     final List<int[]> points = vertices(graph);
@@ -217,6 +245,9 @@ public class PolyhedralFaces extends FiniteSequence {
       }
       sym.add(p);
     }
+    if (edges) {
+      return edges(adj, sym);
+    }
     return graph == Graph.PENTAGONAL_ICOSITETRAHEDRON ? snubFaces(points, adj, sym) : ConnectedSubsets.orbits(adj, sym);
   }
 
@@ -226,6 +257,16 @@ public class PolyhedralFaces extends FiniteSequence {
    * @param group symmetry group
    */
   protected PolyhedralFaces(final Graph graph, final Group group) {
-    super(graph == Graph.ICOSAHEDRON || graph == Graph.DODECAHEDRON ? 1 : 0, FINITE, count(graph, group));
+    this(graph, group, false);
+  }
+
+  /**
+   * Construct the sequence.
+   * @param graph adjacency graph
+   * @param group symmetry group
+   * @param edges count connected subsets of edges instead of vertices
+   */
+  protected PolyhedralFaces(final Graph graph, final Group group, final boolean edges) {
+    super(!edges && (graph == Graph.ICOSAHEDRON || graph == Graph.DODECAHEDRON) ? 1 : 0, FINITE, count(graph, group, edges));
   }
 }

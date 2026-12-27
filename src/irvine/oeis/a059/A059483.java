@@ -1,14 +1,8 @@
 package irvine.oeis.a059;
 
-import java.util.Arrays;
-
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
+import irvine.oeis.a008.A008288;
 
 /**
  * A059483 Triangle T(n,k) = number of fixed 2 X n polyominoes with k cells = coefficient of x^n*y^k in (1+x*y)/(1-x*y-x*y^2-x^2*y^3)-1, read by rows in order 00, 10, 01, 20, 11, 02, ...
@@ -16,26 +10,22 @@ import irvine.oeis.Sequence0;
  */
 public class A059483 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> INNER = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(INNER);
-  private static final Polynomial<Polynomial<Q>> NUM = RING.create(Arrays.asList(INNER.one(), INNER.x()));
-  private static final Polynomial<Polynomial<Q>> DEN = RING.create(Arrays.asList(INNER.one(), Polynomial.create(Q.ZERO, Q.NEG_ONE, Q.NEG_ONE), Polynomial.create(Q.ZERO, Q.ZERO, Q.ZERO, Q.NEG_ONE)));
-  private Polynomial<Polynomial<Q>> mGf;
-  private int mN = -1;
-  private int mM = 0;
+  private final A008288 mDelannoy = new A008288();
+  private long mN = -1;
+  private long mM = 0;
 
   @Override
   public Z next() {
     if (++mM > mN) {
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, mN + 1);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-      if (++mN == 0) {
-        mGf = ring.zero();
-      } else {
-        mGf = ring.series(NUM, DEN, mN);
-      }
+      ++mN;
       mM = 0;
     }
-    return mGf.coeff(mN - mM).coeff(mM).toZ();
+    // Substitute u = x*y and v = x*y^2 in 1/(1-u-v-u*v).
+    final long u = 2 * (mN - mM) - mM;
+    final long v = mM - (mN - mM);
+    if (u < 0 || v < 0 || mN == 0) {
+      return Z.ZERO;
+    }
+    return u == 0 ? Z.ONE : mDelannoy.get(u, v).add(mDelannoy.get(u - 1, v));
   }
 }

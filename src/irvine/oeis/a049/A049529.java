@@ -1,15 +1,40 @@
 package irvine.oeis.a049;
 
+import irvine.factor.prime.SegmentedPrimeIterator;
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A049529 Numbers k such that sum of factorials of digits of k equals pi(k) (A000720).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A049529 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A049529() {
-    super(1, FINITE, 6500, 6501, 6510, 6511, 6521, 12066, 50372, 175677, 553783, 5224903, 5224923, 5246963, 5302479, 5854093, 5854409, 5854419, 5854429, 5854493, 5855904, 5864049, 5865393, 10990544, 11071599);
+    super(1, FINITE, new Z[0]);
+    // For d >= 9 digits, pi(10^(d-1)) > 10^(d-1)/log(10^(d-1)) > d * 9!.
+    final int[] fact = new int[10];
+    for (int k = 0; k < fact.length; ++k) {
+      fact[k] = Functions.FACTORIAL.i(k);
+    }
+    final SegmentedPrimeIterator primes = new SegmentedPrimeIterator();
+    long p = primes.nextPrime();
+    int pi = 0;
+    for (int n = 1; pi <= 8 * fact[9]; ++n) {
+      if (n == p) {
+        ++pi;
+        p = primes.nextPrime();
+      }
+      int sum = 0;
+      for (int k = n; k != 0 && sum <= pi; k /= 10) {
+        sum += fact[k % 10];
+      }
+      if (sum == pi) {
+        add(Z.valueOf(n));
+      }
+    }
   }
 }

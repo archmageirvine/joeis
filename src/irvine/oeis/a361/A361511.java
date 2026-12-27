@@ -1,9 +1,9 @@
 package irvine.oeis.a361;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Queue;
 
 import irvine.math.function.Functions;
 import irvine.math.z.Z;
@@ -15,21 +15,23 @@ import irvine.oeis.Sequence1;
  */
 public class A361511 extends Sequence1 {
 
-  private final List<Z> mTerms = new ArrayList<>();
-  private final Set<Z> mSeen = new HashSet<>();
-  private int mReference;
+  private final Map<Z, Z> mDivisors = new HashMap<>();
+  private final Queue<Z> mPending = new ArrayDeque<>();
+  private Z mTerm = Z.ONE;
 
   @Override
   public Z next() {
-    final Z term;
-    if (mTerms.isEmpty()) {
-      term = Z.ONE;
+    final Z term = mTerm;
+    final Z d = mDivisors.get(term);
+    if (d == null) {
+      mTerm = Functions.SIGMA0.z(term);
+      mDivisors.put(term, mTerm);
+      mPending.add(mTerm);
     } else {
-      final Z previous = mTerms.get(mTerms.size() - 1);
-      term = mSeen.add(previous) ? Functions.SIGMA0.z(previous)
-        : previous.add(Functions.SIGMA0.z(mTerms.get(mReference++)));
+      // The t-th repeat consumes d(a(t)); only unconsumed counts are needed.
+      mPending.add(d);
+      mTerm = term.add(mPending.remove());
     }
-    mTerms.add(term);
     return term;
   }
 }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import irvine.math.group.GaloisField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.BinaryPolynomial;
 import irvine.math.polynomial.IrreduciblePolynomials;
 import irvine.math.polynomial.Polynomial;
@@ -20,7 +20,7 @@ import irvine.oeis.a058.A058945;
 public class A169905 extends FilterSequence {
 
   private static final GaloisField FIELD = new GaloisField(5);
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(FIELD);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(FIELD);
 
   private static Polynomial<Z> quinary(final String s) {
     final List<Z> coefficients = new ArrayList<>(s.length());
@@ -58,9 +58,16 @@ public class A169905 extends FilterSequence {
       if (2 * p.degree() > poly.degree()) {
         return false;
       }
-      final Polynomial<Z>[] qr = RING.divideAndRemainder(poly, p);
-      if (qr[1].degree() < 0) {
-        return IrreduciblePolynomials.isIrreducible(FIELD, qr[0]);
+      // The enumerated divisor is monic, so its leading coefficient is one.
+      Polynomial<Z> remainder = poly;
+      Polynomial<Z> quotient = RING.zero();
+      while (remainder.degree() >= p.degree()) {
+        final Polynomial<Z> term = RING.monomial(remainder.leadingCoeff(), remainder.degree() - p.degree());
+        quotient = RING.add(quotient, term);
+        remainder = RING.subtract(remainder, RING.multiply(p, term));
+      }
+      if (RING.isZero(remainder)) {
+        return IrreduciblePolynomials.isIrreducible(FIELD, quotient);
       }
     }
   }

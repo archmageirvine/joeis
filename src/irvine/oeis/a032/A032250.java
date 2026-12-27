@@ -2,9 +2,10 @@ package irvine.oeis.a032;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence1;
  */
 public class A032250 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 0;
 
   private Polynomial<Z> f(final int k, final int shift, final int m) {
@@ -23,13 +24,13 @@ public class A032250 extends Sequence1 {
     for (final Z dd : Jaguar.factor(k).divisors()) {
       final int d = dd.intValue();
       final Z phi = Functions.PHI.z(dd);
-      final Polynomial<Z> t = RING.series(RING.one(), RING.pow(RING.oneMinusXToTheN(d * shift), k / d, s), s);
+      final Polynomial<Z> t = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.one(), RING.pow(RING.oneMinusXToTheN(d * shift), k / d, s)), s);
       sum = RING.add(sum, RING.multiply(t, phi));
     }
-    sum = RING.divide(sum, Z.valueOf(k));
-    final Polynomial<Z> u = RING.series(RING.onePlusXToTheN(shift), RING.pow(RING.oneMinusXToTheN(2 * shift), k / 2 + 1, s), s);
+    sum = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(sum, Z.valueOf(k)), s);
+    final Polynomial<Z> u = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.onePlusXToTheN(shift), RING.pow(RING.oneMinusXToTheN(2 * shift), k / 2 + 1, s)), s);
     sum = RING.subtract(sum, u).shift(shift * k);
-    return RING.divide(sum, Z.TWO);
+    return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(sum, Z.TWO), m);
   }
 
   @Override

@@ -1,5 +1,6 @@
 package irvine.oeis.a309;
 
+import irvine.math.graph.ConnectedGraphTable;
 import irvine.math.z.Z;
 import irvine.oeis.a339.A339065;
 
@@ -11,10 +12,11 @@ public class A309936 extends A339065 {
   private final boolean mLoops;
   private int mN = 0;
   private int mK = 0;
-  private Z mPrevious;
+  private final ConnectedGraphTable mCounts;
 
   protected A309936(final boolean loops) {
     mLoops = loops;
+    mCounts = new ConnectedGraphTable(loops, true);
     setOffset(1);
   }
 
@@ -33,11 +35,7 @@ public class A309936 extends A339065 {
     if (++mK > 2 * mN) {
       ++mN;
       mK = 1;
-      mPrevious = Z.ZERO;
     }
-    final Z count = unrootedCounts(mK, mN).coeff(mN);
-    final Z res = count.subtract(mPrevious);
-    mPrevious = count;
-    return res;
+    return mCounts.covering(mK, mN);
   }
 }

@@ -1,9 +1,10 @@
 package irvine.oeis.a162;
 
-import irvine.math.group.PolynomialRingField;
+import java.util.Collections;
+
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
@@ -13,23 +14,14 @@ import irvine.oeis.recur.GeneratingFunctionSequence;
  */
 public class A162500 extends GeneratingFunctionSequence {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   private static Z[][] build(final int pow) {
-    final Z[] num;
-    final Z[] den;
-    Polynomial<Q> prod = RING.one();
+    Polynomial<Z> prod = RING.one();
     for (int k = 1; k <= pow; ++k) {
-      prod = RING.multiply(prod, RING.oneMinusXToTheN(k * 3));
+      prod = RING.multiply(prod, RING.create(Collections.nCopies(3 * k, Z.ONE)));
     }
-    prod = RING.divide(prod, RING.pow(RING.oneMinusXToTheN(1), pow));
-    final int deg = prod.degree();
-    den = new Z[]{Z.ONE};
-    num = new Z[deg + 1];
-    for (int k = 0; k <= deg; ++k) {
-      num[k] = prod.coeff(k).toZ();
-    }
-    return new Z[][] {num, den};
+    return new Z[][] {prod.toArray(new Z[0]), {Z.ONE}};
   }
 
   /** Construct the sequence. */

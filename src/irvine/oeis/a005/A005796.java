@@ -1,16 +1,14 @@
 package irvine.oeis.a005;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A005796 Degrees of fundamental invariants of Weyl group W(E_8).
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A005796 extends FiniteSequence {
+public class A005796 extends A005556 {
 
   /** Construct the sequence. */
   public A005796() {
-    super(1, FINITE, 2, 8, 12, 14, 18, 20, 24, 30);
+    super(8, 1, 1);
   }
 }
-

@@ -1,11 +1,8 @@
 package irvine.oeis.a066;
 
+import irvine.math.MemoryFunctionInt2;
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -17,22 +14,29 @@ public class A066045 extends Sequence1 {
 
   private int mN = 0;
   private int mM = 0;
-  private Polynomial<Polynomial<Q>> mGf = null;
+
+  // If L = Sum sigma(j)*t^j/j, the u^k coefficient is Bell(k)*L^k/k!.
+  private final MemoryFunctionInt2<Z> mCoeff = new MemoryFunctionInt2<>() {
+    @Override
+    protected Z compute(final int n, final int k) {
+      if (k == 0) {
+        return n == 0 ? Z.ONE : Z.ZERO;
+      }
+      Z sum = Z.ZERO;
+      for (int j = 1; j <= n - k + 1; ++j) {
+        final Z weight = Functions.FACTORIAL.z(j - 1).multiply(Functions.SIGMA1.z(j));
+        sum = sum.add(weight.multiply(Binomial.binomial(n - 1, j - 1)).multiply(get(n - j, k - 1)));
+      }
+      return sum;
+    }
+  };
 
   @Override
   public Z next() {
     if (++mM > mN) {
       ++mN;
-      final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("u", Rationals.SINGLETON, mN);
-      final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>("t", inner);
-      Polynomial<Polynomial<Q>> prod = ring.one();
-      for (int k = 1; k <= mN; ++k) {
-        prod = ring.multiply(prod, ring.oneMinusXToTheN(k), mN);
-      }
-      final Polynomial<Polynomial<Q>> z = ring.exp(ring.multiply(ring.log(prod, mN), inner.negate(inner.x())), mN);
-      mGf = ring.exp(ring.subtract(z, ring.one()), mN);
       mM = 1;
     }
-    return mGf.coeff(mN).coeff(mM).multiply(Functions.FACTORIAL.z(mN)).toZ();
+    return Functions.BELL.z(mM).multiply(mCoeff.get(mN, mM));
   }
 }

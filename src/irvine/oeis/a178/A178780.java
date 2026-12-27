@@ -1,15 +1,14 @@
 package irvine.oeis.a178;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A178780 Expansion of the polynomial x^36*(x^12-1)*(x^9-1)*(x^8-1)*(x^6-1)*(x^5-1)*(x^2-1) in increasing powers of x.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A178780 extends FiniteSequence {
+public class A178780 extends A178779 {
 
   /** Construct the sequence. */
   public A178780() {
-    super(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, -1, 0, 0, -1, -1, 1, 0, -1, 1, 2, -1, 0, 3, 0, -2, 1, 1, -3, -1, 2, -1, -3, 1, 1, -2, 0, 3, 0, -1, 2, 1, -1, 0, 1, -1, -1, 0, 0, -1, 0, 1);
+    super(36, 12, 9, 8, 6, 5, 2);
   }
 }

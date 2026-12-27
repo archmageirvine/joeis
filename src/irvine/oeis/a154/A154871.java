@@ -1,15 +1,14 @@
 package irvine.oeis.a154;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A154871 Numbers n such that n^6 contains every digit exactly 4 times.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A154871 extends FiniteSequence {
+public class A154871 extends A154818 {
 
   /** Construct the sequence. */
   public A154871() {
-    super(1, FINITE, 3470187, 3554463, 3887058, 4328241, 4497738);
+    super(6, 4);
   }
 }

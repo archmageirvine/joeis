@@ -2,10 +2,7 @@ package irvine.oeis.a397;
 
 import irvine.math.MemoryFunction1;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.series.RationalSeriesEnum;
 import irvine.math.series.Series;
 import irvine.math.series.SeriesRing;
@@ -19,8 +16,6 @@ import irvine.oeis.Sequence1;
 public class A397657 extends Sequence1 {
 
   private static final SeriesRing<Q> SQ = SeriesRing.SQ;
-  private static final PolynomialRingField<Q> POLYQ = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final SeriesRing<Polynomial<Q>> RING = new SeriesRing<>(POLYQ);
   private final MemoryFunction1<Series<Q>> mE = new MemoryFunction1<>() {
     @Override
     protected Series<Q> compute(final int n) {
@@ -40,11 +35,8 @@ public class A397657 extends Sequence1 {
       }
       mC = 1;
     }
-    final Polynomial<Q> et = SQ.toPolynomial(mE.get(mT), mN);
-    final Polynomial<Q> et1 = mT <= 0 ? POLYQ.zero() : SQ.toPolynomial(mE.get(mT - 1), mN);
-    final Q s = RING.divide(RING.one(), RING.oneMinusXToTheN(et, 1)).coeff(mC).coeff(mN);
-    final Q t = RING.divide(RING.one(), RING.oneMinusXToTheN(et1, 1)).coeff(mC).coeff(mN);
+    final Q s = SQ.pow(mE.get(mT), mC).coeff(mN);
+    final Q t = mT == 0 ? Q.ZERO : SQ.pow(mE.get(mT - 1), mC).coeff(mN);
     return s.subtract(t).multiply(Functions.FACTORIAL.z(mN)).toZ();
   }
 }
-

@@ -1,15 +1,14 @@
 package irvine.oeis.a063;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A063722 Number of edges in the Platonic solids (in the order tetrahedron, cube, octahedron, dodecahedron, icosahedron).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A063722 extends FiniteSequence {
+public class A063722 extends A063723 {
 
   /** Construct the sequence. */
   public A063722() {
-    super(1, FINITE, 6, 12, 12, 30, 30);
+    super(A063723::edges);
   }
 }

@@ -1,11 +1,11 @@
 package irvine.oeis.a055;
 
+import java.util.ArrayList;
+
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,28 +15,51 @@ import irvine.oeis.Sequence1;
  */
 public class A055340 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING_Y = new PolynomialRingField<>("y", Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(RING_Y);
-  private static final Polynomial<Polynomial<Q>> Y = RING.monomial(RING_Y.x(), 0);
-  private Polynomial<Polynomial<Q>> mGf = Y.shift(1);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private final ArrayList<Polynomial<Z>> mRows = new ArrayList<>();
+  private final ArrayList<Polynomial<Z>> mLog = new ArrayList<>();
+
+  // L = x*A'/(1-A), with row 1 at index 0 in both lists.
+  static Polynomial<Z> logRow(final ArrayList<Polynomial<Z>> rows, final ArrayList<Polynomial<Z>> log) {
+    final int n = log.size() + 1;
+    Polynomial<Z> t = RING.multiply(rows.get(n - 1), Z.valueOf(n));
+    for (int j = 1; j < n; ++j) {
+      t = RING.add(t, RING.multiply(rows.get(j - 1), log.get(n - j - 1)));
+    }
+    return t;
+  }
+
+  static Polynomial<Z> cycles(final ArrayList<Polynomial<Z>> log, final boolean asymmetric) {
+    final int n = log.size();
+    Polynomial<Z> sum = RING.zero();
+    for (int d = 1; d <= n; ++d) {
+      if (n % d == 0) {
+        final Z weight = asymmetric ? Functions.MOBIUS.z(d) : Functions.PHI.z(d);
+        sum = RING.add(sum, RING.multiply(log.get(n / d - 1).substitutePower(d), weight));
+      }
+    }
+    final Polynomial<Z> row = RING.empty();
+    for (final Z c : sum) {
+      row.add(c.divide(n));
+    }
+    return row;
+  }
+
   private int mN = 1;
   private int mM = 0;
 
-  private void step() {
-    Polynomial<Polynomial<Q>> sum = RING.zero();
-    for (int k = 1; k <= mN; ++k) {
-      sum = RING.add(sum, RING.multiply(RING.log1p(RING.negate(PolynomialUtils.innerSubstitute(RING, mGf.substitutePower(k, mN), k, mN)), mN), RING_Y.monomial(new Q(Functions.PHI.l(k), k), 0)));
-    }
-    mGf = RING.subtract(Y, sum).shift(1);
+  {
+    mRows.add(Polynomial.create(0, 1));
   }
 
   @Override
   public Z next() {
     if (++mM > mN) {
+      mLog.add(logRow(mRows, mLog));
+      mRows.add(cycles(mLog, false));
       ++mN;
       mM = 1;
-      step();
     }
-    return mGf.coeff(mN).coeff(mM).toZ();
+    return mRows.get(mN - 1).coeff(mM);
   }
 }

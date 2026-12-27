@@ -2,6 +2,7 @@ package irvine.math.polynomial;
 
 import java.util.Iterator;
 
+import irvine.math.group.GaloisField;
 import irvine.math.z.Z;
 import junit.framework.TestCase;
 
@@ -40,6 +41,22 @@ public class IrreduciblePolynomialsTest extends TestCase {
     assertEquals("1+x+x^3+x^4+x^5", pi.next().toString());
     assertEquals("1+x^2+x^3+x^4+x^5", pi.next().toString());
     assertEquals("1+x+x^6", pi.next().toString());
+  }
+
+  public void testTrinomial() {
+    for (final int p : new int[]{2, 3, 5, 7, 11}) {
+      final GaloisField field = new GaloisField(p);
+      for (int n = 2; n <= 10; ++n) {
+        final int[] c = new int[n + 1];
+        c[0] = 1;
+        c[n] = 1;
+        for (int k = 1; k < n; ++k) {
+          c[k] = 1;
+          assertEquals(IrreduciblePolynomials.isIrreducible(field, Polynomial.create(c)), IrreduciblePolynomials.isIrreducibleTrinomial(field, n, k));
+          c[k] = 0;
+        }
+      }
+    }
   }
 
   public void testExponent() {

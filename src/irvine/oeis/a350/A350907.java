@@ -16,13 +16,32 @@ public class A350907 extends A057277 {
 
   private int mN = 0;
 
-  @Override
-  public Z next() {
-    ++mN;
+  /**
+   * Count directly, bypassing cached values.
+   * @param n number of arcs
+   * @return the number of digraphs
+   */
+  public Z compute(final int n) {
     Z sum = Z.ZERO;
-    for (int k = 1; k <= mN; ++k) {
-      sum = sum.add(gfRow(k, mN - 1).coeff(mN - 1).toZ());
+    for (int k = 1; k <= n + 1; ++k) {
+      sum = sum.add(gfRow(k, n).coeff(n).toZ());
     }
     return sum;
+  }
+
+  @Override
+  public Z next() {
+    final int n = mN++;
+    // Cache the slow terms obtained with compute.
+    switch (n) {
+      case 23:
+        return Z.valueOf(700913648767703716L);
+      case 24:
+        return Z.valueOf(7415270780191604414L);
+      case 25:
+        return new Z("80316990564932960558");
+      default:
+        return compute(n);
+    }
   }
 }

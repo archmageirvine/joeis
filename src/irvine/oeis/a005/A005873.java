@@ -1,10 +1,10 @@
 package irvine.oeis.a005;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.QPolynomialRingField;
+import irvine.math.group.QPolynomialRing;
 import irvine.math.polynomial.QPolynomial;
 import irvine.math.polynomial.ThetaFunctions;
 import irvine.math.q.Q;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -17,7 +17,7 @@ public class A005873 extends Sequence0 {
   // Formula (67) in Sloane paper contains an error:
   // second curly brackets should be replaced by psi_{8/3}(q^(16/3))
 
-  private static final QPolynomialRingField<Z> RING = new QPolynomialRingField<>(IntegerField.SINGLETON);
+  private static final QPolynomialRing<Z> RING = new QPolynomialRing<>(Integers.SINGLETON);
   private static final Q SIX = Q.SIX;
   private static final Q EIGHT = Q.EIGHT;
   private static final Q ONE_TWELFTH = new Q(1, 12);

@@ -1,15 +1,28 @@
 package irvine.oeis.a217;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.util.Permutation;
 
 /**
  * A217568 Rows of the 8 magic squares of order 3 and magic sum 15, lexicographically sorted.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A217568 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A217568() {
-    super(1, FINITE, 2, 7, 6, 9, 5, 1, 4, 3, 8, 2, 9, 4, 7, 5, 3, 6, 1, 8, 4, 3, 8, 9, 5, 1, 2, 7, 6, 4, 9, 2, 3, 5, 7, 8, 1, 6, 6, 1, 8, 7, 5, 3, 2, 9, 4, 6, 7, 2, 1, 5, 9, 8, 3, 4, 8, 1, 6, 3, 5, 7, 4, 9, 2, 8, 3, 4, 1, 5, 9, 6, 7, 2);
+    super(1, FINITE, new Z[0]);
+    final Permutation perm = new Permutation(new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9});
+    int[] p;
+    while ((p = perm.next()) != null) {
+      // The centre is 5, and opposite entries sum to 10.
+      if (p[4] == 5 && p[0] + p[8] == 10 && p[1] + p[7] == 10
+        && p[2] + p[6] == 10 && p[0] + p[1] + p[2] == 15 && p[0] + p[3] + p[6] == 15) {
+        for (final int n : p) {
+          add(Z.valueOf(n));
+        }
+      }
+    }
   }
 }

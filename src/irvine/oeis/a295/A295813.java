@@ -1,8 +1,9 @@
 package irvine.oeis.a295;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
@@ -14,7 +15,7 @@ import irvine.oeis.a296.A296173;
  */
 public class A295813 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Sequence mLog;
   private final Polynomial<Z> mA = RING.empty();
   private Polynomial<Z> mInverse;
@@ -38,7 +39,7 @@ public class A295813 extends Sequence1 {
       while (mA.size() <= limit) {
         mA.add(mLog.next());
       }
-      mInverse = RING.reversion(mA, limit);
+      mInverse = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.reversion(mA), limit);
     }
     return mInverse.coeff(mN);
   }

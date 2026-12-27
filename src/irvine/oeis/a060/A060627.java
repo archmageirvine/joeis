@@ -1,9 +1,7 @@
 package irvine.oeis.a060;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.polynomial.WeightedDyckPaths;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,24 +11,16 @@ import irvine.oeis.Sequence1;
  */
 public class A060627 extends Sequence1 {
 
-  private int mN = 0;
+  private final WeightedDyckPaths mPaths = new WeightedDyckPaths(h -> (long) h * h, h -> 1 - (h & 1));
+  private Polynomial<Z> mRow = mPaths.next();
   private int mM = 0;
-  private Polynomial<Polynomial<Z>> mGf = null;
 
   @Override
   public Z next() {
-    if (++mM >= mN) {
-      ++mN;
+    if (mRow == null || ++mM > mRow.degree()) {
+      mRow = mPaths.next();
       mM = 0;
-      // H. S. Wall, continued fraction expansion
-      final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>("k", IntegerField.SINGLETON, 2 * mN - 2);
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(inner);
-      Polynomial<Polynomial<Z>> t = ring.one();
-      for (int k = mN; k > 0; --k) {
-        t = ring.subtract(ring.one(), ring.series(ring.monomial(inner.monomial(Z.valueOf((long) k * k), (k & 1) == 0 ? 2 : 0), 1), t, mN));
-      }
-      mGf = ring.series(ring.one(), t, mN);
     }
-    return mGf.coeff(mN).coeff(2L * mM);
+    return mRow.coeff(mM);
   }
 }

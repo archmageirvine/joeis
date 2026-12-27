@@ -20,13 +20,11 @@ public class A000678 extends A000598 {
   public Z next() {
     super.next();
     final Polynomial<Q> g2 = mG.substitutePower(2, mN);
-    mQ = RING.shift(RING.divide(RING.add(RING.add(RING.add(RING.add(RING.pow(mG, 4),
+    mQ = RING.shift(RING.multiply(RING.add(RING.add(RING.add(RING.add(RING.pow(mG, 4),
       RING.multiply(RING.multiply(RING.multiply(g2, mG), mG), SIX)),
       RING.multiply(RING.pow(g2, 2), Q.THREE)),
       RING.multiply(RING.multiply(mG.substitutePower(3, mN), mG), EIGHT)),
-      RING.multiply(mG.substitutePower(4, mN), SIX)),
-      Q24), 1);
+      RING.multiply(mG.substitutePower(4, mN), SIX)), Q24.reciprocal()), 1);
     return mQ.coeff(mN).toZ();
   }
 }
-

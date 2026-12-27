@@ -1,8 +1,8 @@
 package irvine.oeis.a035;
 
 import irvine.math.z.Z;
-import irvine.oeis.FiniteSequence;
 import irvine.oeis.Sequence;
+import irvine.oeis.Sequence1;
 import irvine.oeis.transform.BikTransformSequence;
 
 /**
@@ -11,14 +11,17 @@ import irvine.oeis.transform.BikTransformSequence;
  */
 public class A035084 extends A035082 {
 
+  private final Sequence mBik = new BikTransformSequence(0, new Sequence1() {
+    @Override
+    public Z next() {
+      return mA.coeff(mA.size() - 1);
+    }
+  }, 0);
+
   @Override
   public Z next() {
     final Z t = super.next();
-    final int n = mA.size();
-    if (n <= 3) {
-      return n == 3 ? Z.ONE : Z.ZERO;
-    }
-    final Sequence dik = new BikTransformSequence(new FiniteSequence(mA), 1).skip(n - 1);
-    return dik.next().subtract(t);
+    final Z b = mBik.next();
+    return mA.size() == 1 ? Z.ZERO : b.subtract(t);
   }
 }

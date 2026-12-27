@@ -1,15 +1,16 @@
 package irvine.oeis.a111;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.FinitePolygonalPartitions;
 
 /**
  * A111638 Numbers having a unique partition into three positive triangular numbers.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A111638 extends FiniteSequence {
+public class A111638 extends FinitePolygonalPartitions {
 
   /** Construct the sequence. */
   public A111638() {
-    super(1, FINITE, 3, 5, 7, 8, 9, 10, 13, 14, 15, 16, 18, 24, 25, 36, 38, 50, 53, 55, 60, 69, 81, 83, 99, 110, 119);
+    super(1, 3, 3, 1, false, (n, c) -> c == 1);
   }
 }

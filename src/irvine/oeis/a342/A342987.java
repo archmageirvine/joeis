@@ -16,11 +16,8 @@ public class A342987 extends A342984 {
   private Polynomial<Z> mRow = YRING.zero();
 
   protected Polynomial<Z> h(final int n) {
-    final Polynomial<Polynomial<Z>> q = XRING.subtract(g(n), XRING.x());
-    final Polynomial<Polynomial<Z>> t = XRING.series(XRING.x(), XRING.pow(q, 2, n + 1), n + 1);
-    final Polynomial<Polynomial<Z>> rev = XRING.reversion(t, n + 1).shift(-1);
-    final Polynomial<Polynomial<Z>> sqrt = XRING.sqrt(rev, n + 1);
-    return sqrt.coeff(n);
+    // With q = g-x, h(x) = q(x*h(x)^2). Apply Lagrange inversion again.
+    return powerTerm(XRING.subtract(g(n), XRING.x()), n, 2 * n + 1);
   }
 
   @Override

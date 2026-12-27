@@ -1,11 +1,7 @@
 package irvine.oeis.a070;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.SeriesFactory;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.MemoryFunctionInt3;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,18 +11,30 @@ import irvine.oeis.Sequence0;
  */
 public class A070190 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> X2 = Polynomial.create(Q.ZERO, Q.TWO);
   private int mN = -1;
+
+  // n! [x^n] I_k(2*x)^r. The coefficients of a single factor are binomial.
+  private final MemoryFunctionInt3<Z> mBessel = new MemoryFunctionInt3<>() {
+    @Override
+    protected Z compute(final int n, final int k, final int r) {
+      if (r == 1) {
+        return Binomial.binomial(n, (n - k) / 2);
+      }
+      Z sum = Z.ZERO;
+      for (int j = k; j <= n - (r - 1) * k; j += 2) {
+        sum = sum.add(Binomial.binomial(n, j).multiply(get(j, k, 1)).multiply(get(n - j, k, r - 1)));
+      }
+      return sum;
+    }
+  };
 
   @Override
   public Z next() {
     ++mN;
-    Polynomial<Q> sum = RING.zero();
-    for (int k = 0; k <= mN; ++k) {
-      final Polynomial<Q> besselI = RING.divide(SeriesFactory.BESSEL_I.s(k, mN - k, X2).shift(k), Q.valueOf(Functions.FACTORIAL.z(k)));
-      sum = RING.add(sum, RING.multiply(RING.pow(besselI, 5, mN), k > 0 ? Q.TWO : Q.ONE));
+    Z sum = Z.ZERO;
+    for (int k = mN & 1; 5 * k <= mN; k += 2) {
+      sum = sum.add(mBessel.get(mN, k, 5).multiply(k == 0 ? 1 : 2));
     }
-    return RING.serlaplace(sum).coeff(mN).toZ();
+    return sum;
   }
 }

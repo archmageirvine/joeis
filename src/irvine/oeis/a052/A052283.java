@@ -1,10 +1,9 @@
 package irvine.oeis.a052;
 
-import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.partition.IntegerPartition;
+import irvine.math.graph.UnlabeledGraphCounts;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -20,33 +19,25 @@ public class A052283 extends A052107 {
 
   // After Andrew Howroyd
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private Polynomial<Z> mRow = RING.zero();
   protected int mK = -1;
   protected int mM = 0;
 
-  private Polynomial<Z> edgesPoly(final int[] v) {
-    Polynomial<Z> prod = RING.one();
-    for (int i = 1; i < v.length; ++i) {
-      for (int j = 0; j < i; ++j) {
-        final int g = Functions.GCD.i(v[i], v[j]);
-        prod = RING.multiply(prod, RING.pow(RING.onePlusXToTheN(v[i] * v[j] / g), 2L * g));
-      }
+  protected static Polynomial<Z> divide(final Polynomial<Z> p, final Z d) {
+    final Polynomial<Z> q = RING.empty();
+    for (final Z c : p) {
+      q.add(c.divide(d));
     }
-    for (final int j : v) {
-      prod = RING.multiply(prod, RING.pow(RING.onePlusXToTheN(j), j - 1));
-    }
-    return prod;
+    return q;
   }
 
   protected Polynomial<Z> g(final int n) {
-    Polynomial<Z> row = RING.zero();
-    final IntegerPartition part = new IntegerPartition(n);
-    int[] p;
-    while ((p = part.next()) != null) {
-      row = RING.add(row, RING.multiply(edgesPoly(p), IntegerPartition.permCount(p, 1)));
-    }
-    return RING.divide(row, Functions.FACTORIAL.z(n));
+    return g(n, n * (n - 1));
+  }
+
+  protected Polynomial<Z> g(final int n, final int arcs) {
+    return UnlabeledGraphCounts.digraphs(n, arcs);
   }
 
   @Override

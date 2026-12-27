@@ -1,8 +1,8 @@
 package irvine.oeis.a078;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,32 +12,19 @@ import irvine.oeis.Sequence0;
  */
 public class A078996 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> D = Polynomial.create(1, -1, -1);
-  private Polynomial<Z> mNum = Polynomial.create(0, 1);
   private Polynomial<Z> mDen = D;
-  private int mN = 3;
-  private boolean mEven = true;
+  private int mK = 3;
 
   @Override
   public Z next() {
-    if (--mN < 0) {
-      mNum = RING.subtract(RING.multiply(mNum, RING.diff(mDen)), RING.multiply(mDen, RING.diff(mNum)));
-      mDen = RING.multiply(mDen, mDen);
-      mEven = !mEven;
-      if (mEven) {
-        mDen = RING.negate(mDen);
-      }
-      while (true) {
-        final Polynomial<Z>[] qr = RING.divideAndRemainder(mNum, D);
-        if (!RING.isZero(qr[1])) {
-          break;
-        }
-        mNum = qr[0];
-        mDen = RING.divide(mDen, D);
-      }
-      mN = mDen.degree();
+    if (--mK < 0) {
+      // The poles are simple, so each derivative raises both orders by one.
+      // After the initial row the denominator is normalized to be monic.
+      mDen = RING.multiply(mDen, mDen.degree() == 2 ? D : RING.negate(D));
+      mK = mDen.degree();
     }
-    return mDen.coeff(mN);
+    return mDen.coeff(mK);
   }
 }

@@ -1,15 +1,25 @@
 package irvine.oeis.a085;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A085821 Smallest prime &gt; A085820(n) ending with A085820(n).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A085821 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A085821() {
-    super(1, FINITE, 101, 103, 107, 109, 211, 113, 317, 419, 421, 223, 127, 229, 131, 233, 137, 139, 241, 443, 347, 149, 151, 353, 157, 359, 461, 163, 167, 269, 271, 173, 277, 179, 181, 283, 487, 389, 191, 193, 197, 199);
+    super(1, FINITE, new Z[0]);
+    final A085820 endings = new A085820();
+    Z t;
+    while ((t = endings.next()) != null) {
+      do {
+        t = t.add(100);
+      } while (!t.isPrime());
+      add(t);
+    }
   }
 }

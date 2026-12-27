@@ -1,9 +1,9 @@
 package irvine.oeis.a003;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.QPolynomialRingField;
+import irvine.math.group.QPolynomialRing;
 import irvine.math.polynomial.QPolynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,7 +13,7 @@ import irvine.oeis.Sequence0;
  */
 public class A003782 extends Sequence0 {
 
-  private static final QPolynomialRingField<Z> RING = new QPolynomialRingField<>(IntegerField.SINGLETON);
+  private static final QPolynomialRing<Z> RING = new QPolynomialRing<>(Integers.SINGLETON);
   private static final Z Z11 = Z.valueOf(11);
   private static final Z Z32 = Z.valueOf(32);
   private static final Z Z44 = Z.valueOf(44);

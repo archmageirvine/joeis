@@ -1,8 +1,9 @@
 package irvine.oeis.a036;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 import irvine.oeis.a045.A045648;
@@ -22,7 +23,7 @@ public class A036365 extends Sequence3 {
                                                                                1 - C(x)
    */
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> NEG_X2 = RING.negate(RING.x()).shift(1);
   private static final Polynomial<Z> NEG_X4 = RING.negate(RING.x()).shift(3);
   private final Polynomial<Z> mC = RING.empty();
@@ -45,7 +46,7 @@ public class A036365 extends Sequence3 {
     final Polynomial<Z> cp3 = RING.multiply(cp2, mC, mN);
     final Polynomial<Z> cp4 = RING.multiply(cp3, mC, mN);
     final Polynomial<Z> cp5 = RING.multiply(cp4, mC, mN);
-    final Polynomial<Z> a = RING.series(RING.multiply(cp5, Z.EIGHT), RING.subtract(RING.one(), mC), mN);
+    final Polynomial<Z> a = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.multiply(cp5, Z.EIGHT), RING.subtract(RING.one(), mC)), mN);
     return cp3.coeff(mN).multiply(4)
       .add(RING.multiply(mC, c2, mN).coeff(mN).multiply(4))
       .add(cp4.coeff(mN).multiply(5))

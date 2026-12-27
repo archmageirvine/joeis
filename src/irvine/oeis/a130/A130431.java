@@ -1,15 +1,16 @@
 package irvine.oeis.a130;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a014.A014778;
 
 /**
  * A130431 Complete list of all 9 numbers n such that n is equal to the number of 9's in the decimal digits of all numbers &lt;= n.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A130431 extends FiniteSequence {
+public class A130431 extends A014778 {
 
   /** Construct the sequence. */
   public A130431() {
-    super(1, FINITE, 0, 10000000000L, 20000000000L, 30000000000L, 40000000000L, 50000000000L, 60000000000L, 70000000000L, 80000000000L);
+    super(9);
   }
 }

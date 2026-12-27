@@ -1,11 +1,16 @@
 package irvine.oeis.a327;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
 import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -28,10 +33,13 @@ public class A327371 extends AbstractSequence {
     super(0);
   }
 
-  private static final Polynomial<Z> C1 = Polynomial.create(0, 0, 1);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private static final PolynomialRing<Polynomial<Z>> OUTER = new PolynomialRing<>(RING);
+  private final List<Polynomial<Polynomial<Z>>> mBlocks = new ArrayList<>();
+  private final Polynomial<Polynomial<Z>> mRaw = OUTER.empty();
   private int mN = -1;
   private int mM = 0;
-  private Polynomial<Polynomial<Z>> mGf = null;
+  private final Polynomial<Polynomial<Z>> mGf = OUTER.empty();
 
   private static int edges(final int[] partition) {
     int cnt = 0;
@@ -46,34 +54,82 @@ public class A327371 extends AbstractSequence {
     return cnt;
   }
 
-  protected Polynomial<Polynomial<Z>> g(final int n) {
-    final PolynomialRingField<Z> innerRing = new DegreeLimitedPolynomialRingField<>("y", IntegerField.SINGLETON, n);
-    final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>(innerRing);
-    Polynomial<Polynomial<Z>> g = ring.zero();
-    for (int k = 0; k <= n; ++k) {
-      Polynomial<Polynomial<Z>> gp = ring.zero();
-      final IntegerPartition part = new IntegerPartition(k);
-      int[] p;
-      while ((p = part.next()) != null) {
-        Polynomial<Polynomial<Z>> num = ring.one();
-        Polynomial<Polynomial<Z>> den = ring.one();
-        for (final int v : p) {
-          num = ring.multiply(num, ring.oneMinusXToTheN(v), n - k);
-          den = ring.multiply(den, ring.oneMinusXToTheN(innerRing.monomial(Z.ONE, v), v), n - k);
-        }
-        final Polynomial<Polynomial<Z>> t = ring.multiply(ring.series(num, den, n - k), innerRing.monomial(IntegerPartition.permCount(p).shiftLeft(edges(p)), 0));
-        gp = ring.add(gp, t);
+  // Sum the contribution of the k-vertex graphs for up to d additional
+  // vertices. Only cycles of length at most d affect the leaf factors.
+  private Polynomial<Polynomial<Z>> block(final int k, final int d) {
+    final Map<int[], Z> weights = new TreeMap<>(Arrays::compare);
+    final IntegerPartition part = new IntegerPartition(k);
+    int[] p;
+    while ((p = part.next()) != null) {
+      int start = 0;
+      while (start < p.length && p[start] > d) {
+        ++start;
       }
-      g = ring.add(g, ring.divide(gp, innerRing.monomial(Functions.FACTORIAL.z(k), 0)).shift(k));
+      weights.merge(Arrays.copyOfRange(p, start, p.length), IntegerPartition.permCount(p).shiftLeft(edges(p)), Z::add);
     }
-    g = ring.multiply(g, ring.oneMinusXToTheN(innerRing.x(), 2));
-    return ring.series(g, ring.oneMinusXToTheN(C1, 2), n);
+    final Z[][] sums = new Z[d + 1][];
+    for (int i = 0; i <= d; ++i) {
+      sums[i] = new Z[i + 1];
+      Arrays.fill(sums[i], Z.ZERO);
+    }
+    for (final Map.Entry<int[], Z> e : weights.entrySet()) {
+      // The factor is P(x)/P(xy), P(x) = product (1-x^v).
+      final Z[] num = new Z[d + 1];
+      Arrays.fill(num, Z.ZERO);
+      num[0] = Z.ONE;
+      final Z[] den = num.clone();
+      for (final int v : e.getKey()) {
+        for (int i = d; i >= v; --i) {
+          num[i] = num[i].subtract(num[i - v]);
+        }
+        for (int i = v; i <= d; ++i) {
+          den[i] = den[i].add(den[i - v]);
+        }
+      }
+      for (int i = 0; i <= d; ++i) {
+        if (!num[i].isZero()) {
+          final Z w = num[i].multiply(e.getValue());
+          for (int j = 0; i + j <= d; ++j) {
+            sums[i + j][j] = sums[i + j][j].add(w.multiply(den[j]));
+          }
+        }
+      }
+    }
+    final Polynomial<Polynomial<Z>> res = OUTER.empty();
+    final Z factorial = Functions.FACTORIAL.z(k);
+    for (final Z[] sum : sums) {
+      final Polynomial<Z> row = RING.empty();
+      for (final Z v : sum) {
+        row.add(v.divide(factorial));
+      }
+      res.add(row);
+    }
+    return res;
+  }
+
+  protected Polynomial<Polynomial<Z>> g(final int n) {
+    while (mRaw.size() <= n) {
+      final int r = mRaw.size();
+      mBlocks.add(OUTER.empty());
+      Polynomial<Z> sum = RING.zero();
+      for (int k = 0; k <= r; ++k) {
+        final int d = r - k;
+        if (d >= mBlocks.get(k).size()) {
+          mBlocks.set(k, block(k, Math.max(4, d + d / 2)));
+        }
+        sum = RING.add(sum, mBlocks.get(k).get(d));
+      }
+      mRaw.add(sum);
+      // Multiply by (1 - x^2*y)/(1 - x^2*y^2).
+      mGf.add(r < 2 ? sum : RING.add(RING.subtract(sum, mRaw.get(r - 2).shift(1)), mGf.get(r - 2).shift(2)));
+    }
+    return mGf.truncate(n);
   }
 
   @Override
   public Z next() {
     if (++mM > mN) {
-      mGf = g(++mN);
+      g(++mN);
       mM = 0;
     }
     return mGf.coeff(mN).coeff(mM);

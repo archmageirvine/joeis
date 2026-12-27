@@ -3,9 +3,9 @@ package irvine.oeis.a287;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.triangle.BaseTriangle;
 
@@ -15,7 +15,7 @@ import irvine.oeis.triangle.BaseTriangle;
  */
 abstract class AffineLambdaTermTriangle extends BaseTriangle {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final boolean mZeroSizeVariable;
   private final List<Polynomial<Z>> mPolynomials = new ArrayList<>();
 

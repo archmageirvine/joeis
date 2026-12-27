@@ -1,10 +1,5 @@
 package irvine.oeis.a073;
 
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,20 +9,28 @@ import irvine.oeis.Sequence0;
  */
 public class A073179 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> C1 = Polynomial.create(Q.TWO, Q.NEG_ONE);
-  private static final Polynomial<Q> C2 = Polynomial.create(Q.ONE, Q.NEG_ONE);
   private int mN = -1;
+
+  // If f = ((2-x)/(1-x))^(2*k), then (2-3*x+x^2)*f' = 2*k*f.
+  private Z coeff(final int k, final int n) {
+    Z prev = Z.ZERO;
+    Z c = Z.ONE.shiftLeft(2L * k);
+    for (int j = 0; j < n; ++j) {
+      final Z next = c.multiply(2L * k + 3L * j).subtract(prev.multiply(j - 1)).divide(2L * (j + 1));
+      prev = c;
+      c = next;
+    }
+    return c;
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Q> sum = RING.zero();
-    final Polynomial<Q> r = RING.series(C1, C2, mN);
-    for (int k = 0; k <= mN; ++k) {
-      final Polynomial<Q> t = RING.multiply(RING.pow(r, 2L * k, mN - k), new Q(1, Functions.FACTORIAL.z(k).square().shiftLeft(2L * k)));
-      sum = RING.add(sum, t.shift(k));
+    Z sum = Z.ZERO;
+    Z scale = Z.ONE;
+    for (int k = ++mN; k >= 0; --k) {
+      sum = sum.add(coeff(k, mN - k).multiply(scale));
+      scale = scale.multiply(4L * k * k);
     }
-    return sum.coeff(mN).multiply(Functions.FACTORIAL.z(mN).square()).toZ();
+    return sum.shiftRight(2L * mN);
   }
 }

@@ -1,8 +1,8 @@
 package irvine.oeis.a339;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.BivariateEulerTransform;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
 import irvine.math.z.Z;
@@ -14,14 +14,16 @@ import irvine.oeis.Sequence1;
  */
 public class A339231 extends Sequence1 {
   // After Andrew Howroyd.
-  private static final PolynomialRingField<Q> Y = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(Y);
+  private static final PolynomialRing<Q> Y = new PolynomialRing<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Polynomial<Q>> RING = new PolynomialRing<>(Y);
   private final boolean mEdgeWeights;
   private final boolean mUnoriented;
   private final Polynomial<Polynomial<Q>> mWeight;
   private final Polynomial<Polynomial<Q>> mOriented = RING.empty();
   private final Polynomial<Polynomial<Q>> mParallel = RING.empty();
   private final Polynomial<Polynomial<Q>> mResults = RING.empty();
+  private final BivariateEulerTransform<Q> mNetworks = new BivariateEulerTransform<>(Rationals.SINGLETON);
+  private final BivariateEulerTransform<Q> mTypes = new BivariateEulerTransform<>(Rationals.SINGLETON);
   private int mN = 0;
   private int mK = 0;
 
@@ -40,15 +42,11 @@ public class A339231 extends Sequence1 {
   }
 
   private static Polynomial<Polynomial<Q>> doubled(final Polynomial<Polynomial<Q>> p) {
-    return PolynomialUtils.deepSubstitute(RING, p, 2);
-  }
-
-  private static Polynomial<Q> euler(final Polynomial<Polynomial<Q>> p, final int n) {
-    final Polynomial<Polynomial<Q>> a = RING.empty();
-    for (int k = 0; k <= n; ++k) {
-      a.add(p.coeff(k));
+    final Polynomial<Polynomial<Q>> res = RING.empty();
+    for (final Polynomial<Q> row : p) {
+      res.add(row.substitutePower(2));
     }
-    return PolynomialUtils.eulerTransform(Y, a).coeff(n);
+    return res.substitutePower(2);
   }
 
   private Polynomial<Polynomial<Q>> elements(final int n) {
@@ -65,12 +63,22 @@ public class A339231 extends Sequence1 {
 
   private static Polynomial<Polynomial<Q>> series(final Polynomial<Polynomial<Q>> b, final Polynomial<Polynomial<Q>> w, final int n) {
     final Polynomial<Polynomial<Q>> wb = RING.multiply(w, b, n);
-    return RING.series(RING.multiply(wb, b, n), RING.add(RING.one(), wb), n);
+    // Solve (1 + wb) S = wb * b, where wb has zero constant term.
+    final Polynomial<Polynomial<Q>> res = RING.empty();
+    final Polynomial<Polynomial<Q>> num = RING.multiply(wb, b, n);
+    for (int k = 0; k <= n; ++k) {
+      Polynomial<Q> row = num.coeff(k);
+      for (int j = 1; j <= k; ++j) {
+        row = Y.subtract(row, Y.multiply(wb.coeff(j), res.get(k - j)));
+      }
+      res.add(row);
+    }
+    return res;
   }
 
   private Polynomial<Q> advance(final int n) {
     final Polynomial<Polynomial<Q>> z = elements(n);
-    final Polynomial<Q> oriented = euler(RING.add(z, series(mOriented, mWeight, n)), n);
+    final Polynomial<Q> oriented = mNetworks.next(RING.add(z, series(mOriented, mWeight, n)).coeff(n));
     mOriented.add(oriented);
     if (!mUnoriented) {
       return oriented;
@@ -79,10 +87,10 @@ public class A339231 extends Sequence1 {
     final Polynomial<Polynomial<Q>> t = RING.add(z, RING.multiply(RING.multiply(mWeight, paired, n),
       RING.add(RING.one(), RING.multiply(mWeight, mParallel, n)), n));
     final Polynomial<Polynomial<Q>> s = RING.add(doubled(z), series(paired, doubled(mWeight), n));
-    final Polynomial<Polynomial<Q>> types = RING.add(t, RING.divide(RING.subtract(s, doubled(t)), Y.monomial(Q.TWO, 0)));
-    final Polynomial<Q> parallel = Y.add(z.coeff(n), Y.subtract(euler(types, n), t.coeff(n)));
+    final Polynomial<Polynomial<Q>> types = RING.add(t, RING.multiply(RING.subtract(s, doubled(t)), Y.monomial(Q.HALF, 0)));
+    final Polynomial<Q> parallel = Y.add(z.coeff(n), Y.subtract(mTypes.next(types.coeff(n)), t.coeff(n)));
     mParallel.add(parallel);
-    return Y.divide(Y.add(oriented, Y.subtract(Y.add(parallel, t.coeff(n)), z.coeff(n))), Q.TWO);
+    return Y.multiply(Y.add(oriented, Y.subtract(Y.add(parallel, t.coeff(n)), z.coeff(n))), Q.HALF);
   }
 
   protected final Polynomial<Q> counts(final int n) {

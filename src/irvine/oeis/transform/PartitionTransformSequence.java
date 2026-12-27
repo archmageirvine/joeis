@@ -4,10 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
@@ -20,7 +19,16 @@ import irvine.oeis.Sequence;
  */
 public class PartitionTransformSequence extends AbstractSequence {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  // Include any number of copies of the part u.
+  private static void include(final Z[] counts, final int u) {
+    if (u == 0) {
+      throw new ArithmeticException("Zero partition part");
+    }
+    for (int j = u; j < counts.length; ++j) {
+      counts[j] = counts[j].add(counts[j - u]);
+    }
+  }
+
   private Sequence mSeq = null;
   protected final ArrayList<Integer> mTerms = new ArrayList<>();
   private int mN = 0;
@@ -32,15 +40,17 @@ public class PartitionTransformSequence extends AbstractSequence {
    * @return partition transform
    */
   public static Polynomial<Z> partitionTransform(final Collection<Integer> c, final int n) {
-    Polynomial<Z> p = RING.one();
+    final Z[] counts = new Z[n + 1];
+    Arrays.fill(counts, Z.ZERO);
+    counts[0] = Z.ONE;
     int prev = -1;
     for (final int u : c) {
       if (u > prev) {
-        p = RING.multiply(p, RING.oneMinusXToTheN(u), n);
+        include(counts, u);
         prev = u;
       }
     }
-    return RING.series(RING.one(), p, n);
+    return Polynomial.create(counts);
   }
 
   /**
@@ -50,15 +60,19 @@ public class PartitionTransformSequence extends AbstractSequence {
    * @return partition transform
    */
   public static Polynomial<Z> partitionTransformZ(final Collection<Z> c, final int n) {
-    Polynomial<Z> p = RING.one();
+    final Z[] counts = new Z[n + 1];
+    Arrays.fill(counts, Z.ZERO);
+    counts[0] = Z.ONE;
     Z prev = Z.NEG_ONE;
     for (final Z u : c) {
       if (u.compareTo(prev) > 0) {
-        p = RING.multiply(p, RING.oneMinusXToTheN(u.intValueExact()), n);
+        if (u.compareTo(Z.valueOf(n)) <= 0) {
+          include(counts, u.intValueExact());
+        }
         prev = u;
       }
     }
-    return RING.series(RING.one(), p, n);
+    return Polynomial.create(counts);
   }
 
   /**

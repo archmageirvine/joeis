@@ -3,10 +3,10 @@ package irvine.oeis.a060;
 import java.util.Arrays;
 
 import irvine.math.group.PolynomialRing;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -18,13 +18,12 @@ public class A060628 extends Sequence0 {
 
   // Using approach described by Peter Bala
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>("k", Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>("k", Rationals.SINGLETON);
   private static final PolynomialRing<Polynomial<Q>> RING_OUT = new PolynomialRing<>(RING);
   private int mN = -1;
   private int mK = 0;
   private Polynomial<Q> mRow;
 
-  // Based on impl in PolynomialRingField
   private Polynomial<Polynomial<Q>> sqrt1p(final Polynomial<Polynomial<Q>> p, final int n) {
     Polynomial<Polynomial<Q>> s = RING_OUT.one();
     if (!RING_OUT.zero().equals(p)) {
@@ -35,7 +34,7 @@ public class A060628 extends Sequence0 {
         coeff = RING.multiply(coeff, kOdd);
         kOdd = RING.add(kEven, RING.one());
         kEven = RING.add(kOdd, RING.one());
-        coeff = RING.series(coeff, kEven, n);
+        coeff = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(coeff, kEven), n);
         final Polynomial<Polynomial<Q>> t = RING_OUT.multiply(RING_OUT.pow(p, k, n), coeff);
         s = RING_OUT.signedAdd((k & 1) == 1, s, t);
       }

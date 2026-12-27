@@ -21,7 +21,6 @@ public class A350789 extends A053454 {
     if (mN == 0) {
       return Z.ONE;
     }
-    // The rows from A054733 start at one arc.
-    return mN > (long) mVertices * (mVertices - 1) ? Z.ZERO : row(mVertices).coeff(mN - 1);
+    return count(mVertices, mN);
   }
 }

@@ -1,15 +1,25 @@
 package irvine.oeis.a162;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.a018.A018226;
 
 /**
  * A162524 Partial sums of magic numbers A018226.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A162524 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A162524() {
-    super(1, FINITE, 2, 10, 30, 58, 108, 190, 316);
+    super(1, FINITE, new Z[0]);
+    final A018226 seq = new A018226();
+    Z sum = Z.ZERO;
+    Z t;
+    while ((t = seq.next()) != null) {
+      sum = sum.add(t);
+      add(sum);
+    }
   }
 }

@@ -1,15 +1,16 @@
 package irvine.oeis.a023;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a049.A049101;
 
 /**
  * A023651 Numbers k such that (product of digits of k) * (sum of digits of k) = 2k.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
-public class A023651 extends FiniteSequence {
+public class A023651 extends A049101 {
 
   /** Construct the sequence. */
   public A023651() {
-    super(1, FINITE, 0, 2, 15, 24, 1575, 39366);
+    super(2);
   }
 }

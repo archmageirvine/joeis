@@ -1,7 +1,5 @@
 package irvine.oeis.a053;
 
-import java.util.ArrayList;
-
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.a054.A054733;
@@ -16,30 +14,26 @@ public class A053454 extends A054733 {
     setOffset(0);
   }
 
-  private final ArrayList<Polynomial<Z>> mA = new ArrayList<>();
   private int mN = -1;
 
   protected Polynomial<Z> row(final int n) {
-    while (n >= mA.size()) {
-      mA.add(getRow(mA.size()));
-    }
-    return mA.get(n);
+    return getRow(n);
+  }
+
+  protected Z count(final int n, final int arcs) {
+    return arcs > (long) n * (n - 1) ? Z.ZERO : getRow(n, arcs).coeff(arcs - 1);
   }
 
   @Override
   public Z next() {
-    if (++mN <= 1) {
+    if (++mN == 0) {
       return Z.ONE;
     }
     Z sum = Z.ZERO;
-    int k = -1;
-    while (true) {
-      final Polynomial<Z> row = row(++k);
-      final Z t = row.coeff(mN - 1);
-      if (t.isZero() && mN <= row.degree()) {
-        return sum;
-      }
-      sum = sum.add(t);
+    // A weakly connected digraph with m arcs has at most m+1 vertices.
+    for (int k = 2; k <= mN + 1; ++k) {
+      sum = sum.add(count(k, mN));
     }
+    return sum;
   }
 }

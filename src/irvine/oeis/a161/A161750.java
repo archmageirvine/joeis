@@ -1,15 +1,20 @@
 package irvine.oeis.a161;
 
+import java.util.stream.IntStream;
+
+import irvine.math.predicate.Predicates;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A161750 Numbers n such that the decimal digits of 123456789*n are all distinct.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A161750 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A161750() {
-    super(1, FINITE, 0, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 20, 22, 23, 25, 26, 31, 32, 34, 35, 40, 41, 43, 44, 50, 52, 53, 61, 62, 70, 71, 80);
+    super(1, FINITE, IntStream.rangeClosed(0, (int) (9876543210L / 123456789))
+      .filter(n -> Predicates.DISTINCT_DIGITS.is(10, n * 123456789L)).toArray());
   }
 }

@@ -3,11 +3,14 @@ package irvine.oeis.games;
 import java.util.ArrayList;
 import java.util.List;
 
+import irvine.math.graph.Graph;
+import irvine.math.graph.GraphFactory;
+
 /**
  * Vertex adjacency masks of the Platonic graphs.
  * @author Gregory Morse
  */
-final class PlatonicGraphs {
+public final class PlatonicGraphs {
 
   private PlatonicGraphs() { }
 
@@ -16,6 +19,26 @@ final class PlatonicGraphs {
   static final int[] OCTAHEDRON = regular(6);
   static final int[] ICOSAHEDRON = regular(12);
   static final int[] DODECAHEDRON = dual();
+
+  /**
+   * Construct the five Platonic graphs in order of increasing face count.
+   * @return fresh copies of the graphs
+   */
+  public static List<Graph> graphs() {
+    final List<Graph> graphs = new ArrayList<>();
+    for (final int[] adj : new int[][] {TETRAHEDRON, CUBE, OCTAHEDRON, DODECAHEDRON, ICOSAHEDRON}) {
+      final Graph graph = GraphFactory.create(adj.length);
+      for (int i = 1; i < adj.length; ++i) {
+        for (int j = 0; j < i; ++j) {
+          if ((adj[i] & (1 << j)) != 0) {
+            graph.addEdge(i, j);
+          }
+        }
+      }
+      graphs.add(graph);
+    }
+    return graphs;
+  }
 
   private static void edge(final int[] adj, final int i, final int j) {
     adj[i] |= 1 << j;

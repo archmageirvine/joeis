@@ -2,10 +2,7 @@ package irvine.oeis.a002;
 
 import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,32 +12,19 @@ import irvine.oeis.Sequence0;
  */
 public class A002190 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private int mN = -1;
-
-  private Z mF = Z.ONE;
-  private final ArrayList<Z> mF2 = new ArrayList<>();
-
-  // squared factorial
-  private Z f2(final int n) {
-    while (n >= mF2.size()) {
-      if (mF2.size() > 1) {
-        mF = mF.multiply(mF2.size()).multiply(mF2.size());
-      }
-      mF2.add(mF);
-    }
-    return mF2.get(n);
-  }
+  private final ArrayList<Z> mA = new ArrayList<>();
 
   @Override
   public Z next() {
-    ++mN;
-    final ArrayList<Q> coeff = new ArrayList<>();
-    coeff.add(Q.ZERO);
-    for (int k = 1; k <= mN; ++k) {
-      coeff.add(new Q(Z.NEG_ONE.pow(k), f2(k)));
+    // Differentiate the generating function and multiply by J_0(2*sqrt(x)).
+    final int n = mA.size();
+    Z sum = Z.valueOf((n & 1) == 0 ? -n : n);
+    for (int k = 1; k < n; ++k) {
+      final Z t = Binomial.binomial(n, k).square().multiply(k).multiply(mA.get(k));
+      sum = sum.signedAdd(((n - k) & 1) == 1, t);
     }
-    final Polynomial<Q> series = RING.log1p(RING.create(coeff), mN);
-    return series.coeff(mN).multiply(f2(mN)).toZ().negate();
+    final Z res = n == 0 ? Z.ZERO : sum.divide(n);
+    mA.add(res);
+    return res;
   }
 }

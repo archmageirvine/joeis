@@ -1,14 +1,13 @@
 package irvine.oeis.a002;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import irvine.math.cr.CR;
 import irvine.math.cr.ComputableReals;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.r.Constants;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -40,8 +39,7 @@ public class A002410 extends Sequence1 {
   // Psi(p)= cos(2*pi*(p^2-p-1/16))/cos(2*pi*p)
   // Psi:=count(cos(2*PI*((p^2-p)-1/16))/cos(2*PI*p),p);
 
-  private static final PolynomialRingField<CR> RING = new PolynomialRingField<>(ComputableReals.SINGLETON);
-  private static final Polynomial<CR> SIXTEENTH = RING.monomial(CR.valueOf(new Q(1, 16)), 0);
+  private static final SeriesRing<CR> RING = new SeriesRing<>(ComputableReals.SINGLETON);
   private static final CR TAU2 = CR.TAU.multiply(CR.TAU);
   private static final CR TAU4 = TAU2.multiply(TAU2);
   private static final CR TAU6 = TAU4.multiply(TAU2);
@@ -69,17 +67,30 @@ public class A002410 extends Sequence1 {
   private static final CR C6E = TAU4.multiply(new Q(18432, 2879)).inverse();
   private static final int TERMS = 23;
 
-  private static Polynomial<CR> psi(final Polynomial<CR> p, final int n) {
-    final Polynomial<CR> a = RING.subtract(RING.subtract(RING.pow(p, 2, n), p), SIXTEENTH);
-    final Polynomial<CR> num = RING.cos(RING.multiply(a, CR.TAU), n);
-    final Polynomial<CR> den = RING.cos(RING.multiply(p, CR.TAU), n);
-    return RING.series(num, den, n);
+  // With p = (1+x)/2, psi(p) = -cos(5*pi/8 - pi*x^2/2)/cos(pi*x).
+  // Both series are even; expand in x^2 before taking derivatives.
+  private static Series<CR> psi() {
+    final CR angle = CR.PI.multiply(new Q(5, 8));
+    final CR cos = angle.cos();
+    final CR sin = angle.sin();
+    final CR[] num = new CR[TERMS + 9];
+    final CR[] den = new CR[num.length];
+    CR a = CR.ONE;
+    CR b = CR.ONE;
+    for (int k = 0; k < num.length; ++k) {
+      final CR t = (k & 1) == 0 ? cos : sin;
+      num[k] = a.multiply((k & 2) == 0 ? t.negate() : t);
+      den[k] = b;
+      a = a.multiply(CR.HALF_PI).divide(k + 1);
+      b = b.multiply(CR.PI).multiply(CR.PI).divide(-(2L * k + 1) * (2L * k + 2));
+    }
+    return RING.substitute(RING.divide(RING.create(num), RING.create(den)), 2);
   }
 
   private static double[][] initTableC() {
     final double[][] table = new double[7][TERMS];
-    final ArrayList<Polynomial<CR>> derivatives = new ArrayList<>();
-    derivatives.add(psi(RING.create(Arrays.asList(CR.HALF, CR.HALF)), 70));
+    final ArrayList<Series<CR>> derivatives = new ArrayList<>();
+    derivatives.add(psi());
     for (int k = 1; k <= 18; ++k) {
       derivatives.add(RING.diff(derivatives.get(k - 1)));
     }

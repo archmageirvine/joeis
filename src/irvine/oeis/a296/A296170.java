@@ -3,8 +3,8 @@ package irvine.oeis.a296;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
+import irvine.math.group.PolynomialRing;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
 import irvine.math.z.Z;
@@ -29,28 +29,59 @@ public class A296170 extends AbstractSequence {
     super(0);
   }
 
-  protected static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  protected static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
+  protected final List<Q> mLog = new ArrayList<>();
+  private final List<Z> mScaled = new ArrayList<>();
+  private final List<Z[]> mCoefficients = new ArrayList<>();
   protected List<Q> mA = new ArrayList<>();
 
   {
     mA.add(Q.ONE);
+    mLog.add(Q.ZERO);
+    mScaled.add(Z.ONE);
+    mCoefficients.add(new Z[0]);
   }
 
   private int mN = -1;
-  private Z mF = Z.ONE;
 
   protected void stepEgf() {
     final int n = mA.size();
-    final Polynomial<Q> v = RING.pow(RING.create(mA), (long) n * n, n);
-    mA.add(v.coeff(n - 1).subtract(v.coeff(n)).divide((long) n * n));
+    // Put B = log(A) and C = exp(n^2 B), storing c[k] = k! [x^k] C.
+    // From C' = n^2 B' C, row k of mCoefficients contains
+    // binomial(k-1,i-1) i! [x^i] B, for 1 <= i <= k.
+    final Z[] row = new Z[n + 1];
+    for (int i = 1; i < n; ++i) {
+      row[i] = mCoefficients.get(n - 1)[i].multiply(n - 1).divide(n - i);
+    }
+    mCoefficients.add(row);
+    final Z[] c = new Z[n];
+    c[0] = Z.ONE;
+    for (int k = 1; k <= n; ++k) {
+      final Z[] coeff = mCoefficients.get(k);
+      Z sum = Z.ZERO;
+      for (int i = 1; i < k; ++i) {
+        sum = sum.add(coeff[i].multiply(c[k - i]));
+      }
+      if (k < n) {
+        c[k] = sum.add(coeff[k]).multiply((long) n * n);
+      } else {
+        // The defining equality c[n] = n c[n-1] determines the new coefficient.
+        row[n] = c[n - 1].divide(n).subtract(sum);
+      }
+    }
+    mLog.add(new Q(row[n], Functions.FACTORIAL.z(n)));
+    // A' = B' A gives the exponential coefficients with the same row.
+    Z a = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      a = a.add(mScaled.get(n - k).multiply(row[k]));
+    }
+    mScaled.add(a);
+    mA.add(new Q(a, Functions.FACTORIAL.z(n)));
   }
 
   @Override
   public Z next() {
-    if (++mN > 1) {
-      mF = mF.multiply(mN);
-    }
     stepEgf();
-    return mA.get(mN).multiply(mF).toZ();
+    return mScaled.get(++mN);
   }
 }

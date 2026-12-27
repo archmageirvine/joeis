@@ -1,8 +1,5 @@
 package irvine.oeis.a075;
 
-import irvine.math.group.GaloisField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000040;
@@ -14,47 +11,37 @@ import irvine.oeis.a000.A000040;
 public class A075793 extends Sequence1 {
 
   private final A000040 mSeq = new A000040();
-  private static final Polynomial<Z> P = Polynomial.create(1296, 432, 108, 24, 5, 1);
 
-  private boolean hasLinearFactor(final PolynomialRingField<Z> ring, final Polynomial<Z> poly, final Z lo, final Z hi) {
-    for (Z d = lo; d.compareTo(hi) < 0; d = d.add(1)) {
-      if (ring.eval(poly, d).isZero()) {
-        return true;
+  // Count linear factors with multiplicity by synthetic division modulo p.
+  private boolean is(final Z p) {
+    final Z[] c = {Z.valueOf(1296), Z.valueOf(432), Z.valueOf(108), Z.valueOf(24), Z.FIVE, Z.ONE};
+    final Z[] quotient = new Z[c.length - 1];
+    int degree = c.length - 1;
+    for (Z x = Z.ZERO; x.compareTo(p) < 0; x = x.add(1)) {
+      while (true) {
+        quotient[degree - 1] = Z.ONE;
+        for (int k = degree - 1; k > 0; --k) {
+          quotient[k - 1] = c[k].add(quotient[k].multiply(x)).mod(p);
+        }
+        if (!c[0].add(quotient[0].multiply(x)).mod(p).isZero()) {
+          break;
+        }
+        if (--degree < 2) {
+          return false;
+        }
+        System.arraycopy(quotient, 0, c, 0, degree + 1);
       }
     }
-    return false;
+    return degree == 2;
   }
-
-  /* 947 is not member because:
-   * > R<x>:=PolynomialRing(GaloisField(947));
-   * > Factorization(R!1296+432*x+108*x^2+24*x^3+5*x^4+x^5);
-   * [<x + 7, 1>,<x + 382, 1>,<x + 740, 1>,<x + 805, 1>,<x + 912, 1>]
-   */
 
   @Override
   public Z next() {
     while (true) {
       final Z p = mSeq.next();
-      final PolynomialRingField<Z> ring = new PolynomialRingField<>(new GaloisField(p));
-      for (Z a = Z.ONE; a.compareTo(p) < 0; a = a.add(1)) {
-        if (ring.eval(P, a).isZero()) {
-          final Polynomial<Z> q = ring.divide(P, Polynomial.create(a.negate(), Z.ONE));
-          for (Z b = a; b.compareTo(p) < 0; b = b.add(1)) {
-            if (ring.eval(q, b).isZero()) {
-              final Polynomial<Z> r = ring.divide(q, Polynomial.create(b.negate(), Z.ONE));
-              for (Z c = b; c.compareTo(p) < 0; c = c.add(1)) {
-                if (ring.eval(r, c).isZero()) {
-                  final Polynomial<Z> s = ring.divide(r, Polynomial.create(c.negate(), Z.ONE));
-                  if (!hasLinearFactor(ring, s, Z.ONE, p)) { // Z.ONE should be c, but for some reason that allows p=947 to pass
-                    return p;
-                  }
-                }
-              }
-            }
-          }
-        }
+      if (is(p)) {
+        return p;
       }
     }
   }
 }
-

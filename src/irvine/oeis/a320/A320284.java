@@ -1,15 +1,16 @@
 package irvine.oeis.a320;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a305.A305668;
 
 /**
  * A320284 Pierce expansion whose sum has the concatenation of its terms as decimal part. Case a(1) = 3.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A320284 extends FiniteSequence {
+public class A320284 extends A305668 {
 
   /** Construct the sequence. */
   public A320284() {
-    super(1, FINITE, 3, 322, 991, 8111, 52473, 60206, 529366, 957640, 7693680, 69425274);
+    super(3, true, false);
   }
 }

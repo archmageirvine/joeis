@@ -1,15 +1,30 @@
 package irvine.oeis.a122;
 
+import irvine.math.function.Functions;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A122936 2-Round numbers: numbers n such that every number less than n and relatively prime to n has at most two prime factors (counting multiplicities).
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A122936 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A122936() {
-    super(1, FINITE, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120, 150, 180, 210, 240, 270, 300, 330, 420, 630, 840, 1050, 1260);
+    super(1, FINITE, new Z[0]);
+    // For the first missing prime p, the smallest forbidden coprime
+    // is p^3. From 17 onward the product of the preceding primes
+    // exceeds p^3 (induct by Bertrand's postulate).
+    for (int n = 1; n < 17 * 17 * 17; ++n) {
+      int p = 2;
+      while (n % p == 0) {
+        p = Functions.NEXT_PRIME.i(p);
+      }
+      if (p * p * p >= n) {
+        add(Z.valueOf(n));
+      }
+    }
   }
 }

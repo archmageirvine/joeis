@@ -1,9 +1,10 @@
 package irvine.oeis.a059;
 
-import irvine.math.MemoryFunctionInt2;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -15,34 +16,29 @@ public class A059715 extends Sequence1 {
 
   // After Jean-Fran&ccedil;ois Alcover
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final SeriesRing<Z> RING = SeriesRing.SZ;
+  private final List<Series<Z>> mP = new ArrayList<>();
+  private final List<Series<Z>> mC = new ArrayList<>();
+  private Series<Z> mPrev = RING.one();
+  private Series<Z> mF = RING.one();
+  private Series<Z> mSum = RING.zero();
   private int mN = 0;
 
-  private final MemoryFunctionInt2<Polynomial<Z>> mF = new MemoryFunctionInt2<>() {
-    @Override
-    protected Polynomial<Z> compute(final int g, final int n) {
-      if (n <= g) {
-        return RING.one();
-      }
-      return RING.subtract(f(g, n - 1), f(g, n - g - 1).shift(1));
+  private void step() {
+    final int n = mP.size();
+    if (n >= 2) {
+      final Series<Z> f = RING.subtract(mF, RING.multiply(RING.x(), mPrev));
+      mPrev = mF;
+      mF = f;
     }
-  };
-
-  private Polynomial<Z> f(final int g, final int n) {
-    return mF.get(g, n);
-  }
-
-  private Polynomial<Z> p(final int g, final int n, final int m) {
-    return RING.series(RING.one(), f(g, n), m);
-  }
-
-  private Polynomial<Z> c(final int g, final int n, final int m) {
-    return RING.subtract(p(g, n, m),
-      RING.sum(0, n - 1, k -> RING.multiply(c(g, k.intValue(), m), p(g, n - k.intValue() - 1, m), m)));
-  }
-
-  private Polynomial<Z> c(final int g, final int m) {
-    return RING.sum(0, 2L * m, n -> c(g, n.intValue(), m));
+    Series<Z> c = RING.inverse(mF);
+    mP.add(c);
+    // In the auxiliary variable t, C(t) = P(t)/(1+t P(t)).
+    for (int k = 0; k < n; ++k) {
+      c = RING.subtract(c, RING.multiply(mC.get(k), mP.get(n - k - 1)));
+    }
+    mC.add(c);
+    mSum = RING.add(mSum, c);
   }
 
   @Override
@@ -50,6 +46,9 @@ public class A059715 extends Sequence1 {
     if (++mN == 1) {
       return Z.ONE;
     }
-    return RING.coeff(RING.one(), c(1, mN), mN).negate();
+    while (mP.size() <= 2 * mN) {
+      step();
+    }
+    return RING.inverse(mSum).coeff(mN).negate();
   }
 }

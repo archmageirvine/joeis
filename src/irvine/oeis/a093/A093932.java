@@ -1,15 +1,36 @@
 package irvine.oeis.a093;
 
+import java.util.HashSet;
+import java.util.Set;
+
+import irvine.factor.prime.Fast;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A093932 For n &gt; 0, a(n+1) is the least prime not already used such that abs(a(n+1)-a(n))/2n is prime.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A093932 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A093932() {
-    super(1, FINITE, 3, 7, 19, 31, 47, 17, 41, 13, 61, 97, 37, 103, 151, 73, 157, 67, 131, 29, 101, 367, 167, 83, 919, 137, 233, 383, 227, 389, 109, 283, 163, 349, 541, 79, 419, 769, 409, 557, 709, 1567, 1327, 1163, 71, 673, 937, 307, 491, 773, 293, 587, 787, 277, 797, 479, 263, 43, 379, 607, 839, 1193, 353, 719, 347, 599, 983, 593, 197, 13999, 2711, 89, 509, 8887, 3559, 3121, 1493, 443, 139, 601, 1069, 1543, 743, 257, 2389, 563, 59, 569, 53, 401, 929, 2887, 547, 911, 359, 1289, 3733, 503, 887, 499, 107, 701, 1301, 1907, 1499, 881, 1297, 877, 241, 883, 1531, 5);
+    super(1, FINITE, 3);
+    final Fast prime = new Fast();
+    final Set<Long> seen = new HashSet<>();
+    long t = 3;
+    // Once t divides 2n every candidate is a multiple of t.
+    for (long step = 2; step % t != 0; step += 2) {
+      seen.add(t);
+      for (long p = 2; ; p = prime.nextPrime(p)) {
+        final long d = Math.abs(p - t);
+        if (d % step == 0 && !seen.contains(p) && prime.isPrime(d / step)) {
+          t = p;
+          add(Z.valueOf(t));
+          break;
+        }
+      }
+    }
   }
 }

@@ -1,15 +1,50 @@
 package irvine.oeis.a280;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A280983 The complete list of numbers k such that precisely half of the numbers from 1 to k contain consecutive repeated digits.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A280983 extends FiniteSequence {
 
+  // Count positive integers up to n without equal adjacent digits.
+  private static long avoiding(final long n) {
+    final String s = Long.toString(n);
+    long count = 0;
+    long suffixes = 1;
+    for (int k = 1; k < s.length(); ++k) {
+      suffixes *= 9;
+      count += suffixes;
+    }
+    int previous = 0;
+    for (int k = 0; k < s.length(); ++k) {
+      final int d = s.charAt(k) - '0';
+      count += (previous < d ? d - 1 : d) * suffixes;
+      if (d == previous) {
+        return count;
+      }
+      previous = d;
+      suffixes /= 9;
+    }
+    return count + 1;
+  }
+
   /** Construct the sequence. */
   public A280983() {
-    super(1, FINITE, 11824560, 14283650, 14283666, 14283672, 14422716, 14872610, 14872612, 14881986, 14917048, 22453380, 29875904, 29877516, 29878760, 29878776, 29878782, 29878812, 29879052, 29880432, 31852820, 31852822, 31888098, 31894108, 31894110, 31894130, 32255514, 32527482, 32557320, 32565868, 32565888, 32565890, 32566068, 32568748, 32568822, 32569040, 33082200);
+    super(1, FINITE, new Z[0]);
+    // Below 10^12 exactly 9 + ... + 9^12 positive numbers have no repeats.
+    // The excess of numbers with repeats then exceeds 9^12, the maximum
+    // loss on each subsequent block of size 10^12, whose net gain is positive.
+    long n = 1;
+    while (n < 1000000000000L) {
+      final long excess = n - 2 * avoiding(n);
+      if (excess == 0) {
+        add(Z.valueOf(n));
+      }
+      // A single step changes the excess by exactly one.
+      n += Math.max(1, Math.abs(excess));
+    }
   }
 }

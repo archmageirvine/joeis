@@ -40,10 +40,15 @@ public class A014886 extends FiniteSequence {
   }
 
   protected A014886(final int base, final int digit) {
+    this(base, digit, false);
+  }
+
+  protected A014886(final int base, final int digit, final boolean includeZero) {
     super(1, FINITE, new Z[0]);
-    // Every complete block of base^(2*base) numbers contributes twice
-    // its size in the low positions alone, ruling out all later blocks.
-    search(base, digit, 1, Z.valueOf(base).pow(2 * base).longValueExact() - 1);
+    // Each block of B = base^(base+1) contributes B + B/base digits
+    // in the low positions alone. After k >= base complete blocks
+    // this already covers (k+1)B, ruling out all subsequent numbers.
+    search(base, digit, includeZero ? 0 : 1, Z.valueOf(base).pow(base + 2).longValueExact() - 1);
   }
 
   /** Construct the sequence. */

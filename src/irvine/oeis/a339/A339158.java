@@ -1,9 +1,10 @@
 package irvine.oeis.a339;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence;
 import irvine.oeis.Sequence1;
@@ -16,7 +17,7 @@ import irvine.oeis.transform.EulerTransform;
  */
 public class A339158 extends Sequence1 {
   // After Andrew Howroyd.
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final Sequence mOrdered;
   private final boolean mSingleUnit;
   private final boolean mSeries;
@@ -58,7 +59,7 @@ public class A339158 extends Sequence1 {
       mPaired = RING.add(mPaired, RING.monomial(new Q(mOrdered.next()), mN));
     }
     final Polynomial<Q> t = RING.add(mSingleUnit ? RING.zero() : RING.monomial(mColors, 1), RING.multiply(mPaired, RING.add(RING.one(), mParallel), mN));
-    final Q pairedSeries = RING.coeff(RING.multiply(mPaired, mPaired, mN), RING.add(RING.one(), mPaired), mN);
+    final Q pairedSeries = SeriesRing.SQ.divide(RING.multiply(mPaired, mPaired, mN), RING.add(RING.one(), mPaired)).coeff(mN);
     // Reversal fixes palindromes and pairs the other series configurations.
     final Q difference = pairedSeries.add(!mSingleUnit && mN == 2 ? mColors : Q.ZERO).subtract(even ? t.coeff(mN / 2) : Q.ZERO);
     final Q series = t.coeff(mN);

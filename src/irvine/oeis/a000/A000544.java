@@ -1,9 +1,8 @@
 package irvine.oeis.a000;
 
+import java.util.Arrays;
+
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -18,27 +17,43 @@ public class A000544 extends AbstractSequence {
     super(4);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> DEN = Polynomial.create(1, -2, -1, 4, -1, -2, 1);
   private int mN = 1;
+  private int mLimit = 0;
+  private Z[] mCounts;
+
+  private void compute(final int n) {
+    mCounts = new Z[n + 1];
+    final Z[] power = new Z[n + 1];
+    Arrays.fill(mCounts, Z.ZERO);
+    Arrays.fill(power, Z.ZERO);
+    power[0] = Z.ONE;
+    for (int k = 1; k <= n; ++k) {
+      // Multiply by x*(1-x)/(1+x), then accumulate k*k!*(k-1-x+x^2) times this power.
+      for (int j = n; j >= k; --j) {
+        power[j] = j == k ? power[j - 1] : power[j - 1].subtract(power[j - 2]);
+      }
+      power[k - 1] = Z.ZERO;
+      final Z scale = Functions.FACTORIAL.z(k).multiply(k);
+      for (int j = k; j <= n; ++j) {
+        power[j] = power[j].subtract(power[j - 1]);
+        final Z t = power[j].multiply(k - 1).subtract(power[j - 1]);
+        mCounts[j] = mCounts[j].add(scale.multiply(j > k ? t.add(power[j - 2]) : t));
+      }
+    }
+    final int[] den = {1, -2, -1, 4, -1, -2, 1};
+    for (int j = 1; j <= n; ++j) {
+      for (int k = 1; k < den.length && k <= j; ++k) {
+        mCounts[j] = mCounts[j].subtract(mCounts[j - k].multiply(den[k]));
+      }
+    }
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    Polynomial<Z> sum = RING.zero();
-    // Compute -x(x-1)/(x+1) = x-2x^2+2x^3-2x^4+2x^5-2x^6...
-    final long[] in = new long[mN + 1];
-    in[1] = 1;
-    for (int k = 2; k < in.length; ++k) {
-      in[k] = (k & 1) == 0 ? -2 : 2;
+    if (++mN > mLimit) {
+      mLimit = 2 * mN;
+      compute(mLimit);
     }
-    final Polynomial<Z> inside = Polynomial.create(in);
-    for (int k = 1; k <= mN; ++k) {
-      final Polynomial<Z> t = RING.multiply(RING.multiply(RING.pow(inside, k, mN),
-        Functions.FACTORIAL.z(k).multiply(k)),
-        Polynomial.create(k - 1, -1, 1), mN);
-      sum = RING.add(sum, t);
-    }
-    return RING.coeff(sum, DEN, mN);
+    return mCounts[mN];
   }
 }

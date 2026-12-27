@@ -1,15 +1,16 @@
 package irvine.oeis.a063;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a046.A046700;
 
 /**
  * A063892 a(1) = a(2) = a(3) = 1, a(n) = a(n-a(n-2))+a(n-a(n-3)) for n&gt;3.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A063892 extends FiniteSequence {
+public class A063892 extends A046700 {
 
   /** Construct the sequence. */
   public A063892() {
-    super(1, FINITE, 1, 1, 1, 2, 4, 6, 5, 3, 3, 9, 6, 4, 7, 12, 9, 5, 7, 10, 16, 16, 10, 12, 12, 16, 14, 21, 13, 17, 8, 14, 24, 26, 19, 12, 8, 23, 22, 23, 12, 17, 18, 28, 35, 26, 16, 22, 34, 47, 22, 6, 10, 36, 69, 36);
+    super(2);
   }
 }

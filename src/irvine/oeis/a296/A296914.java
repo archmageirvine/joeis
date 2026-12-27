@@ -1,15 +1,15 @@
 package irvine.oeis.a296;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.graph.GraphFactory;
 
 /**
  * A296914 List of coefficients of chromatic polynomial of the cubical graph Q_3, highest order terms first.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A296914 extends FiniteSequence {
+public class A296914 extends A296912 {
 
   /** Construct the sequence. */
   public A296914() {
-    super(1, FINITE, 1, -12, 66, -214, 441, -572, 423, -133, 0);
+    super(GraphFactory.hypercube(3), 0, false);
   }
 }

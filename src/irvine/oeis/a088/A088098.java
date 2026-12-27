@@ -1,15 +1,14 @@
 package irvine.oeis.a088;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A088098 Primes arising in A088097.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A088098 extends FiniteSequence {
+public class A088098 extends A088095 {
 
   /** Construct the sequence. */
   public A088098() {
-    super(1, FINITE, 3, 37, 37253, 372533543L);
+    super(3, true);
   }
 }

@@ -1,8 +1,9 @@
 package irvine.oeis.a005;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -25,7 +26,7 @@ public class A005290 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
 
   private int mN = degree() - 1;
 
@@ -50,7 +51,7 @@ public class A005290 extends AbstractSequence {
     for (int k = 1; k < mN + 1; ++k) {
       pInv = RING.multiply(pInv, RING.oneMinusXToTheN(k), mN + 1);
     }
-    final Polynomial<Z> p = RING.series(RING.one(), pInv, mN + 1);
+    final Polynomial<Z> p = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.inverse(pInv), mN + 1);
     final Polynomial<Z> g = g(degree(), p);
     return g.coeff(mN);
   }

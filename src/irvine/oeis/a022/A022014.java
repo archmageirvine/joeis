@@ -2,6 +2,7 @@ package irvine.oeis.a022;
 
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000598;
 import irvine.oeis.a000.A000642;
@@ -28,9 +29,8 @@ public class A022014 extends A000598 {
       mR = RING.add(mR, RING.monomial(new Q(t), mN - 1));
     }
     final Polynomial<Q> d = RING.subtract(RING.one(), RING.shift(mR, 1));
-    final Polynomial<Q> a = RING.series(RING.one(), RING.pow(d, 2, mN), mN);
-    final Polynomial<Q> b = RING.series(RING.one(), RING.subtract(RING.one(), RING.shift(mR.substitutePower(2, mN), 2)), mN);
-    return RING.multiply(RING.series(mG, d, mN), RING.add(a, b)).coeff(mN).toZ().divide2();
+    final Polynomial<Q> a = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.inverse(RING.pow(d, 2, mN)), mN);
+    final Polynomial<Q> b = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.inverse(RING.subtract(RING.one(), RING.shift(mR.substitutePower(2, mN), 2))), mN);
+    return RING.multiply(SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(mG, d), mN), RING.add(a, b)).coeff(mN).toZ().divide2();
   }
 }
-

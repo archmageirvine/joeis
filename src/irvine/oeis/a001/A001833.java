@@ -1,12 +1,7 @@
 package irvine.oeis.a001;
 
-import java.util.ArrayList;
-
-import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.MemoryFunctionInt2;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,29 +11,44 @@ import irvine.oeis.Sequence0;
  */
 public class A001833 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-
   private int mN = -1;
-  private final ArrayList<ArrayList<Q>> mCCoeff = new ArrayList<>();
 
-  private Polynomial<Q> cPoly(final int h, final int n) {
-    while (h >= mCCoeff.size()) {
-      mCCoeff.add(new ArrayList<>());
+  // Klarner's Eq. 4 (A001827), grouping the compositions by last part k.
+  private final MemoryFunctionInt2<Z[]> mCounts = new MemoryFunctionInt2<>() {
+    @Override
+    protected Z[] compute(final int h, final int n) {
+      final Z[] counts = new Z[n + 1];
+      for (int k = 0; k <= n; ++k) {
+        if (h == 1) {
+          counts[k] = k == n ? Z.ONE : Z.ZERO;
+        } else {
+          final Z[] prev = get(h - 1, n - k);
+          Z sum = Z.ZERO;
+          for (int j = 0; j < prev.length; ++j) {
+            sum = sum.add(prev[j].shiftLeft((long) j * k));
+          }
+          counts[k] = sum.multiply(Binomial.binomial(n, k));
+        }
+      }
+      return counts;
     }
-    final ArrayList<Q> cp = mCCoeff.get(h);
-    while (n >= cp.size()) {
-      final int m = cp.size();
-      cp.add(new Q(A001827.c(h, m), Functions.FACTORIAL.z(m)));
-    }
-    return RING.create(cp);
-  }
+  };
 
-  // Eq. 7 in Klarner, note the approach in Eq. 10 does not seem to work
+  // Eq. 7 in Klarner: C_h = B_h C_{h-1}. Appending a final part
+  // of size zero recovers the total for one fewer level.
   Z b(final int h, final int n) {
     if (h <= 1 || n <= 1) {
       return Z.ONE;
     }
-    return RING.coeff(cPoly(h, n), cPoly(h - 1, n), n).multiply(Functions.FACTORIAL.z(n)).toZ();
+    final Z[] b = new Z[n + 1];
+    for (int i = 0; i <= n; ++i) {
+      Z t = mCounts.get(h + 1, i)[0];
+      for (int j = 0; j < i; ++j) {
+        t = t.subtract(Binomial.binomial(i, j).multiply(b[j]).multiply(mCounts.get(h, i - j)[0]));
+      }
+      b[i] = t;
+    }
+    return b[n];
   }
 
   @Override

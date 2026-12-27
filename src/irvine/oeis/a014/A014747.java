@@ -1,9 +1,10 @@
 package irvine.oeis.a014;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.QPolynomialRingField;
-import irvine.math.polynomial.QPolynomial;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.q.Q;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,16 +14,31 @@ import irvine.oeis.Sequence0;
  */
 public class A014747 extends Sequence0 {
 
-  private static final QPolynomialRingField<Z> RING = new QPolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private Polynomial<Z> mEven;
+  private Polynomial<Z> mOdd;
   private int mN = -1;
+  private int mLimit = -1;
+
+  private Polynomial<Z> power(final Polynomial<Z> theta) {
+    // Multiplication by the sparse theta polynomial keeps the intermediate products short.
+    Polynomial<Z> prod = RING.one();
+    for (int k = 0; k < 20; ++k) {
+      prod = RING.multiply(theta, prod, mLimit);
+    }
+    return prod;
+  }
 
   @Override
   public Z next() {
     ++mN;
-    final QPolynomial<Z> theta2 = RING.pow(ThetaFunctions.theta2(mN), 20, mN);
-    final QPolynomial<Z> theta3 = RING.pow(ThetaFunctions.theta3(mN), 20, mN);
-    final QPolynomial<Z> theta4 = RING.pow(ThetaFunctions.theta4(mN), 20, mN);
-    return RING.add(theta2, RING.add(theta3, theta4)).coeff(mN).divide2();
+    final int n = mN;
+    if (n > mLimit) {
+      mLimit = 2 * n;
+      // theta3 and theta4 agree at even indices after taking powers.
+      mEven = power(ThetaFunctions.theta3z(mLimit));
+      mOdd = power(ThetaFunctions.theta2(mLimit).shift(new Q(-1, 4)).toPolynomial());
+    }
+    return (n & 1) == 0 ? mEven.coeff(n) : (n < 5 ? Z.ZERO : mOdd.coeff(n - 5).divide2());
   }
 }
-

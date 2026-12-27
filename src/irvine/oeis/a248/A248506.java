@@ -1,15 +1,17 @@
 package irvine.oeis.a248;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.FiniteTriangularIntersection;
 
 /**
  * A248506 Lucas numbers that are also triangular numbers.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A248506 extends FiniteSequence {
+public class A248506 extends FiniteTriangularIntersection {
 
   /** Construct the sequence. */
   public A248506() {
-    super(1, FINITE, 1, 3, 5778);
+    super(1, 3, 0, Functions.LUCAS::z, false);
   }
 }

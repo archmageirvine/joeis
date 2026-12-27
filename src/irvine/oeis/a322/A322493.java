@@ -1,15 +1,16 @@
 package irvine.oeis.a322;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a321.A321617;
 
 /**
  * A322493 Start of first occurrence of n consecutive odd squarefree composite numbers.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A322493 extends FiniteSequence {
+public class A322493 extends A321617 {
 
   /** Construct the sequence. */
   public A322493() {
-    super(1, FINITE, 15, 33, 91, 213, 213, 893, 893, 1343);
+    super(true);
   }
 }

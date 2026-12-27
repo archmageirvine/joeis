@@ -1,7 +1,8 @@
 package irvine.oeis.a400;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.PolynomialNorm;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
@@ -11,11 +12,11 @@ import irvine.oeis.Sequence2;
  */
 public class A400776 extends Sequence2 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 1;
 
   private Z p(final int n, final int s, final int t) {
-    return RING.resultant(RING.subtract(RING.monomial(Z.ONE, n), RING.monomial(Z.valueOf(s), 0)), RING.subtract(RING.pow(RING.onePlusXToTheN(1), n), RING.monomial(Z.NEG_ONE.pow(n).multiply(t), 0)));
+    return PolynomialNorm.norm(RING.subtract(RING.monomial(Z.ONE, n), RING.monomial(Z.valueOf(s), 0)), RING.subtract(RING.pow(RING.onePlusXToTheN(1), n), RING.monomial(Z.NEG_ONE.pow(n).multiply(t), 0)));
   }
 
   @Override

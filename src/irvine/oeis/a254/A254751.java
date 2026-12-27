@@ -1,15 +1,39 @@
 package irvine.oeis.a254;
 
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
+import irvine.oeis.prime.TruncatablePrimes;
 
 /**
  * A254751 Numbers such that, in base 10, all their proper prefixes and suffixes represent primes.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
 public class A254751 extends FiniteSequence {
 
+  A254751(final int base, final boolean compositesOnly) {
+    super(1, FINITE, new Z[0]);
+    final TruncatablePrimes prefixes = new TruncatablePrimes(base, false, TruncatablePrimes.Output.VALUES);
+    for (final Z prefix : prefixes.getInitTerms()) {
+      for (int d = 2; d < base; ++d) {
+        final Z n = prefix.multiply(base).add(d);
+        if (primeSuffixes(n, base) && (!compositesOnly || !n.isPrime())) {
+          add(n);
+        }
+      }
+    }
+  }
+
+  private static boolean primeSuffixes(final Z n, final int base) {
+    for (Z power = Z.valueOf(base); power.compareTo(n) <= 0; power = power.multiply(base)) {
+      if (!n.mod(power).isPrime()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /** Construct the sequence. */
   public A254751() {
-    super(1, FINITE, 22, 23, 25, 27, 32, 33, 35, 37, 52, 53, 55, 57, 72, 73, 75, 77, 237, 297, 313, 317, 373, 537, 597, 713, 717, 737, 797, 2337, 2397, 2937, 3113, 3137, 3173, 3797, 5937, 5997, 7197, 7337, 7397, 29397, 31373, 37937, 59397, 73313, 739397);
+    this(10, false);
   }
 }

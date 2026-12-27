@@ -17,6 +17,8 @@ public final class NamedLeafTreeCounts {
   public enum Mode {
     /** Series-reduced rooted trees counted by leaves. */
     ROOTED,
+    /** Series-reduced rooted trees with pairwise distinct branches. */
+    IDENTITY,
     /** Series-reduced rooted trees counted by vertices. */
     VERTICES,
     /** Homeomorphically irreducible free trees counted by leaves. */
@@ -59,7 +61,8 @@ public final class NamedLeafTreeCounts {
       Z proper = Z.ZERO;
       for (int d = 1; d <= n / 2; ++d) {
         if (n % d == 0) {
-          proper = proper.add(mTrees.get(d).multiply(d));
+          // For distinct branches log(1 + x^d) alternates with the repetition count.
+          proper = proper.signedAdd(mMode != Mode.IDENTITY || ((n / d) & 1) != 0, mTrees.get(d).multiply(d));
         }
       }
       Z derivative = Z.ZERO;

@@ -1,8 +1,9 @@
 package irvine.oeis.a034;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,7 +13,7 @@ import irvine.oeis.Sequence0;
  */
 public class A034415 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = -1;
   private final Polynomial<Z> mF = RING.pow(Polynomial.create(1, 14, 1), 3);
   private final Polynomial<Z> mG = RING.pow(RING.oneMinusXToTheN(1), 4).shift(1);
@@ -24,7 +25,7 @@ public class A034415 extends Sequence0 {
     }
     final int md = mN + 3;
     final Polynomial<Z> w0 = RING.pow(mF, mN, md);
-    final Polynomial<Z> h = RING.series(mG, mF, md);
+    final Polynomial<Z> h = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(mG, mF), md);
     Polynomial<Z> a = w0;
     Polynomial<Z> z = w0;
     for (int i = 1; i <= mN; ++i) {

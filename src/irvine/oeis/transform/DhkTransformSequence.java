@@ -3,13 +3,12 @@ package irvine.oeis.transform;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.List;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 import irvine.oeis.ReaderSequence;
@@ -22,7 +21,46 @@ import irvine.oeis.Sequence;
 public class DhkTransformSequence extends AbstractSequence {
 
   private static final int DEFOFF = 1;
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final class Transform {
+    private final List<Q> mA = new ArrayList<>();
+    private final List<Q> mLog = new ArrayList<>();
+    private final List<Q> mReflections = new ArrayList<>();
+
+    private Transform() {
+      mA.add(Q.ZERO);
+      mLog.add(Q.ZERO);
+      mReflections.add(Q.ZERO);
+    }
+
+    private Q append(final Q term) {
+      final int n = mA.size();
+      mA.add(term);
+      // L = x*A'/(1-A), R = (1+A)^2/(1-A(x^2))-1.
+      Q log = term.multiply(n);
+      Q square = Q.ZERO;
+      for (int k = 1; k < n; ++k) {
+        log = log.add(mA.get(k).multiply(mLog.get(n - k)));
+        square = square.add(mA.get(k).multiply(mA.get(n - k)));
+      }
+      mLog.add(log);
+      final Q even = (n & 1) == 0 ? mA.get(n / 2) : Q.ZERO;
+      Q reflection = term.multiply(2).add(square).add(even);
+      for (int k = 1; 2 * k < n; ++k) {
+        reflection = reflection.add(mA.get(k).multiply(mReflections.get(n - 2 * k)));
+      }
+      mReflections.add(reflection);
+      Q sum = square.subtract(even);
+      for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) {
+          final int mu = Functions.MOBIUS.i(d);
+          if (mu != 0) {
+            sum = sum.signedAdd(mu == 1, mLog.get(n / d).divide(n).subtract(mReflections.get(n / d).divide(2)));
+          }
+        }
+      }
+      return term.add(sum.divide(2));
+    }
+  }
 
   /**
    * Compute the DHK transform of the given polynomial.
@@ -31,30 +69,17 @@ public class DhkTransformSequence extends AbstractSequence {
    * @return DHK transform
    */
   public static Polynomial<Q> dhk(final Polynomial<Q> p, final int n) {
-    final Polynomial<Q> px2 = p.substitutePower(2, n);
-    final Polynomial<Q> q = RING.divide(RING.subtract(
-      RING.series(RING.pow(RING.add(RING.one(), p), 2, n),
-        RING.subtract(RING.one(), px2), n),
-      RING.one()), Q.TWO);
-    Polynomial<Q> sum = RING.subtract(RING.pow(p, 2, n), px2);
-    for (int d = 1; d <= n; ++d) {
-      final int m = Functions.MOBIUS.i(d);
-      if (m != 0) {
-        final Polynomial<Q> s = RING.series(RING.one(), RING.subtract(RING.one(), p), n / d).substitutePower(d, n);
-        final Polynomial<Q> log = RING.log(s, n);
-        final Polynomial<Q> a = RING.divide(log, new Q(d));
-        final Polynomial<Q> b = RING.subtract(a, q.substitutePower(d, n));
-        sum = RING.signedAdd(m == 1, sum, b);
-      }
+    final Transform transform = new Transform();
+    final Polynomial<Q> result = Polynomial.create(Q.ZERO);
+    for (int k = 1; k <= n; ++k) {
+      result.add(transform.append(p.coeff(k)));
     }
-    return RING.add(p, RING.divide(sum, Q.TWO));
+    return result;
   }
-  /*
-  DHK(p, n)={my(q=((1+p)^2/(1-subst(p, x, x^2))-1)/2); p + (p^2-subst(p, x, x^2))/2 + sum(d=1, n, moebius(d)*(log(subst(1/(1+O(x*x^(n\d))-p), x, x^d))/d - subst(q + O(x*x^(n\d)), x, x^d)))/2}
-   */
 
   private final Sequence mSeq;
-  private final Polynomial<Q> mA = RING.create(Collections.emptyList());
+  private final Transform mTransform = new Transform();
+  private Q mNext;
   private int mN = -1;
 
   /**
@@ -65,8 +90,7 @@ public class DhkTransformSequence extends AbstractSequence {
   public DhkTransformSequence(final int offset, final Sequence seq) {
     super(offset);
     mSeq = seq;
-    mA.add(Q.ZERO);
-    mA.add(new Q(mSeq.next()));
+    mNext = new Q(mSeq.next());
   }
 
   /**
@@ -82,8 +106,9 @@ public class DhkTransformSequence extends AbstractSequence {
     if (++mN == 0) {
       return Z.ONE;
     }
-    mA.add(new Q(mSeq.next()));
-    return dhk(mA, mN).coeff(mN).toZ();
+    final Q term = mNext;
+    mNext = new Q(mSeq.next());
+    return mTransform.append(term).toZ();
   }
 
   /**

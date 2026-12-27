@@ -3,10 +3,11 @@ package irvine.oeis.a000;
 import java.util.Arrays;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -18,7 +19,7 @@ public class A000175 extends Sequence1 {
 
   // Using method described by Herman Jamke
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
 
   private Z pi0(final int n) {
@@ -43,7 +44,7 @@ public class A000175 extends Sequence1 {
   @Override
   public Z next() {
     mN += 2;
-    final Polynomial<Q> jRatio = RING.series(j(1, mN), RING.multiply(j(0, mN), Q.TWO), mN);
+    final Polynomial<Q> jRatio = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(j(1, mN), RING.multiply(j(0, mN), Q.TWO)), mN);
     return jRatio.coeff(mN).multiply(pi0((mN + 1) / 2)).multiply(Z.ONE.shiftLeft(mN + 1)).toZ();
   }
 }

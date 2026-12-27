@@ -1,15 +1,23 @@
 package irvine.oeis.a083;
 
+import irvine.math.predicate.Predicates;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A083513 Palindromes in A083512.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A083513 extends FiniteSequence {
 
   /** Construct the sequence. */
   public A083513() {
-    super(1, FINITE, 10901, 20702, 30503, 40304, 50105, 101070101L, 102050201L, 103030301L, 104010401L, 201050102L, 202030202L, 203010302L, 301030103L, 302010203L, 401010104L, 1010105010101L, 1010203020101L, 1010301030101L, 1020103010201L, 1020201020201L);
+    super(1, FINITE, new Z[0]);
+    for (final Z n : new A083512().getInitTerms()) {
+      if (Predicates.PALINDROME.is(10, n)) {
+        add(n);
+      }
+    }
   }
 }

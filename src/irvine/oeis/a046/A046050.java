@@ -1,15 +1,16 @@
 package irvine.oeis.a046;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a099.A099591;
 
 /**
  * A046050 Sum of 19 but no fewer nonzero fourth powers.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A046050 extends FiniteSequence {
+public class A046050 extends A099591 {
 
   /** Construct the sequence. */
   public A046050() {
-    super(1, FINITE, 79, 159, 239, 319, 399, 479, 559);
+    super(k -> k == 19);
   }
 }

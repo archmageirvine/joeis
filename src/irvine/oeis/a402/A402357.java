@@ -1,10 +1,10 @@
 package irvine.oeis.a402;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,25 +14,40 @@ import irvine.oeis.Sequence1;
  */
 public class A402357 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private Polynomial<Q> mRooted = RING.one();
-  private int mN = 0;
+  private final List<Z> mRooted = new ArrayList<>();
+  private final List<Z> mLists = new ArrayList<>();
+  private final List<Z> mExponent = new ArrayList<>();
+  private final List<Z> mLog = new ArrayList<>();
+
+  {
+    mRooted.add(Z.ONE);
+    mLists.add(Z.ONE);
+    mExponent.add(Z.ZERO);
+    mLog.add(Z.ZERO);
+  }
 
   @Override
   public Z next() {
-    ++mN;
-    final Polynomial<Q> b = mRooted.shift(1);
-    final Polynomial<Q> seq = RING.series(b, RING.subtract(RING.one(), b), mN);
-    // Vertex-rooted directed cacti are multisets of nonempty lists of rooted cacti.
-    Polynomial<Q> exponent = RING.zero();
-    Polynomial<Q> cycles = RING.zero();
-    final Polynomial<Q> log = RING.negate(RING.log(RING.subtract(RING.one(), b), mN));
-    for (int k = 1; k <= mN; ++k) {
-      exponent = RING.add(exponent, RING.multiply(seq.substitutePower(k, mN), new Q(1, k)));
-      cycles = RING.add(cycles, RING.multiply(log.substitutePower(k, mN), new Q(Functions.PHI.z(k), Z.valueOf(k))));
+    final int n = mRooted.size();
+    // B = x*Rooted. Form 1/(1-B) and x*B'/(1-B) for lists and cycles.
+    Z lists = Z.ZERO;
+    Z log = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      final Z t = mRooted.get(k - 1).multiply(mLists.get(n - k));
+      lists = lists.add(t);
+      log = log.add(t.multiply(k));
     }
-    mRooted = RING.exp(exponent, mN);
+    mLists.add(lists);
+    mLog.add(log);
+    // Rooted directed cacti are multisets of nonempty lists of rooted cacti.
+    mExponent.add(Integers.SINGLETON.sumdiv(n, d -> mLists.get(d.intValue()).multiply(d)));
+    Z rooted = Z.ZERO;
+    for (int k = 1; k <= n; ++k) {
+      rooted = rooted.add(mExponent.get(k).multiply(mRooted.get(n - k)));
+    }
+    mRooted.add(rooted.divide(n));
     // Cycle-rooted objects minus those with a marked incidence.
-    return cycles.coeff(mN).subtract(RING.multiply(b, seq, mN).coeff(mN)).toZ();
+    final Z cycles = Integers.SINGLETON.sumdiv(n, d -> mLog.get(d.intValue()).multiply(Functions.PHI.z(n / d))).divide(n);
+    return cycles.subtract(lists).add(mRooted.get(n - 1));
   }
 }

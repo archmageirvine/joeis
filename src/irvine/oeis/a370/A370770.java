@@ -3,11 +3,13 @@ package irvine.oeis.a370;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -19,7 +21,7 @@ public class A370770 extends Sequence0 {
 
   // See https://oeis.org/A370770/a370770.txt
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = 0;
   private int mM = -1;
 
@@ -42,9 +44,9 @@ public class A370770 extends Sequence0 {
       for (final int c : mui) {
         prod = RING.multiply(prod, unlY(IntegerPartition.power(mui, c), (n - 1) / c).substitutePower(c, n), n);
       }
-      res = RING.add(res, RING.divide(prod.substitutePower(i), Q.valueOf(i)).shift(i));
+      res = RING.add(res, RING.multiply(prod.substitutePower(i), new Q(1, i)).shift(i));
     }
-    final Polynomial<Q> exp = RING.exp(res, n);
+    final Polynomial<Q> exp = SeriesRing.SQ.toPolynomial(RationalSeriesEnum.EXP.s(res), n);
     mUnlYCache.put(key, exp);
     return exp;
   }
@@ -77,7 +79,7 @@ public class A370770 extends Sequence0 {
     int[] mu;
     Polynomial<Q> sum = RING.zero();
     while ((mu = part.next()) != null) {
-      sum = RING.add(sum, RING.divide(unlXY(mu, n), Q.valueOf(IntegerPartition.aut(mu))));
+      sum = RING.add(sum, RING.multiply(unlXY(mu, n), new Q(Z.ONE, IntegerPartition.aut(mu))));
     }
     return sum;
   }
@@ -88,7 +90,7 @@ public class A370770 extends Sequence0 {
     int[] mu;
     Polynomial<Q> sum = RING.zero();
     while ((mu = part.next()) != null) {
-      sum = RING.add(sum, RING.divide(unlY(mu, n), Q.valueOf(IntegerPartition.aut(mu))));
+      sum = RING.add(sum, RING.multiply(unlY(mu, n), new Q(Z.ONE, IntegerPartition.aut(mu))));
     }
     return sum;
   }
@@ -101,7 +103,7 @@ public class A370770 extends Sequence0 {
     while ((mu = part.next()) != null) {
       final int[] mu1 = Arrays.copyOf(mu, mu.length + 1);
       mu1[mu.length] = 1;
-      sum = RING.add(sum, RING.divide(unlXY(mu1, n), Q.valueOf(IntegerPartition.aut(mu))));
+      sum = RING.add(sum, RING.multiply(unlXY(mu1, n), new Q(Z.ONE, IntegerPartition.aut(mu))));
     }
     return sum;
   }

@@ -1,15 +1,13 @@
 package irvine.oeis.a273;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A273183 The H_3-Eulerian numbers.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A273183 extends FiniteSequence {
+public class A273183 extends A273000 {
 
   /** Construct the sequence. */
   public A273183() {
-    super(1, 59, 59, 1);
+    super('H', 3);
   }
 }

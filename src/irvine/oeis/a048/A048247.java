@@ -1,9 +1,10 @@
 package irvine.oeis.a048;
 
 import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,7 +14,7 @@ import irvine.oeis.Sequence0;
  */
 public class A048247 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final Fast mPrime = new Fast();
   private int mN = -1;
 
@@ -24,7 +25,7 @@ public class A048247 extends Sequence0 {
       num = RING.multiply(num, RING.oneMinusXToTheN(p * e), n);
       den = RING.multiply(den, RING.oneMinusXToTheN(e), n);
     }
-    return RING.series(num, den, n);
+    return SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(num, den), n);
   }
 
   private boolean isOk(final int n) {

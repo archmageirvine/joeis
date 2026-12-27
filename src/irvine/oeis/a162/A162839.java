@@ -1,15 +1,14 @@
 package irvine.oeis.a162;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A162839 Terms in A162450 which have two representations as concatenation of three squares.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A162839 extends FiniteSequence {
+public class A162839 extends A162450 {
 
   /** Construct the sequence. */
   public A162839() {
-    super(1, FINITE, 162573984L, 164537289L, 537289164L, 739841625L);
+    super(true);
   }
 }

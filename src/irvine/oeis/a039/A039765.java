@@ -2,10 +2,12 @@ package irvine.oeis.a039;
 
 import java.util.Arrays;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,7 +17,7 @@ import irvine.oeis.Sequence0;
  */
 public class A039765 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Polynomial<Q> TWO_X = RING.monomial(Q.TWO, 1);
   private static final Polynomial<Q> FOUR_X = RING.monomial(Q.FOUR, 1);
   private static final Polynomial<Q> C = RING.create(Arrays.asList(Q.HALF.negate(), Q.ONE));
@@ -25,17 +27,17 @@ public class A039765 extends Sequence0 {
 
   private Polynomial<Q> e(final long n, final int degree) {
     final Q qn = new Q(n);
-    return RING.divide(RING.exp(RING.monomial(qn, 1), degree), qn);
+    return RING.multiply(SeriesRing.SQ.toPolynomial(RationalSeriesEnum.EXP.s(RING.monomial(qn, 1)), degree), qn.reciprocal());
   }
 
   private Polynomial<Q> f(final long n, final int degree) {
     final Q qn = new Q(n);
-    return RING.divide(RING.subtract(RING.exp(RING.monomial(qn, 1), degree), RING.one()), qn);
+    return RING.multiply(RING.subtract(SeriesRing.SQ.toPolynomial(RationalSeriesEnum.EXP.s(RING.monomial(qn, 1)), degree), RING.one()), qn.reciprocal());
   }
 
   private Polynomial<Q> g(final long n, final int degree) {
     final Q qn = new Q(n);
-    return RING.subtract(RING.divide(RING.subtract(RING.exp(RING.monomial(qn, 1), degree), RING.one()), qn), RING.x());
+    return RING.subtract(RING.multiply(RING.subtract(SeriesRing.SQ.toPolynomial(RationalSeriesEnum.EXP.s(RING.monomial(qn, 1)), degree), RING.one()), qn.reciprocal()), RING.x());
   }
 
   @Override

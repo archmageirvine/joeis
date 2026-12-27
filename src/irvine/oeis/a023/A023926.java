@@ -1,9 +1,10 @@
 package irvine.oeis.a023;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,7 +14,7 @@ import irvine.oeis.Sequence0;
  */
 public class A023926 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = (dimension() & 1) - 2;
 
   protected int dimension() {
@@ -61,6 +62,6 @@ public class A023926 extends Sequence0 {
   @Override
   public Z next() {
     mN += 2 - (dimension() & 1);
-    return RING.coeff(f(dimension() + 1, mN), ThetaFunctions.theta3z(mN), mN);
+    return SeriesRing.SZ.divide(f(dimension() + 1, mN), ThetaFunctions.theta3z(mN)).coeff(mN);
   }
 }

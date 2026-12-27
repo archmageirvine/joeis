@@ -2,10 +2,12 @@ package irvine.oeis.a000;
 
 import java.util.ArrayList;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
@@ -16,7 +18,7 @@ import irvine.oeis.Sequence0;
  */
 public class A000985 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
   private Z mF = Z.ONE;
   private final ArrayList<Q> mCache1 = new ArrayList<>();
@@ -49,7 +51,7 @@ public class A000985 extends Sequence0 {
   }
 
   private Polynomial<Q> expSeries(final int n) {
-    return RING.exp(innerExpSeries(n), n);
+    return SeriesRing.SQ.toPolynomial(RationalSeriesEnum.EXP.s(innerExpSeries(n)), n);
   }
 
   @Override
@@ -60,4 +62,3 @@ public class A000985 extends Sequence0 {
     return RING.multiply(oneOverSqrtOneMinusX(mN), expSeries(mN), mN).coeff(mN).multiply(mF).toZ();
   }
 }
-

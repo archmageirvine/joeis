@@ -3,7 +3,7 @@ package irvine.oeis;
 import java.util.Arrays;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -16,7 +16,7 @@ import irvine.math.zi.Zi;
  */
 public final class QFactorialPolynomials {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private final int mPower;
   private int mN;
   private int mLimit = 1;

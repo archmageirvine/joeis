@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -22,7 +23,6 @@ public class A000635 extends A000642 {
   public Z next() {
     mA642.add(new Q(super.next()));
     final Polynomial<Q> b = RING.create(mA642);
-    return RING.coeff(b, RING.subtract(RING.one(), b), mN).toZ();
+    return SeriesRing.SQ.divide(b, RING.subtract(RING.one(), b)).coeff(mN).toZ();
   }
 }
-

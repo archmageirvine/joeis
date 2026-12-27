@@ -1,9 +1,8 @@
 package irvine.oeis.a055;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -26,7 +25,6 @@ public class A055105 extends AbstractSequence {
     super(1);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private int mN = 0;
   protected int mM = 0;
 
@@ -45,7 +43,7 @@ public class A055105 extends AbstractSequence {
   protected Z a(final int k, final int n) {
     final Polynomial<Z> bk1 = b(k - 1, n);
     final Polynomial<Z> bk = b(k, n);
-    return RING.coeff(RING.one(), bk1, n).subtract(RING.coeff(RING.one(), bk, n));
+    return SeriesRing.SZ.inverse(bk1).coeff(n).subtract(SeriesRing.SZ.inverse(bk).coeff(n));
   }
 
   @Override

@@ -1,14 +1,8 @@
 package irvine.oeis.a060;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
-import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
@@ -18,34 +12,74 @@ import irvine.oeis.Sequence3;
  */
 public class A060492 extends Sequence3 {
 
-  // After Andrew Howroyd
-
+  private final List<Z[]> mH = new ArrayList<>();
+  private final List<Z[]> mE = new ArrayList<>();
   private int mN = 2;
   private int mM = 4;
-  private Polynomial<Polynomial<Q>> mGf = null;
 
-  private Polynomial<Polynomial<Q>> t(final int n) {
-    final int m = 2 * n;
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("y", Rationals.SINGLETON, n);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-    final Polynomial<Q> a = inner.series(inner.x(), inner.multiply(inner.oneMinusXToTheN(1), Q.THREE), n);
-    final Polynomial<Polynomial<Q>> exp = ring.exp(ring.create(Arrays.asList(inner.zero(), Polynomial.create(Q.NEG_ONE), Polynomial.create(Q.HALF), a)), m);
-    Polynomial<Polynomial<Q>> sum = ring.zero();
-    for (int k = 0; k <= m; ++k) {
-      final Polynomial<Q> b = inner.series(inner.one(), inner.pow(inner.oneMinusXToTheN(1), Binomial.binomial(k, 3).intValueExact(), m), m);
-      final Polynomial<Q> c = inner.series(inner.one(), inner.multiply(inner.pow(inner.oneMinusXToTheN(1), k, m), Q.TWO), m);
-      final Polynomial<Polynomial<Q>> e = ring.exp(ring.monomial(inner.negate(c), 2), m);
-      sum = ring.add(sum, ring.multiply(ring.multiply(e, b), inner.monomial(new Q(Z.ONE, Functions.FACTORIAL.z(k)), 0)).shift(k));
+  // After Andrew Howroyd. Exponential coefficients in x, ordinary in y.
+  // H = Sum x^k/k! * (1-y)^(-binomial(k,3)) * exp(-x^2/(2*(1-y)^k)).
+  private Z[] h(final int n) {
+    final Z[] row = new Z[2 * mN + 1];
+    for (int m = 0; m < row.length; ++m) {
+      Z sum = Z.ZERO;
+      Z ways = Z.ONE;
+      for (int j = 0; 2 * j <= m; ++j) {
+        final long k = m - 2L * j;
+        final long r = k * (k - 1) * (k - 2) / 6 + k * j;
+        Z c = Z.ONE;
+        for (int i = 1; i <= n; ++i) {
+          c = c.multiply(r + i - 1).divide(i);
+        }
+        sum = sum.signedAdd((j & 1) == 0, c.multiply(ways));
+        ways = ways.multiply(k * (k - 1)).divide(2L * (j + 1));
+      }
+      row[m] = sum;
     }
-    return ring.serlaplace(ring.multiply(exp, sum, m));
+    return row;
+  }
+
+  // Differential recurrence for E = exp(-x+x^2/2+x^3*y/(3*(1-y))).
+  private Z[] e(final int n) {
+    final Z[] row = new Z[2 * mN + 1];
+    row[0] = n == 0 ? Z.ONE : Z.ZERO;
+    for (int k = 1; k < row.length; ++k) {
+      Z c = row[k - 1].negate();
+      if (k >= 2) {
+        c = c.add(row[k - 2].multiply(k - 1));
+      }
+      if (k >= 3) {
+        for (final Z[] prior : mE) {
+          c = c.add(prior[k - 3].multiply((long) (k - 1) * (k - 2)));
+        }
+      }
+      row[k] = c;
+    }
+    return row;
   }
 
   @Override
   public Z next() {
     if (++mM > 2 * mN) {
-      mGf = t(++mN);
+      ++mN;
       mM = 4;
+      mH.clear();
+      mE.clear();
+      for (int i = 0; i <= mN; ++i) {
+        mH.add(h(i));
+        mE.add(e(i));
+      }
     }
-    return mGf.get(mM).get(mN).toZ();
+    Z sum = Z.ZERO;
+    Z choose = Z.ONE;
+    for (int k = 0; k <= mM; ++k) {
+      Z coeff = Z.ZERO;
+      for (int i = 0; i <= mN; ++i) {
+        coeff = coeff.add(mH.get(i)[k].multiply(mE.get(mN - i)[mM - k]));
+      }
+      sum = sum.add(coeff.multiply(choose));
+      choose = choose.multiply(mM - k).divide(k + 1);
+    }
+    return sum;
   }
 }

@@ -3,10 +3,11 @@ package irvine.oeis.a339;
 import java.util.Arrays;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
+import irvine.math.matrix.StableRowSumMatrices;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 import irvine.oeis.a052.A052107;
@@ -30,12 +31,33 @@ public class A339063 extends A052107 {
 
   // After Andrew Howroyd
 
-  protected static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  protected static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final int[] PREFIX = {1, 1};
   private static final int[] SWAPPED = {2};
   private int mM = -1;
+  private StableRowSumMatrices mOrderedCounts;
+  private StableRowSumMatrices mSwappedCounts;
+
+  protected static Polynomial<Z> divide(final Polynomial<Z> p, final Z d) {
+    final Polynomial<Z> q = RING.empty();
+    for (final Z z : p) {
+      q.add(z.divide(d));
+    }
+    return q;
+  }
+
+  protected boolean hasMultipleEdges() {
+    return false;
+  }
 
   protected Polynomial<Z> edgeOrbit(final int size, final int degreeLimit) {
+    if (hasMultipleEdges()) {
+      final Polynomial<Z> orbit = RING.empty();
+      for (int i = 0; i <= degreeLimit; ++i) {
+        orbit.add(i % size == 0 ? Z.ONE : Z.ZERO);
+      }
+      return orbit;
+    }
     return RING.onePlusXToTheN(size);
   }
 
@@ -81,7 +103,7 @@ public class A339063 extends A052107 {
       final Polynomial<Z> t = RING.multiply(edgesPoly(q, degreeLimit), IntegerPartition.permCount(p, 1));
       sum = RING.add(sum, t);
     }
-    return RING.divide(sum, Functions.FACTORIAL.z(n));
+    return divide(sum, Functions.FACTORIAL.z(n));
   }
 
   protected int[] getPrefix() {
@@ -90,7 +112,7 @@ public class A339063 extends A052107 {
 
   protected final Polynomial<Z> rootedCounts(final int n, final int degreeLimit) {
     final Polynomial<Z> ordered = g(n, getPrefix(), degreeLimit);
-    return mOrdered ? ordered : RING.divide(RING.add(ordered, g(n, SWAPPED, degreeLimit)), Z.TWO);
+    return mOrdered ? ordered : divide(RING.add(ordered, g(n, SWAPPED, degreeLimit)), Z.TWO);
   }
 
   protected final Polynomial<Z> unrootedCounts(final int n, final int degreeLimit) {
@@ -99,11 +121,12 @@ public class A339063 extends A052107 {
 
   private Sequence0 withPrefix(final int... prefix) {
     return new Sequence0() {
+      private final StableRowSumMatrices mCounts = StableRowSumMatrices.graphs(prefix, hasLoops(), hasMultipleEdges());
       private int mEdges = -1;
 
       @Override
       public Z next() {
-        return ++mEdges == 0 ? Z.ONE : g(2 * mEdges, prefix, mEdges).coeff(mEdges);
+        return mCounts.count(++mEdges);
       }
     };
   }
@@ -125,6 +148,13 @@ public class A339063 extends A052107 {
     if (++mM == 0) {
       return Z.ONE;
     }
-    return rootedCounts(2 * mM, mM).coeff(mM);
+    if (mOrderedCounts == null) {
+      mOrderedCounts = StableRowSumMatrices.graphs(getPrefix(), hasLoops(), hasMultipleEdges());
+      if (!mOrdered) {
+        mSwappedCounts = StableRowSumMatrices.graphs(SWAPPED, hasLoops(), hasMultipleEdges());
+      }
+    }
+    final Z count = mOrderedCounts.count(mM);
+    return mOrdered ? count : count.add(mSwappedCounts.count(mM)).divide2();
   }
 }

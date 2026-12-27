@@ -1,15 +1,15 @@
 package irvine.oeis.a246;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a244.A244369;
 
 /**
  * A246136 Numbers that are palindromic right angle numbers in base 8.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A246136 extends FiniteSequence {
+public class A246136 extends A244369 {
 
   /** Construct the sequence. */
   public A246136() {
-    super(1, FINITE, 211, 227, 373, 503, 32119, 856147, 2054519, 131479927L);
+    super(8);
   }
 }

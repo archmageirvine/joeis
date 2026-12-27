@@ -1,6 +1,8 @@
 package irvine.oeis.a000;
 
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -9,10 +11,10 @@ import irvine.math.z.Z;
  */
 public class A000526 extends A000081 {
 
-  private static final Polynomial<Z> CONS = Polynomial.create(125);
-  private static final Z Z24 = Z.valueOf(24);
-  private static final Z Z118 = Z.valueOf(118);
-  private static final Z Z204 = Z.valueOf(204);
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  private final Series<Z> mB = rootedTrees();
+  private final Series<Z> mNumerator = SERIES.multiply(SERIES.pow(mB, 5), SERIES.substitute(Polynomial.create(125, -204, 118, -24), mB));
+  private final Series<Z> mGf = SERIES.divide(mNumerator, SERIES.pow(SERIES.subtract(SERIES.one(), mB), 7));
 
   {
     setOffset(5);
@@ -25,12 +27,8 @@ public class A000526 extends A000081 {
 
   @Override
   public Z next() {
-    final int s = size();
+    final int n = size();
     super.next();
-    final Polynomial<Z> b = polynomial();
-    final Polynomial<Z> a = RING.subtract(RING.add(RING.subtract(CONS, RING.multiply(b, Z204)), RING.multiply(RING.pow(b, 2, s), Z118)), RING.multiply(RING.pow(b, 3, s), Z24));
-    final Polynomial<Z> n = RING.multiply(RING.pow(b, 5, s), a, s);
-    final Polynomial<Z> d = RING.pow(RING.subtract(RING.one(), b), 7, s);
-    return RING.coeff(n, d, s);
+    return mGf.coeff(n);
   }
 }

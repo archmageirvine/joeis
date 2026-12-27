@@ -19,6 +19,14 @@ public class A340811 extends A340812 {
     return p.substitutePower(k, p.degree());
   }
 
+  private Polynomial<Z> half(final Polynomial<Z> p) {
+    final Polynomial<Z> res = RING.empty();
+    for (final Z c : p) {
+      res.add(c.divide2());
+    }
+    return res;
+  }
+
   private Polynomial<Z> shiftedEulerTransform(final Polynomial<Z> t) {
     final Polynomial<Z> res = RING.empty();
     final Sequence et = new EulerTransform(new FiniteSequence(t).skip(1), 1);
@@ -33,7 +41,7 @@ public class A340811 extends A340812 {
     final Polynomial<Z> p2 = p(p, 2);
     if ((k & 1) == 1) {
       // odd
-      final Polynomial<Z> t = RING.add(RING.pow(p2, k / 2, n).shift(1), RING.divide(RING.subtract(RING.pow(p2, k - 1, n), RING.pow(p(p, 4), k / 2, n)), Z.TWO).shift(2));
+      final Polynomial<Z> t = RING.add(RING.pow(p2, k / 2, n).shift(1), half(RING.subtract(RING.pow(p2, k - 1, n), RING.pow(p(p, 4), k / 2, n))).shift(2));
       return shiftedEulerTransform(t);
     } else {
       // even
@@ -41,18 +49,16 @@ public class A340811 extends A340812 {
       Polynomial<Z> q = RING.one();
       for (int j = 0; j < n; ++j) {
         final Polynomial<Z> t = RING.multiply(r, q, n);
-        final Polynomial<Z> u = RING.add(t.shift(1), RING.divide(RING.subtract(RING.pow(p, k - 1, n), t).substitutePower(2, n), Z.TWO).shift(2));
+        final Polynomial<Z> u = RING.add(t.shift(1), half(RING.subtract(RING.pow(p, k - 1, n), t).substitutePower(2, n)).shift(2));
         q = shiftedEulerTransform(u);
       }
-      return RING.add(q, RING.divide(RING.multiply(RING.pow(p2, k / 2 - 1, n), RING.subtract(p2, RING.pow(q, 2, n)), n), Z.TWO).shift(1));
+      return RING.add(q, half(RING.multiply(RING.pow(p2, k / 2 - 1, n), RING.subtract(p2, RING.pow(q, 2, n)), n)).shift(1));
     }
   }
 
   protected Polynomial<Z> u(final int n, final int k) {
     final Polynomial<Z> p = b(n, k);
-//    System.out.println("c(" + n + "," + k + ")=" + c(p, n, k));
-//    System.out.println("s(" + n + "," + k + ")=" + s(p, k));
-    return RING.divide(RING.add(c(p, n, k), s(p, k)), Z.TWO);
+    return half(RING.add(c(p, n, k), s(p, k)));
   }
 
   @Override
@@ -64,4 +70,3 @@ public class A340811 extends A340812 {
     return u(mM, mN - mM + 2).coeff(mM);
   }
 }
-

@@ -1,15 +1,16 @@
 package irvine.oeis.a107;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a106.A106605;
 
 /**
  * A107276 Vertically symmetrical dates DDMMYY ("condensed European notation") considered as numbers, in increasing order.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A107276 extends FiniteSequence {
+public class A107276 extends A106605 {
 
   /** Construct the sequence. */
   public A107276() {
-    super(1, FINITE, 101101, 111111, 121151, 151121, 181181, 201105, 211115, 221155, 251125, 281185);
+    super(false, true);
   }
 }

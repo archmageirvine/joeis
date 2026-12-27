@@ -1,16 +1,15 @@
 package irvine.oeis.a394;
 
-import irvine.oeis.FiniteSequence;
+import irvine.oeis.a392.A392384;
 
 /**
  * A394738 Numbers k such that sigma(k) = psi(k) + tau(k) + Omega(k)^3.
- * @author Sean A. Irvine
+ * @author Sean A. Irvine, Gregory Morse
  */
-public class A394738 extends FiniteSequence {
+public class A394738 extends A392384 {
 
   /** Construct the sequence. */
   public A394738() {
-    super(1, FINITE, 184, 459, 1375, 1536, 6655, 14739, 24334);
+    super(3, true);
   }
 }
-

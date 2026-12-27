@@ -1,10 +1,11 @@
 package irvine.oeis.a395;
 
 import irvine.factor.prime.Fast;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.CyclotomicPolynomials;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.polynomial.PolynomialNorm;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -20,7 +21,7 @@ public class A395117 extends Sequence1 {
   @Override
   public Z next() {
     mP = mPrime.nextPrime(mP);
-    final PolynomialRingField<Z> ring = new PolynomialRingField<>(IntegerField.SINGLETON);
+    final PolynomialRing<Z> ring = new PolynomialRing<>(Integers.SINGLETON);
     Polynomial<Z> sum = ring.zero();
     Polynomial<Z> poch = ring.one();
     for (int m = (int) mP - 1; m >= 0; --m) {
@@ -30,6 +31,6 @@ public class A395117 extends Sequence1 {
       }
     }
     final Polynomial<Z> phi = CyclotomicPolynomials.cyclotomic(mP);
-    return ring.resultant(sum, phi).abs();
+    return PolynomialNorm.norm(phi, sum).abs();
   }
 }

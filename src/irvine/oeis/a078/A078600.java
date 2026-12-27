@@ -8,7 +8,7 @@ import java.util.Map;
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
 import irvine.math.group.GaloisField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.IrreduciblePolynomials;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
@@ -39,7 +39,7 @@ public class A078600 extends Sequence2 {
     private final Map<Z, Z[]> mCounts = new HashMap<>();
     private final int mQ;
 
-    private static Polynomial<Z> modulus(final GaloisField base, final PolynomialRingField<Z> ring,
+    private static Polynomial<Z> modulus(final GaloisField base, final PolynomialRing<Z> ring,
                                         final List<Polynomial<Z>> elements, final int prime, final int degree) {
       if (degree == 1) {
         return ring.x();
@@ -56,10 +56,18 @@ public class A078600 extends Sequence2 {
       throw new IllegalStateException("No irreducible polynomial of degree " + degree);
     }
 
+    // Reduce a product by the monic defining polynomial.
+    private static Polynomial<Z> reduce(final PolynomialRing<Z> ring, Polynomial<Z> p, final Polynomial<Z> modulus) {
+      while (p.degree() >= modulus.degree()) {
+        p = ring.subtract(p, ring.multiply(modulus, p.coeff(p.degree())).shift(p.degree() - modulus.degree()));
+      }
+      return p;
+    }
+
     private Census(final int prime, final int degree, final int size) {
       mQ = size;
       final GaloisField base = new GaloisField(prime);
-      final PolynomialRingField<Z> ring = new PolynomialRingField<>(base);
+      final PolynomialRing<Z> ring = new PolynomialRing<>(base);
       final List<Polynomial<Z>> elements = new ArrayList<>();
       for (int n = 0; n < size; ++n) {
         final List<Z> coeffs = new ArrayList<>();
@@ -74,7 +82,7 @@ public class A078600 extends Sequence2 {
       for (int x = 0; x < size; ++x) {
         for (int y = 0; y < size; ++y) {
           mAdd[x][y] = encode(ring.add(elements.get(x), elements.get(y)), prime);
-          mMultiply[x][y] = encode(ring.mod(ring.multiply(elements.get(x), elements.get(y)), modulus), prime);
+          mMultiply[x][y] = encode(reduce(ring, ring.multiply(elements.get(x), elements.get(y)), modulus), prime);
         }
       }
     }

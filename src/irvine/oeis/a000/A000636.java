@@ -2,6 +2,7 @@ package irvine.oeis.a000;
 
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 
 /**
@@ -18,9 +19,8 @@ public class A000636 extends A000642 {
   public Z next() {
     super.next();
     final Polynomial<Q> bigR = g();
-    final Q a = RING.coeff(RING.one(), RING.subtract(RING.one(), bigR.shift(1)), mN);
-    final Q b = RING.coeff(RING.add(RING.one(), bigR.shift(1)), RING.subtract(RING.one(), bigR.substitutePower(2).shift(2)), mN);
+    final Q a = SeriesRing.SQ.inverse(RING.subtract(RING.one(), bigR.shift(1))).coeff(mN);
+    final Q b = SeriesRing.SQ.divide(RING.add(RING.one(), bigR.shift(1)), RING.subtract(RING.one(), bigR.substitutePower(2).shift(2))).coeff(mN);
     return a.add(b).toZ().divide2();
   }
 }
-

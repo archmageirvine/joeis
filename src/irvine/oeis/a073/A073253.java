@@ -1,8 +1,6 @@
 package irvine.oeis.a073;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -16,18 +14,11 @@ public class A073253 extends Sequence0 {
   private int mM = 0;
 
   private Z t(final int n, final int m) {
-    if (n < 0 || m < 0) {
-      return Z.ZERO;
-    }
-    final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>("y", IntegerField.SINGLETON, m);
-    final DegreeLimitedPolynomialRingField<Polynomial<Z>> ring = new DegreeLimitedPolynomialRingField<>(inner, n);
-    Polynomial<Polynomial<Z>> prod = ring.one();
-    for (int k = 1; k <= Math.max(n, m); ++k) {
-      final Polynomial<Polynomial<Z>> r = ring.onePlusXToTheN(inner.monomial(Z.ONE, k - 1), k);
-      final Polynomial<Polynomial<Z>> s = ring.onePlusXToTheN(inner.monomial(Z.ONE, k), k - 1);
-      prod = ring.multiply(prod, ring.multiply(r, s));
-    }
-    return prod.coeff(n).coeff(m);
+    // By the Jacobi triple product with q = xy, a fixed difference d
+    // contributes x^(d(d+1)/2) y^(d(d-1)/2) times the partition series in q.
+    final long d = Math.abs(n - m);
+    final long k = Math.min(n, m) - d * (d - 1) / 2;
+    return k < 0 ? Z.ZERO : Functions.PARTITIONS.z(k);
   }
 
   @Override

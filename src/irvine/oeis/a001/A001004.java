@@ -2,10 +2,12 @@ package irvine.oeis.a001;
 
 import java.util.ArrayList;
 
+import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
@@ -14,10 +16,11 @@ import irvine.math.z.Z;
  */
 public class A001004 extends A001003 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> PA = Polynomial.create(0, 0, 3);
   private static final Polynomial<Z> PB = Polynomial.create(2, 2, 7);
 
+  private final ArrayList<Z> mLog = new ArrayList<>();
   private final ArrayList<Z> mCoeff = new ArrayList<>();
 
   {
@@ -40,19 +43,22 @@ public class A001004 extends A001003 {
     final Polynomial<Z> v = RING.multiply(RING.pow(u, 2, mN), Z.TWO);
     final Polynomial<Z> num = RING.add(RING.subtract(RING.add(RING.subtract(PA, RING.shift(RING.multiply(f, Z.TWO), 1)), fSquared), h), v);
     final Polynomial<Z> den = RING.multiply(RING.subtract(RING.multiply(u, Z.TWO), RING.one()), Z.TWO);
-    final Z c = RING.coeff(num, den, mN);
+    final Z c = SeriesRing.SZ.divide(num, den).coeff(mN);
 
-    Z r = Z.ZERO;
-    for (int k = 3; k <= mN; ++k) {
-      Z q = Z.ZERO;
-      for (int d = 1; d <= k; ++d) {
-        if (k % d == 0) {
-          q = q.add(RING.pow(f.substitutePower(d, mN), k / d, mN).coeff(mN).multiply(Functions.PHI.l(d)));
-        }
+    // L = x*f'/(1-f).  The rotation sum uses L with the k=1 and k=2 cycles removed.
+    while (mLog.size() <= mN) {
+      final int n = mLog.size();
+      Z t = f.coeff(n).multiply(n);
+      for (int j = 1; j < n; ++j) {
+        t = t.add(f.coeff(j).multiply(mLog.get(n - j)));
       }
-      r = r.add(q.divide(k));
+      mLog.add(t);
     }
-
-    return c.add(r).divide2();
+    Z sum = Z.ZERO;
+    for (final Z d : Jaguar.factor(mN).divisors()) {
+      sum = sum.add(mLog.get(mN / d.intValue()).multiply(Functions.PHI.z(d)));
+    }
+    final Z pairs = fSquared.coeff(mN).add(u.coeff(mN)).divide2();
+    return c.add(sum.divide(mN)).subtract(f.coeff(mN)).subtract(pairs).divide2();
   }
 }

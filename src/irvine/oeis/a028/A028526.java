@@ -1,12 +1,9 @@
 package irvine.oeis.a028;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.group.QPolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.QPolynomial;
-import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
+import irvine.oeis.Sequence;
 import irvine.oeis.a000.A000700;
 
 /**
@@ -15,23 +12,40 @@ import irvine.oeis.a000.A000700;
  */
 public class A028526 extends A000700 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final QPolynomialRingField<Z> QRING = new QPolynomialRingField<>(IntegerField.SINGLETON);
+  private Series<Z> mGf;
   private int mN = -1;
 
   protected int twiceRank() {
     return 17;
   }
 
+  static Series<Z> character(final int rank) {
+    // Cancel the fractional powers of q before expanding the character.
+    final SeriesRing<Z> ring = SeriesRing.SZ;
+    final Series<Z> f = Series.toZ(Series.create((Sequence) new A000700()));
+    final Series<Z> t = ring.subtract(ring.pow(f, rank), ring.multiply(ring.shift(ring.pow(f, rank - 24), 1), Z.valueOf(rank)));
+    if (rank < 32) {
+      return t;
+    }
+    final Z c = Z.valueOf((long) rank * (47 - rank) / 2);
+    return ring.subtract(t, ring.multiply(ring.shift(ring.pow(f, rank - 48), 2), c));
+  }
+
+  @Override
+  public Z a(final Z n) {
+    return a(n.longValueExact());
+  }
+
+  @Override
+  public Z a(final long n) {
+    if (mGf == null) {
+      mGf = character(twiceRank());
+    }
+    return mGf.coeff(n);
+  }
+
   @Override
   public Z next() {
-    ++mN;
-    super.next(); // updates mA
-    final Polynomial<Z> a = RING.create(mA);
-    final Q c1 = new Q(-twiceRank(), 24);
-    final QPolynomial<Z> c = QRING.multiply(QPolynomial.create(RING.pow(a, twiceRank(), mN)), QRING.monomial(Z.ONE, c1));
-    final QPolynomial<Z> d = QRING.multiply(QRING.multiply(QPolynomial.create(RING.series(RING.one(), RING.pow(a, 24 - twiceRank(), mN), mN)), QRING.monomial(Z.ONE, new Q(24 - twiceRank(), 24))), Z.valueOf(twiceRank()));
-    final QPolynomial<Z> b = QRING.subtract(c, d);
-    return QRING.multiply(b, QRING.monomial(Z.ONE, c1.negate())).coeff(mN);
+    return a(++mN);
   }
 }

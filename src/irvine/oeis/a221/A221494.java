@@ -1,10 +1,9 @@
 package irvine.oeis.a221;
 
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
-import irvine.math.polynomial.PolynomialUtils;
+import irvine.math.z.Binomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -14,11 +13,10 @@ import irvine.oeis.AbstractSequence;
  */
 public class A221494 extends AbstractSequence {
 
-  private static final PolynomialRingField<Z> INNER = new PolynomialRingField<>("y", IntegerField.SINGLETON);
-  private static final PolynomialRingField<Polynomial<Z>> RING = new PolynomialRingField<>("x", INNER);
+  private static final PolynomialRing<Z> INNER = new PolynomialRing<>("y", Integers.SINGLETON);
+  private final Polynomial<Polynomial<Z>> mS = new PolynomialRing<>("x", INNER).empty();
   private int mN = 0;
   private int mM = -1;
-  private Polynomial<Polynomial<Z>> mS = RING.one();
 
   protected A221494(final int offset) {
     super(offset);
@@ -30,20 +28,28 @@ public class A221494 extends AbstractSequence {
   }
 
   protected Polynomial<Polynomial<Z>> gf(final int n, final int m) {
-    // WARNING: Calling this function on large n without intervening n likely will not work
-    if (n >= mS.degree()) {
-      final DegreeLimitedPolynomialRingField<Z> inner = new DegreeLimitedPolynomialRingField<>("y", IntegerField.SINGLETON, Math.max(n, m));
-      final PolynomialRingField<Polynomial<Z>> ring = new PolynomialRingField<>("x", inner);
-      final Polynomial<Polynomial<Z>> s2 = ring.multiply(mS, mS, n);
-      final Polynomial<Polynomial<Z>> s3 = ring.multiply(s2, mS, n);
-      final Polynomial<Polynomial<Z>> c = ring.series(ring.x(), ring.onePlusXToTheN(1), n + 1);
-      mS = ring.add(ring.add(ring.one(), ring.multiply(s2, c, n + 1)), PolynomialUtils.innerShift(ring, s3, 1));
+    while (mS.size() <= n) {
+      mS.add(INNER.empty());
+    }
+    for (int i = 0; i <= n; ++i) {
+      final Polynomial<Z> row = mS.get(i);
+      while (row.size() <= m) {
+        row.add(t(i, row.size()));
+      }
     }
     return mS;
   }
 
   protected Z t(final int n, final int m) {
-    return gf(n, m).coeff(n).coeff(m);
+    // S = 1 + x/(1+x)*S^2 + y*S^3. Count ordered trees with i binary
+    // and m ternary nodes, then expand (x/(1+x))^i.
+    Z sum = Z.ZERO;
+    for (int i = n == 0 ? 0 : 1; i <= n; ++i) {
+      final long size = 2L * i + 3L * m + 1;
+      final Z trees = Binomial.binomial(size, i).multiply(Binomial.binomial(size - i, m)).divide(size);
+      sum = sum.signedAdd(((n - i) & 1) == 0, trees.multiply(Binomial.binomial(n - 1, n - i)));
+    }
+    return sum;
   }
 
   @Override
@@ -55,4 +61,3 @@ public class A221494 extends AbstractSequence {
     return t(mM, mN - mM);
   }
 }
-

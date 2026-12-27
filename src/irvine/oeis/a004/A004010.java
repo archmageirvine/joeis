@@ -1,9 +1,9 @@
 package irvine.oeis.a004;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.QPolynomialRingField;
-import irvine.math.polynomial.QPolynomial;
-import irvine.math.polynomial.ThetaFunctions;
+import irvine.math.function.Functions;
+import irvine.math.series.AbstractInfiniteSeries;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -13,37 +13,39 @@ import irvine.oeis.Sequence0;
  */
 public class A004010 extends Sequence0 {
 
-  private static final QPolynomialRingField<Z> RING = new QPolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Z Z18 = Z.valueOf(18);
-  private static final Z Z45 = Z.valueOf(45);
-  private int mN = -2;
+  private static final SeriesRing<Z> RING = SeriesRing.SZ;
+  private final Series<Z> mTheta;
+  private long mN = -1;
 
-  private QPolynomial<Z> phi0(final int n) {
-    final QPolynomial<Z> theta2 = ThetaFunctions.theta2(n);
-    final QPolynomial<Z> b = RING.multiply(theta2.substitutePower(2), theta2.substitutePower(6), n);
-    final QPolynomial<Z> theta3 = ThetaFunctions.theta3(n);
-    final QPolynomial<Z> a = RING.multiply(theta3.substitutePower(2), theta3.substitutePower(6), n);
-    return RING.add(b, a);
+  // Split theta3(q) theta3(q^3) into P(q^2) + q Q(q^2).
+  private Series<Z> theta(final int parity) {
+    return RING.cache(new AbstractInfiniteSeries<>() {
+      @Override
+      public Z coeff(final long n) {
+        final long norm = 2 * n + parity;
+        long count = 0;
+        for (long y = 0; 3 * y * y <= norm; ++y) {
+          final long r = norm - 3 * y * y;
+          final long x = Functions.SQRT.l(r);
+          if (x * x == r) {
+            count += (x == 0 ? 1 : 2) * (y == 0 ? 1 : 2);
+          }
+        }
+        return Z.valueOf(count);
+      }
+    });
   }
 
-  private QPolynomial<Z> phi1(final int n) {
-    final QPolynomial<Z> theta2 = ThetaFunctions.theta2(n);
-    final QPolynomial<Z> theta3 = ThetaFunctions.theta3(n);
-    final QPolynomial<Z> b = RING.multiply(theta2.substitutePower(2), theta3.substitutePower(6), n);
-    final QPolynomial<Z> a = RING.multiply(theta3.substitutePower(2), theta2.substitutePower(6), n);
-    // terms will be still in powers of 4 space
-    return RING.add(b, a);
+  {
+    // p^3 + 45 p q^2 + 18 q^3, where p = P^2 and q = x Q^2.
+    final Series<Z> p = RING.square(theta(0));
+    final Series<Z> q = RING.shift(RING.square(theta(1)), 1);
+    final Series<Z> t = RING.add(RING.multiply(p, Z.valueOf(45)), RING.multiply(q, Z.valueOf(18)));
+    mTheta = RING.add(RING.pow(p, 3), RING.multiply(RING.square(q), t));
   }
 
   @Override
   public Z next() {
-    mN += 2;
-    final QPolynomial<Z> phi0 = phi0(mN).substitutePower(2);
-    final QPolynomial<Z> phi1 = phi1(mN).substitutePower(2);
-    final QPolynomial<Z> a = RING.pow(phi0, 6, mN);
-    final QPolynomial<Z> b = RING.multiply(RING.multiply(RING.pow(phi0, 2, mN), RING.pow(phi1, 4, mN), mN), Z45);
-    final QPolynomial<Z> c = RING.multiply(RING.pow(phi1, 6, mN), Z18);
-    final QPolynomial<Z> d = RING.add(a, RING.add(b, c));
-    return d.coeff(mN);
+    return mTheta.coeff(++mN);
   }
 }

@@ -1,12 +1,7 @@
 package irvine.oeis.a002;
 
-import java.util.Arrays;
-
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
-import irvine.math.series.RationalSeriesEnum;
+import irvine.math.series.Series;
 import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
@@ -17,26 +12,15 @@ import irvine.oeis.Sequence1;
  */
 public class A002908 extends Sequence1 {
 
-  protected static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-  private static final Polynomial<Q> NUM = RING.multiply(RING.monomial(Q.FOUR, 1), RING.oneMinusXToTheN(2));
-  private static final Polynomial<Q> C2 = RING.onePlusXToTheN(2);
-  private static final Polynomial<Q> DEN = RING.pow(C2, 2);
-  private static final Polynomial<Q> C1 = RING.create(Arrays.asList(Q.ONE, Q.ZERO, new Q(-6), Q.ZERO, Q.ONE));
+  protected static final SeriesRing<Q> RING = SeriesRing.SQ;
+  // Square-lattice duality: H(x) = 1+x - (1-x) L(x)/2, x = v^2,
+  // where L is the low-temperature energy series A002909.
+  private final Series<Q> mEnergy = RING.multiply(RING.oneMinusXToTheN(1), Series.create(new A002909()));
   private int mN = 0;
-
-  private Polynomial<Q> getU(final int n) {
-    final Polynomial<Q> z = RING.series(NUM, DEN, n);
-    final Polynomial<Q> ek = SeriesRing.SQ.toPolynomial(RationalSeriesEnum.ELLIPTICK.s(z), n);
-    // ek = (2/Pi)*EllipticK(4*v*(1-v^2)/(1+v^2)^2)
-    // e = (1+v^2)*(1 - (1-6*v^2+v^4) * (2/Pi)*EllipticK(4*v*(1-v^2)/(1+v^2)^2) / (1+v^2)^2)
-    return RING.multiply(RING.multiply(C2, RING.subtract(RING.one(), RING.series(RING.multiply(C1, ek, n), DEN, n)), n), Q.HALF);
-  }
 
   @Override
   public Z next() {
-    mN += 2;
-    return getU(mN).coeff(mN).toZ();
+    final Q h = mEnergy.coeff(++mN).multiply(Q.HALF);
+    return (mN == 1 ? Q.ONE.subtract(h) : h.negate()).toZ();
   }
-
 }
-

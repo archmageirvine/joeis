@@ -1,8 +1,8 @@
 package irvine.oeis.a394;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -12,7 +12,7 @@ import irvine.oeis.Sequence0;
  */
 public class A394446 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> P1 = Polynomial.create(1, 3, 1);
   private static final Polynomial<Z> P2 = RING.pow(Polynomial.create(1, 1, 1), 2);
   private Polynomial<Z> mQ = RING.one();
@@ -26,10 +26,10 @@ public class A394446 extends Sequence0 {
       if (++mN == 1) {
         mP = P1;
       } else {
-        final Polynomial<Z> t = RING.divide(RING.subtract(
+        final Polynomial<Z> t = RING.subtract(
             RING.multiply(RING.multiply(P1, Z.valueOf(2L * mN + 1)), mP),
-            RING.multiply(RING.multiply(P2, Z.valueOf(mN - 1)), mQ)),
-          Z.valueOf(mN + 2));
+            RING.multiply(RING.multiply(P2, Z.valueOf(mN - 1)), mQ));
+        t.replaceAll(c -> c.divide(mN + 2));
         mQ = mP;
         mP = t;
       }

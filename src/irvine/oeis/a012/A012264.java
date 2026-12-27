@@ -3,7 +3,7 @@ package irvine.oeis.a012;
 import java.util.ArrayList;
 import java.util.List;
 
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
@@ -16,62 +16,108 @@ import irvine.oeis.Sequence0;
  */
 public class A012264 extends Sequence0 {
 
-  // Apply Sturm's theorem
-
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
-  private Z mF = Z.ONE;
-  private Polynomial<Q> mA = RING.x();
 
   static List<Polynomial<Q>> sturmList(final Polynomial<Q> p) {
-    final ArrayList<Polynomial<Q>> sturm = new ArrayList<>();
-    sturm.add(p);
-    sturm.add(RING.diff(p));
-    int n = 1;
-    do {
-      ++n;
-      final Polynomial<Q> rem = RING.divideAndRemainder(sturm.get(n - 2), sturm.get(n - 1))[1];
-      sturm.add(RING.negate(rem));
-    } while (sturm.get(n).degree() > 0);
+    final List<Polynomial<Q>> sturm = new ArrayList<>();
+    Polynomial<Q> a = p;
+    Polynomial<Q> b = RING.diff(a);
+    sturm.add(a);
+    sturm.add(b);
+    while (b.degree() > 0) {
+      while (a.degree() >= b.degree()) {
+        final Q q = a.leadingCoeff().divide(b.leadingCoeff());
+        a = RING.subtract(a, RING.multiply(b, q).shift(a.degree() - b.degree()));
+      }
+      if (RING.isZero(a)) {
+        break;
+      }
+      final Polynomial<Q> r = RING.negate(a);
+      sturm.add(r);
+      a = b;
+      b = r;
+    }
     return sturm;
   }
 
-  private boolean isInfinityAtNegativeInfinity(final Polynomial<Q> p) {
-    return ((p.degree() & 1) == 0) ^ (p.leadingCoeff().signum() == 1);
+  private int variations(final Z[] p) {
+    int count = 0;
+    int sign = 0;
+    for (final Z c : p) {
+      if (!c.isZero()) {
+        if (sign != 0 && c.signum() != sign) {
+          ++count;
+        }
+        sign = c.signum();
+      }
+    }
+    return count;
   }
 
-  private boolean isInfinityAtInfinity(final Polynomial<Q> p) {
-    return p.leadingCoeff().signum() == 1;
+  // Shift p by one and scale the variable by two.
+  private void translate(final Z[] p) {
+    for (int i = p.length - 2; i >= 0; --i) {
+      for (int j = i; j + 1 < p.length; ++j) {
+        p[j] = p[j].add(p[j + 1]);
+      }
+    }
+    for (int i = 1; i < p.length; ++i) {
+      p[i] = p[i].shiftLeft(i);
+    }
   }
 
-  // We don't really need to store all the polynomials, it would suffice to record
-  // the sign information as we go.  But it is clearer like this.
+  private int positive(final Z[] p, final int depth) {
+    final int changes = variations(p);
+    if (changes < 2) {
+      return changes;
+    }
+    if (depth == 32) {
+      // Fall back to Sturm if a multiple root prevents isolation.
+      final Polynomial<Q> f = RING.empty();
+      for (final Z z : p) {
+        if (!z.isZero() || f.size() != 0) {
+          f.add(new Q(z));
+        }
+      }
+      int sum = 0;
+      int atZero = 0;
+      int atInfinity = 0;
+      for (final Polynomial<Q> q : sturmList(f)) {
+        if (!q.coeff(0).isZero()) {
+          final int sign = q.coeff(0).signum();
+          if (atZero == -sign) {
+            ++sum;
+          }
+          atZero = sign;
+        }
+        final int sign = q.leadingCoeff().signum();
+        if (atInfinity == -sign) {
+          --sum;
+        }
+        atInfinity = sign;
+      }
+      return sum;
+    }
+    // Split at 1. Substituting 1+2x covers the right interval;
+    // applying the same substitution to the reciprocal covers the left.
+    final Z[] reciprocal = new Z[p.length];
+    for (int i = 0; i < p.length; ++i) {
+      reciprocal[i] = p[p.length - 1 - i];
+    }
+    translate(p);
+    translate(reciprocal);
+    return (p[0].isZero() ? 1 : 0) + positive(p, depth + 1) + positive(reciprocal, depth + 1);
+  }
 
   @Override
   public Z next() {
-    if (++mN == 0) {
-      return Z.ONE;
+    // Remove x and count positive roots in x^2 by Descartes' rule.
+    final Z[] p = new Z[++mN + 1];
+    p[mN] = Z.ONE;
+    for (int i = mN; i > 0; --i) {
+      p[i - 1] = p[i].multiply(-2L * i).multiply(2L * i + 1);
     }
-    mF = mF.multiply(2L * mN + 1).multiply(2L * mN);
-    mA = RING.signedAdd((mN & 1) == 0, mA, RING.monomial(new Q(Z.ONE, mF), 2 * mN + 1));
-    final List<Polynomial<Q>> sturm = sturmList(mA);
-    int posTransitions = 0;
-    int negTransitions = 0;
-    boolean pos = isInfinityAtInfinity(sturm.get(0));
-    boolean neg = isInfinityAtNegativeInfinity(sturm.get(0));
-    for (int k = 1; k < sturm.size(); ++k) {
-      final boolean p = isInfinityAtInfinity(sturm.get(k));
-      if (p != pos) {
-        ++posTransitions;
-      }
-      pos = p;
-      final boolean n = isInfinityAtNegativeInfinity(sturm.get(k));
-      if (n != neg) {
-        ++negTransitions;
-      }
-      neg = n;
-    }
-    return Z.valueOf(negTransitions - posTransitions);
+    return Z.valueOf(1 + 2L * positive(p, 0));
   }
-
 }

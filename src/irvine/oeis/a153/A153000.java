@@ -1,8 +1,9 @@
 package irvine.oeis.a153;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -25,7 +26,7 @@ public class A153000 extends AbstractSequence {
     super(0);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private static final Polynomial<Z> C1 = Polynomial.create(1, 1);
   private static final Polynomial<Z> DEN = Polynomial.create(1, 1, -2);
   private int mN = -1;
@@ -41,10 +42,9 @@ public class A153000 extends AbstractSequence {
       mLim *= 2;
       final Polynomial<Z> t = RING.add(RING.onePlusXToTheN((1 << mK) - 1), RING.monomial(Z.TWO, 1 << mK));
       mInnerProduct = RING.multiply(mInnerProduct, t);
-      mG = RING.series(RING.multiply(RING.subtract(mInnerProduct, RING.one()), C1), DEN, mLim);
+      mG = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.multiply(RING.subtract(mInnerProduct, RING.one()), C1), DEN), mLim);
 
     }
     return mG.coeff(mN);
   }
 }
-

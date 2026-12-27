@@ -1,15 +1,17 @@
 package irvine.oeis.a198;
 
-import irvine.oeis.FiniteSequence;
+import irvine.math.function.Functions;
+import irvine.oeis.a063.A063723;
 
 /**
  * A198861 The number of ways to paint the faces of the five Platonic solids using exactly n colors where n is the number of faces of each solid.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A198861 extends FiniteSequence {
+public class A198861 extends A063723 {
 
   /** Construct the sequence. */
   public A198861() {
-    super(1, FINITE, 2, 30, 1680, 7983360, 40548366802944000L);
+    super((p, q) -> Functions.FACTORIAL.l(2 * edges(p, q) / p) / (2 * edges(p, q)));
   }
 }

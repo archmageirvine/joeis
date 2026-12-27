@@ -1,10 +1,8 @@
 package irvine.oeis.a033;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.QPolynomialRingField;
-import irvine.math.polynomial.QPolynomial;
-import irvine.math.polynomial.ThetaFunctions;
-import irvine.math.q.Q;
+import irvine.math.group.PolynomialRing;
+import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,8 +12,10 @@ import irvine.oeis.Sequence0;
  */
 public class A033763 extends Sequence0 {
 
-  private static final QPolynomialRingField<Z> RING = new QPolynomialRingField<>(IntegerField.SINGLETON);
-  private int mN = -2;
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
+  private int mN = -1;
+  private int mLimit = -1;
+  private Polynomial<Z> mCounts;
 
   protected int base() {
     return 4;
@@ -23,16 +23,23 @@ public class A033763 extends Sequence0 {
 
   @Override
   public Z next() {
-    mN += 2;
-    if (mN == 0) {
-      return Z.ONE;
-    }
-    QPolynomial<Z> prod = RING.one();
-    for (int k = 1; k <= base(); ++k) {
-      if (base() % k == 0) {
-        prod = RING.multiply(prod, RING.divide(ThetaFunctions.theta2(4 * mN).substitutePower(k).shift(new Q(-k, 4)), Z.TWO), mN);
+    if (++mN > mLimit) {
+      mLimit = 2 * mN;
+      mCounts = RING.one();
+      // After removing the leading monomial, theta2 in x^2 is the triangular-number series.
+      final Polynomial<Z> psi = RING.empty();
+      for (int j = 0; (long) j * (j + 1) / 2 <= mLimit; ++j) {
+        while (psi.size() < j * (j + 1) / 2) {
+          psi.add(Z.ZERO);
+        }
+        psi.add(Z.ONE);
+      }
+      for (int k = 1; k <= base(); ++k) {
+        if (base() % k == 0) {
+          mCounts = RING.multiply(mCounts, psi.substitutePower(k, mLimit), mLimit);
+        }
       }
     }
-    return prod.coeff(mN);
+    return mCounts.coeff(mN);
   }
 }

@@ -1,10 +1,11 @@
 package irvine.oeis.a060;
 
 import irvine.math.function.Functions;
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.partition.DistinctPartsPartition;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence1;
  */
 public class A060184 extends Sequence1 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private int mN = 0;
   private int mM = 0;
 
@@ -28,7 +29,7 @@ public class A060184 extends Sequence1 {
         for (final int v : p) {
           prod = RING.multiply(prod, RING.onePlusXToTheN(v), max);
         }
-        sum = RING.add(sum, RING.series(RING.one(), prod, max - n).shift(n));
+        sum = RING.add(sum, SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.one(), prod), max - n).shift(n));
       }
     }
     return sum;

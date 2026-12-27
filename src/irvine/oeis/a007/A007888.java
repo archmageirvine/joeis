@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.BernoulliSequence;
 import irvine.math.q.Q;
@@ -18,7 +18,7 @@ import irvine.oeis.Sequence1;
  */
 public class A007888 extends Sequence1 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private static final Z Z12 = Z.valueOf(12);
   private static final Q Q12 = new Q(-1, 12);
   private final ArrayList<Q> mBernoulli = new ArrayList<>();
@@ -67,7 +67,6 @@ public class A007888 extends Sequence1 {
         }
       }
     }
-    //System.out.println("beta(" + k + "," + d + ")=" + res);
     return res;
   }
 
@@ -85,32 +84,37 @@ public class A007888 extends Sequence1 {
     if (mN <= 2) {
       return Z.ONE;
     }
-    Polynomial<Q> gf = RING.zero();
+    Q sum = Q.ZERO;
     for (int k = 1; k <= 3 * mN + 2; ++k) {
       final int[] dk = down(Jaguar.factor(k).divisors());
       for (final int m : dk) {
+        final int mobius = Functions.MOBIUS.i(m);
+        if (mobius == 0) {
+          continue;
+        }
         for (final int d : dk) {
           final Polynomial<Q> beta = beta(k / m, d / Functions.GCD.i(d, m)).substitutePower(m);
+          final Q weight = new Q(Functions.PHI.l(d) * mobius, (long) m * m);
           for (int h = 0; k * (2 * h - 2) <= mN; ++h) {
             final int pow = 2 * h - 2;
-            for (int s = 0; s * m <= 3 * mN; ++s) {
-              if (s + 2 * h >= 3 && (s == 0 || !RING.zero().equals(beta))) {
-                final int mobius = Functions.MOBIUS.i(m);
-                if (mobius != 0) {
-                  final Polynomial<Q> betaPow = RING.pow(beta, s, mN - k * pow);
-                  final Q chi = chi(h, s).divide(Functions.FACTORIAL.z(s)).multiply(mobius);
-                  final Q u = new Q(k, m).pow(pow);
-                  final Q c = chi.divide(m * (long) m).multiply(Functions.PHI.l(d)).multiply(u);
-                  final Polynomial<Q> t = RING.multiply(betaPow, c).shift(k * pow).truncate(mN);
-                  gf = RING.add(gf, t);
-                }
+            final int degree = mN - k * pow;
+            final Q scale = weight.multiply(new Q(k, m).pow(pow));
+            // Every term in beta has degree at least k/2, and only
+            // the coefficient at the shifted target degree contributes.
+            Polynomial<Q> power = RING.one();
+            for (int s = 0; s * m <= 3 * mN && s * k <= 2 * degree; ++s) {
+              if (s + 2 * h >= 3 && !power.coeff(degree).isZero()) {
+                sum = sum.add(power.coeff(degree).multiply(scale).multiply(chi(h, s)).divide(Functions.FACTORIAL.z(s)));
               }
+              if (beta.degree() < 0) {
+                break;
+              }
+              power = RING.multiply(power, beta, degree);
             }
           }
         }
       }
     }
-    //System.out.println(gf);
-    return gf.coeff(mN).toZ();
+    return sum.toZ();
   }
 }

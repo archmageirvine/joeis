@@ -15,6 +15,7 @@ public class A007163 extends A007161 {
 
   @Override
   protected Z select(final Polynomial<Z> c, final Polynomial<Z> d, final int n) {
-    return RING.coeff(RING.pow(d, 2, 2 * n), RING.subtract(RING.one(), RING.pow(d, 2, 2 * n)), 2 * n);
+    // d^2 / (1 - d^2) = d(c - x + d).
+    return RING.multiply(d, RING.add(RING.subtract(c, RING.x()), d), 2 * n).coeff(2 * n);
   }
 }

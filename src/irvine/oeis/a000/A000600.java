@@ -1,7 +1,6 @@
 package irvine.oeis.a000;
 
-import irvine.math.group.SymmetricGroup;
-import irvine.math.polynomial.CycleIndex;
+import irvine.math.series.Series;
 import irvine.math.z.Z;
 
 /**
@@ -10,8 +9,9 @@ import irvine.math.z.Z;
  */
 public class A000600 extends A000598 {
 
+  private final Series<Z> mGroups = alkylMultisets(3, true);
+
   private boolean mFirst = true;
-  private final CycleIndex mZS3 = SymmetricGroup.create(3).cycleIndex();
 
   @Override
   public Z next() {
@@ -20,7 +20,6 @@ public class A000600 extends A000598 {
       return Z.ZERO;
     }
     super.next();
-    return mZS3.apply(RING.subtract(mG, RING.one()), mN).coeff(mN).toZ();
+    return mGroups.coeff(mN);
   }
 }
-

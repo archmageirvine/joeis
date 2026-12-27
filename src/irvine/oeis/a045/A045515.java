@@ -2,10 +2,8 @@ package irvine.oeis.a045;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
-import irvine.math.q.RationalUnityExtension;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -15,34 +13,34 @@ import irvine.oeis.Sequence0;
  */
 public class A045515 extends Sequence0 {
 
-  private static final RationalUnityExtension E2 = new RationalUnityExtension(2);
-  private static final PolynomialRingField<Polynomial<Q>> RING = new PolynomialRingField<>(E2);
-  // (1-x)(1-x^2)^2(1-x^3)(1-x^4)(1-zx)(1-zx^2)(1-zx^3), z^2=1
-  private static final Polynomial<Polynomial<Q>> DEN = RING.multiply(
-    RING.multiply(
-      RING.multiply(
-        RING.multiply(
-          RING.multiply(
-            RING.multiply(
-              RING.oneMinusXToTheN(1),
-              RING.pow(RING.oneMinusXToTheN(2), 2)),
-            RING.oneMinusXToTheN(3)),
-          RING.oneMinusXToTheN(4)),
-        RING.oneMinusXToTheN(E2.x(), 1)),
-      RING.oneMinusXToTheN(E2.x(), 2)),
-    RING.oneMinusXToTheN(E2.x(), 3));
+  private static final SeriesRing<Z> RING = SeriesRing.SZ;
+  private final Series<Z> mGf;
   private int mN = -1;
+
+  {
+    // The constant component modulo z^2-1 is the average at z = +/-1.
+    Series<Z> den = RING.multiply(RING.oneMinusXToTheN(2), RING.oneMinusXToTheN(4));
+    for (int k = 1; k <= 3; ++k) {
+      den = RING.multiply(den, RING.oneMinusXToTheN(k));
+    }
+    Series<Z> plus = den;
+    Series<Z> minus = den;
+    for (int k = 1; k <= 3; ++k) {
+      plus = RING.multiply(plus, RING.oneMinusXToTheN(k));
+      minus = RING.multiply(minus, RING.onePlusXToTheN(k));
+    }
+    mGf = RING.add(RING.inverse(plus), RING.inverse(minus));
+  }
 
   @Override
   public Z next() {
     if (++mN == 0) {
       return Z.ZERO;
     }
-    final Polynomial<Polynomial<Q>> s = RING.series(RING.one(), DEN, mN);
     Z sum = Z.ZERO;
     for (final Z dd : Jaguar.factor(mN).divisors()) {
       final int d = dd.intValue();
-      sum = sum.add(s.coeff(d).coeff(0).toZ().multiply(Functions.MOBIUS.i(mN / d)));
+      sum = sum.add(mGf.coeff(d).divide2().multiply(Functions.MOBIUS.i(mN / d)));
     }
     return sum;
   }

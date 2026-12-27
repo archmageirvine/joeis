@@ -1,7 +1,7 @@
 package irvine.oeis.a036;
 
-import irvine.math.polynomial.Polynomial;
-import irvine.math.q.Q;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000598;
 
@@ -11,15 +11,19 @@ import irvine.oeis.a000.A000598;
  */
 public class A036996 extends A000598 {
 
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  private final Series<Z> mGf = alkylSeries();
+  private final Series<Z> mG2 = SERIES.substitute(mGf, 2);
+  private final Series<Z> mA = SERIES.pow(mGf, 16);
+  private final Series<Z> mB = SERIES.pow(mG2, 8);
+  private final Series<Z> mC = SERIES.multiply(mGf, SERIES.pow(SERIES.substitute(mGf, 3), 5));
+  private final Series<Z> mD = SERIES.multiply(SERIES.pow(mGf, 4), SERIES.pow(mG2, 6));
+  private final Series<Z> mE = SERIES.pow(SERIES.substitute(mGf, 4), 4);
+
   @Override
   public Z next() {
-    super.next(); // updates mG and mN
-    final Polynomial<Q> gs2 = mG.substitutePower(2, mN);
-    return RING.pow(mG, 16, mN).coeff(mN)
-      .add(RING.pow(gs2, 8, mN).coeff(mN).multiply(3))
-      .add(RING.multiply(mG, RING.pow(mG.substitutePower(3, mN), 5, mN), mN).coeff(mN).multiply(8))
-      .add(RING.multiply(RING.pow(mG, 4, mN), RING.pow(gs2, 6, mN), mN).coeff(mN).multiply(6))
-      .add(RING.pow(mG.substitutePower(4, mN), 4, mN).coeff(mN).multiply(6))
-      .divide(24).toZ();
+    super.next();
+    return mA.coeff(mN).add(mB.coeff(mN).multiply(3)).add(mC.coeff(mN).multiply(8))
+      .add(mD.coeff(mN).multiply(6)).add(mE.coeff(mN).multiply(6)).divide(24);
   }
 }

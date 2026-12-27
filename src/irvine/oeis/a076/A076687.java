@@ -1,10 +1,11 @@
 package irvine.oeis.a076;
 
 import irvine.math.function.Functions;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
 import irvine.math.q.Rationals;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -14,7 +15,7 @@ import irvine.oeis.Sequence0;
  */
 public class A076687 extends Sequence0 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
+  private static final PolynomialRing<Q> RING = new PolynomialRing<>(Rationals.SINGLETON);
   private int mN = -1;
 
   @Override
@@ -28,7 +29,7 @@ public class A076687 extends Sequence0 {
       for (long j = 0; j < k; ++j) {
         prod = RING.multiply(prod, Polynomial.create(Q.ONE, Q.valueOf(-j)));
       }
-      final Polynomial<Q> term = RING.series(RING.monomial(new Q(Functions.FACTORIAL.z(k).square()), 2 * k), RING.pow(prod, 2), mN);
+      final Polynomial<Q> term = SeriesRing.SQ.toPolynomial(SeriesRing.SQ.divide(RING.monomial(new Q(Functions.FACTORIAL.z(k).square()), 2 * k), RING.pow(prod, 2)), mN);
       sum = RING.add(sum, term);
     }
     return sum.coeff(mN).multiply(2).toZ();

@@ -1,13 +1,9 @@
 package irvine.oeis.a084;
 
-import java.util.List;
-
-import irvine.math.group.MatrixField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.graph.SemidefiniteAdjacency;
 import irvine.math.matrix.DefaultMatrix;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Z;
 
 /**
  * A084553 Number of n X n symmetric positive semi-definite matrices with 2's on the main diagonal and -1's and 0's elsewhere.
@@ -15,55 +11,19 @@ import irvine.math.q.Rationals;
  */
 public class A084553 extends A084552 {
 
-  private static final PolynomialRingField<Q> RING = new PolynomialRingField<>(Rationals.SINGLETON);
-
-  private static int signChangesAtZero(final List<Polynomial<Q>> seq) {
-    int prev = 0;
-    int changes = 0;
-    for (final Polynomial<Q> p : seq) {
-      final int s = p.coeff(0).signum();
-      if (s != 0) {
-        if (prev != 0 && s != prev) {
-          ++changes;
-        }
-        prev = s;
-      }
-    }
-    return changes;
-  }
-
-  private static int signChangesAtMinusInfinity(final List<Polynomial<Q>> seq) {
-    int prev = 0;
-    int changes = 0;
-    for (final Polynomial<Q> p : seq) {
-      if (RING.isZero(p)) {
-        continue;
-      }
-      final Q lc = p.leadingCoeff();
-      int s = lc.signum();
-      if ((p.degree() & 1) == 1) {
-        s = -s;
-      }
-      if (s != 0) {
-        if (prev != 0 && s != prev) {
-          ++changes;
-        }
-        prev = s;
-      }
-    }
-    return changes;
+  @Override
+  protected boolean is(final DefaultMatrix<Q> m) {
+    return SemidefiniteAdjacency.is(m);
   }
 
   @Override
-  protected boolean is(final DefaultMatrix<Q> m) {
-    final MatrixField<Q> fld = new MatrixField<>(mN, Rationals.SINGLETON);
-    // This determinant test is for efficiency only
-    if (fld.det(m).signum() < 0) {
-      return false;
+  public Z next() {
+    ++mN;
+    // The all-ones vector gives 2n - 2*edges >= 0.
+    Z sum = Z.ZERO;
+    for (final Z count : SemidefiniteAdjacency.counts(mN, Q.NEG_ONE, Math.min(mN, mN * (mN - 1) / 2), this::is)) {
+      sum = sum.add(count);
     }
-    final Polynomial<Q> p = fld.characteristicPolynomial(m);
-    final List<Polynomial<Q>> sturm = RING.sturmSequence(RING.stripZeroRoots(p));
-    return signChangesAtMinusInfinity(sturm) == signChangesAtZero(sturm);
+    return sum;
   }
 }
-

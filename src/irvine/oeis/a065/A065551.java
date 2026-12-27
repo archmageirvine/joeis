@@ -1,11 +1,8 @@
 package irvine.oeis.a065;
 
-import irvine.math.function.Functions;
-import irvine.math.group.DegreeLimitedPolynomialRingField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.MemoryFunctionInt2;
 import irvine.math.q.Q;
-import irvine.math.q.Rationals;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
@@ -18,22 +15,19 @@ public class A065551 extends Sequence0 {
   private int mN = -1;
   private int mM = 0;
 
-  private Q t(final int n, final int k) {
-    if (k == 0) {
-      return n == 1 ? Q.ONE : Q.ZERO;
+  // Multiply the e.g.f. by sinh(x/2) and compare the coefficient of
+  // x^(2n+2) t^(k+1) in cosh(x*sqrt(1/4+t)) - cosh(x/2).
+  private final MemoryFunctionInt2<Q> mCoeff = new MemoryFunctionInt2<>() {
+    @Override
+    protected Q compute(final int n, final int k) {
+      Q t = new Q(Binomial.binomial(n + 1, k + 1), Z.ONE.shiftLeft(2L * (n - k)));
+      for (int j = k; j < n; ++j) {
+        final Q c = new Q(Binomial.binomial(2L * n + 2, 2L * j + 1), Z.ONE.shiftLeft(2L * (n - j) + 1));
+        t = t.subtract(c.multiply(get(j, k)));
+      }
+      return t.divide(n + 1);
     }
-    final int m = n + 1;
-    final DegreeLimitedPolynomialRingField<Q> inner = new DegreeLimitedPolynomialRingField<>("t", Rationals.SINGLETON, k + 1);
-    final PolynomialRingField<Polynomial<Q>> ring = new PolynomialRingField<>(inner);
-    final Polynomial<Q> sqrt = inner.multiply(inner.sqrt(inner.onePlusXToTheN(Q.FOUR, 1), k), Q.HALF);
-    final Polynomial<Polynomial<Q>> a = ring.cosh(ring.monomial(sqrt, 1), m);
-    final Polynomial<Polynomial<Q>> halfX = ring.monomial(Polynomial.create(Q.HALF), 1);
-    final Polynomial<Polynomial<Q>> cosh = ring.cosh(halfX, m);
-    final Polynomial<Polynomial<Q>> b = ring.subtract(a, cosh);
-    final Polynomial<Polynomial<Q>> sinh = ring.sinh(halfX, m);
-    final Polynomial<Polynomial<Q>> c = ring.series(b, ring.multiply(ring.monomial(inner.x(), 0), sinh), m);
-    return c.coeff(n).coeff(k).multiply(Functions.FACTORIAL.z(n));
-  }
+  };
 
   protected Z select(final Q n) {
     return n.num();
@@ -45,6 +39,6 @@ public class A065551 extends Sequence0 {
       ++mN;
       mM = 0;
     }
-    return select(t(2 * mN + 1, mM));
+    return select(mCoeff.get(mN, mM));
   }
 }

@@ -1,8 +1,5 @@
 package irvine.oeis.a066;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 import irvine.util.bumper.Bumper;
@@ -14,10 +11,31 @@ import irvine.util.bumper.BumperFactory;
  */
 public class A066139 extends Sequence0 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
   private final Bumper mBumper = BumperFactory.leftRange(0, 2);
   private int mN = -1;
   private int[] mCoeff = {};
+
+  // Recover the monic square root from the leading coefficients.
+  private boolean isSquare() {
+    final int d = mN / 2;
+    final Z[] root = new Z[d + 1];
+    root[d] = Z.ONE;
+    for (int k = 2 * d - 1; k >= 0; --k) {
+      Z t = Z.valueOf(mCoeff[k]);
+      for (int i = Math.max(0, k - d + 1); i <= Math.min(k, d - 1); ++i) {
+        t = t.subtract(root[i].multiply(root[k - i]));
+      }
+      if (k >= d) {
+        if (!t.isEven()) {
+          return false;
+        }
+        root[k - d] = t.divide2();
+      } else if (!t.isZero()) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   @Override
   public Z next() {
@@ -34,18 +52,12 @@ public class A066139 extends Sequence0 {
         mCoeff = new int[mN];
         mCoeff[mCoeff.length - 1] = 1;
       }
-      final Polynomial<Z> p = Polynomial.create(mCoeff);
-      try {
-        final Polynomial<Z> sqrt = RING.sqrt(p, mN);
-        if (RING.multiply(sqrt, sqrt).equals(p)) {
-          Z res = Z.ZERO;
-          for (int k = p.degree(); k >= 0; --k) {
-            res = res.multiply(10).add(mCoeff[k]);
-          }
-          return res;
+      if (mCoeff[mN - 1] == 1 && isSquare()) {
+        Z res = Z.ZERO;
+        for (int k = mCoeff.length - 1; k >= 0; --k) {
+          res = res.multiply(10).add(mCoeff[k]);
         }
-      } catch (final UnsupportedOperationException e) {
-        // ok, sqrt not possible
+        return res;
       }
     }
   }

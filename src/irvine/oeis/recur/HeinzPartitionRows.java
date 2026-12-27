@@ -67,6 +67,9 @@ public class HeinzPartitionRows extends AbstractSequence {
     if (length != 0 && c != 0) {
       return length * c;
     }
+    if (order == Order.HEINZ) {
+      return encode(a).compareTo(encode(b));
+    }
     if (order == Order.DESCENDING_PARTS) {
       return direction * Integer.signum(Arrays.compare(a, b));
     }
@@ -86,14 +89,14 @@ public class HeinzPartitionRows extends AbstractSequence {
       }
       return list;
     });
-    if (order != Order.HEINZ) {
+    if (order != Order.HEINZ || length != 0) {
       parts.sort((a, b) -> compare(a, b, order, length, direction));
     }
     final List<Z> row = new ArrayList<>(parts.size());
     for (final int[] p : parts) {
       row.add(encode(p));
     }
-    if (order == Order.HEINZ) {
+    if (order == Order.HEINZ && length == 0) {
       row.sort(Z::compareTo);
     }
     return row;

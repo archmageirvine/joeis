@@ -1,6 +1,7 @@
 package irvine.oeis.a036;
 
-import irvine.math.polynomial.Polynomial;
+import irvine.math.series.Series;
+import irvine.math.series.SeriesRing;
 import irvine.math.z.Z;
 import irvine.oeis.a000.A000081;
 
@@ -18,36 +19,36 @@ public class A036364 extends A000081 {
                                                                                               1 - B(x )
    */
 
-  private final Polynomial<Z> mB = RING.empty();
+  private static final SeriesRing<Z> SERIES = SeriesRing.SZ;
+  private final Series<Z> mB = rootedTrees();
+  private final Series<Z> mB2 = SERIES.substitute(mB, 2);
+  private final Series<Z> mB4 = SERIES.substitute(mB, 4);
+  private final Series<Z> mB2p2 = SERIES.square(mB2);
+  private final Series<Z> mBp2 = SERIES.square(mB);
+  private final Series<Z> mBp3 = SERIES.multiply(mBp2, mB);
+  private final Series<Z> mBp4 = SERIES.square(mBp2);
+  private final Series<Z> mMixed = SERIES.multiply(mB, mB2);
+  private final Series<Z> mMixed2 = SERIES.multiply(mBp2, mB2);
+  private final Series<Z> mA = SERIES.divide(SERIES.multiply(SERIES.add(mB, mB2), mB2p2), SERIES.subtract(SERIES.one(), mB2));
+  private final Series<Z> mC = SERIES.divide(SERIES.multiply(mBp4, mB), SERIES.subtract(SERIES.one(), mB));
+
   {
     setOffset(3);
     for (int k = 0; k < 3; ++k) {
-      mB.add(super.next());
+      super.next();
     }
   }
-  private int mN = 2;
 
   @Override
   public Z next() {
-    mB.add(super.next());
-    ++mN;
-    final Polynomial<Z> b2 = mB.substitutePower(2, mN);
-    final Polynomial<Z> b4 = mB.substitutePower(4, mN);
-    final Polynomial<Z> b2p2 = RING.multiply(b2, b2, mN);
-    final Polynomial<Z> bp2 = RING.multiply(mB, mB, mN);
-    final Polynomial<Z> bp3 = RING.multiply(bp2, mB, mN);
-    final Polynomial<Z> bp4 = RING.multiply(bp3, mB, mN);
-    final Polynomial<Z> bp5 = RING.multiply(bp4, mB, mN);
-    final Polynomial<Z> a = RING.series(RING.multiply(RING.multiply(RING.add(mB, b2), b2p2, mN), Z.EIGHT), RING.subtract(RING.one(), b2), mN);
-    final Polynomial<Z> b = RING.series(RING.multiply(bp5, Z.EIGHT), RING.subtract(RING.one(), mB), mN);
-    return bp3.coeff(mN).multiply(4)
-      .add(RING.multiply(mB, b2, mN).coeff(mN).multiply(4))
-      .add(bp4.coeff(mN).multiply(5))
-      .add(RING.multiply(bp2, b2, mN).coeff(mN).multiply2())
-      .add(b2p2.coeff(mN).multiply(7))
-      .add(b4.coeff(mN).multiply2())
-      .add(b.coeff(mN))
-      .add(a.coeff(mN))
-      .divide(8);
+    final int n = size();
+    super.next();
+    return mBp3.coeff(n).multiply(4)
+      .add(mMixed.coeff(n).multiply(4))
+      .add(mBp4.coeff(n).multiply(5))
+      .add(mMixed2.coeff(n).multiply2())
+      .add(mB2p2.coeff(n).multiply(7))
+      .add(mB4.coeff(n).multiply2())
+      .divide(8).add(mA.coeff(n)).add(mC.coeff(n));
   }
 }

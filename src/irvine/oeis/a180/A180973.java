@@ -1,15 +1,14 @@
 package irvine.oeis.a180;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A180973 Numbers n such that 9^10 + n^2 is a square.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
-public class A180973 extends FiniteSequence {
+public class A180973 extends A180972 {
 
   /** Construct the sequence. */
   public A180973() {
-    super(1, FINITE, 0, 78732, 262440, 796068, 2391120, 7174332, 21523320, 64570068, 193710240L, 581130732L, 1743392200L);
+    super(9);
   }
 }

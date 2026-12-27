@@ -1,8 +1,9 @@
 package irvine.oeis.a079;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
+import irvine.math.group.PolynomialRing;
 import irvine.math.polynomial.Polynomial;
+import irvine.math.series.SeriesRing;
+import irvine.math.z.Integers;
 import irvine.math.z.Z;
 import irvine.oeis.a221.A221492;
 import irvine.oeis.a221.A221494;
@@ -13,7 +14,7 @@ import irvine.oeis.a221.A221494;
  */
 public class A079146 extends A221494 {
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
+  private static final PolynomialRing<Z> RING = new PolynomialRing<>(Integers.SINGLETON);
   private final A221492 mTSeq = new A221492();
   private final Polynomial<Z> mT = RING.empty();
   private int mN = 0;
@@ -30,7 +31,7 @@ public class A079146 extends A221494 {
     ++mN;
     mT.add(mTSeq.next());
     final Polynomial<Polynomial<Z>> s = gf(mN, mN);
-    final Polynomial<Z> e = RING.series(RING.x(), RING.oneMinusXToTheN(1), mN);
+    final Polynomial<Z> e = SeriesRing.SZ.toPolynomial(SeriesRing.SZ.divide(RING.x(), RING.oneMinusXToTheN(1)), mN);
     int k = -1;
     Polynomial<Z> sum = RING.zero();
     for (final Polynomial<Z> u : s) {
@@ -39,4 +40,3 @@ public class A079146 extends A221494 {
     return sum.coeff(mN);
   }
 }
-

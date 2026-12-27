@@ -1,15 +1,13 @@
 package irvine.oeis.a298;
 
-import irvine.oeis.FiniteSequence;
-
 /**
  * A298809 Growth series for group with presentation &lt; S, T : S^2 = T^3 = (S*T)^5 = 1 &gt;.
- * @author Georg Fischer
+ * @author Georg Fischer, Gregory Morse
  */
-public class A298809 extends FiniteSequence {
+public class A298809 extends A298808 {
 
   /** Construct the sequence. */
   public A298809() {
-    super(1, 3, 4, 6, 8, 10, 8, 10, 6, 3, 1);
+    super(5);
   }
 }

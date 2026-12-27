@@ -1,6 +1,7 @@
 package irvine.oeis.a123;
 
 import irvine.math.function.Functions;
+import irvine.math.matrix.StableRowSumMatrices;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.polynomial.Polynomial;
 import irvine.math.z.Z;
@@ -41,9 +42,17 @@ public class A123551 extends A339063 {
           fixed = RING.add(fixed, RING.multiply(edgesPoly(p, degreeLimit - d), IntegerPartition.permCount(p).multiply(weight)));
         }
       }
-      sum = RING.add(sum, RING.divide(fixed, Functions.FACTORIAL.z(k)).shift(d));
+      sum = RING.add(sum, divide(fixed, Functions.FACTORIAL.z(k)).shift(d));
     }
     return sum;
+  }
+
+  /**
+   * Count all graphs without endpoints by number of edges, ignoring isolates.
+   * @return the edge counter
+   */
+  public StableRowSumMatrices leafless() {
+    return StableRowSumMatrices.leafless(hasMultipleEdges());
   }
 
   @Override

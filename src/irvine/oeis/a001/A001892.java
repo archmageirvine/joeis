@@ -1,8 +1,6 @@
 package irvine.oeis.a001;
 
-import irvine.math.group.IntegerField;
-import irvine.math.group.PolynomialRingField;
-import irvine.math.polynomial.Polynomial;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
 
@@ -25,24 +23,31 @@ public class A001892 extends AbstractSequence {
     super(2);
   }
 
-  private static final PolynomialRingField<Z> RING = new PolynomialRingField<>(IntegerField.SINGLETON);
-  private static final Polynomial<Z> POLY = Polynomial.create(1, -1);
-
   protected int delta() {
     return 1;
   }
 
   private int mN = delta();
-  private Polynomial<Z> mP = RING.pow(POLY, mN);
 
   @Override
   public Z next() {
-    ++mN;
-    mP = RING.multiply(mP, POLY);
-    Polynomial<Z> p = RING.one();
-    for (int j = 1; j <= mN; ++j) {
-      p = RING.multiply(p, RING.oneMinusXToTheN(j));
+    final int r = ++mN - 1 - delta();
+    // Up to degree r the inversion enumerator is Euler's product divided by (1-x)^n.
+    Z sum = Z.ZERO;
+    Z binomial = Binomial.binomial(mN + r - 1, r);
+    for (int k = 0, j = 0; j <= r; ++k) {
+      final long left = (long) k * (3L * k - 1) / 2;
+      final long right = left + k;
+      while (j <= right && j <= r) {
+        if (j == left || j == right) {
+          sum = sum.signedAdd((k & 1) == 0, binomial);
+        }
+        ++j;
+        if (j <= r) {
+          binomial = binomial.multiply(r - j + 1).divide(mN + r - j);
+        }
+      }
     }
-    return RING.coeff(p, mP, mN - 1 - delta());
+    return sum;
   }
 }

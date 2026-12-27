@@ -1,15 +1,45 @@
 package irvine.oeis.a063;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import irvine.math.predicate.Predicates;
+import irvine.math.z.Z;
 import irvine.oeis.FiniteSequence;
 
 /**
  * A063950 Of course every number is the sum of 4 squares; these are the numbers not of the form 4m+2 such that the first square can be taken to be any positive square &lt; n.
  * @author Georg Fischer
+ * @author Gregory Morse
  */
 public class A063950 extends FiniteSequence {
 
+  private static boolean accepts(final int n, final int start) {
+    for (int k = start; k * k < n; ++k) {
+      if (Predicates.SUM_OF_4_SQUARES.is(n - k * k)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  static List<Z> terms(final int start, final boolean odd) {
+    // For odd n > 32^2 we can force n-k^2 to require four squares:
+    // use k=2,4 for n=3,7 mod 8, respectively. For n=5,1 mod 8,
+    // take k^2 = n-28 mod 32 or n-112 mod 128, respectively
+    // (the odd squares up to 31^2 cover every 1 mod 8 residue mod 128).
+    // For n divisible by 8 take k=1; for n=4m with m odd double m's witness.
+    final List<Z> res = new ArrayList<>();
+    for (int n = odd ? 1 : 0; n <= 4 * 32 * 32; n += odd ? 2 : 1) {
+      if (n % 4 != 2 && accepts(n, start)) {
+        res.add(Z.valueOf(n));
+      }
+    }
+    return res;
+  }
+
   /** Construct the sequence. */
   public A063950() {
-    super(1, FINITE, 0, 1, 3, 4, 5, 7, 9, 12, 13, 15, 17, 20, 21, 25, 28, 33, 36, 41, 45, 49, 52, 57, 60, 65, 68, 73, 81, 84, 89, 97, 100, 105, 129, 132, 145, 153, 164, 169, 177, 180, 185, 196, 201, 209, 217, 225, 228, 257, 260, 273, 292, 297, 305, 313, 324, 329, 345, 353, 356, 385, 388, 420, 425, 433, 441, 481, 513, 516, 561, 580, 585, 609, 612, 676, 689, 697, 708, 713, 740, 804, 817, 825, 836, 868, 900, 945, 1028, 1092, 1188, 1220, 1252, 1316, 1380, 1412, 1540, 1700, 1732, 1764, 1924, 2052, 2244, 2340, 2436, 2756, 2788, 2852, 3268, 3300, 3780);
+    super(1, FINITE, terms(1, false));
   }
 }

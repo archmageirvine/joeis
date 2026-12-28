@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A398280
+ * A398280 Lexicographically earliest sequence of distinct nonnegative integers such that the absolute difference of two consecutive terms can be computed with carries.
  * @author Gregory Morse
  */
 public class A398280 extends Sequence0 {

@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a064.A064389;
 
 /**
- * A126712 Height of steps in Recamán's sequence A064389.
+ * A126712 Height of steps in Recam\u00e1n's sequence A064389.
  * @author Gregory Morse
  */
 public class A126712 extends Sequence1 {

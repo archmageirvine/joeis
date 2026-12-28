@@ -4,7 +4,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a096.A096234;
 
 /**
- * A336984 Colombian numbers that are also Bogotá numbers.
+ * A336984 Colombian numbers that are also Bogot\u00e1 numbers.
  * @author Gregory Morse
  */
 public class A336984 extends FilterSequence {

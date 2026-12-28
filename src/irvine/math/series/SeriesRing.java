@@ -429,6 +429,24 @@ public class SeriesRing<E> extends AbstractField<Series<E>> {
 
   /**
    * Raise a series to a power.
+   * This version assumes <code>s(0)!=0</code>, but works in self-referential situations.
+   * @param s the series
+   * @param n power
+   * @return <code>s^n</code>
+   * @throws IllegalArgumentException if <code>n&lt;0</code>
+   */
+  public Series<E> powUnsafe(final Series<E> s, final long n) {
+    if (n == 0) {
+      return one();
+    }
+    if (n == 1 || s == zero()) {
+      return s;
+    }
+    return new Power<>(mElementField, s, n);
+  }
+
+  /**
+   * Raise a series to a power.
    * @param s the series
    * @param n power
    * @return <code>s^n</code>

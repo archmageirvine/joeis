@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a005.A005132;
 
 /**
- * A187921 Positions k of addition steps in Recamán's sequence where A005132(k-1)&lt;=k.
+ * A187921 Positions k of addition steps in Recam\u00e1n's sequence where A005132(k-1)&lt;=k.
  * @author Gregory Morse
  */
 public class A187921 extends Sequence1 {

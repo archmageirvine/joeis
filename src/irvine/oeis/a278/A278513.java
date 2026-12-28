@@ -5,7 +5,7 @@ import irvine.oeis.a276.A276573;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A278513 Möbius function mu applied to the n-th term of the infinite trunk of least squares beanstalk: a(n) = A008683(A276573(n)).
+ * A278513 M\u00f6bius function mu applied to the n-th term of the infinite trunk of least squares beanstalk: a(n) = A008683(A276573(n)).
  * @author Gregory Morse
  */
 public class A278513 extends DirectTransformSequence {

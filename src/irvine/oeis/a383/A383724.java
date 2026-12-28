@@ -6,7 +6,7 @@ import irvine.oeis.a382.A382679;
 import irvine.oeis.transform.DirectTransformSequence;
 
 /**
- * A383724
+ * A383724 a(n) = A378762(A382680(n)).
  * @author Gregory Morse
  */
 public class A383724 extends DirectTransformSequence {

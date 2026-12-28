@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a002.A002808;
 
 /**
- * A137925 a(n) = the largest divisor of n that is coprime to A002808(n). (A002808(n) = the n-th composite.)
+ * A137925 a(n) = the largest divisor of n that is coprime to A002808(n). (A002808(n) = the n-th composite.).
  * @author Gregory Morse
  */
 public class A137925 extends Sequence1 {

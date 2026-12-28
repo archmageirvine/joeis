@@ -4,7 +4,7 @@ import irvine.oeis.DistinctFactorProducts;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A274280 Numbers that are a product of distinct Lucas numbers (1,3,4,7,11,...)
+ * A274280 Numbers that are a product of distinct Lucas numbers (1,3,4,7,11,...).
  * @author Gregory Morse
  */
 public class A274280 extends DistinctFactorProducts {

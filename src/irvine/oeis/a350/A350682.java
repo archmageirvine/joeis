@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A350682 Möbius values of triangular numbers under divisibility relation.
+ * A350682 M\u00f6bius values of triangular numbers under divisibility relation.
  * @author Gregory Morse
  */
 public class A350682 extends Sequence1 {

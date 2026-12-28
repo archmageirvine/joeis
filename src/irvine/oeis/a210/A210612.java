@@ -7,7 +7,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a005.A005132;
 
 /**
- * A210612 Number of nonnegative integers smaller than the largest number of Recamán's A005132 after the n-th stage that are not yet in Recamán's sequence at that stage.
+ * A210612 Number of nonnegative integers smaller than the largest number of Recam\u00e1n's A005132 after the n-th stage that are not yet in Recam\u00e1n's sequence at that stage.
  * @author Gregory Morse
  */
 public class A210612 extends AbstractSequence {

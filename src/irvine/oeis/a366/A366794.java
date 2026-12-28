@@ -5,7 +5,7 @@ import irvine.oeis.transform.BalancedTernaryArithmetic;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A366794 Binary encoding of the twos (-1's) in the balanced ternary representation of Per Nørgård's "infinity sequence".
+ * A366794 Binary encoding of the twos (-1's) in the balanced ternary representation of Per N\u00f8rg\u00e5rd's "infinity sequence".
  * @author Gregory Morse
  */
 public class A366794 extends SimpleTransformSequence {

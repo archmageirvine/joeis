@@ -3,7 +3,7 @@ package irvine.oeis.a379;
 import irvine.oeis.transform.MobiusTransformSequence;
 
 /**
- * A379218 Möbius transform of A379108.
+ * A379218 M\u00f6bius transform of A379108.
  * @author Gregory Morse
  */
 public class A379218 extends MobiusTransformSequence {

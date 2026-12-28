@@ -6,7 +6,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a096.A096234;
 
 /**
- * A336986 Numbers that are not Colombian and not Bogotá.
+ * A336986 Numbers that are not Colombian and not Bogot\u00e1.
  * @author Gregory Morse
  */
 public class A336986 extends FilterSequence {

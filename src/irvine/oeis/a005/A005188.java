@@ -16,14 +16,22 @@ public class A005188 extends FiniteSequence {
     }
   }
 
-  private static final Z[] POSITIVE = new Decimal().getInitTerms();
+  private boolean mFirst = true;
 
   /** Construct the sequence. */
   public A005188() {
     super(1, FINITE, new Z[0]);
-    add(Z.ZERO);
-    for (final Z n : POSITIVE) {
-      add(n);
+  }
+
+  @Override
+  public Z next() {
+    if (mFirst) {
+      add(Z.ZERO);
+      for (final Z n : new Decimal().getInitTerms()) {
+        add(n);
+      }
+      mFirst = false;
     }
+    return super.next();
   }
 }

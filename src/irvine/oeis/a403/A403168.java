@@ -216,7 +216,7 @@ public class A403168 extends Sequence0 {
     mChosen = new int[2 * mN];
     mD4 = new HashMap<>();
     dfs(0, 0, new BitSet(mM), new int[mN]);
-    Set<String> affine = new HashSet<>();
+    final Set<String> affine = new HashSet<>();
     for (int[] selected : mD4.values()) {
       final String key = affineKey(selected);
       if (key != null) {

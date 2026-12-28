@@ -16,7 +16,7 @@ public class A400849 extends A002808 {
     {0, 0, 1, 0}
   };
 
-  private long[][] multiply(long[][] a, long[][] b, long mod) {
+  private long[][] multiply(final long[][] a, final long[][] b, final long mod) {
     final long[][] c = new long[4][4];
     for (int i = 0; i < 4; ++i) {
       for (int j = 0; j < 4; ++j) {
@@ -28,7 +28,7 @@ public class A400849 extends A002808 {
     return c;
   }
 
-  private long[][] power(long[][] a, long exp, long mod) {
+  private long[][] power(long[][] a, long exp, final long mod) {
     final long[][] result = {
       {1, 0, 0, 0},
       {0, 1, 0, 0},

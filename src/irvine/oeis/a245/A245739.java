@@ -5,7 +5,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A245739 Decimal expansion of z_kag, the bulk limit of the number of spanning trees on a kagom√© lattice.
+ * A245739 Decimal expansion of z_kag, the bulk limit of the number of spanning trees on a kagom\u00e9 lattice.
  * @author Georg Fischer
  */
 public class A245739 extends DecimalExpansionSequence {

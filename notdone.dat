@@ -2270,3 +2270,4 @@ A087889 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the le
 A087890 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
 A087934 a(n) is the least k>=0 such that P(x)=(x-1)*(x-2)*..(x-n)-k has only 1 real root if n is odd, only 2 real roots if n is even.
 A087983 Number of different values taken by the permanent of n X n (0,1)-matrices. (Decent C++ available)
+A088017 Numbers not expressible as sum or difference of a nonzero cube and a nonzero square.

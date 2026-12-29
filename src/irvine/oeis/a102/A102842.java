@@ -6,7 +6,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a000.A000019;
 
 /**
- * A102842 Insipid numbers: n is defined to be insipid if &quot;G is a primitive subgroup of the symmetric group S_n&quot; implies that &quot;G=A_n or G=S_n&quot;.
+ * A102842 Insipid numbers: n is defined to be insipid if "G is a primitive subgroup of the symmetric group S_n" implies that "G=A_n or G=S_n".
  * @author Georg Fischer
  */
 public class A102842 extends FilterPositionSequence {

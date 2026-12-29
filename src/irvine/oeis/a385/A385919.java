@@ -4,7 +4,7 @@ package irvine.oeis.a385;
 import irvine.oeis.DeadSequence;
 
 /**
- * A385919 Incorrect version of &quot;Number of non-isomorphic round-robin tournament schedules for 2*n players&quot;.
+ * A385919 Incorrect version of "Number of non-isomorphic round-robin tournament schedules for 2*n players".
  * @author Georg Fischer
  */
 public class A385919 extends DeadSequence {

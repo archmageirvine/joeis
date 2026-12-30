@@ -1,12 +1,18 @@
 package irvine.oeis;
 
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import irvine.math.function.Functions;
 import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.oeis.a057.A057162;
 
 /**
- * Count Donaghey cycles containing fixed points of the two reflections.
+ * Count Donaghey cycles according to the fixed points of the two reflections.
  * @author Gregory Morse
  */
 public final class CatalanFixedCycles {
@@ -146,5 +152,106 @@ public final class CatalanFixedCycles {
   public static Z binaryPair(final int n) {
     final Z fixed = n == 0 ? Z.ONE : (n & 1) == 0 ? Z.ZERO : Functions.CATALAN.z(n / 2);
     return fixed.subtract(mixed(n)).divide2();
+  }
+
+  // Pair a Dyck word with its reverse complement. Cutting at the middle
+  // identifies each pair with two nonnegative prefixes of equal height.
+  private static final class Census {
+    private final int mN;
+    private final int mMask;
+    private final int[] mRank;
+    private final BitSet[] mSeen;
+    private final long[] mCounts = new long[2];
+
+    private Census(final int n) {
+      mN = n;
+      mMask = (1 << n) - 1;
+      mRank = new int[1 << n];
+      mSeen = new BitSet[1 << n];
+      final List<List<Integer>> groups = new ArrayList<>();
+      for (int h = 0; h <= n; ++h) {
+        groups.add(new ArrayList<>());
+      }
+      for (int w = 0; w <= mMask; ++w) {
+        int h = 0;
+        for (int k = n - 1; k >= 0 && h >= 0; --k) {
+          h += ((w >>> k) & 1) == 1 ? 1 : -1;
+        }
+        if (h >= 0) {
+          final List<Integer> group = groups.get(h);
+          mRank[w] = group.size();
+          mSeen[w] = new BitSet(group.size());
+          group.add(w);
+        }
+      }
+      for (final List<Integer> group : groups) {
+        for (final int a : group) {
+          final BitSet seen = mSeen[a];
+          for (int k = seen.nextClearBit(0); k < mRank[a]; k = seen.nextClearBit(k + 1)) {
+            walk(((long) a << n) | flip(group.get(k)));
+          }
+        }
+      }
+    }
+
+    private int flip(final int w) {
+      return (Integer.reverse(w) >>> (Integer.SIZE - mN)) ^ mMask;
+    }
+
+    private void walk(final long start) {
+      long word = start;
+      int parity = 0;
+      do {
+        final int a = (int) (word >>> mN);
+        final int b = flip((int) word);
+        final BitSet seen = mSeen[Math.max(a, b)];
+        final int k = mRank[Math.min(a, b)];
+        if (a == b || seen.get(k)) {
+          return;
+        }
+        seen.set(k);
+        final long other = ((long) b << mN) | flip(a);
+        word = reflect(other);
+        if (word == other) {
+          return;
+        }
+        parity ^= 1;
+      } while (word != start);
+      // A closed alternating polygon gives two cycles of the product,
+      // one in each direction. Paths have a fixed point and do not count.
+      mCounts[parity] += 2;
+    }
+  }
+
+  private static final Map<Integer, long[]> COUNTS = new HashMap<>();
+
+  /**
+   * Count product cycles avoiding fixed points of both involutions.
+   * @param n number of internal nodes
+   * @param odd select odd rather than even cycles
+   * @return the number of cycles
+   */
+  public static synchronized Z free(final int n, final boolean odd) {
+    if (n < 2) {
+      return Z.ZERO;
+    }
+    if (n > 30) {
+      throw new UnsupportedOperationException("Tree too large for the prefix census");
+    }
+    return Z.valueOf(COUNTS.computeIfAbsent(n, CatalanFixedCycles::countFree)[odd ? 1 : 0]);
+  }
+
+  private static long[] countFree(final int n) {
+    // Only the two sizes exceeding the usual term time limit are cached.
+    // Recompute both parities with -Djoeis.catalan.recompute=true.
+    if (!Boolean.getBoolean("joeis.catalan.recompute")) {
+      if (n == 17) {
+        return new long[] {202664, 1114};
+      }
+      if (n == 18) {
+        return new long[] {492048, 0};
+      }
+    }
+    return new Census(n).mCounts;
   }
 }

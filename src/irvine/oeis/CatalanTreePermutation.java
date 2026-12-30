@@ -149,6 +149,39 @@ public class CatalanTreePermutation extends A014486 {
     }
   }
 
+  // Extract alternate bits, starting with the low bit.
+  private static int compact(int v) {
+    int result = 0;
+    for (int bit = 1; v != 0; bit <<= 1, v >>>= 2) {
+      result |= (v & 1) * bit;
+    }
+    return result;
+  }
+
+  /**
+   * Decode a row of Karttunen's table of type B bijections.
+   * @param row zero-based row of A073200
+   * @return the corresponding tree transformation
+   */
+  public static UnaryOperator<SExpression> typeB(final int row) {
+    if (row == 0) {
+      return SExpression::exch;
+    }
+    if (row == 1) {
+      return A072796::s072796;
+    }
+    if ((row & 1) != 0) {
+      // Undo the bit interleaving of twice the compressed left index and the right index.
+      final int k = compact(row >>> 2);
+      final UnaryOperator<SExpression> left = typeB(k < 2 ? k : 2 * (k - 1));
+      final UnaryOperator<SExpression> right = typeB(compact(row >>> 1));
+      return t -> left.apply(right.apply(t));
+    }
+    final UnaryOperator<SExpression> f = typeB((row - 2) / 10);
+    final int mode = (row - 2) / 2 % 5;
+    return t -> traverse(f, t, mode == 1 || mode == 4, mode == 1 || mode == 3, mode == 0, mode == 0 || mode == 2 || mode == 4);
+  }
+
   private static SExpression reflect(final SExpression s) {
     return SExpression.binexp2pars(A057162.reflectBinTree(s.toZ()));
   }

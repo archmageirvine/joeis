@@ -7,17 +7,23 @@ import java.util.Map;
 import irvine.math.z.Z;
 
 /**
- * Lyndon and co-Lyndon factorizations of a composition word.
+ * Lyndon and co-Lyndon factorizations of words and compositions.
  * @author Gregory Morse
  */
 public final class CompositionLyndonCounts {
   private CompositionLyndonCounts() {
   }
 
-  private static Map<Z, Integer> factors(final int[] word, final boolean dual) {
+  /**
+   * Factor a word in nonincreasing order by Duval's algorithm.
+   * @param word ordered symbols
+   * @param dual reverse the alphabet order
+   * @return factor lengths in occurrence order, including repetitions
+   */
+  public static int[] lengths(final int[] word, final boolean dual) {
+    final int[] lengths = new int[word.length];
+    int count = 0;
     final int direction = dual ? -1 : 1;
-    final Map<Z, Integer> result = new HashMap<>();
-    // Duval's factorization with either orientation of the alphabet.
     for (int i = 0; i < word.length;) {
       int j = i + 1;
       int k = i;
@@ -26,11 +32,21 @@ public final class CompositionLyndonCounts {
         ++j;
       }
       final int len = j - k;
-      final Z rank = CompositionParts.rank(Arrays.copyOfRange(word, i, i + len));
       while (i <= k) {
-        result.merge(rank, 1, Integer::sum);
+        lengths[count++] = len;
         i += len;
       }
+    }
+    return Arrays.copyOf(lengths, count);
+  }
+
+  private static Map<Z, Integer> factors(final int[] word, final boolean dual) {
+    final Map<Z, Integer> result = new HashMap<>();
+    int i = 0;
+    for (final int len : lengths(word, dual)) {
+      final Z rank = CompositionParts.rank(Arrays.copyOfRange(word, i, i + len));
+      result.merge(rank, 1, Integer::sum);
+      i += len;
     }
     return result;
   }
@@ -42,7 +58,7 @@ public final class CompositionLyndonCounts {
    * @return the number of primitive factors, with repetitions
    */
   public static int length(final int[] parts, final boolean dual) {
-    return factors(parts, dual).values().stream().mapToInt(Integer::intValue).sum();
+    return lengths(parts, dual).length;
   }
 
   private static boolean divides(final int part, final int target, final int[] bases) {

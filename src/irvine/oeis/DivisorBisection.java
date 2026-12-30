@@ -5,7 +5,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.PriorityQueue;
 
 import irvine.factor.factor.Jaguar;
 import irvine.factor.util.FactorSequence;
@@ -16,8 +15,6 @@ import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 import irvine.math.z.ZUtils;
 import irvine.oeis.a001.A001694;
-import irvine.oeis.a005.A005117;
-import irvine.oeis.memory.MemorySequence;
 
 /**
  * Counts or detects equal-sum partitions of selected sets of divisors.
@@ -404,56 +401,14 @@ public final class DivisorBisection {
   }
 
   /** Expand divisor-set predicates preserved by coprime squarefree factors. */
-  public static class CoreMultiples extends Sequence1 {
-    private static final class Progression implements Comparable<Progression> {
-      private final Z mCore;
-      private int mIndex = 0;
-      private Z mValue;
-
-      private Progression(final Z core) {
-        mCore = core;
-        mValue = core;
-      }
-
-      @Override
-      public int compareTo(final Progression other) {
-        return mValue.compareTo(other.mValue);
-      }
-    }
-
-    private final Kind mKind;
-    private final Sequence mPowerful = new A001694();
-    private final MemorySequence mSquarefree = MemorySequence.cachedSequence(new A005117());
-    private final PriorityQueue<Progression> mRows = new PriorityQueue<>();
-    private Z mCore = mPowerful.next();
+  public static class CoreMultiples extends PowerfulPartSequence {
 
     /**
      * Construct the multiplicative expansion.
      * @param kind a divisor set scaled by any coprime squarefree factor
      */
     protected CoreMultiples(final Kind kind) {
-      mKind = kind;
-    }
-
-    @Override
-    public Z next() {
-      // The powerful part is unique. Open an unseen row only when its
-      // least possible value can precede the current minimum.
-      while (mRows.isEmpty() || mCore.compareTo(mRows.peek().mValue) <= 0) {
-        if (exists(mCore.longValueExact(), mKind, false)) {
-          mRows.add(new Progression(mCore));
-        }
-        mCore = mPowerful.next();
-      }
-      final Progression row = mRows.remove();
-      final Z value = row.mValue;
-      Z cofactor;
-      do {
-        cofactor = mSquarefree.a(++row.mIndex);
-      } while (!cofactor.gcd(row.mCore).isOne());
-      row.mValue = cofactor.multiply(row.mCore);
-      mRows.add(row);
-      return value;
+      super(1, new FilterSequence(1, new A001694(), n -> exists(n.longValueExact(), kind, false)));
     }
   }
 

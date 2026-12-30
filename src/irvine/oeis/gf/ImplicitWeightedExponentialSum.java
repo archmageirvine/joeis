@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * Unit series satisfying Sum_{m &gt;= 0} (m*x*A(m*x)^s)^m exp(-m*x*A(m*x)^s)/m! = A(x).
+ * Unit series with configurable coefficient weights, by default satisfying Sum_{m &gt;= 0} (m*x*A(m*x)^s)^m exp(-m*x*A(m*x)^s)/m! = A(x).
  * @author Gregory Morse
  */
 public class ImplicitWeightedExponentialSum extends Sequence0 {
@@ -36,17 +36,25 @@ public class ImplicitWeightedExponentialSum extends Sequence0 {
     mPowers.add(RING.one());
   }
 
+  /**
+   * Weight of the coefficient of x^(n-k) in A(x)^(s*k).
+   * @param n output index
+   * @param k power index
+   * @return the finite difference of m^n at zero divided by k!
+   */
+  protected Z weight(final int n, final int k) {
+    return Functions.STIRLING2.z(n, k);
+  }
+
   @Override
   public Z next() {
     if (++mN == 0) {
       return Z.ONE;
     }
     mPowers.add(RING.cache(RING.multiply(mPowers.get(mN - 1), mBlock)));
-    // After collecting powers of m*x*A(m*x)^s, dilation combines the m weights
-    // into the finite difference of m^n, divided by k!, namely S(n,k).
     Z total = Z.ZERO;
     for (int k = 1; k <= mN; ++k) {
-      total = total.add(Functions.STIRLING2.z(mN, k).multiply(mPowers.get(k).coeff(mN - k)));
+      total = total.add(weight(mN, k).multiply(mPowers.get(k).coeff(mN - k)));
     }
     mValues.add(total);
     return total;

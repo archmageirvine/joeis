@@ -56,8 +56,10 @@ public final class RoughAbundancy {
     }
   }
 
-  private Z solve(final long skip) {
-    if (enough(Z.ONE, Z.ONE)) {
+  private Z solve(final long skip, final long denominator) {
+    // Scale sigma throughout so comparisons remain integral.
+    final Z scale = Z.valueOf(denominator);
+    if (enough(Z.ONE, scale)) {
       return Z.ONE;
     }
     final Fast prime = new Fast();
@@ -67,12 +69,12 @@ public final class RoughAbundancy {
     }
     // Start with a feasible product of the largest prime powers <= p.
     Z product = Z.ONE;
-    Z sigma = Z.ONE;
+    Z sigma = scale;
     do {
       p = prime.nextPrime(p);
       mPrimes.add(p);
       product = Z.ONE;
-      sigma = Z.ONE;
+      sigma = scale;
       for (final long q : mPrimes) {
         long power = q;
         while (power <= p / q) {
@@ -85,7 +87,7 @@ public final class RoughAbundancy {
     mBest = product;
 
     product = Z.ONE;
-    sigma = Z.ONE;
+    sigma = scale;
     Z phi = Z.ONE;
     for (int k = 0; ; ++k) {
       if (k == mPrimes.size()) {
@@ -102,7 +104,7 @@ public final class RoughAbundancy {
         return product;
       }
       phi = phi.multiply(q - 1);
-      if (product.compareTo(phi.multiply(mTarget)) > 0) {
+      if (product.multiply(scale).compareTo(phi.multiply(mTarget)) > 0) {
         search(k + 1, 1, product, sigma);
       }
     }
@@ -116,6 +118,21 @@ public final class RoughAbundancy {
    * @return least qualifying integer
    */
   public static Z least(final long skip, final long target, final boolean strict) {
-    return new RoughAbundancy(target, strict).solve(skip);
+    return least(skip, target, 1, strict);
+  }
+
+  /**
+   * Find the least qualifying integer for a rational abundancy threshold.
+   * @param skip number of excluded initial primes
+   * @param numerator numerator of the threshold
+   * @param denominator positive denominator of the threshold
+   * @param strict whether equality is excluded
+   * @return least qualifying integer
+   */
+  public static Z least(final long skip, final long numerator, final long denominator, final boolean strict) {
+    if (denominator <= 0) {
+      throw new IllegalArgumentException();
+    }
+    return new RoughAbundancy(numerator, strict).solve(skip, denominator);
   }
 }

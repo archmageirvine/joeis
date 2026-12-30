@@ -115,14 +115,24 @@ public final class UnitTriangularMatrix {
    * @return next row of T
    */
   public static Z[] solvePowerRow(final BiFunction<Integer, Integer, Z> entry, final Z[] powered, final long p) {
+    return solvePowerRow(entry, powered, Z.valueOf(p));
+  }
+
+  /**
+   * Recover a row when the exponent need not fit in a long.
+   * @param entry entries of the previously completed rows of T
+   * @param powered next row of T^power, with diagonal one
+   * @param power positive exponent for a noninitial row
+   * @return next row of T
+   */
+  public static Z[] solvePowerRow(final BiFunction<Integer, Integer, Z> entry, final Z[] powered, final Z power) {
     final int n = powered.length - 1;
     if (n == 0) {
       return unitRow(0);
     }
-    if (p <= 0) {
+    if (power.signum() <= 0) {
       throw new IllegalArgumentException("Positive power required");
     }
-    final Z power = Z.valueOf(p);
     final Q[] inverse = new Q[n];
     final Z[] coefficients = new Z[n];
     // For N = T - I, the powered off-diagonal row is
@@ -135,7 +145,7 @@ public final class UnitTriangularMatrix {
     inverse[0] = new Q(Z.ONE, power);
     for (int k = 1; k < n; ++k) {
       Q sum = Q.ZERO;
-      for (int j = 1; j <= Math.min(k, p - 1); ++j) {
+      for (int j = 1; j <= k && !coefficients[j].isZero(); ++j) {
         sum = sum.add(inverse[k - j].multiply(coefficients[j]));
       }
       inverse[k] = sum.negate().divide(power);

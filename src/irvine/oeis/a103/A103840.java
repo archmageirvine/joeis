@@ -12,17 +12,21 @@ import irvine.oeis.gf.GfSequence;
  */
 public class A103840 extends GfSequence {
 
-  private static Series<Q> sum(final long e) {
-    return new AbstractInfiniteSeries<>() {
+  // Multiply by 1 + x^(2^e) + x^(3^e) + ... using only nonzero coefficients.
+  private static Series<Q> multiply(final Series<Q> product, final long e) {
+    return SQ.cache(new AbstractInfiniteSeries<>() {
       @Override
       public Q coeff(final long n) {
-        if (n == 0) {
-          return Q.ONE;
+        Q sum = product.coeff(n);
+        for (long b = 2; ; ++b) {
+          final Z power = Z.valueOf(b).pow(e);
+          if (power.compareTo(Z.valueOf(n)) > 0) {
+            return sum;
+          }
+          sum = sum.add(product.coeff(n - power.longValue()));
         }
-        final Z r = Z.valueOf(n).root(e);
-        return r.compareTo(Z.ONE) > 0 && r.auxiliary() == 1 ? Q.ONE : Q.ZERO;
       }
-    };
+    });
   }
 
   /** Construct the sequence. */
@@ -35,10 +39,9 @@ public class A103840 extends GfSequence {
         if (n == 0) {
           return Q.ONE;
         }
-        while (n >= mK) {
-          final Series<Q> s = sum(mK);
-          mProd = SQ.multiply(mProd, s);
-          ++mK;
+        // The first nonconstant term for exponent k is x^(2^k).
+        while (mK < Long.SIZE - 1 && (1L << mK) <= n) {
+          mProd = multiply(mProd, mK++);
         }
         return mProd.coeff(n);
       }

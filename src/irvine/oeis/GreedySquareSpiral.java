@@ -17,7 +17,9 @@ public class GreedySquareSpiral extends AbstractSequence {
     /** Adjacent king moves. */
     KING,
     /** Knight moves. */
-    KNIGHT
+    KNIGHT,
+    /** Queen or knight moves. */
+    MAHARAJA
   }
 
   private static final int[][] KING_MOVES = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}};
@@ -26,7 +28,7 @@ public class GreedySquareSpiral extends AbstractSequence {
   private final GreedyLineMex mLines;
   private final GreedyLineMex.LowQueenColors mLowColors;
   private final int[][] mMoves;
-  private final byte[][] mRings = {new byte[1], null, null};
+  private final int[][] mRings = {new int[1], null, null};
   private boolean mOrigin = true;
   private long mX = 0;
   private long mY = 0;
@@ -49,8 +51,8 @@ public class GreedySquareSpiral extends AbstractSequence {
     super(offset);
     mFirst = first;
     mLowColors = colors == 0 ? null : new GreedyLineMex.LowQueenColors(colors);
-    mMoves = rule == Rule.KING ? KING_MOVES : rule == Rule.KNIGHT ? KNIGHT_MOVES : null;
-    mLines = mMoves == null && mLowColors == null ? new GreedyLineMex(rule == Rule.QUEEN) : null;
+    mMoves = rule == Rule.KING ? KING_MOVES : rule == Rule.KNIGHT || rule == Rule.MAHARAJA ? KNIGHT_MOVES : null;
+    mLines = mLowColors == null && (mMoves == null || rule == Rule.MAHARAJA) ? new GreedyLineMex(rule != Rule.ROOK) : null;
   }
 
   /**
@@ -112,7 +114,7 @@ public class GreedySquareSpiral extends AbstractSequence {
   private int neighborhoodMex() {
     final int radius = Math.toIntExact(Math.max(Math.abs(mX), Math.abs(mY)));
     if (radius > mRadius) {
-      mRings[radius % 3] = new byte[Math.multiplyExact(8, radius)];
+      mRings[radius % 3] = new int[Math.multiplyExact(8, radius)];
       mRadius = radius;
     }
     int prohibited = 0;
@@ -124,12 +126,16 @@ public class GreedySquareSpiral extends AbstractSequence {
       if (r <= radius) {
         final int stored = mRings[(int) (r % 3)][index((int) r, x, y)];
         if (stored != 0) {
-          prohibited |= 1 << (stored - 1);
+          if (mLines == null) {
+            prohibited |= 1 << (stored - 1);
+          } else {
+            mLines.exclude(stored - 1);
+          }
         }
       }
     }
-    final int value = Integer.numberOfTrailingZeros(~prohibited);
-    mRings[radius % 3][index(radius, mX, mY)] = (byte) (value + 1);
+    final int value = mLines == null ? Integer.numberOfTrailingZeros(~prohibited) : mLines.fill(mX, mY);
+    mRings[radius % 3][index(radius, mX, mY)] = value + 1;
     return value;
   }
 
@@ -142,7 +148,7 @@ public class GreedySquareSpiral extends AbstractSequence {
     if (mLowColors != null) {
       return mFirst + mLowColors.fill(mX, mY);
     }
-    return mFirst + (mLines == null ? neighborhoodMex() : mLines.fill(mX, mY));
+    return mFirst + (mMoves != null ? neighborhoodMex() : mLines.fill(mX, mY));
   }
 
   @Override

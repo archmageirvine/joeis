@@ -48,8 +48,12 @@ public class A007695 extends AbstractSequence {
   };
 
   protected Z f(final long p, final long n) {
+    return f(p, n, -1);
+  }
+
+  protected Z f(final long p, final long n, final long min) {
     Z sum = Z.ZERO;
-    for (long k = -1; k <= n; ++k) {
+    for (long k = min; k <= n; ++k) {
       sum = sum.add(mB.get(p, n, k));
     }
     return sum;

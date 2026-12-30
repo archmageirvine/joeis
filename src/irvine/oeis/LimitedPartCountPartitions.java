@@ -46,8 +46,13 @@ public class LimitedPartCountPartitions extends AbstractSequence {
       if (mAllowed.test(p)) {
         for (int i = 1; i <= mCount; ++i) {
           final int k = mDistinct ? mCount + 1 - i : i;
-          for (int n = p; n < size; ++n) {
-            rows[k][n] = rows[k][n].add(rows[k - 1][n - p]);
+          // The k parts are all at most p.
+          final int limit = (int) Math.min(size - 1, (long) k * p);
+          for (int n = p; n <= limit; ++n) {
+            final Z ways = rows[k - 1][n - p];
+            if (!ways.isZero()) {
+              rows[k][n] = rows[k][n].add(ways);
+            }
           }
         }
       }

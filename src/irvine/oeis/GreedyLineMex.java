@@ -78,6 +78,14 @@ public class GreedyLineMex {
   }
 
   /**
+   * Exclude an additional color at the next point only.
+   * @param color color already used by a neighboring point
+   */
+  public void exclude(final int color) {
+    mBlocked.set(color);
+  }
+
+  /**
    * Fill one new point.
    * @param x horizontal coordinate
    * @param y vertical coordinate
@@ -86,7 +94,6 @@ public class GreedyLineMex {
   public int fill(final long x, final long y) {
     final BitSet row = line(mRows, y);
     final BitSet column = line(mColumns, x);
-    mBlocked.clear();
     mBlocked.or(row);
     mBlocked.or(column);
     final int value;
@@ -101,6 +108,7 @@ public class GreedyLineMex {
     } else {
       value = mBlocked.nextClearBit(0);
     }
+    mBlocked.clear();
     row.set(value);
     column.set(value);
     return value;

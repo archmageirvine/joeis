@@ -71,6 +71,24 @@ public class EqualSubstringCount extends AbstractSequence {
     mCounts = next;
   }
 
+  /**
+   * Count words in which the first substring occurs more often than the second.
+   * @return count for the current length
+   */
+  protected Z nextGreater() {
+    final int zero = mCounts[0].length / 2;
+    Z total = Z.ZERO;
+    for (final Z[] row : mCounts) {
+      for (int k = zero + 1; k < row.length; ++k) {
+        if (row[k] != null) {
+          total = total.add(row[k]);
+        }
+      }
+    }
+    advance();
+    return total;
+  }
+
   @Override
   public Z next() {
     final int zero = mCounts[0].length / 2;

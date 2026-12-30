@@ -27,7 +27,17 @@ public abstract class LeastUnusedPositiveSequence extends Sequence1 {
    * @return least unused multiple
    */
   protected final int leastUnusedMultiple(final int k) {
-    int m = Math.addExact(mLeast, (k - mLeast % k) % k);
+    return leastUnusedCongruent(0, k);
+  }
+
+  /**
+   * Least unused positive integer in a residue class.
+   * @param residue representative of the class
+   * @param k positive modulus
+   * @return least unused label congruent to the representative
+   */
+  protected final int leastUnusedCongruent(final long residue, final int k) {
+    int m = Math.addExact(mLeast, Math.floorMod(residue % k - mLeast, k));
     while (mUsed.get(m)) {
       m = Math.addExact(m, k);
     }

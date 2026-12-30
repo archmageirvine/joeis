@@ -13,25 +13,25 @@ import irvine.util.array.LongDynamicBooleanArray;
  */
 public class A166133 extends Sequence1 {
 
+  // Keep the dense part below 8 MiB; large divisors are sparse.
+  private static final int DENSE_BITS = 26;
   private final LongDynamicBooleanArray mUsed = new LongDynamicBooleanArray();
   private final HashSet<Z> mLargeUsed = new HashSet<>();
   private Z mA = null;
 
   private void use(final Z n) {
-    final long v = n.longValueExact();
-    if (v >= 1L << 40) {
+    if (n.bitLength() > DENSE_BITS) {
       mLargeUsed.add(n);
       return;
     }
-    mUsed.set(v);
+    mUsed.set(n.longValueExact());
   }
 
   private boolean isUsed(final Z n) {
-    final long v = n.longValueExact();
-    if (v >= 1L << 40) {
+    if (n.bitLength() > DENSE_BITS) {
       return mLargeUsed.contains(n);
     }
-    return mUsed.isSet(v);
+    return mUsed.isSet(n.longValueExact());
   }
 
   @Override

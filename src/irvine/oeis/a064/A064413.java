@@ -1,12 +1,12 @@
 package irvine.oeis.a064;
 
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.TreeSet;
+import java.util.Map;
 
 import irvine.factor.factor.Jaguar;
 import irvine.math.z.Z;
 import irvine.oeis.AbstractSequence;
-import irvine.util.Pair;
 
 /**
  * A064413 EKG sequence (or ECG sequence): a(1) = 1; a(2) = 2; for n &gt; 2, a(n) = smallest number not already used which shares a factor with a(n-1).
@@ -18,20 +18,15 @@ public class A064413 extends AbstractSequence {
   private Z mA = null;
   private final Z mA2; // value of a(2)
 
-  private static final class State extends Pair<Z, Z> implements Comparable<State> {
+  private final Map<Z, Z> mFirst = new HashMap<>();
 
-    private State(final Z n, final Z p) {
-      super(n, p);
-    }
-
-    @Override
-    public int compareTo(final State state) {
-      final int c = left().compareTo(state.left());
-      if (c != 0) {
-        return c;
-      }
-      return right().compareTo(state.right());
-    }
+  /**
+   * Smallest allowed multiple of a prime.
+   * @param p prime factor
+   * @return first candidate
+   */
+  protected Z firstMultiple(final Z p) {
+    return p;
   }
 
   /** Construct the sequence. */
@@ -59,18 +54,20 @@ public class A064413 extends AbstractSequence {
       mA = mA2;
       return mA;
     }
-    final TreeSet<State> set = new TreeSet<>();
+    // Used multiples stay used, so each prime can resume its previous search.
+    Z least = null;
     for (final Z p : Jaguar.factor(mA).toZArray()) {
-      set.add(new State(p, p));
-    }
-    while (true) {
-      final State s = set.pollFirst();
-      final Z k = s.left();
-      if (mSeen.add(k)) {
-        mA = k;
-        return k;
+      Z k = mFirst.getOrDefault(p, firstMultiple(p));
+      while (mSeen.contains(k)) {
+        k = k.add(p);
       }
-      set.add(new State(k.add(s.right()), s.right()));
+      mFirst.put(p, k);
+      if (least == null || k.compareTo(least) < 0) {
+        least = k;
+      }
     }
+    mSeen.add(least);
+    mA = least;
+    return mA;
   }
 }

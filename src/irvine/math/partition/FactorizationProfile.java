@@ -3,8 +3,13 @@ package irvine.math.partition;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.BinaryOperator;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import irvine.factor.factor.Jaguar;
@@ -90,15 +95,50 @@ public final class FactorizationProfile {
     /** Unique most frequent factor. */
     UNIQUE_MODE,
     /** Mean and median equal the unique mode. */
-    EQUAL_MEAN_MEDIAN_MODE
+    EQUAL_MEAN_MEDIAN_MODE,
+    /** Relatively prime multiplicities. */
+    APERIODIC,
+    /** Multiplicities with a common divisor, or the empty partition. */
+    PERIODIC,
+    /** Unequal factors do not divide one another. */
+    INCOMPARABLE,
+    /** The largest factor is repeated, or there are no factors. */
+    REPEATED_MAXIMUM,
+    /** The length is the number of distinct prime divisors. */
+    CO_BALANCED,
+    /** The length equals the largest big omega of a factor. */
+    BALANCED,
+    /** The number of distinct prime divisors equals the largest big omega. */
+    CROSS_BALANCED,
+    /** Both balanced and co-balanced. */
+    TWICE_BALANCED,
+    /** The largest factor equals two raised to the length. */
+    EXPONENTIAL_MAXIMUM,
+    /** Unequal factors have disjoint prime signatures. */
+    DISJOINT_SIGNATURES,
+    /** Prime signatures intersect pairwise. */
+    INTERSECTING_SIGNATURES,
+    /** The graph joining noncoprime factors is connected. */
+    CONNECTED,
+    /** Factors can be ordered with nondecreasing prime factors. */
+    SORTABLE,
+    /** Factors cannot be ordered with nondecreasing prime factors. */
+    UNSORTABLE,
+    /** Every prime divisor occurs as a subset gcd. */
+    PRIME_GCD_COVER,
+    /** Mean, median and mode are all different, counting tied modes as different. */
+    DIFFERENT_MEAN_MEDIAN_MODE,
+    /** The geometric mean is integral but the arithmetic mean is not. */
+    ONLY_GEOMETRIC_MEAN
   }
 
   private FactorizationProfile() {
   }
 
-  private static Z count(final Z n, final Z[] divisors, final int first, final List<Z> parts, final Predicate<List<Z>> keep) {
+  private static Z reduce(final Z n, final Z[] divisors, final int first, final List<Z> parts,
+                          final Function<List<Z>, Z> weight, final BinaryOperator<Z> op) {
     parts.add(n);
-    Z total = keep.test(parts) ? Z.ONE : Z.ZERO;
+    Z total = weight.apply(parts);
     parts.remove(parts.size() - 1);
     for (int k = first; k < divisors.length; ++k) {
       final Z d = divisors[k];
@@ -108,7 +148,7 @@ public final class FactorizationProfile {
       }
       if (qr[1].isZero()) {
         parts.add(d);
-        total = total.add(count(qr[0], divisors, k, parts, keep));
+        total = op.apply(total, reduce(qr[0], divisors, k, parts, weight, op));
         parts.remove(parts.size() - 1);
       }
     }
@@ -201,14 +241,108 @@ public final class FactorizationProfile {
     return mode;
   }
 
+  private static boolean connected(final List<Z> parts) {
+    if (parts.isEmpty()) {
+      return false;
+    }
+    final List<Z> remaining = new ArrayList<>(parts);
+    Z product = remaining.remove(0);
+    for (int k = 0; k < remaining.size();) {
+      if (product.gcd(remaining.get(k)).isOne()) {
+        ++k;
+      } else {
+        product = product.multiply(remaining.remove(k));
+        k = 0;
+      }
+    }
+    return remaining.isEmpty();
+  }
+
+  private static boolean sortable(final List<Z> parts) {
+    // The prime intervals must be orderable end to end; touching endpoints are allowed.
+    for (int i = 0; i < parts.size(); ++i) {
+      final Z a = parts.get(i);
+      for (int j = 0; j < i; ++j) {
+        final Z b = parts.get(j);
+        if (Functions.GPF.z(a).compareTo(Functions.LPF.z(b)) > 0 && Functions.GPF.z(b).compareTo(Functions.LPF.z(a)) > 0) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  private static boolean aperiodic(final List<Z> p) {
+    return p.stream().mapToInt(f -> Collections.frequency(p, f)).reduce(0, (a, b) -> Functions.GCD.i(a, b)) == 1;
+  }
+
+  private static Set<Integer> signature(final Z n) {
+    final FactorSequence fs = Jaguar.factor(n);
+    final Set<Integer> res = new TreeSet<>();
+    for (final Z q : fs.toZArray()) {
+      res.add(fs.getExponent(q));
+    }
+    return res;
+  }
+
   private static Predicate<List<Z>> predicate(final Kind kind, final FactorSequence factors) {
     switch (kind) {
       case INDIVISIBLE:
       case NONPOWER:
       case STRICT_NONPOWER:
         return p -> incomparable(p, kind);
+      case CONNECTED:
+        return FactorizationProfile::connected;
+      case SORTABLE:
+      case UNSORTABLE:
+        return p -> sortable(p) == (kind == Kind.SORTABLE);
+      case PRIME_GCD_COVER:
+        final Z[] primes = factors.toZArray();
+        return p -> {
+          for (final Z q : primes) {
+            // If a subset has gcd q, so do all the factors divisible by q together.
+            if (!p.stream().filter(d -> d.mod(q).isZero()).reduce(Z.ZERO, Z::gcd).equals(q)) {
+              return false;
+            }
+          }
+          return true;
+        };
+      case APERIODIC:
+        return FactorizationProfile::aperiodic;
+      case PERIODIC:
+        return p -> !aperiodic(p);
+      case INCOMPARABLE:
+        return p -> incomparable(new ArrayList<>(new LinkedHashSet<>(p)), Kind.INDIVISIBLE);
+      case REPEATED_MAXIMUM:
+        return p -> p.isEmpty() || (p.size() > 1 && p.get(p.size() - 1).equals(p.get(p.size() - 2)));
+      case CO_BALANCED:
+        return p -> p.size() == factors.omega();
+      case BALANCED:
+      case CROSS_BALANCED:
+      case TWICE_BALANCED:
+        final Map<Z, Integer> weights = new HashMap<>();
+        return p -> {
+          final int max = p.stream().mapToInt(d -> weights.computeIfAbsent(d, Functions.BIG_OMEGA::i)).max().orElse(0);
+          return (kind == Kind.CROSS_BALANCED || p.size() == max) && (kind == Kind.BALANCED || factors.omega() == max);
+        };
+      case EXPONENTIAL_MAXIMUM:
+        return p -> !p.isEmpty() && p.get(p.size() - 1).equals(Z.ONE.shiftLeft(p.size()));
+      case DISJOINT_SIGNATURES:
+      case INTERSECTING_SIGNATURES:
+        final Map<Z, Set<Integer>> signatures = new HashMap<>();
+        return p -> {
+          for (final Z a : p) {
+            for (final Z b : p) {
+              if (a.compareTo(b) < 0 && Collections.disjoint(signatures.computeIfAbsent(a, FactorizationProfile::signature),
+                signatures.computeIfAbsent(b, FactorizationProfile::signature)) != (kind == Kind.DISJOINT_SIGNATURES)) {
+                return false;
+              }
+            }
+          }
+          return true;
+        };
       case COPRIME_APERIODIC:
-        return p -> coprime(p) && p.stream().mapToInt(f -> Collections.frequency(p, f)).reduce(0, (a, b) -> Functions.GCD.i(a, b)) == 1;
+        return p -> coprime(p) && aperiodic(p);
       case CONSTANT_OR_COPRIME:
         return p -> p.isEmpty() || p.get(0).equals(p.get(p.size() - 1)) || coprime(p);
       case COMMON_DIVISOR:
@@ -259,11 +393,21 @@ public final class FactorizationProfile {
           })).distinct().count();
           return kind == Kind.SAME_INDEX_MEAN ? different <= 1 : different == p.size();
         };
+      case DIFFERENT_MEAN_MEDIAN_MODE:
+        return p -> {
+          final int k = p.size();
+          if (k == 0 || meanMedian(p)) {
+            return false;
+          }
+          final Z m = mode(p);
+          return !sum(p).equals(m.multiply(k)) && !p.get(k / 2).add(p.get((k - 1) / 2)).equals(m.multiply2());
+        };
+      case ONLY_GEOMETRIC_MEAN:
       case INTEGRAL_GEOMETRIC_MEAN:
       case TWO_INTEGRAL_MEANS:
         final int g = exponentGcd(factors);
         return p -> !p.isEmpty() && g % p.size() == 0
-          && (kind != Kind.TWO_INTEGRAL_MEANS || sum(p).mod(p.size()) == 0);
+          && (kind == Kind.INTEGRAL_GEOMETRIC_MEAN || (sum(p).mod(p.size()) == 0) == (kind == Kind.TWO_INTEGRAL_MEANS));
       case INTEGRAL_MEAN:
         return p -> !p.isEmpty() && sum(p).mod(p.size()) == 0;
       case BALANCED_MAXIMUM:
@@ -294,7 +438,52 @@ public final class FactorizationProfile {
     final FactorSequence fs = Jaguar.factor(n);
     final Predicate<List<Z>> keep = predicate(kind, fs);
     return n.isOne() ? (keep.test(Collections.emptyList()) ? Z.ONE : Z.ZERO)
-      : count(n, fs.divisorsSorted(), 1, new ArrayList<>(), keep);
+      : reduce(n, fs.divisorsSorted(), 1, new ArrayList<>(), p -> keep.test(p) ? Z.ONE : Z.ZERO, Z::add);
+  }
+
+  /**
+   * Sum a weight over unordered factorizations using factors greater than one.
+   * @param n positive number to factor
+   * @param weight function of the nondecreasing list of factors
+   * @return total weight, using the empty factorization for one
+   */
+  public static Z sum(final Z n, final Function<List<Z>, Z> weight) {
+    return reduce(n, weight, Z::add);
+  }
+
+  /**
+   * Combine weights of unordered factorizations using factors greater than one.
+   * @param n positive number to factor
+   * @param weight function of the nondecreasing list of factors
+   * @param op associative operation combining two weights
+   * @return combined weight, using the empty factorization for one
+   */
+  public static Z reduce(final Z n, final Function<List<Z>, Z> weight, final BinaryOperator<Z> op) {
+    return n.isOne() ? weight.apply(Collections.emptyList())
+      : reduce(n, Jaguar.factor(n).divisorsSorted(), 1, new ArrayList<>(), p -> weight.apply(List.copyOf(p)), op);
+  }
+
+  /**
+   * Count ordered factorizations with nondecreasing keys.
+   * @param n positive number to factor
+   * @param key sort key for a factor
+   * @return number of factorizations
+   */
+  public static Z ordered(final Z n, final Function<Z, Z> key) {
+    final Map<Z, Z> keys = new HashMap<>();
+    return sum(n, parts -> {
+      // Only factors with equal keys may be permuted. Divide out identical copies.
+      final Map<Z, Integer> sizes = new HashMap<>();
+      Z ways = Z.ONE;
+      int repeat = 0;
+      Z prev = Z.ZERO;
+      for (final Z d : parts) {
+        repeat = d.equals(prev) ? repeat + 1 : 1;
+        ways = ways.multiply(sizes.merge(keys.computeIfAbsent(d, key), 1, Integer::sum)).divide(repeat);
+        prev = d;
+      }
+      return ways;
+    });
   }
 
   /**

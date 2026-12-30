@@ -12,17 +12,22 @@ public class A276076 extends LambdaSequence {
 
   /** Construct the sequence. */
   public A276076() {
-    super(0, A276076::compute);
+    super(0, n -> compute(Z.valueOf(n)));
   }
 
-  private static Z compute(final long n) {
-    long m = n;
+  @Override
+  public Z a(final Z n) {
+    return compute(n);
+  }
+
+  private static Z compute(final Z n) {
+    Z m = n;
     final Fast prime = new Fast();
     Z p = Z.TWO;
     Z result = Z.ONE;
-    for (long radix = 2; m > 0; ++radix) {
-      result = result.multiply(p.pow(m % radix));
-      m /= radix;
+    for (long radix = 2; m.signum() > 0; ++radix) {
+      result = result.multiply(p.pow(m.mod(radix)));
+      m = m.divide(radix);
       p = prime.nextPrime(p);
     }
     return result;

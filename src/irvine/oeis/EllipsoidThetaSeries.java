@@ -92,11 +92,65 @@ public class EllipsoidThetaSeries extends Sequence0 {
     }
   }
 
+  // D[i] is the leading principal minor of size i. Scaling the remaining
+  // budget by D[i+1] clears all denominators in the Schur complement.
+  private void enumerateIntegral(final int i, final long budget, final boolean origin, final long[][] rows) {
+    final long[] row = rows[i];
+    final long d = row[i];
+    long u = 0;
+    for (int j = i + 1; j < row.length; ++j) {
+      u = Math.addExact(u, Math.multiplyExact(row[j], mVector[j]));
+    }
+    final long limit = Math.multiplyExact(budget, i == 0 ? 1 : rows[i - 1][i - 1]);
+    final long radius = Functions.SQRT.l(limit);
+    final long lower = Math.negateExact(Math.floorDiv(Math.addExact(radius, u), d));
+    final long upper = Math.floorDiv(Math.subtractExact(radius, u), d);
+    for (long x = origin ? Math.max(0, lower) : lower; x <= upper; ++x) {
+      final long t = Math.addExact(Math.multiplyExact(x, d), u);
+      final long left = (limit - t * t) / d;
+      if (i == 0) {
+        final long norm = (mCounts.length - 1L) * mStep - left;
+        if (norm % mStep == 0) {
+          final int k = (int) (norm / mStep);
+          mCounts[k] = Math.addExact(mCounts[k], norm == 0 ? 1 : 2);
+        }
+      } else {
+        mVector[i] = x;
+        enumerateIntegral(i - 1, left, origin && x == 0, rows);
+      }
+    }
+  }
+
+  private void expand(final int size) {
+    final int dim = mGram.length;
+    final long bound = (size - 1L) * mStep;
+    mCounts = new long[size];
+    if (dim >= 10) {
+      try {
+        final long[][] rows = new long[dim][dim];
+        long det = 1;
+        for (int i = 0; i < dim; ++i) {
+          det = mDecomposition[i][i].multiply(det).toZ().longValueExact();
+          rows[i][i] = det;
+          for (int j = i + 1; j < dim; ++j) {
+            rows[i][j] = mDecomposition[i][j].multiply(det).toZ().longValueExact();
+          }
+        }
+        enumerateIntegral(dim - 1, Math.multiplyExact(bound, det), true, rows);
+        return;
+      } catch (final ArithmeticException e) {
+        // A scaled intermediate may exceed a long even for small norms.
+        mCounts = new long[size];
+      }
+    }
+    enumerate(dim - 1, new Q(bound), true);
+  }
+
   @Override
   public Z next() {
     if (++mN >= mCounts.length) {
-      mCounts = new long[Math.max(32, Math.multiplyExact(2, mCounts.length))];
-      enumerate(mGram.length - 1, new Q((mCounts.length - 1L) * mStep), true);
+      // In high dimensions even a small increase in radius can multiply the work.
+      expand(mGram.length >= 10 ? mN + 1 : Math.max(32, Math.multiplyExact(2, mCounts.length)));
     }
     return Z.valueOf(mCounts[mN]);
   }

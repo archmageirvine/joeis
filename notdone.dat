@@ -18,15 +18,10 @@ A000769 No 3 in a line problem, hard
 A000789 Ramsey numbers
 A000791 Ramsey numbers
 A000794 Permanent projective plane (does not exist for 6?) - how to make matrix?
-A000840 Graph colouring, insufficient detail [geng -d3 -D3 (2n) | pickg -b (does't do automorphism part)]
-A000843 Graph colouring, insufficient detail
 A000876 From a self-replicating tiling. Need more detail [had 1 email from author], cf. A000361
 A000937 Length of longest simple cycle without chords in the n-dimensional hypercube graph, have paper
 A000952 Numbers k == 2 (mod 4) that are the orders of conference matrices
 A000983 Size of minimal binary covering code of length n and covering radius 1
-A001032 Not obvious how to exclude 842 for example
-A001033 Related A001032
-A001034 Group order
 A001070 Latin squares
 A001086 Elliptic curve continued fraction, have paper
 A001087 Boolean functions, insufficient detail
@@ -36,10 +31,7 @@ A001119 Number of skew-symmetric Hadamard matrices of order 4n, cf. A001111
 A001121 Depends Hadamard matrices of order 4n, cf. A001111
 A001139 Insufficient detail, stable shift registers, obvious formula 2^(2^n-n-1) does not work, stable means it produces all 0s after some initital run
 A001153 Primitive trinomials, have paper, probably doable for small terms
-A001170 Polynominoes, possible Maple code
-A001183 Related somehow to A001181?, Baxter functions = A1184 / 2. [papers now available]
 A001184 Depends A121788(2n), walks, hard?, no known formula?
-A001185 Related somehow to A001181?, Baxter functions
 A001200 Number of linear geometries on n (unlabeled) points, hard
 A001201 Steiner triple systems (STS's) on 6n+1 or 6n+3 elements, hard
 A001206 Monotone Boolean functions, cf. also A007006, hard
@@ -48,7 +40,6 @@ A001210 Stamp counting, cf. A001208
 A001211 Stamp counting, cf. A001208
 A001230 Closed knights tour, hard
 A001231 Number of nonisomorphic projective planes of order n, hard
-A001289 Boolean functions, perhaps similar to existing
 A001291 Restricted Affine group, possibly Boolean functions
 A001393 Ising model, looks hard
 A001403 Combinatorial configurations, hard?
@@ -65,15 +56,11 @@ A001440 Costas arrays, hard
 A001441 Costas arrays, hard
 A001442 Costas arrays, hard
 A001443 Number of strong starters in cyclic group of order 2n+1
-A001528 NPN-equivalence threshold functions
 A001529 Threshold functions
 A001530 Threshold functions
-A001531 Self-dual functions
 A001532 Self-dual threshold functions
 A001548 Number of connected linear spaces with n points
 A001573 Another approximation to A000084(n)
-A001574 In Riordan book but not clear how to compute
-A001575 In Riordan book but not clear how to compute
 A001646 Self-dual codes
 A001647 Self-dual codes
 A001676 Homotopy n-spheres, hard
@@ -105,7 +92,6 @@ A002168 Susceptibility b.c.c, have paper
 A002169 A partition function -- Ising model?, could not get paper
 A002170 A partition function -- Ising model?, could not get paper
 A002268 Dimensions of integral lattices that are irreducible modulo every prime (there may be missing terms!)
-A002273 Theta series, paper available, but insufficient detail?
 A002304 Numerators of coefficients in asymptotic expansion of (2/Pi)*Integral_{0..oo} (sin x / x)^n dx. 
 A002305 Denominators of coefficients in asymptotic expansion of (2/Pi)*Integral_{0..oo} (sin x / x)^n dx. 
 A002319 Finite groups, conjugacy classes
@@ -115,8 +101,6 @@ A002497 Composite sequence, not obvious criteria, have dependencies
 A002558 Insufficient detail, Bernoulli numbers, Dirichlet series [ens-001_1960_6_1_a_003_d.pdf]
 A002560 Graph counting, paper in French, have paper, no obvious formula
 A002631 Insufficient detail, foster1932.pdf, possibly in error
-A002685 Numerical integration coefficients, have paper, might be possible
-A002686 Numerical integration coefficients, have paper, might be possible
 A002769 Discriminants quartic fields, paper available, looks really hard
 A002773 Matroids, calculation estimated to be hard
 A002786 Semigroups, hard, some code for GAP might be available
@@ -160,15 +144,12 @@ A002962 Counting squares in rectangle, possible? but hard
 A002967 Egyptian fractions, hard to do efficient (sim A002966)
 A002978 Susceptibility series for honeycomb
 A002979 Susceptibility series for square lattice
-A003006 Ladder, have paper, pos. same as A052321
 A003008 Ladder, have paper
 A003012 Packing cubes in torus, have paper, backtrack search is too slow
-A003018 3^3^... distinct values with different parentheses (likely to overflow quickly)
 A003034 Sylvester's problem: minimal number of ordinary lines through n points in the plan, hard
 A003035 Maximal number of 3-tree rows in n-tree orchard problem
 A003036 Number of simplicial arrangements of n lines in the plane
 A003039 Maximal number of prime implicants of a Boolean function of n variables, hard
-A003041 Number of vacuously transitive relations on n nodes up to isomorphism
 A003055 Match-stick graphs, homeomorphism is hard to understand
 A003061 Number of non-Abelian (finite) groups with n conjugacy classes, hard, depends A073043
 A003075 Minimal sorting numbers, hard
@@ -201,13 +182,9 @@ A003213 Quartering chess board
 A003217 Maximum of minimum total weight for threshold functions of n Boolean variables
 A003218 Weights of threshold functions
 A003220 Susceptibility series for diamond
-A003279 High temperature series for spherical model susceptibility on 3-dimensional simple cubic lattice
 A003322 Necklace permutations, Knuth must have a good method, existing paper doesn't explain
 A003323 Multicolor Ramsey numbers R(3,3,...,3)
 A003416 Sociable numbers, hard to make reasonable program, status of some small numbers not known?
-A003419 Extreme values of Dirichlet series, insufficient detail
-A003420 Extreme values of Dirichlet series, insufficient detail
-A003421 Extreme values of Dirichlet series, insufficient detail
 A003427 Number of trees by stability index. have paper
 A003429 Number of trees by stability index
 A003431 Number of connected irreducible posets with n labeled points, pos. depends A000112, paper available
@@ -221,12 +198,10 @@ A003492 High temperature series for spin-1/2 Ising surface susceptibility on b.c
 A003493 High temperature series for spin-1/2 Ising surface susceptibility on square lattice
 A003494 Susceptibility for b.c.c. lattice
 A003495 Susceptibility for f.c.c. lattice
-A003496 High temperature series for spherical model internal energy on 3-dimensional simple cubic lattice
 A003497 Internal energy series for b.c.c. lattice
 A003498 Internal energy series for f.c.c. lattice
 A003505 Number of simple tournaments with n nodes, existing paper does not have method
 A003507 Number of rigid tournaments with n nodes, existing paper does not have method
-A003521 Extreme values of Dirichlet series
 A003616 Symmetries in unrooted 4-trees on n+1 vertices, could not get exact paper
 A003647 Class number of real quadratic forms with discriminant 4n+1
 A003648 Class number of quadratic forms with discriminant 4n, n == 2,3(mod 4)
@@ -243,7 +218,6 @@ A004031 Number of n-dimensional crystal systems
 A004032 Number of n-dimensional crystal families
 A004044 Size of minimal covering code in {Z_3}^n with covering radius 1
 A004045 Minimal size of binary code of length n such that every vector is within distance 1 of at least 2 codewords
-A004066 Bicolored, regular, trivalent (see note I added to seq, cf. A008325)
 A004069 Numbers of points in nontrivial partial geometries, insufficient detail
 A004075 Number of Skolem sequences of order n, hard to be competitive
 A004076 Number of hooked Skolem sequences of order n
@@ -257,8 +231,6 @@ A004401 Least number of edges in graph containing all trees on n nodes
 A004491 Number of bent functions of 2n variables, hard, paper exists
 A004740 Integers in alphabetical order in U.S. English, ill defined
 A005026 Number of combinatorial 3-manifolds, have paper
-A005027 Number of trivalent maps, have paper, some progress
-A005028 Number of symmetric trivalent maps with n nodes
 A005031 Number of n-dimensional space groups in largest crystal class
 A005103 Minimal determinant of n-dimensional norm 3 lattice, hard
 A005104 Minimal determinant of n-dimensional norm 4 lattice, hard
@@ -272,26 +244,14 @@ A005140 Number of n-dimensional determinant 4 lattices
 A005141 Number of genera of forms with |determinant| = n, might be possible
 A005143 Sub-Eulerian graphs with n nodes, connected? [might be doable]
 A005144 Sub-Hamiltonian graphs with n nodes, connected?
-A005180 Orders of simple groups, depends A001034?
 A005192 Finite difference measurements, have paper
-A005215 Number of labeled interval graphs with n nodes, have paper, see also A005973, don't get V(x,y)
-A005216 Number of unlabeled identity interval graphs with n nodes, cf. A005215
 A005226 Number of atomic species of degree n, simple dependency A000637
 A005227 Number of atomic species of degree n which are not nontrivial substitutions, depends A000637
 A005271 Number of perfect matchings in n-cube
 A005273 (5,4)-graphs
 A005274 (6,5)-graphs
 A005275 (7,6)-graphs
-A005295 Representation degeneracies for Neveu-Schwarz strings
-A005296 Representation degeneracies for Neveu-Schwarz strings
-A005297 Representation degeneracies for Neveu-Schwarz strings
-A005298 Representation degeneracies for Neveu-Schwarz strings
 A005299 Representation degeneracies for Neveu-Schwarz strings
-A005300 Representation degeneracies for Neveu-Schwarz strings
-A005301 Representation degeneracies for Neveu-Schwarz strings
-A005302 Representation degeneracies for Neveu-Schwarz strings
-A005305 Representation degeneracies for Ramond strings, pos. like A005304
-A005306 Representation degeneracies for Ramond strings
 A005310 Fermionic string states
 A005311 Solution to Berlekamp's switching game (or lightbulb game) on an n X n board, have paper, lot of work for few terms
 A005346 Van der Waerden numbers, hard
@@ -307,15 +267,9 @@ A005441 Isonemal fabrics of period exactly n
 A005452 Positions that the Rubik cube puzzle can be in after exactly n moves (finite but not complete?)
 A005488 Maximal number of edges in a b^{hat} graceful graph with n nodes
 A005519 Let T(n,d) = number of distinct d-dimensional polyominoes (or polycubes) with n cells (A049429, A049430); sequence gives Sum_{d} T(n,d), hard
-A005524 k-arcs on elliptic curves over GF(q) (possibly integer complexity thing? doable?)
-A005525 Maximal number of rational points on curve of genus 2 over GF(q)
 A005526 Maximal number of rational points that a (smooth, geometrically irreducible) curve of genus 3 over the finite field GF(q) can have
 A005527 Rational points on curves of genus n over GF(2)
 A005591 Number of semigroups of order n with 3 idempotents
-A005636 Number of n-node connected graphs without points of degree 2, can't find paper
-A005637 Number of n-node graphs without nodes of degree 2, can't find paper
-A005641 Number of 2-diregular digraphs with n nodes, cycle index, insuffient detail
-A005642 Number of 2-diregular connected digraphs with n nodes, easy after A005641?
 A005643 Number of labeled irreducible 2-connected graphs with n edges, paper available, hard to follow
 A005644 Number of labeled 3-connected graphs with n nodes
 A005645 Number of 3-connected planar maps with n edges, might be possible but complicated cycle index, and other stuff
@@ -332,16 +286,6 @@ A005842 Minimal integer m such that an m X m square contains non-overlapping squ
 A005864 The coding-theoretic function A(n,4)
 A005865 The coding-theoretic function A(n,6)
 A005866 The coding-theoretic function A(n,8)
-A005944 Theta series of 18-dimensional lattice associated with Sp_4(4), with det 1024 and minimal norm 4, insufficient details
-A005950 Theta series of 18-dimensional lattice associated with Sp_4(4), with det 256 and minimal norm 3
-A005951 Theta series of P_{9a} packing
-A005952 Theta series of P_{12a} packing
-A005953 Theta series of P_{11a} packing
-A005954 Theta series of P_{10b} packing
-A005973 Number of connected labeled interval graphs with n nodes, depends A005215, table p.422 Hanlon
-A005974 Number of unlabeled connected identity interval graphs with n nodes, probably inverse Euler of A005216
-A005975 Number of interval graphs on n unlabeled nodes, depends A005976, V function
-A005976 Number of unlabeled connected interval graphs with n nodes, depends A005975
 A005977 Reduced interval graphs with n nodes (not in paper?)
 A005978 Number of dependable interval graphs with n nodes (not in paper?)
 A006018 Periods for game of Third One Lucky, have book, unclear what is needed
@@ -378,15 +322,9 @@ A006293 Pseudo-bricks with n nodes, have paper
 A006302 Related to enumeration of rooted maps, some notes blog2017
 A006303 Related to enumeration of rooted maps, some notes blog2017
 A006373 Numbers of terms in expressions for coefficients of Euler-Lagrange tensors
-A006376 Number of indecomposable positive definite ternary quadratic forms of determinant n
 A006377 Determinants of indecomposable indefinite ternary quadratic forms
 A006379 Number of noncyclic (finite) simple groups with n conjugacy classes
-A006435 Tree-rooted toroidal maps (have papers)
 A006436 Tree-rooted toroidal maps (have papers)
-A006437 Tree-rooted toroidal maps (have papers)
-A006439 Number of tree-rooted toroidal maps (have papers)
-A006440 Tree-rooted toroidal maps (have papers)
-A006441 Nonseparable toroidal tree-rooted maps
 A006444 Number of 2-connected planar maps with n edges
 A006445 Number of n-edge 3-connected planar maps with a sense-reversing automorphism
 A006459 Number of elements in Z[ sqrt(-2) ] whose `smallest algorithm' is <= n, have paper
@@ -394,7 +332,6 @@ A006461 Percolation series for directed square lattice
 A006462 Percolation series for directed square lattice
 A006474 Related to Ramsey numbers, insufficient detail
 A006476 From relations between Siegel theta series, have paper
-A006536 Switching classes of digraphs, insufficient detail
 A006545 Number of stable unicyclic graphs with n nodes
 A006554 Minimal discriminant of totally real number field of degree n, hard?
 A006555 Minimal discriminant of number field of degree n
@@ -481,21 +418,9 @@ A007037 Noninscribable simplicial polyhedra with n nodes
 A007078 Optimal cost of search tree, not in paper, sim A007077?
 A007082 Number of Eulerian circuits on the complete graph K_{2n+1}, divided by (n-1)!^{2n+1}
 A007105 Number of labeled Eulerian 3-regular digraphs with n nodes (here 3 regular means indeg = outdeg = 3)
-A007109 Number of labeled 2-regular oriented graphs with n nodes, insufficient detail
-A007110 Number of connected labeled 2-regular oriented graphs with n nodes, insufficient detail
-A007111 Number of unlabeled graphs with n nodes and degree >= 3
-A007112 Number of connected unlabeled graphs with n nodes and degree >= 3
-A007124 Number of strength 1 Eulerian graphs with n nodes, 2 of odd degree
-A007125 Number of connected strength-1 Eulerian graphs with n nodes, 2 of odd degree
-A007127 Number of unlabeled strength-2 Eulerian graphs with n nodes
-A007128 Number of unlabeled strength 3 Eulerian graphs with n nodes
-A007129 Number of unlabeled strength 3 Eulerian graphs with n nodes, 2 of odd degree
 A007130 Number of unlabeled rooted strength 3 Eulerian graphs with n nodes
 A007131 Number of unlabeled connected strength 3 Eulerian graphs with n nodes
 A007132 Number of unlabeled connected strength 3 Eulerian graphs with n nodes, 2 of odd degree
-A007133 Number of unlabeled rooted connected strength 3 Eulerian graphs with n nodes
-A007135 Number of symmetry sites in all planted 1,3-trees with 2n nodes, not in Bailey paper?
-A007136 Number of symmetry sites in all planted 3-trees with n nodes
 A007156 Spectrum of a certain 3-element algebra, lot of work for small number of terms
 A007159 Inverse binomial transform of A007156
 A007187 Leech's tree-labeling problem for n nodes (might be doable, lots of work for few terms)
@@ -511,12 +436,6 @@ A007215 Low temperature antiferromagnetic susceptibility for square lattice
 A007216 Low temperature antiferromagnetic susceptibility for diamond
 A007217 Low temperature antiferromagnetic susceptibility for cubic lattice
 A007218 Low temperature series for spin-1/2 Ising antiferromagnetic susceptibility for 3-dimensional b.c.c. lattice
-A007221 Almost-convex polygons of perimeter 2n on square lattice, probably doable by construction, likely unknown g.f. exists
-A007222 Almost-convex polygons of perimeter 2n on square lattice, probably doable by construction, likely unknown g.f. exists
-A007230 Number of free subsets of multiplicative group of GF(2^n), couldn't get paper
-A007231 Number of free subsets of multiplicative group of GF(3^n), couldn't get paper
-A007232 Number of free subsets of multiplicative group of GF(5^n), couldn't get paper
-A007233 Number of free subsets of multiplicative group of GF(7^n), couldn't get paper
 A007234 Number of (x -> x^2)-free subsets of symmetric group, couldn't get paper
 A007239 Energy function for hexagonal lattice
 A007270 Zero-field low-temperature series for 3-state Potts model, have paper
@@ -538,7 +457,6 @@ A007375 Number of translation planes of order q, q = prime power (1347 of order 
 A007402 No-3-in-line problem for equilateral triangle array of side n, cf. A000769, hard?
 A007411 Number of matrices with n columns whose rows do not cover each other. Also antichain covers of an unlabeled n-set, simple dependency of A006602
 A007473 Dimension of space of Vassiliev knot invariants of order n, hard
-A007475 Depends A001032
 A007478 Dimension of primitive Vassiliev knot invariants of order n, conj. g.f. exists
 A007515 Continued fraction for Wirsing's constant, hard?
 A007545 Number of chess games with n plies (non-standard -- includes king capture?)
@@ -560,7 +478,6 @@ A007847 Number of hyperplanes spanned by the vertices of an n-cube, hard
 A007848 Number of skew hyperplanes spanned by the vertices of an n-cube, hard
 A007849 Number of hyperplanes spanned by the vertices of an n-cube that cover exactly n vertices, hard
 A007850 Giuga numbers: composite numbers n such that p divides n/p - 1 for every prime divisor p of n, hard to get bigger terms
-A007859 Number of matchings in rooted plane trees on n nodes, not in paper
 A007866 Number of `homogenized' N-free graphs with n nodes, sequence not in paper
 A007867 Complementary pairs of `homogenized' N-free graphs with n nodes, pos. erroneous
 A007871 Number of simple juggling patterns of n balls, hard, insufficient detail
@@ -573,15 +490,6 @@ A007984 Number of essential graphs with n nodes (in 1-1 correspondence with Mark
 A007991 Poincare series of Lie algebra associated with a certain braid group, have paper
 A007998 Number of primitive solutions to x + y + z = 0 (mod n), possibly erroneous
 A008286 Number of different parameter sets for orthogonal arrays with 2^n runs, looks hard
-A008337 Number of orbits on points that are at n steps from 0 in E_8 lattice, not in paper
-A008368 Number of orbits on points that are at n steps from the origin in the f.c.c. lattice
-A008369 Number of orbits on points that are at n steps from 0 in D_4 lattice
-A008370 Number of orbits on points that are at n steps from 0 in D_5 lattice
-A008371 Number of orbits on points that are at n steps from 0 in D_6 lattice
-A008372 Number of orbits on points that are at n steps from 0 in D_7 lattice
-A008373 Number of orbits on points that are at n steps from 0 in D_8 lattice
-A008374 Number of orbits on points that are at n steps from 0 in D_9 lattice
-A008375 Number of orbits on points that are at n steps from 0 in D_10 lattice
 A008403 G-symmetric Costas arrays of order n that are inequivalent under dihedral group but are not given by the Welch construction, hard
 A008404 Number of Costas arrays of order n, counting rotations and flips as distinct, hard
 A008407 Minimal difference s(n) between beginning and end of n consecutive large primes (n-tuplet) permitted by divisibility considerations
@@ -596,7 +504,6 @@ A008910 Join 2n points on a line with n arcs above the line; form graph with the
 A008924 Harmonic Molien series for Conway group Con.0 (pos. simple dep A008925)
 A008925 Molien series for Conway group Con.0
 A008926 Number of uniquely agreeing sequences, have paper
-A008976 Simple dependency on A001034
 A008984 Number of immersions of the oriented circle into the oriented plane with n double points and index 1
 A008985 Triangle T(n,k) giving number of immersions of the oriented circle into the oriented plane with n double points and index k
 A008986 Number of immersions of oriented circle into oriented sphere with n double points
@@ -618,23 +525,13 @@ A010046 High-temperature expansion of susceptibility chi_4 for cubic lattice
 A010047 High-temperature expansion of susceptibility chi_4 for 4-d cubic lattice
 A010101 Maximal size of binary code of length n and asymmetric distance 2
 A010102 Spontaneous magnetization coefficients for square lattice spin 1 Ising model
-A010103 Spontaneous magnetization coefficients for square lattice spin 2 Ising model
-A010104 Spontaneous magnetization coefficients for square lattice spin 3 Ising model
 A010105 Spontaneous magnetization coefficients for square lattice spin 3/2 Ising model
-A010106 Spontaneous magnetization coefficients for square lattice spin 5/2 Ising model
 A010107 Free energy coefficients for square lattice spin 1 Ising model
-A010108 Free energy coefficients for square lattice spin 2 Ising model
-A010109 Free energy coefficients for square lattice spin 5/2 Ising model
 A010110 Free energy coefficients for square lattice spin 3/2 Ising model
 A010111 Specific heat coefficients for square lattice spin 1 Ising model
-A010112 Specific heat coefficients for square lattice spin 2 Ising model
 A010113 Specific heat coefficients for square lattice spin 3/2 Ising model
-A010114 Specific heat coefficients for square lattice spin 5/2 Ising model
 A010115 Magnetic susceptibility coefficients for square lattice spin 1 Ising model
-A010116 Magnetic susceptibility coefficients for square lattice spin 2 Ising model
-A010117 Magnetic susceptibility coefficients for square lattice spin 3 Ising model
 A010118 Magnetic susceptibility coefficients for square lattice spin 3/2 Ising model
-A010119 Magnetic susceptibility coefficients for square lattice spin 5/2 Ising model
 A010238 Maximal size of binary code of length n and asymmetric distance 3
 A010334 Maximal size of binary code of length n and asymmetric distance 4
 A010336 Maximal size of binary code of length n and asymmetric distance 5
@@ -675,14 +572,6 @@ A011268 Triangle read by rows: number of P-graphs by number of edges and number 
 A011555 Number of vertices of secondary polytope for triangle X n-simplex, hard
 A011556 Number of regular triangulations of triangle X n-simplex, hard
 A011798 Related to disproof of Gilbert-Pollak conjecture on n-dimensional Steiner minimal trees
-A011834 f-vectors for 2-neighborly simplicial complexes on n+1 vertices, pos. L in A011804
-A011835 f-vectors for 3-neighborly simplicial complexes on n+2 vertices
-A011836 f-vectors for 4-neighborly simplicial complexes on n+3 vertices
-A011837 f-vectors for 5-neighborly simplicial complexes on n+4 vertices
-A011838 f-vectors for 6-neighborly simplicial complexes on n+5 vertices
-A011839 f-vectors for 7-neighborly simplicial complexes on n+6 vertices
-A011840 f-vectors for 8-neighborly simplicial complexes on n+7 vertices
-A011841 f-vectors for 9-neighborly simplicial complexes on n+8 vertices
 A011976 Covering numbers C(n,4,2)
 A011977 Covering numbers C(n,5,2)
 A011978 Covering numbers C(n,6,2)
@@ -713,7 +602,6 @@ A013576 Minimal scope of an (n,4) difference triangle
 A013577 Minimal scope of an (n,5) difference triangle
 A013578 Maximal size of equidistant permutation array R(n,2)
 A013579 Number of inequivalent Mendelsohn triple systems (MTS(n,1)) of order n and index 1
-A013630 Triangle of coefficients of polynomials arising as numerators of certain Hilbert series, insufficient detail
 A013639 Brund-Steinmetz permutations, insufficient detail
 A013704 Terms in perturbation solution of a heat transfer problem
 A014315 Number of permutations of squarefree monomials of degree n in n non-commutative variables that are compatible with a non-commutative monomial order (in the Groebner basis sense), insufficient detail
@@ -727,8 +615,6 @@ A014543 Toroidal crossing number of complete graph
 A014582 Orders of magic squares having all-different sum-of-squares values for the rows and columns (except for the necessary 180 degree symmetry), likely hard
 A014593 Stairs of ideals of gradient type in the theory of singularities, insufficient detail
 A014596 Conjectured numbers of Vassiliev invariants of knots, unclear if extendable
-A014622 Row sums of A014621
-A014623 Sequence arising from analysis of Levine's sequence A011784, insufficient detail
 A014627 Some sort of bipartite graph counting, could not find paper
 A014843 Sum modulo n of the sum modulo n of all the digits of n in every base from 2 to n-1, huh?, doesn't work
 A014982 Number of "coherent" reduced decompositions for the longest permutation n n-1 n-2 ... 3 2 1 in the symmetric group on n letters, looks complicated
@@ -747,7 +633,6 @@ A018835 Minimal number of smaller integer-sided squares that tile an n X n squar
 A018843 Number of n-dimensional unimodular lattices without roots
 A018891 Number of positive knots with n crossings
 A018898 Theta series of 14-dimensional lattice of det 3^7 and minimal norm 2, possible dupe
-A018924 Isotropic subspaces of an n-dimensional symplectic space over GF(4)
 A019317 Place n queens on an n X n board so as to leave the maximal number of unattacked squares; sequence gives number of different solutions (exact symmetries unspecified)
 A019436 Size of smallest directed 1-covering code of length n with banded structure, hard, have paper
 A019440 Integers in alphabetical order in British English, dumb
@@ -776,7 +661,6 @@ A022490 An upper bound for linearized chord diagrams, no formula in paper?
 A022491 An upper bound for linearized chord diagrams, no formula in paper?
 A022492 An upper bound for linearized chord diagrams, no formula in paper?
 A023193 a(n) gives the largest number k for which there is at least one admissible k-tuple taken from [0, 1, ..., n-1] if the tuple starts with 0. Admissibility is defined in a comment
-A023199 a(n) = least k with sigma(k) >= nk, possible
 A023393 Maximal number of circles of radius 1 that can be packed in a circle of radius n
 A023675 Table of orders of primitive permutation groups by degree
 A023676 Table of orders of transitive permutation groups by degree
@@ -795,11 +679,9 @@ A023814 Number of associative binary operations on an n-set; number of labeled s
 A023815 Number of binary operations on an n-set that are commutative and associative; labeled commutative semigroups
 A023994 Number of isomorphism types of symmetric configurations n_4
 A024158 Number of integer-sided triangles with sides a,b,c, a<b<c, a+b+c=n such that (c-b)(c-a)(b-a) divides (b+c-a)(c+a-b)(a+b-c), doesn't match terms
-A024187 n-th elementary symmetric function of 3,4,...,n+3 (probably A001711)
 A024211 Theta series of laminated lattice LAMBDA_25 with minimal norm 4, depends A004034
 A026081 Integers in reverse alphabetical order in U.S. English, dumb
 A026739 Number of subgroups L of Z^n with the property that for every a in Z^n there exists precisely one b in L with d(a,b) <= 1. Here d denotes Euclidean distance
-A027361 Number of "sorted permutations": permutations that can occur as the output of the sorting procedure described by Knuth.
 A027565 Largest number not of form k_1 k_2 .. k_n (1/k_1 + .. + 1/k_n), k_i integers >= 1, hard
 A027566 Number of numbers not of form k_1 k_2 .. k_n (1/k_1 + .. + 1/k_n), k_i >= 1, hard
 A027567 Number of distinct (modulo rotation and reflection) n X n panmagic = pandiagonal = diabolic = Nasik squares, hard
@@ -807,18 +689,10 @@ A027605 Sum of two cubes in 4 ways involving at least one sum of coprime cubes (
 A027613 Degrees of polynomials involved in analysis of a binary-tree valued Markov chain depending on one parameter; each polynomial has a unique root in [ 0,1 ], which is a lower bound for the transition from positive recurrence to null recurrence, insufficient detail
 A027627 Maximal cardinality of 2-distance set in R^n
 A027673 Number of nonisomorphic prime metrics on n points, insufficient detail
-A027832 Number of symmetric {-1, +1} matrices of order n with nonnegative row and column sums.
-A027845 Number of subgroups of index n in fundamental group of a certain fiber space, not in paper, possibly erroneous
-A027846 Number of subgroups of index n in fundamental group of a certain fiber space, not in paper, possibly erroneous
 A027851 Number of nonisomorphic semigroups of order n, hard
 A027881 a(i)=a(i-1)+a(j_1)*a(j_2) {where j_1+j_2=i-1, j_1 <= q j_2} + a(j_1)*a(j_2)*a(j_3) {where j_1+j_2+j_3=i-1, j_1 <= q j_2 <= q j_3} +...+ a(1)^{i-1}, possibly erroneous
 A028241 Weight distribution of (256,2^240,6) Preparata code
 A028252 Sequence arising in multiprocessor page migration, not in paper
-A028333 Number of nonzero terms in expansion of square of Vandermonde determinant of order (n+1)x(n+1) in terms of Schur functions, looks complicated
-A028404 Number of types of Boolean functions of n variables under a certain group, cycle index, formula not in paper, similar A00614?
-A028405 Number of equivalence classes of Boolean functions of n variables under action of M(n,2), hard cycle index, have papers
-A028406 Number of types of Boolean functions of n variables under a certain group
-A028407 Number of equivalence classes of Boolean functions of n variables under action of LSD(n,2)
 A028408 Number of types of Boolean functions of n variables under a certain group
 A028409 Number of types of Boolean functions of n variables under a certain group
 A028410 Number of types of Boolean functions of n variables under a certain group
@@ -827,18 +701,6 @@ A028420 Number of monomer-dimer tilings of n X n chessboard, existing b-file unk
 A028441 Triangulations of 4-dimensional cyclic polytopes, cf. A007815
 A028475 Total number of Hamiltonian cycles avoiding the root-edge in rooted cubic bipartite planar maps with 2n nodes, paper describes algorithm insufficient detail
 A028497 Maximum number of facets of n-dimensional polytope with {0,1}-coordinates, hard
-A028847 Number of composite labeled topologies on n points
-A028848 Number of composite labeled T_0 topologies on n points
-A028849 Number of composite unlabeled topologies (i.e., composite homeomorphism classes) on n points
-A028850 Number of composite unlabeled T_0 topologies (i.e., composite T_0 homeomorphism classes) on n points
-A028851 Number of composite unlabeled connected topologies (i.e., composite connected homeomorphism classes) on n points
-A028852 Number of composite unlabeled connected T_0 topologies (i.e., composite T_0 connected homeomorphism classes) on n points
-A028853 Number of prime labeled topologies on n points
-A028854 Number of prime labeled T_0 topologies on n points
-A028855 Number of prime unlabeled topologies (i.e., prime homeomorphism classes) on n points
-A028856 Number of prime unlabeled T_0 topologies (i.e., prime T_0 homeomorphism classes) on n points
-A028857 Number of prime unlabeled connected topologies (i.e., prime connected homeomorphism classes) on n points
-A028858 Number of prime unlabeled connected T_0 topologies (i.e., prime T_0 connected homeomorphism classes) on n points
 A028923 Kissing number of n-dimensional lattice Kappa_n
 A028924 Maximal number of pairs of minimal vectors in n-dimensional laminated lattice, simple dependency on A002336
 A028925 Maximal number of pairs of minimal vectors in an n-dimensional lattice, simple dependency on A001116
@@ -861,18 +723,8 @@ A029875 Related to a bound for Giuga's conjecture
 A029876 Number of Giuga sequences of length n, hard
 A029893 Number of graphical partitions with up to n parts (?)
 A030008 High temperature series for spin-1/2 Ising magnetic susceptibility on 7D simple cubic lattice
-A030020 Theta series of hypothetical extremal 16-dimensional strongly 6-modular lattice
-A030021 Theta series of 8-dimensional extremal strongly 10-modular lattice
-A030022 Theta series of 8-dimensional extremal strongly 10-modular lattice
-A030023 Theta series of 12-dimensional extremal strongly 10-modular lattice
-A030024 Theta series of hypothetical extremal 16-dimensional strongly 10-modular lattice
-A030025 Theta series of 8-dimensional extremal 13-modular lattice
 A030026 Theta series of 12-dimensional extremal 15-modular lattice
 A030027 From average theta series of genus of 8-dimensional 17-modular lattices
-A030028 Theta series of hypothetical extremal extremal 12-dimensional strongly 21-modular lattice
-A030029 Theta series of hypothetical extremal 12-dimensional strongly 21-modular lattice
-A030042 Numerator of volume of best symplectic packing of n balls in 4-dimensional ball
-A030043 Denominator of volume of best symplectic packing of n balls in 4-dimensional ball
 A030044 High temperature series for spin-1/2 Ising free energy on 4D simple cubic lattice
 A030045 Low temperature series for spin-1/2 Ising free energy on 4D simple cubic lattice
 A030046 Low temperature series for spin-1/2 Ising magnetic susceptibility on 4D simple cubic lattice (divided by 4)
@@ -882,8 +734,6 @@ A030049 High temperature series for spin-1/2 Ising free energy on 6D simple cubi
 A030070 Numerator of Second Mills Number M_2(n)
 A030071 Denominator of Second Mills Number M_2(n)
 A030120 Spontaneous magnetization coefficients for square lattice spin 3/2 Ising model
-A030121 Spontaneous magnetization coefficients for square lattice spin 5/2 Ising model
-A030122 Specific heat coefficients for square lattice spin 3 Ising model
 A030126 Schur's numbers (version 1), hard, for small number of terms
 A030128 Steiner triple systems (STS's) on n elements, hard
 A030129 Number of nonisomorphic Steiner triple systems (STS's) S(2,3,n) on n points, hard
@@ -891,27 +741,8 @@ A030131 Site percolation series for hexagonal net
 A030242 Number of n-point nonisomorphic relations with no symmetry
 A030243 Number of nonisomorphic relations with a nontrivial symmetry
 A030244 Number of connected nonisomorphic relations with no symmetry
-A030245 Number of nonisomorphic groupoids with no symmetry
-A030246 Number of nonisomorphic groupoids with a nontrivial symmetry
-A030248 Number of nonisomorphic idempotent groupoids with no symmetry
-A030249 Number of nonisomorphic idempotent groupoids with a nontrivial symmetry
-A030251 Number of nonisomorphic groupoids with no idempotents and no symmetry
-A030252 Number of nonisomorphic groupoids with no idempotents and a nontrivial symmetry
-A030253 Number of nonisomorphic groupoids with 1 idempotent
-A030254 Number of nonisomorphic groupoids with 1 idempotent and a nontrivial symmetry
-A030255 Number of nonisomorphic commutative groupoids with no symmetry
-A030256 Number of nonisomorphic commutative groupoids with a nontrivial symmetry
 A030258 Number of nonisomorphic commutative idempotent groupoids with no symmetry
-A030259 Number of nonisomorphic commutative idempotent groupoids with a nontrivial symmetry
-A030261 Number of nonisomorphic commutative groupoids with no idempotents and no symmetry
-A030262 Number of nonisomorphic commutative groupoids with no idempotents and a nontrivial symmetry
-A030263 Number of nonisomorphic commutative groupoids with 1 idempotent
-A030264 Number of nonisomorphic commutative groupoids with 1 idempotent and no symmetry
-A030265 Number of nonisomorphic commutative groupoids with 1 idempotent and a nontrivial symmetry
-A030271 Number of nonisomorphic groupoids with 1 idempotent and no symmetry
 A030453 Number of linearly ordered Abelian monoids of size n (semi-groups with greatest element of the corresponding chain as neutral element); triangular norms on an n-chain
-A030536 Expansion of Molien series for 32-D extraspecial group 2^{1+2*5}, rat g.f.?
-A030537 Expansion of Molien series for 64-D extraspecial group 2^{1+2*6}
 A030659 Smallest possible maximum denominator in an expression for 1 as a sum of n distinct unit (Egyptian) fractions, hard (backtrack I tried very slow)
 A031436 Number of proper linear spaces of order n
 A031437 Number of nonisomorphic regular linear spaces RLIN(n)
@@ -928,80 +759,21 @@ A032435 Triangle of second-to-last man to survive in Josephus problem of n men i
 A032436 Triangle of third-to-last man to survive in the Josephus problem of n men in a circle with every k-th killed, with k<=n, data doesn't match definition?
 A033188 Minimal difference of any increasing arithmetic progression of n primes
 A033189 Smallest first term of arithmetic progression of n primes with difference A033188(n)
-A033512 Number of matchings in graph P_{9} X P_{n}, will have rat g.f.
-A033513 Number of matchings in graph P_{10} X P_{n}, will have rat g.f.
-A033514 Number of matchings in graph P_{11} X P_{n}, will have rat g.f.
-A033521 Number of matchings in graph C_{9} X P_{n}, will have rat g.f.
-A033522 Number of matchings in graph C_{10} X P_{n}, will have rat g.f.
-A033523 Number of matchings in graph C_{11} X P_{n}
-A033524 Number of matchings in graph C_{12} X P_{n}
-A033525 Number of matchings in graph C_{13} X P_{n}
-A033527 Number of matchings in graph P_{2} X P_{4} X P_{n}
-A033528 Number of matchings in graph P_{2} X P_{5} X P_{n}
-A033529 Number of matchings in graph P_{2} X P_{5} X P_{n}
-A033530 Number of matchings in graph P_{2} X P_{5} X P_{n}
-A033531 Number of matchings in graph P_{3} X P_{4} X P_{n}
-A033532 Number of matchings in graph C_{4} X C_{4} X P_{n}
-A033533 Number of matchings in graph P_{4} X P_{4} X P_{n}
 A033534 Number of matchings in graph P_{5} X P_{5} X P_{n}
 A033535 Number of matchings in graph P_{n} X P_{n} X P_{n}
 A033635 Square-root-perfect numbers: srsigma(n)=m*n^(1/2) for some integer m, insufficient detail
 A033689 Number of extreme quadratic forms or lattices in dimension n
 A033695 Theta series of lattice E6 tensor E6 (dimension 36, det. 531441, min. norm 4)
-A033704 Fancy primitive repdigit polygonal numbers, lots of mucking around to do
-A033705 Fancy primitive repdigit polygonal numbers (with multiplicity), depends A033704
-A033706 Values of k associated with A033705
-A033707 Values of n associated with A033705
-A033708 Number of simple repdigit polyhedral numbers with n digits
-A033709 Number of simple repdigit polyhedral numbers with <=n digits
-A033710 Number of fancy repdigit polyhedral numbers with n digits
-A033711 Number of fancy repdigit polyhedral numbers with <=n digits
 A033943 Sum of coefficients of a polynomial associated to a family of digraphs, author deceased, sequence not in his 2000 paper
-A034254 Triangle read by rows giving T(n,k) = number of inequivalent indecomposable linear [ n,k ] binary codes without 0 columns (n >= 2, 1 <= k <= n), have paper
 A034257 Maximal discrete supergroups of Gamma_0(n)
 A034258 Write n! as a product of n numbers, n = k(1)*k(2)*...*k(n) with k(1) <= k(2) <= ..., in all possible ways; a(n) = max value of k(1)
 A034259 Smallest m such that A034258(m) >= n
 A034260 Largest m such that A034258(m) <= n
 A034298 a(n) = min_S max_i b_i where S={b_i} (1 <= i <= n), b_i > 0, b_i distinct and either b_i|b_{i-1} or b_{i-1}|b_i
-A034327 Triangle of numbers of connected regular (k X n)-matrix matroids of dimension k.
-A034328 Triangle read by rows: T(n,k) = number of loopless, regular k X n-matrix matroids of dimension k (or n-matroids of rank k)
-A034329 Number of matroids: column 3 of A034327
-A034330 Number of matroids: column 4 of A034327.
-A034331 Number of matroids: column 5 of A034327.
-A034332 Number of matroids: column 6 of A034327.
-A034333 Number of matroids: column 3 of A034328.
-A034334 Number of matroids: column 4 of A034328.
-A034335 Number of matroids: column 5 of A034328.
-A034336 Number of matroids: column 6 of A034328.
-A034350 Number of indecomposable binary [ n,3 ] codes without 0 columns.
-A034351 Number of indecomposable binary [ n,4 ] codes without 0 columns.
-A034352 Number of indecomposable binary [ n,5 ] codes without 0 columns.
-A034353 Number of indecomposable binary [ n,6 ] codes without 0 columns.
-A034354 Number of indecomposable binary [ n,7 ] codes without 0 columns.
-A034355 Number of indecomposable binary [ n,8 ] codes without 0 columns.
-A034363 Triangle of number of linear [ n,k ] ternary codes (n >= 1, k >= 1) without 0 columns.
-A034364 Triangle of number of indecomposable linear [ n,k ] ternary codes (n >= 1, k >= 1) without 0 columns.
-A034365 Triangle of number of projective linear [ n,k ] ternary codes (n >= 1, k >= 1) without 0 columns.
-A034366 Triangle of number of indecomposable projective linear [ n,k ] ternary codes (n >= 1, k >= 1) without 0 columns.
-A034367 Triangle of number of linear [ n,k ] GF(4) codes (n >= 1, k >= 1) without 0 columns.
-A034368 Triangle of number of indecomposable linear [ n,k ] GF(4) codes (n >= 1, k >= 1) without 0 columns.
-A034369 Triangle of number of projective linear [ n,k ] GF(4) codes (n >= 1, k >= 1) without 0 columns.
-A034370 Triangle of number of indecomposable projective linear [ n,k ] GF(4) codes (n >= 1, k >= 1) without 0 columns.
-A034371 Triangle of number of linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
-A034372 Triangle of number of indecomposable linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
-A034373 Triangle of number of projective linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
-A034374 Triangle of number of indecomposable projective linear [ n,k ] GF(5) codes (n >= 1, k >= 1) without 0 columns.
 A034384 Number of two-state cellular automaton rules on a (2n+1)-site neighborhood that conserve the number of 1's.
-A034432 chi_44, cf. adjacent entries, probably related to non-integer coeffs in chi
-A034459 chi_71, cf. adjacent entries, probably related to non-integer coeffs in chi
-A034473 chi_85, cf. adjacent entries, probably related to non-integer coeffs in chi
-A034477 chi_89, cf. adjacent entries, probably related to non-integer coeffs in chi
-A034487 chi_99, cf. adjacent entries, probably related to non-integer coeffs in chi
 A034786 Number of linearly ordered Girard monoids of size n; number of t-norms on an n-chain inducing an involutive residual negator.
 A034889 Number of embeddings on the sphere of two-connected planar graphs with n nodes.
 A034997 Number of generalized retarded functions in quantum field theory.
-A035027 Greatest integer that is <= the sum of the n-th powers of its digits.
-A035115 Relative class number h- of cyclotomic field Q(zeta_m) where m is n-th term of A035113.
 A035280 Smallest of largest of n distinct numbers around circle so that every 2 neighbors x,y have x|y or y|x.
 A035299 Minimum square grid needed to fit English words for 1...n crossword style
 A035307 a(n) is the least integer such that every even unimodular lattice in dimension 8n contains some vectors of all even (squared) norm >= 2*a(n)
@@ -1017,7 +789,6 @@ A036429 Primes related to Carmichael numbers of the form pqr, p<q<r and p-1 a di
 A036500 Number of inequivalent cyclic Hadamard difference sets with parameters (2^n-1, 2^(n-1)-1, 2^(n-2)-1)
 A036604 Sorting numbers: minimal number of comparisons needed to sort n elements, hard
 A036686 Single-heap P-positions in misere version of Grundy's game.
-A036794 Number of sequences of length n with a_{i-1} < a_i <= a_1+...+a_{i-1} + 1
 A036975 Lengths of Golay complementary sequences
 A036980 (2n)x(2n) symmetric matrices each of whose rows is a permutation of 1..(2n), simple dependency on A035483
 A036981 (2n+1) X (2n+1) symmetric matrices each of whose rows is a permutation of 1..(2n+1), simple dependency on A000438
@@ -1031,9 +802,7 @@ A037187 Number of ways of placing 2n points on n X n grid so no 3 are in a line 
 A037188 Number of ways of placing 2n points on n X n grid so no 3 are in a line (solutions with symmetry about both main diagonals).
 A037189 Number of ways of placing 4n points on 2n X 2n grid so no 3 are in a line (solutions with either 90-degree rotational symmetry or full symmetry).
 A037207 Smallest natural number k such that periodic part of 1/k is n, or 0 if no such k exists, probably doable
-A037211 Smallest natural number k such that periodic part of 1/sqrt(k) is n (or 0 if no such number), simple dep. on A037207
 A037218 Smallest natural number k such that periodic part of 1/k is the prime p(n), or 0 if no such k exists, dep. A037207
-A037219 Theta series for 10-dimensional 4-modular lattice Q10 with minimal norm 4
 A037221 Number of near-rings (or nearrings) definable on cyclic group of order n
 A037233 Order of (4,n) cage, i.e., minimal order of 4-regular graph of girth n, hard
 A037266 Numbers n such that no extremal Groemer packing of n circles exists
@@ -1041,15 +810,8 @@ A037296 Number of (s,4) gates, insufficient detail
 A037297 Number of (s,5) gates, insufficient detail
 A037298 Number of (s,6) gates, insufficient detail
 A037302 Normalized volume of Birkhoff polytope of n X n doubly-stochastic square matrices. If the volume is v(n), then a(n) = ((n-1)^2)! * v(n) / n^(n-1)
-A037843 Number of matrices with n columns whose rows do not cover each other; ordered antichains of subsets of an n-set
 A037984 Maximum number of trapezoids that can be formed by n lines in plane
-A038016 Number of pointed (distinguished element) commutative groupoids
-A038019 Triangle: T(n,k), k<=n: groupoids with no symmetry with n elements and k idempotents
-A038020 Triangle: T(n,k), k<=n: groupoids with a nontrivial symmetry with n elements and k idempotents
 A038022 Triangle: T(n,k), k<=n: commutative groupoids with no symmetry with n elements and k idempotents
-A038023 Triangle: T(n,k), k<=n: commutative groupoids with a nontrivial symmetry with n elements and k idempotents
-A038031 Position reached by frog in A038029. A038026(A038029(n)), suspect sequence if buggy, message sent
-A038047 Shifts left under transform T where Ta is a EXP-DCONV a, insufficient detail, incorrect?
 A038123 Beatty sequence for Feigenbaum's constant, depends A006890
 A038124 Beatty sequence for Brun's constant
 A038140 Number of planar polyhexes with n cells and a single hole
@@ -1066,22 +828,11 @@ A038171 Number of "connected animals" formed from n 6-gon connected truncated oc
 A038172 Number of "connected animals" formed from n rhombic dodecahedra (or edge-connected cubes) in the face-centered cubic lattice, allowing translation and rotations of the lattice
 A038173 Number of "connected animals" formed from n rhombic dodecahedra (or edge-connected cubes) in the face-centered cubic lattice, allowing translation and rotations of the lattice and reflections
 A038174 Number of "polyspheres", or "connected animals" formed from n rhombic dodecahedra (or edge-connected cubes) in the f.c.c. lattice, allowing translation and rotations of the lattice, reflections and 180 deg. rotations about a 3-fold symmetry axis of the lattice
-A038175 Unbranched mono-5-catapolyheptagons
-A038176	A038175/2
-A038177 Number of unbranched mono-5-catapolyheptagons
 A038180 Number of "connected animals" formed from n square- or hexagon-connected truncated octahedra in the b.c.c. lattice, allowing translation and rotations of the lattice
 A038181 Number of "connected animals" formed from n 4-gon or 6-gon connected truncated octahedra in the b.c.c. lattice, allowing translation and rotations of the lattice and reflections
 A038357 Ranks of certain relations among Euler sums of weight n.
 A038358 Ranks of certain relations among Euler sums of weight n.
 A038359 Ranks of certain relations among Euler sums of weight n.
-A038362 Two different numbers a, b which satisfy sigma(a)=sigma(b)=(a+b)^3/(a^2+b^2) are called a rational amicable pair; sequence gives a numbers
-A038363 Two different numbers a, b which satisfy sigma(a)=sigma(b)=(a+b)^3/(a^2+b^2) are called a rational amicable pair; sequence gives b numbers
-A038372 Largest subset of integers [ 1...n ] such that no member divides two others
-A038379 Number of real {0,1} n X n matrices A such that M = A + A' has 2's on the main diagonal, 0's and 1's elsewhere and is positive semi-definite.
-A038382 Number of perifusenes with one internal vertex, insufficient detail.
-A038383 Number of perifusenes with one internal vertex, insufficient detail.
-A038384 Number of perifusenes with one internal vertex, insufficient detail.
-A038385 Number of perifusenes with one internal vertex, insufficient detail.
 A038386 Number of "connected animals" formed from n 4-gon connected truncated octahedra in the b.c.c. lattice, allowing only translation of the lattice
 A038496 Number of self-avoiding paths with diagonal steps from corner to opposite corner of n X n grid
 A038517 Decimal expansion of Gauss-Kuzmin-Wirsing constant
@@ -1090,17 +841,7 @@ A038552 Largest squarefree number k such that Q(sqrt(-k)) has class number n
 A038553 Maximum cycle length in differentiation digraph for n-bit binary sequences
 A038581 Depends A038552
 A038666 Minimum area rectangle into which squares of sizes 1, 2, 3, ... n can be packed.
-A038837 Solutions to HAKMEM Problem 45
 A038839 In A038837 but not A038838.
-A039625 Number of planar simply-connected mono-q-polyhexes for q=5
-A039626 Number of planar simply-connected mono-q-polyhexes for q=4
-A039627 Number of planar simply-connected mono-q-polyhexes for q=3
-A039628 Number of planar simply-connected mono-q-polyhexes for q=2
-A039629 Mono-3-catahelicenes
-A039630 Mono-3-catahelicenes
-A039631 Mono-2-catahelicenes
-A039632 Mono-2-catahelicenes
-A039633 Mono-2-catahelicenes
 A039662 Decimal expansion of Michael Trott's constant: continued fraction expansion (allowing 0's) begins in same way as decimal expansion
 A039663 Usual continued fraction for Trott's constant (not permitting internal 0's)
 A039718 Two-dimensional simplicial complexes on n labeled nodes
@@ -1116,15 +857,10 @@ A040004 a(n) = smallest integer s such that for all i, all primes p and all m th
 A040082 Number of inequivalent Latin squares (or isotopy classes of Latin squares) of order n
 A043330 Expansion of Molien series for relative invariants of 8-dimensional complex Clifford group., insufficient detail
 A045470 1 / min{1/n - 1/a - 1/b > 0}, where a and b are integers, unclear
-A045474 Normalized extreme values for "3x+1" trees of depth n.
-A045475 Normalized extreme values for "3x+1" trees of depth n.
-A045476 Normalized extreme values for "3x+1" trees of depth n.
 A045506 Inscribe 2 spheres of curvature 2 inside sphere of curvature -1, continue to inscribe spheres where possible; sequence gives list of curvatures
 A045652 Simple dependency A030126.
 A045790 Three-dimensional simplices of determinant n
 A045872 Simple dependency on A006792
-A045903 Number of nonisomorphic systems of catafusenes in an example in Cyvin et al. (1994) with two appendages to the core indexed by the total number of hexagons in the appendages.
-A045904 Nonisomorphic catacondensed monoheptafusenes (see reference for precise definition).
 A045990 Simple dependency A034997
 A046001 Maximal number of ordinary double points on an n-th degree algebraic surface in complex projective 3-space
 A046024 a(n) = smallest k such that Sum_{ i = 1..k } 1/prime(i) exceeds n
@@ -1132,24 +868,11 @@ A046060 5-multiperfect numbers, difficult to do properly
 A046061 6-multiperfect numbers, difficult to do properly
 A046125 Number of negative fundamental discriminants having class number n [how do you know upper bound?].
 A046529 Largest number in largest finite set fixed by mapping f(k) = sum of n-th power of digits of k [definition unclear, have attempt]
-A046671 Nim-values G(3,n) for Sylver coinage [have reference]
 A046749 Number of pure periods of length n for splitting games
 A046873 Number of total orders extending inclusion on P({1,...,n}).
 A046880 Number of isolated-pentagon (IPR) fullerenes with 2n vertices (or carbon atoms).
-A046904 Number of isomorphism classes of posets with n points with property that there is no nonsingelton proper subset T for which x not in T implies x<T or x>T or x incomparable with every element of T.
-A046905 Posets with n points with property that there is no nonsingelton proper subset T for which x not in T implies x<T or x>T or x incomparable with every element of T.
-A046909 Number of isomorphism classes of connected irreducible quasiorders with n labeled points.
-A046911 Number of isomorphism classes of irreducible quasiorders with n labeled points.
 A046943 Continued fraction for Fransen-Robinson constant Integral_{x>=0} 1/Gamma(x).
-A046997 Simple dependency on A001183.
 A047051 Prime alternating tangle types (of knots) with n crossings.
-A047629 Theta series of 14-dimensional lattice KAPPA14.2 with minimal norm 4.
-A047631 Theta series of 14-dimensional lattice (SU(3,3) x C4).C2 with minimal norm 3.
-A047633 Theta series of 14-dimensional lattice C2 X S7 with minimal norm 4.
-A047634 Theta series of 14-dimensional lattice C2 X S8 with minimal norm 4.
-A047635 Theta series of 14-dimensional lattice M14,2 with minimal norm 7.
-A047636 Theta series of 14-dimensional lattice M14,3 with minimal norm 6.
-A047637 Theta series of 14-dimensional lattice M14,6 with minimal norm 6.
 A047684 Number of reduced contexts on n unlabeled objects
 A047696 Smallest positive number that can be written in n ways as a sum of two (not necessarily positive) cubes.
 A047697 Smallest positive number that can be written in n ways as a sum of two (not necessarily positive) coprime cubes
@@ -1158,12 +881,7 @@ A047710 Low temperature series associated with square lattice, depends A002979
 A047711 High-temperature coefficients for b.c.c. lattice.
 A047712 High-temperature coefficients for f.c.c. lattice.
 A047875 Size of smallest polyomino with surround number n (the surround number of a polyomino is the number of different ways that it can be surrounded by non-overlapping copies of the same polyomino).
-A047896 For given n, consider all 4-tuples P = (a,b,c,d) with P.P = n; let d = squared distance to the line OP from the closest point of Z^n (excluding the endpoints); sequence gives max_P d*n.
 A047947 a(n) is the number of k values for which A023193(k) = n.
-A047995 Number of impartial misere games born on or before day n.
-A048139 Number of planar partitions of n, when partitions that are rotations of each other (when regarded as 3-D objects) are counted only once.
-A048283 For k >= a(n), there are A048284(n) numbers expressible as a sum of exactly k-n k-gonal numbers.
-A048284 For k >= A048283(n), there are a(n) numbers expressible as a sum of exactly k-n k-gonal numbers.
 A048289 Number of Go games with exactly n moves.
 A048615 Numerator of mass (Sum 1/|Aut(H)|) of Hadamard matrices of order 4n.
 A048616 Denominator of mass (Sum 1/|Aut(H)|) of Hadamard matrices of order 4n.
@@ -1171,8 +889,6 @@ A048638 Height of lattice of parameters of mixed orthogonal arrays with 2^n runs
 A048648 Order of n-th stable homotopy group of spheres.
 A048670 Jacobsthal function A048669 applied to the product of the first n primes (A002110) (hard).
 A048774 Numerators of coefficients in a formula for the n-th composite number.
-A048817 Numerators of convergents to A058914, [OEIS wrong?].
-A048818 Denominators of convergents to A058914, [OEIS wrong?].
 A048872 Number of non-isomorphic arrangements of n lines in the real projective plane such that the lines do not all pass through a common point.
 A048873 Number of non-isomorphic arrangements of n lines in the real projective plane such that the lines do not pass through a common point and no point belongs to more than 2 lines.
 A048885 Number of nonisomorphic orthogonal arrays OA(4n,4n-1,2,2).
@@ -1181,21 +897,14 @@ A048894 n - 1 - A048893(n)
 A048952 Prime 2-component links with n crossings
 A048953 Prime 3-component links with n crossings
 A049021 Number of topologically distinct ways to dissect a rectangle into n rectangles.
-A049023 Smaller of amicable pairs of Euler's first form with GCD a power of 2
-A049024 Greater of amicable pairs of Euler's first form with GCD a power of 2
-A049025 Smaller of amicable pair of Euler's first form with GCD a prime times a power of 2
-A049026 Greater of amicable pair of Euler's first form with GCD a prime times a power of 2
 A049058 Second element t of (-1)sigma sociable triple (r,s,t): s=(-1)sigma(r), t=(-1)sigma(s), r=(-1)sigma(t), where if x=Product p(i)^r(i), then (-1)sigma(x)=Product(-1+(Sum p(i)^s(i), s(i)=1 to r(i))) [not well defined?].
 A049059 Third element t of (-1)sigma sociable triple (r,s,t): s=(-1)sigma(r), t=(-1)sigma(s), r=(-1)sigma(t), where if x=Product p(i)^r(i), then (-1)sigma(x)=Product(-1+(Sum p(i)^s(i), s(i)=1 to r(i))).
 A049082 Number of putative parameter sets for orthogonal arrays with 2^n runs
 A049083 Number of dual atoms in lattice Lambda'_{2^n} of putative parameter sets for orthogonal arrays with 2^n runs.
-A049205 Theta series for a certain extremal 42-dimensional unimodular lattice.
 A049288 Number of nonisomorphic circulant tournaments, i.e., Cayley tournaments for cyclic group of order 2n-1
-A049292 Number of subgroups of index n in fundamental group of a closed surface of characteristic -3
 A049297 Number of nonisomorphic circulant digraphs (i.e., Cayley digraphs for the cyclic group) of order n
 A049300 Smallest number starting a longest interval of consecutive integers, each of which is divisible by at least one of the first n primes.
 A049309 Number of nonisomorphic self-complementary circulant digraphs (Cayley digraphs for the cyclic group) of order 2n-1.
-A049333 Number of spanning trees in directed graph of spanning trees of the complete directed graph on n vertices.
 A049344 Prime unoriented alternating links (not necessarily connected knots) with n crossings.
 A049429 Triangle T(n,d) = number of distinct d-dimensional polyominoes (or polycubes) with n cells (n >= 2,d>=1)
 A049430 Triangle read by rows: T(n,d) is the number of distinct properly d-dimensional polyominoes (or polycubes) with n cells (n >= 1, d >= 0).
@@ -1208,26 +917,13 @@ A049538 Number of distinct binary sequences that can be generated by a general (
 A049539 Number of distinct binary sequences of length k+n generated by a general (non-linear) binary feedback shift register of length k, for sufficiently large k
 A049540 Number of n-ominoes for a high-dimensional orthoplex.
 A050142 Square array T(n,k) giving maximal numbers of codewords in mixed code with n binary coordinates and k ternary coordinates with Hamming distance 3, read by antidiagonals (n >= 0, k >= 0).
-A050167 T(n,k)=M(n,k,f(n,k)), 0<=k<=n, n >= 0, array M as in A050144 and f(n,k)=least number t for which M(n,k,t) is not 0.
-A050175 T(n,k)=S(n,k,k-3), 2<=k<=n-3, n >= 5, array S as in A050157.
-A050176 T(n,k)=M0(n+1,k,f(n,k)), where M0(p,q,r)=number of upright paths from (0,0) to (1,0) to (p,p-q) that meet the line y=x-r and do not rise above it and f(n,k)=least t such that M0(n+1,k,f) is not 0.
-A050177 T(n,k)=M0(n,k,f(n,k)), where M0 is given by A050176 and f(n,k) is the next-to-least t for which M0(n,k,t) is not 0.
-A050178 T(n,k)=M0(n,k,f(n,k)), where M0 is given by A050176 and f(n,k) is the 3rd-from-least t for which M0(n,k,t) is not 0.
-A050179 T(n,k) = M0(n,k,f(n,k)), where M0 is given by A050176 and f(n,k) is the 4th-from-least t for which M0(n,k,t) is not 0.
-A050204 a(n) is the number of n X n matrices of 0's, 1's and -1's in which the entries in each row or column sum to 1.
-A050240 Handsome numbers (A007532) representable as a sum of any positive powers of their digits in two distinct ways, not counting different powers of duplicated digits as distinct.
 A050259 Numbers n such that 2^n == 3 (mod n) [a lot of effort to do efficiently].
-A050276 Nonzero numerators in asymptotic expansion of the Riemann-Seigel Z-function.
-A050277 Integer part of denominators of nonzero terms in asymptotic expansion of the Riemann-Seigel Z-function.
 A050437 Dimension of space spanned by symmetric powers of n-dimensional standard representation of symmetric group S_n
 A050974 Number of binary arrangements on n X n array without three adjacent 1's in a row or column.
-A050996 Decimal expansion of Rényi's parking constant.
 A051070 a(n) is the n-th term in sequence A_n, respecting the offset, or a(n) = -1 if A_n has fewer than n terms [requires knowing offset of sequences!]
 A051174 H*-palindromic trees with n nodes [insufficient detail, email sent]
 A051185 Number of intersecting families of an n-element set. Also number of n-variable clique Boolean functions
 A051234 Possible orders of central factor groups of groups
-A051251 Number of self-complementary 3-plexes.
-A051269 Number of self-complementary 3-place relations on a 2n-element set.
 A051390 Number of nonisomorphic Steiner quadruple systems (SQS's) of order n
 A051391 Number of nonisomorphic Steiner triple systems (STS's) S(2,3,v) on v = 6n+1 or 6n+3 points
 A051393 Numbers whose square is expressible as the difference of positive cubes in more than one way (too slow!)
@@ -1239,7 +935,6 @@ A051527 Order of group H_{1,n}^{8}
 A051571 Consider problem of placing N queens on an n X n board so that each queen attacks precisely k others. Here k=4 and sequence gives number of different solutions when N takes its maximal value [probably erroneous]
 A051590 Number of oriented triangle graphs on binomial(n,2) points [could not get ref]
 A051637 Chromos with n colors
-A051655 Continued fraction for imaginary part of first zero (in critical strip) of Riemann zeta function
 A051657 Experimental values for number of equal circles that are packed into a square for which the density of the packing is strictly increasing.
 A051658 Experimental values for maximal number of contacts between equal circles and the box that are packed into a square.
 A051659 Experimental values for maximal number of "loose" circles in packing equal circles into a square
@@ -1255,11 +950,7 @@ A051767 Number of amphichiral (+) noninvertible knots with n crossings.
 A051768 Number of amphichiral (-) noninvertible knots with n crossings.
 A051769 Number of chiral invertible knots with n crossings
 A051837 Rank of Demjanenko matrix mod n-th prime
-A052193 Positive integers sorted by length of name in English and alphabetical order.
-A052194 Positive integers sorted by length of name in English and numerical order
 A052196 Largest natural number less than 10^66 requiring exactly n letters in English
-A052253 Triangle T(n,k) (n >= 1, k >= 1) giving filtration of bigrading of Hopf algebra of rooted trees (might be possible -- see paper).
-A052280 Number of 4 X 4 stochastic matrices under row and column permutations, depends on A333733
 A052400 Number of fully amphichiral and invertible knots with n crossings
 A052401 Amphichiral knots with n crossings (A051767+A051768+A052400)
 A052402 Number of invertible knots with n crossings
@@ -1284,10 +975,7 @@ A052470 Depends on A003416
 A052483 Decimal expansion of Hausdorff dimension of Apollonian packing of circles
 A052487 Number of maximal irreducible integral matrix groups in n dimensions.
 A052508 Smallest number such that the largest set of positive real numbers whose sum and product equals the number falls short by n
-A053040 Number of self-complementary types of Boolean functions of n variables under action of affine self-dual group M(n,2).
 A053043 Number of facets of hypermetric correlation cone
-A053168 Hamming weights (or nonlinearity) of degree 4 rotation-symmetric functions.
-A053189 Hamming weights (or nonlinearity) of degree 5 rotation-symmetric functions
 A053346 a(n) = solution to the postage stamp problem with 7 denominations and n stamps.
 A053348 a(n) = solution to the postage stamp problem with 8 denominations and n stamps.
 A053437 Number of least favorable parameter configurations
@@ -1299,7 +987,6 @@ A053740 Prime triangle partitions of order n
 A053870 Acyclic orientations of Hamming graph (K_n) x (K_n)
 A053991 Number of distinct residues of generalized Catalan number 1/((n^2-1)*k + 1)*binomial(n^2*k, k) modulo n^2 as k runs through the positive integers.
 A053994 Nonattacking queens on a 2n+1 X 2n+1 toroidal board, solutions which differ only by rotation, reflection or torus shift count only once
-A054246 Non-Cayley-isomorphic circulant p^2-tournaments, indexed by odd primes p.
 A054316 Number of unlabeled 2-connected 3-edge-connected graphs with n nodes [complicated looking]
 A054359 Number of polyominoes with n cells that tile the plane.
 A054360 Number of polyominoes with n cells that do not tile the plane
@@ -1310,10 +997,8 @@ A054502 Counting sequence for classification of nonattacking queens on n X n tor
 A054536 Maximal size of binary code of length n and asymmetric distance 4
 A054583 Number of nonisomorphic acyclic orientations of the Hamming graph (K_n) x (K_n).
 A054597 Number of labeled 2-connected 3-edge-connected graphs by nodes
-A054645 Triangle T(n,k) of asymmetric n X n binary matrices with k=0..n^2 ones under action of dihedral group of the square D_4
 A054764 Degree of numerator and denominator of n-th order susceptibility series for 2-dimensional Ising model.
 A054767 Period of the sequence of Bell numbers A000110 (mod n)
-A054798 Let N(k) and D(k) be the sequences defined in A054765 and A012244; write N(k)* D(k+j ) - N(k+j)*D(k) = (-1)^(k+1)*(k!)^2*P(k) where P(k) is a polynomial in k of degree j-1; sequence gives coefficients of expansion of P(k) in powers of k for j=1,2,3,...
 A054853 Number of labeled 3-edge-connected graphs by nodes
 A054907 Number of n-dimensional unimodular lattices (or quadratic forms) containing no vectors of norm 1
 A054908 Number of n-dimensional odd unimodular lattice (or quadratic forms) containing no vectors of norm 1
@@ -1321,30 +1006,16 @@ A054909 Number of 8n-dimensional even unimodular lattice (or quadratic forms)
 A054911 Number of n-dimensional odd unimodular lattice (or quadratic forms).
 A054917 Number of connected unlabeled vertex-transitive graphs with n nodes such that complement is also connected, simple dependency of A006799
 A054930 Number of complementary pairs of circulant digraphs on n nodes, depends A049297
-A055127 Triangle T(n,k) of numbers of proper k-covers of an unlabeled n-set, k=1..2^n-2
 A055334 Number of asymmetric (identity) trees with n nodes and k leaves [formula doesn't work?]
 A055397 Maximum population of an n X n stable pattern in Conway's Game of Life
-A055440 Distribution of first digit of mantissa following Benford's Law, using d'Hondt method
-A055441 Distribution of first digit of mantissa following Benford's Law, using largest remainder method with Hare quotas
-A055442 Distribution of first digit of mantissa following Benford's Law, using largest remainder method with Droop quotas
 A055513 Class number h = h- * h+ of cyclotomic field Q( exp(2 Pi / prime(n)) )
-A055532 Number of labeled order relations on n nodes in which longest chain has 3 nodes.
-A055534 Number of labeled order relations on n nodes in which longest chain has n-2 nodes.
 A055545 Number of matroids on n points
-A055564 Bisection of A055878
 A055614 Number of isomorphism classes of complex filiform Lie algebras of dimension n
 A055907 Triangle: number of directed site animals on a hexagonal lattice with n total sites and k sites supported in one particular way
 A055911 Column 5 of triangle A055907 [given g.f. is broken]
 A055919 Number of directed site animals on a hexagonal lattice with n sites
 A056065 Order of certain group related to alternating sign matrices
-A056096 Maximum value in the distribution by first value of Prufer code of noncrossing spanning trees on a circle of n+2 points; perhaps the number whose Prufer code starts with 2
-A056098 Minimum value in the distribution by first value of Prufer code of noncrossing spanning trees on a circle of n+2 points
-A056101 Number of 8-antichain covers of a labeled n-set, probably a long binomial sum
 A056104 Number of 9-antichain covers of a labeled n-set
-A056131 Sequence A001033 gives the numbers n such that the sum of the squares of n consecutive odd numbers x^2 + (x+2)^2 + ... +(x+2n-2)^2 = k^2 for some integer k. For each n, this sequence gives the least value of x
-A056132 Sequence A001033 gives the numbers n such that the sum of the squares of n consecutive odd numbers x^2 + (x+2)^2 + ... +(x+2n-2)^2 = k^2 for some integer k. For each n, this sequence gives the least value of k.
-A056163 Number of ordered antichains on an unlabeled n-set; labeled T_1-hypergraphs with n hyperedges.
-A056164 Number of ordered antichain covers of an unlabeled n-set; labeled T_1-hypergraphs (without empty hyperedges) with n hyperedges
 A056532 Bond percolation series for square lattice near a wall
 A056575 Series for first parallel moment of square lattice bond percolation near a wall.
 A056598 Series for 2nd parallel moment of square lattice bond percolation near a wall (eventually goes negative)
@@ -1352,12 +1023,8 @@ A056599 Series for first perpendicular moment of square lattice bond percolation
 A056601 Series for 2nd perpendicular moment of square lattice bond percolation near a wall (eventually goes negative)
 A056613 Number of n-celled pseudo still lifes in Conway's Game of Life, up to rotation and reflection.
 A056614 Number of n-celled P2-oscillators in Conway's game of Life
-A056620 Partition function coefficients for square lattice spin 3 Ising model
 A056638 Number of polygons of length 2n with two (self-avoiding polygon) holes on square lattice (not allowing rotations).
 A056639 Number of polygons of length 2n with 3 (self-avoiding polygon) holes on square lattice (not allowing rotations).
-A056642 Number of linear spaces on n (labeled) points
-A056747 Raw solutions to Hi-Q puzzle with n holes on a side, any initial peg removed, final peg in top hole
-A056748 Raw solutions to Hi-Q puzzle with n holes on a side, any initial peg removed, final peg in initial empty hole.
 A056755 Number of n-celled polyominoes, where the cells are 1 X 2 rectangles with some of the edges of length 2 replaced by curved arcs that either sag inwards or bulge outwards
 A056769 Puzzle 2, related to polyominoes
 A056779 Number of poly-IH73-tiles (holes allowed) with n cells
@@ -1369,9 +1036,6 @@ A056843 Number of polydudes(1): a(n) is the number of polydudes with n cells
 A056844 Number of polydiamonds: polyominoes made from n diamonds
 A056845 Number of polydiamonds: polyominoes made from n diamonds (another version)
 A056846 Number of polyominoids containing n squares: these are 2-dimensional polyominoes in a three-dimensional grid (edge-connected squares, like the floors, ceilings and walls of a building).
-A056863 Related to triangle A056858 of number of rises in set partitions of n at a given index i
-A057140 Number of equivalence classes of self-dual 3-valued Post functions of n variables under action of semi-direct product of symmetric group S_n and complementing group C(n,3)
-A057141 Number of equivalence classes of self-dual 4-valued Post functions of n variables under action of semi-direct product of symmetric group S_n and complementing group C(n,4).
 A057210 Number of fullerenes with 2n vertices (or carbon atoms), counting enantiomorphic pairs as distinct
 A057241 Circuit cost of the hardest Boolean function of n variables; metric: 2-input AND-gates cost 1, NOT is free, fanout is free, inputs are free, no feedback allowed
 A057374 Low-temperature magnetization expansion for square lattice (Potts model, q=3).
@@ -1410,13 +1074,8 @@ A057406 Number of self-avoiding polygons of area n with one (self-avoiding polyg
 A057407 Number of self-avoiding polygons of area n with 2 (self-avoiding polygon) holes on square lattice (not allowing rotations).
 A057408 Number of self-avoiding polygons of area n with 3 (self-avoiding polygon) holes on square lattice (not allowing rotations).
 A057409 Number of self-avoiding polygons of area n with any number of (self-avoiding polygon) holes on square lattice (not allowing rotations).
-A057410 Number of staircase polygons of perimeter 2n with one (staircase polygon) hole on square lattice (not allowing rotations).
-A057411 Number of staircase polygons of perimeter 2n with 2 (staircase polygon) holes on square lattice (not allowing rotations).
 A057412 Number of staircase polygons of perimeter 2n with 3 (staircase polygon) holes on square lattice (not allowing rotations).
 A057413 Number of staircase polygons of perimeter 2n with any number of (staircase polygon) holes on square lattice (not allowing rotations).
-A057414 Number of staircase polygons of area n with one (staircase polygon) hole on square lattice (not allowing rotations).
-A057415 Number of staircase polygons of area n with 2 (staircase polygon) holes on square lattice (not allowing rotations).
-A057416 Number of staircase polygons of area n with 3 (staircase polygon) holes on square lattice (not allowing rotations).
 A057417 Number of staircase polygons of area n with any number of (staircase polygon) holes on square lattice (not allowing rotations).
 A057495 Number of association schemes of order n
 A057498 Number of noncommutative association schemes of order n.
@@ -1424,7 +1083,6 @@ A057499 Number of primitive association schemes of order n
 A057560 Weakly distance-regular digraphs on n nodes (excluding distance-regular graphs)
 A057565 Number of regions of linearity for Lusztig's piecewise-linear function in type A_n
 A057591 Maximal size of binary code of length n that corrects 2 deletions
-A057617 Order of subgroup bP_{m+1} of group Theta_m of h-cobordism classes of smooth homotopy m-spheres defined by those homotopy m-spheres which bound parallelizable (m+1)-manifolds, where m = 2n+1
 A057707 Number of poly-octagon squares: a(n) = number of 'polyominoes' that can be formed by n octagons and n squares (of perimeter 8m and 4m respectively) not counting rotations or reflections such that the resulting objects will fit on the plane that is uniformly tiled by the same size octagons and squares.
 A057749 Prime degrees of absolutely reducible trinomials: primes p such that x^p + x^k + 1 is reducible over GF(2) for all k, p>k>0 [my code not efficient enough]
 A057771 Number of loops (quasigroups with an identity element) of order n.
@@ -1493,32 +1151,18 @@ A058260 Number of minimal forbidden posets for split semiorders on n points.
 A058303 Decimal expansion of the imaginary part of the first nontrivial zero of the Riemann zeta function.
 A058337 Number of connected loop-free Eulerian digraphs with n nodes.
 A058338 Number of digraphs with indegree = outdegree at each vertex, or Eulerian digraphs (including disconnected graphs) with n nodes.
-A058488 Total number of interior nodes in all essentially parallel series-parallel networks with n unlabeled edges, multiple edges not allowed
-A058494 Total number of interior nodes in all essentially parallel series-parallel networks with n unlabeled edges, multiple edges allowed.
-A058495 Total number of multiple edges in all essentially parallel series-parallel networks with n unlabeled edges, multiple edges allowed.
 A058642 Number of unlabeled graphs with n edges, no nodes of degree 1 or 2, no multiple edges and no cut nodes, under "series-equivalence"
-A058643 McKay-Thompson series of class 35a for Monster.
 A058668 Number of unlabeled graphs with n edges, no nodes of degree 1 and no cut nodes, under "series-equivalence"; multiple edges are allowed.
-A058669 Triangle T(n,k) read by rows, giving number of matroids of rank k on n labeled points (n >= 0, 0 <= k <= n). [depends on A058711]
 A058673 Number of matroids on n labeled points.
-A058687 Number of matroids of rank 3 on n labeled points (column of A058669)
 A058693 Number of nonisomorphic matroids of rank 3 on n labeled points
-A058710 Triangle T(n,k) giving number of loopless matroids of rank k on n labeled points (n >= 0, 0 <= k <= n).
-A058711 Triangle T(n,k) giving the number of loopless matroids of rank k on n labeled points (n >= 1, 1 <= k <= n).
-A058712 Number of loopless matroids on n labeled points
-A058715 Number of loopless matroids of rank 3 on n labeled points.
 A058716 Triangle T(n,k) giving number of nonisomorphic loopless matroids of rank k on n labeled points (n &gt;= 0, 0 &lt;= k &lt;= n).
 A058717 Depends A058716
 A058718 Depends A058716
 A058719 Number of nonisomorphic loopless matroids of rank 3 on n labeled points.
-A058720 Triangle T(n,k) giving the number of simple matroids of rank k on n labeled points (n >= 2, 2 <= k <= n).
-A058721 Number of simple matroids on n labeled points.
-A058722 Number of simple matroids of rank 4 on n labeled points.
 A058730 Triangle T(n,k) giving number of nonisomorphic simple matroids of rank k on n labeled points (n >= 2, 2 <= k <= n).
 A058731 Number of nonisomorphic simple matroids of rank 3 on n unlabeled points.
 A058733 Number of nonisomorphic simple matroids of rank 4 on n labeled points.
 A058759 Shannon switching function: a(n) is the least number k such that any switching (or Boolean) function of n variables can be realized as a two-terminal network of AND's and OR's in which the total number of occurrences of the variables X_1, X_1', ..., X_n, X_n' is no more than k (where the primes indicate complements).
-A058889 Arrange binary trees in natural sequential order (see examples); sequence gives numbers of nodes.
 A058893 Triangle arising in enumeration of maps on projective plane.
 A058917 Number of elements required for synthesis of rational function of degree n by "half-n" Miyata method.
 A058918 Number of elements required for synthesis of rational function of degree n by modified Bott and Duffin method.
@@ -1527,13 +1171,7 @@ A058964 Decimal expansion of series-parallel constant [too slow to converge with
 A058965 Continued fraction expansion of series-parallel constant
 A058975 Total number of flats in the lattice of contractions of the n-cube. Also number of partitions of vertex set of n-cube into blocks all of which induce connected subgraphs.
 A058989 Simple dependency on A048670
-A059048 Triangle A(n,m) of numbers of n-element ordered T_0-antichains on an unlabeled m-set or numbers of T_1-hypergraphs on n labeled nodes with m (not necessary empty) distinct hyperedges (m=0,1,...,2^n).
-A059051 Number of ordered T_0-antichains on an unlabeled n-set; labeled T_1-hypergraphs with n (not necessary empty) distinct hyperedges.
-A059052 Number of n-element unlabeled ordered T_0-antichains; T_1-hypergraphs (with empty hyperedge but without multiple hyperedges) on n labeled nodes.
-A059079 Number of n-element T_0-antichains on a labeled set
-A059080 Triangle A(n,m) of numbers of n-element T_0-antichains on a labeled m-set, m=0,...,2^n
 A059083 Number of T_0-antichains on a labeled n-set
-A059090 Triangle T(n,m) giving number of m-element intersecting antichains on a labeled n-set or n-variable Boolean functions with m nonzero values in the Post class F(7,2), m=0,.., A037952(n).
 A059102 Number of terms of the fractional part of A030168 for which the geometric mean produces increasingly better approximations to Khinchin's constant [like A059101, but too slow].
 A059103 Number of simple, connected, unit-distance graphs on n points realizable in the plane with straight edges all of the same length; lines are permitted to cross.
 A059104 Number of Bieberbach groups in dimension n: torsion-free crystallographic groups
@@ -1541,17 +1179,11 @@ A059105 Number of n-dimensional torsion-free crystallographic groups with trivia
 A059106 Number of solutions to Nickerson variant of Langford (or Langford-Skolem) problem.
 A059107 Number of solutions to triples version of Langford (or Langford-Skolem) problem
 A059108 Number of solutions to variant of triples version of Langford (or Langford-Skolem) problem.
-A059119 Triangle a(n,m)=number of m-element antichains on a labeled n-set; number of monotone n-variable Boolean functions with m mincuts (lower units), m=0..binomial(n,floor(n,2)).
 A059254 Size of maximal subset of the Sobol sequence (projection of a 0/1-cube with the projection vectors b_i=(i,rev(i)), where rev(i) is the value of the reversed binary representation of i).
 A059282 Number of symmetric trivalent (or cubic) connected graphs on 2n nodes (the Foster census).
 A059442 Array of Ramsey numbers R(n,k) read by antidiagonals
-A059494 For odd p such that 2^p-1 is a prime (A000043), write 2^p-1 = x^2+3*y^2; sequence gives values of x [needs LLL]
-A059495 For odd p such that 2^p-1 is a prime (A000043), write 2^p-1 = x^2+3*y^2; sequence gives values of y [needs LLL]
-A059523 Simple dependency of A059052.
 A059525 Number of nonzero n X n binary arrays with all 1's connected.
 A059573 Polyotessamino numbers T(n,k) (1<=k<=n): take all the polyominoes with n cells (including those with holes but excluding rotations and reflections); fill them as completely as possible with rectangular 1 X k tiles; T(n,k) is number of ways of doing this. [probably erroneous]
-A059683 Triangle T(n,k) giving number of 3 X k polyominoes with n cells (n >= 3, 1<=k<=n-2).
-A059684 Triangle T(n,k) giving number of 4 X k polyominoes with n cells (n >= 4, 1<=k<=n-3).
 A059685 Split interval orders on n points.
 A059687 Number of basic circuits of nullity n
 A059739 Triangle T(n,k), n >= 1, giving number of prime unoriented alternating links with n crossings and k components.
@@ -1579,17 +1211,7 @@ A060450 Triangle T(n,k) (1 <= k <= n) giving smallest covering radius of any [n,
 A060451 Triangle T(m,R) (1 <= R <= m) giving shortest possible length n of an [n,n-m] binary linear code with covering radius R.
 A060454 Consider the line segment in R^n from the origin to the point v = (1,4,9,...,n^2); let d = squared distance to this line from the closest point of Z^n (excluding the endpoints). Sequence gives d times v.v.
 A060564	Number of elliptic curves (up to isogeny) of conductor n.
-A060570 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=2 and D varies.
-A060608 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=3 and D varies.
-A060612 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=4 and D varies
-A060614 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=5 and D varies.
-A060616 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=6 and D varies.
-A060617 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=7 and D varies.
-A060618 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=8 and D varies.
-A060619 Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here d=9 and D varies.
-A060622	Number of flips between the d-dimensional tilings of the unary zonotope Z(D,d). Here the codimension D-d is equal to 4 and d varies.
 A060631 Number of independent sets in an n-dimensional hypercube modulo symmetries of the hypercube.
-A060638 Triangle T(n,k) (0 <= k <= n) giving number of edges in the "flip graph" whose nodes are tilings of the k-dimensional zonotope constructed from n vectors
 A060699 a(n) = floor(A^(C^n)), where A = 2.084551112207285611..., C = 1.221
 A060748 a(n) is the smallest m such that the elliptic curve x^3 + y^3 = m has rank n, or -1 if no such m exists
 A060782 Degree of the curve C(n) relative to a triangle ABC with side lengths a, b and c, given by (x^n- b^n)(y^n-c^n)(z^n-a^n)=(x^n-c^n)(y^n-a^n)(z^n-b^n) where x, y and z denote the distances from the variable point to vertices A, B and C respectively.
@@ -1603,28 +1225,17 @@ A060953 Rank of elliptic curve y^2 = x^3 + n*x
 A060966 Number of nonisomorphic circulant oriented graphs (i.e., Cayley graphs for the cyclic group) of order n
 A060972 Triangle giving numbers of closed plane meanders.
 A060989	Number of nice error bases of degree n with a non-Abelian index group.
-A061027 Stirling interpolation of f'(x) by (2n+1)-st differences
 A061064 Maximal number of zeros in the character table of a group with n elements
-A061207 Number of subgroups of index n of the braid group on 3 strands <a,b|aba=bab>= <c,d|c^2=d^3>, the fundamental group of the complement of a trefoil knot.
 A061342 Period of the stationary component of the pattern which a row of n cells becomes in Conway's Game of Life.
-A061491 a(1) = 1, a(n) = least number such that the concatenation a(n)a(n-1)...a(1) is a cube
-A061492 a(1) = 8, a(n) = least number such that the concatenation a(n)a(n-1)...a(1) is a cube
-A061494 Relative class number h- of cyclotomic field Q(zeta_n) where n runs through positive integers not congruent to 2 (mod 4) [A042965, but omitting the initial 0].
-A061530 Number of complete "rational" games of n X n tic-tac-toe: for n > 2 these are games that are a theoretical draw after each move.
 A061653 Relative class number h- of cyclotomic field Q(zeta_n)
 A061710 Number of maximal chains in the Bruhat order of S_n
 A062038 Triangular array T(n,k) giving number of alternating link diagrams with n >= 0 crossings, k = 0..[n/2] connected components and two external legs.
-A062164 Number of ways of placing n nonattacking (normal) queens on n X n board, solutions congruent on the torus count only once.
-A062165 Number of ways of placing n nonattacking (normal) queens on n X n board, solutions similar on the torus count only once
 A062166 Number of ways of placing n nonattacking torus queens on 2n+1 X 2n+1 board, similar solutions count only once.
 A062167 Number of permutations with at most 2 queens on any torus diagonal, solutions congruent on the torus count only once.
 A062168 Number of permutations with at most 2 queens on any torus diagonal, solutions similar on the torus count only once.
 A062297 Number of distinct Abelian subgroups of the symmetric group S_n
 A062386 Number of alternating link diagrams with n crossings, 1 connected component and two external legs
-A062528 Number of ways to fill an n X n matrix with numbers 1, 2, ..., n*n such that each row and each column is decreasing or increasing
 A062536 Increasing values for the radius of the inner Soddy circle associated with three unequal kissing circles, the four radii of the system forming a primitive quadruple
-A062571 a(n) = minimum over nonnegative integers m of the size of the largest subset of pairwise relatively prime numbers in {m+1, m+2, ..., m+n}
-A062575 a(n) = maximum over m of the size of the largest subset of pairwise relatively prime numbers in {m+1, m+2, ..., m+n}
 A062693 Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 3.
 A062694	Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 3 and nontrivial SHA[2].
 A062695 Squarefree n such that the elliptic curve n*y^2 = x^3 - x arising in the "congruent number" problem has rank 2.
@@ -1640,7 +1251,6 @@ A063550 Largest number of crossing-free matchings on a set S of n points in the 
 A063551 Maximal number of pairs of elements of an n-set S in the plane that can be separated from S by a straight line.
 A063646 Maximum number of minimum pseudo-triangulations of n points in the plane
 A063666 Euclidean order types: number of realizable order types of n points in the plane
-A063773 Smallest number that is centered polygonal in exactly n ways
 A063800 Number of nonisomorphic oriented matroids with n points in 2 dimensions
 A063801 Number of nonisomorphic oriented matroids with n points in 3 dimensions
 A063802 Number of nonisomorphic oriented matroids with n points in 4 dimensions
@@ -1659,9 +1269,6 @@ A063859 Number of abstract dissection types of configurations of n points in 2 d
 A063860 Number of abstract dissection types of configurations of n points in 3 dimensions
 A063861 Number of abstract dissection types of configurations of n points in 4 dimensions
 A063862 Total number of abstract dissection types of configurations of n points in dimensions 2 through n
-A063863 Theta series of A15 packing with respect to origin.
-A063864 Theta series of A15 packing with respect to point (0,1,2).
-A064060 Number of connected, homeomorphically irreducible (also called series-reduced) trees with n >= 2 labeled leaves (numbers in nondecreasing order).
 A064120	A036981(n)/n!^2
 A064163 Theta series of the 71-dimensional sublattice orthogonal to a norm 8 vector of the putative extremal 72-dimensional even unimodular lattice.
 A064356 Dimension of J_(12n,n+1), the Jacobi form of weight 12n and index n+1
@@ -1671,10 +1278,8 @@ A064527 Numbers k such that there exists a finite group G of order k such that a
 A064533 Decimal expansion of Landau-Ramanujan constant.
 A064534 If p >= 11 is prime, n is a power of one of the primes in this sequence but n is not a power of p, then the equation x^p + y^p = n*z^p has no solution in integers x,y,z.
 A064705	Maximal number of vectors u_1, u_2, ... in R^n with |u_i| = 1 and |u_i - u_j| >= 1 for i, j distinct, where || is L1-norm.
-A064764 Largest integer m such that every permutation (p_1, ..., p_n) of (1, ..., n) satisfies lcm(p_i, p_{i+1}) >= m for some i, 1 <= i <= n-1.
 A064793 Lengths of the finite cycles in the permutation defined by A064413.
 A064794 Minimal representatives for the finite cycles in the permutation defined by A064413.
-A064797 Largest integer m such that every permutation (p_1, ..., p_n) of (1, ..., n) satisfies lcm(p_i, p_{i+1}) >= m for some i, 1 <= i <= n, where p_{n+1} = p_1.
 A064941 Quartering a 2n X 2n chessboard (reference A257952) considering only the 90-deg rotationally symmetric results (omitting results with only 180-deg symmetry).
 A065020 Coefficients of irreducible polynomials over GF(3) listed in lexicographic order.
 A065068 Number of fixed polyominoes with n cells of which no four are equally spaced on a straight line
@@ -1682,22 +1287,7 @@ A065111 Dead-end primes in "The Prime Number Maze."
 A065246 Formal neural networks with n components
 A065247 Imperfect formal neural networks with n components
 A065248	Networks with n components.
-A065267 The siteswap sequence (the deltas p[i]-i, i in ]-inf,+inf[, folded from Z to N, mapping 0->1, 1->2, -1->3, 2->4, -2->5, etc.) for A065266.
-A065268 The bisection of odd terms (the <= 0 half of Z) of A065267.
-A065273 The siteswap sequence (the deltas p[i]-i, i in ]-inf,+inf[, folded from Z to N, mapping 0->1, 1->2, -1->3, 2->4, -2->5, etc.) for A065272.
-A065274 The bisection of odd terms (the <= 0 half of Z) of A065273.
-A065279 The siteswap sequence (the deltas p[i]-i, i in ]-inf,+inf[, folded from Z to N, mapping 0->1, 1->2, -1->3, 2->4, -2->5, etc.) for A065278
-A065280 The bisection of odd terms (the <= 0 half of Z) of A065279
-A065285 The siteswap sequence (the deltas p[i]-i, i in ]-inf,+inf[, folded from Z to N, mapping 0->1, 1->2, -1->3, 2->4, -2->5, etc.) for A065284.
-A065286 The bisection of odd terms (the <= 0 half of Z) of A065285.
-A065291 The siteswap sequence (the deltas p[i]-i, i in ]-inf,+inf[, folded from Z to N, mapping 0->1, 1->2, -1->3, 2->4, -2->5, etc.) for A065290.
-A065292 The bisection of odd terms (the <= 0 half of Z) of A065291.
-A065401 Number of normal play partisan games born on or before day n.
-A065402 Number of normal play partisan games born on day n
-A065407 Number of levels in lattice formed by normal play partisan games born on day n.
 A065421 Decimal expansion of Viggo Brun's constant B, also known as the twin primes constant B_2: Sum (1/p + 1/q) as (p,q) runs through the twin primes.
-A065426 Incrementally larger terms in the continued fraction (A065645) for the twin prime constant (A005597).
-A065434 Decimal expansion of imaginary part of 2nd nontrivial zero of Riemann zeta function.
 A065452 Decimal expansion of imaginary part of 3rd nontrivial zero of Riemann zeta function.
 A065453 Decimal expansion of imaginary part of 4th nontrivial zero of Riemann zeta function.
 A065505 Let p(k) denote k-th prime; consider solutions (p(n),p(m)) of Diophantine equation p(p(n)+1)-6.p(p(m))=1 (*), where p(p(n)) belongs to A060213 and p(p(m))=(p(p(n))+1)/6; sequence gives values of p(n).
@@ -1707,8 +1297,6 @@ A065536 Number of strongly eutactic lattices in dimension n
 A065594 A036981(n)/(2n)!
 A065603 Transposition diameter: maximal number of moves in an optimal sorting of n objects by moving blocks
 A065645 Continued fraction for twin prime constant. [A005597 is too slow]
-A065646 Denominators of convergents to twin prime constant.
-A065647 Numerators of convergents to twin prime constant.
 A065688 First prime in the smallest (nontrivial) prime k-tuplet.
 A065711 The Alon-Tarsi constants AT(n).
 A065963 Smallest number which is digitally balanced in n bases, for 2 <= base b <= a(n)
@@ -1722,20 +1310,15 @@ A066015 Number of codes having highest minimal Euclidean norm of any Type 4^Z se
 A066016 Highest minimal Hamming distance of any Type 4^Z self-dual code of length n over Z/4Z.
 A066017 Number of inequivalent codes attaining highest minimal Hamming distance of any Type 4^Z self-dual code of length n over Z/4Z.
 A066019 Triangle of covering numbers T(n,k) = C(n,k,k-2), n >= 3, 3 <= k <= n.
-A066034 Second term in the continued fraction expansion of StieltjesGamma[n].
-A066035 First term in the continued fraction expansion of StieltjesGamma[n]
-A066036 Continued fraction expansion of StieltjesGamma[1]
 A066040 Triangle of covering numbers T(n,k) = C(n,k,k-3), n >= 4, 4 <= k <= n
 A066041 Triangle of covering numbers T(n,k) = C(n,k,k-4), n >= 5, 5 <= k <= n
 A066083 Number of supersolvable groups of order n.
-A066085 Orders of non-supersolvable groups
 A066113 a(n) is the number of conjugacy classes of maximal subgroups of the alternating group A_n
 A066115 Number of conjugacy classes of maximal subgroups of the symmetric group S_n.
 A066137 Covering numbers C(n,9,8).
 A066140 Covering numbers C(n,n-3,n-4)
 A066225 Covering numbers C(n,n-4,n-5).
 A066289 Numbers k such that k divides DivisorSigma(2*j-1, k) for all j; i.e., all odd-power-sums of divisors of k are divisible by k
-A066292 Numbers n such that n divides sigma_(2^k)(n), the sum of the 2^k powers of the divisors of n, for all k>1
 A066304 Reduced partially ordered sets (posets) with n unlabeled elements.
 A066305 Number of connected reduced partially ordered sets (posets) with n unlabeled elements
 A066389 Number of 2-generated groups of order n: groups that have a generating set of size <=2, i.e., are cyclic or of the form <a,b>.
@@ -1753,19 +1336,8 @@ A067156 Number of regions in regular n-gon which are 9-gons.
 A067157 Number of regions in regular n-gon which are 10-gons
 A067158 Number of regions in regular n-gon which are 11-gons.
 A067159 Number of regions in regular n-gon which are 12-gons.
-A067163	A067151(n)/n.
-A067164	A067152(n)/n.
-A067165	A067153(n)/n.
-A067166	A067154(n)/n.
-A067167	A067155(n)/n.
-A067168	A067156(n)/n.
-A067169	A067157(n)/n.
 A067498	Maximum number of reflections for a ray of light which reflects at n points (reflecting more than once at most or all points).
 A067610 Number of stereo alkanes not containing a certain forbidden substructure) with combinatorial diameter n (emailed author, formulas not in paper).
-A067637 Row 2 of table in A067640.
-A067638 Row 3 of table in A067640.
-A067639 Row 4 of table in A067640.
-A067640 Table T(n,k) giving number of two-legged knot diagrams with n >= 0 self-intersections and k >= 0 tangencies, read by antidiagonals.
 A067641 Column 1 of table in A067640.
 A067642 Column 2 of table in A067640.
 A067643 Column 3 of table in A067640.
@@ -1778,17 +1350,11 @@ A067767 Number of alternating link diagrams with n crossings, 2 connected compon
 A067768 Number of alternating link diagrams with n crossings, 3 connected components and two external legs.
 A067769 Number of tiling variants for polyominoes with n cells
 A067782 Minimal delay time for an n-element sorting network
-A068091 Number of board-pair-pile hexagonal polyominoes with n cells
-A068313 Number of (0,1)-matrices with sum of entries equal to n and no zero rows or columns, with weakly decreasing row sums and column sums.
 A068381 Number of partitions of n X n checkerboard by two edgewise-connected sets which produce the maximum n^2-2n+2 frontier edges between the two sets.
 A068384 a(n) is the smallest number m such that any lattice having at least m elements must have a sublattice with exactly n elements.
 A068385 Number of groups of order n that are not 2-generated
-A068392 Number of partitions of n X n checkerboard into two edgewise-connected sets, counting partitions equal under rotation or reflection only once
 A068393 Number of partitions of n X n checkerboard by two edgewise-connected sets which produce the maximum n^2-2n+2 frontier edges between the two sets. Partitions equal under rotation or reflection are counted only once.
 A068416	Number of partitionings of n X n checkerboard into two edgewise-connected sets.
-A068417 Number of partitionings of n X n checkerboard into three edgewise-connected sets.
-A068471 Number of n X n binary matrices with each 1 having at most 2 adjacent 1's.
-A068472	Number of n X n binary matrices with every 1 having at most 3 adjacent 1's.
 A068529 k values for self-contained numbers.
 A068591 Nonessential triangular numbers (conjectured).
 A068592 Number of different Euler multigraphs with n edges, loops forbidden.
@@ -1798,10 +1364,7 @@ A069001 Grundy value of a 3 X n rectangle in the game of Chomp.
 A069124 Pseudo-Latin stable matchings (possibly erroneous, cf. A371810)
 A069156 A certain class of stable matchings
 A069161 Numbers n such that no group of order n can be a central factor
-A069242	Numerators of coefficients in Airy-type asymptotic expansion.
-A069243 Denominators of coefficients in Airy-type asymptotic expansion.
 A069244	Numerators of coefficients in Airy-type asymptotic expansion.
-A069245 Denominators of coefficients in Airy-type asymptotic expansion.
 A069261 Denominators of the Egyptian fraction for the fractional part of Feigenbaum's constant, 4.6692...
 A069544 Continued fraction for Feigenbaum's constant - 4 = 0.6692...
 A069738 Number of isomorphism classes of minimal n-extensions of a kind of homeomorphism of the circle.
@@ -1816,12 +1379,8 @@ A070768 Number of polyhexes with n cells without holes that do not tile the plan
 A070822 Number of Cayley graphs isomorphic to the graph of the n-dimensional cube.
 A070862 Number of path covers of an n X n grid.
 A070979 Triangle read by rows giving size of minimal asymmetric covering code of length n and radius R
-A071097 Number of ways to tile Aztec diamond of order n with 2 squares removed with dominoes.
 A071098 Number of ways to tile 4n X 4n square with n squares removed with dominoes
 A071102 Determinant of KK* where K is Kasteleyn-Percus matrix for fool's diamond of order n
-A071103 Number of perfect matchings in variant of n X n+2 Aztec rectangle graph.
-A071104 Number of perfect matchings in variant of 2n-1 X 2n Aztec rectangle graph.
-A071136 Number of reduced positive-definite ternary forms of determinant -n
 A071332 Number of polyiamonds with n cells that tile the plane.
 A071333 Number of polyiamonds with n cells that do not tile the plane
 A071334 Number of polyiamonds with n cells without holes that do not tile the plane.
@@ -1832,10 +1391,7 @@ A071880 Number of combinatorial types of n-dimensional parallelohedra.
 A071881 Number of different primitive polyhedral types of Voronoi regions of n-dimensional point lattices.
 A071882 Number of contraction types of n-dimensional parallelohedra.
 A072080 Number of (nontrivial) zeros of zeta(z) with 0 < Im(z) < 10^n.
-A072088 Permutation of natural numbers induced by the automorphism gt-bf->df (switch from the Breadth First to the Depth First coding for the general trees/parenthesizations) acting on the parenthesizations encoded by A014486.
-A072089 Permutation of natural numbers induced by the automorphism gt-df->bf (switch from the Depth First to the Breadth First coding for the general trees/parenthesizations) acting on the parenthesizations encoded by A014486.
 A072104 Smallest absolute value of discriminant of a real (not necessarily totally real) algebraic number field of degree n.
-A072115 Continued fraction expansion of abs(C) where C=-0.2959050055752...is the real negative solution to zeta(x)=x.
 A072127 Number of equivalence classes of pairs of complex Golay sequences of length n.
 A072128 Number of pairs of complex Golay sequences of length n.
 A072249 Related to lollipop graphs.
@@ -1846,22 +1402,14 @@ A072407 Canonically 2-indecomposable posets with n antichains
 A072421 The p-est sequence is similar to the Aronson sequence except that instead of the generating sentence beginning with T, it begins with P and instead of being in English it is in Latin.
 A072422 The n-est sequence is similar to the Aronson sequence except that instead of the generating sentence beginning with T, it begins with N and instead of being in English it is in Latin.
 A072423 The t-est sequence is similar to the Aronson sequence except that instead of being in English it is in Latin
-A072426 Numbers whose Hebrew name begin with the letter "Shin".
 A072507 Smallest start of n consecutive integers with n divisors, or 0 if no such number exists.
 A072540 Numbers that are not differences between successive Ulam numbers (A002858).
 A072564 Numbers m such that the absolute values of the real and imaginary part of zeta(1/2 + m*i) are both < 1.
 A072606 Number of pretzel (stellar or prismatic) knots and links.
-A072619 Permutation of natural numbers obtained from the permutation A072088 (zero-based).
-A072620 Permutation of natural numbers obtained from the permutation A072089 (zero-based)
-A072621 Permutation of natural numbers obtained from the permutation A072088 (one-based).
-A072622 Permutation of natural numbers obtained from the permutation A072089 (one-based).
 A072716 Integers expressible as (x^3 + y^3 + z^3)/(x*y*z) with positive integers x, y and z. (Alternatively, the integers expressible as x/y + y/z + z/x with positive integers x, y and z.)
 A072752 Maximum gap in one-stage prime-sieves.
 A072753 Maximum gap in two-stage prime-sieves.
-A072798 Self-inverse permutation of nonnegative integers obtained by contracting the permutation A069787 induced by the telescoping Catalan bijection DeepRev1CarSide.
-A072799 Self-inverse permutation of natural numbers: A072798(n-1)+1. (one-based).
 A072842 Largest m such that we can partition the set {1,2,...,m} into n subsets with the property that we never have a+b=c for any distinct elements a, b, c in one subset.
-A072888 Sum of the coefficients of the Schur function expansion of the square of the Vandermonde determinant in n variables.
 A072897 Least n-th order digital invariant which is not an Armstrong number (A005188), or 0 if no such term exists.
 A072934 Length of longest non-crossing walk along vertices of n-dimensional hypercubes.
 A072981 Partial quotients of the limit of a continued fraction (A071851).
@@ -1869,10 +1417,6 @@ A073001 Decimal expansion of Bernstein's constant
 A073008 Decimal expansion of the Traveling Salesman constant.
 A073043 Number of nonisomorphic (finite) groups with n conjugacy classes.
 A073049 Least m > 1 such that m^n has m divisors, or 0 if no such m exists.
-A073201 Array of cycle count sequences for the table A073200.
-A073202 Array of fix-count sequences for the table A073200.
-A073203 Array of max. cycle length sequences for the table A073200.
-A073204 Array of LCMs-of-cycle-lengths sequences for the table A073200.
 A073502 The smallest magic constant for n X n magic square with prime entries (regarding 1 as a prime).
 A073520 Smallest magic constant for any n X n magic square made from consecutive primes, or 0 if no such magic square exists
 A073726 Primitive irreducible trinomials: x^n + x^k + 1 is a primitive irreducible polynomial (mod 2) for some k with 0 < k < n.
@@ -1920,7 +1464,6 @@ A075441 a(n) is the number of solutions to the n-term Znám problem
 A075461 List of solutions to the Znám problem sorted first by length, then lexicographically.
 A075463 a(n) is the number of rotation-reflection inequivalent solutions to the all-ones lights out problem on an n X n square.
 A075464 a(n) is the minimal number of nontrivial switch flippings needed to solve the all-ones lights out problem on an n X n square. [C code exists]
-A075534 Number of increasing rooted trees where each node at height h has 0 or h+1 children.
 A075550 Irredundance number for kings graph K(n).
 A075692 Upper irredundance number for queens graph Q_n on n^2 nodes.
 A075709 Upper irredundance number for kings graph K_n on n^2 nodes.
@@ -1935,7 +1478,6 @@ A076018 Number of systems with n elements with one binary operation satisfying t
 A076019 Number of nonisomorphic commutative systems with n elements with one binary operation satisfying the equation B(AB)=A (totally-symmetric quasigroups).
 A076020 Number of systems with n elements with one binary operation satisfying the equation B(AB)=A (semisymmetric quasigroups). This gives numbers of systems which are isomorphic to their transpose but are noncommutative.
 A076021 Number of fully idempotent systems with n elements with one binary operation satisfying the equation B(AB)=A (idempotent semisymmetric quasigroups).
-A076215 Square root of sum defined in A007475(n) and A001032(n).
 A076329 Numbers k for which rank of the elliptic curve y^2=x^3+k*x is 2.
 A076330 Elliptic curves (see reference for precise definition).
 A076331 Elliptic curves (see reference for precise definition).
@@ -1949,12 +1491,6 @@ A076440 Numbers k which appear to have a unique representation as the difference
 A076523 Maximal number of halving lines for 2n points in plane.
 A076633 Incorrect guess for index of n-th local maxima (in decreasing order) of f(k) = (sigma(k) - H_k)/(exp(H_k)log(H_k)), where H_k = 1 + 1/2 + 1/3 + ... + 1/k.
 A076696 Triangle read by rows: n-th row contains n numbers whose product is a square; all numbers in triangle are distinct.
-A076766 Number of inequivalent binary linear codes of length n. Also the number of nonisomorphic binary matroids on an n-set.
-A076833 Triangle T(n,k) read by rows giving number of inequivalent projective binary linear [n,k] codes (n >= 1, 1 <= k <= n).
-A076834 Number of inequivalent projective binary linear [n,k] codes of any dimension k <= n. Also the number of simple binary matroids on n points.
-A076836 Number of inequivalent indecomposable binary linear [n,k] codes with no column of zeros of any dimension k <= n.
-A076837 Triangle T(n,k) read by rows giving number of inequivalent projective indecomposable binary linear [n,k] codes (n >= 1, 1 <= k <= n).
-A076838 Number of inequivalent indecomposable projective binary linear [n,k] codes of any dimension k <= n.
 A076851 Number of geometries for group A_n under axioms A.
 A076852 Number of geometries for group A_n under axioms A, 2T_1.
 A076853 Number of geometries for group A_n under axioms A, CD.
@@ -1972,25 +1508,9 @@ A076869 Largest t such that a spherical t-design with n points exists in four di
 A076870 a(n) = smallest m such that a spherical n-design with m points exists in four dimensions
 A076875 Meandric numbers for a curve crossing two perpendicular lines at n points.
 A076892 Number of inequivalent ternary linear codes of length n. Also the number of nonisomorphic ternary matroids on an n-set.
-A076893 Number of inequivalent linear ternary codes of length n with no zero columns. Also the number of nonisomorphic loopless ternary matroids on an n-set.
-A076894 Number of inequivalent linear projective ternary codes of length n (i.e., with distinct columns and without zero columns). Also the number of nonisomorphic simple ternary matroids on an n-set.
 A076906 Meandric numbers for a river (or directed line) crossing two perpendicular roads at n points, beginning in the (-,-) quadrant and ending in the (+,+) quadrant if n even, in the (+,-) quadrant if n odd.
 A076907 Meandric numbers for a river crossing two perpendicular roads at n points, beginning in the (-,-) quadrant and ending in any quadrant.
-A076909 Coefficients of 4-point function in dimension 4.
-A076910 Coefficients of 5-point function in dimension 5.
-A076911 Coefficients of 6-point function in dimension 6.
 A076912 Number of degree-n rational curves on a general quintic threefold.
-A076913 Coefficients of 3-point function in dimension 4.
-A076914 Coefficients of 3-point function in dimension 5.
-A076915 Coefficients of 3-point function in dimension 5 Y^1_2.
-A076916 Coefficients of 3-point function in dimension 6.
-A076917 Coefficients of 3-point function in dimension 6.
-A076923 Coefficients of 3-point function in dimension 6.
-A076932 Largest k such that n*k has n divisors, or 0 if there are no possibilities for k or infinitely many.
-A076951 Smallest k > 0 such that nk-1 is an n-th power, or 0 if no such number exists.
-A076952 n-th power associated with A076951, or 0 if no such number exists.
-A076961 Smallest multiple of n with prime(n) divisors, or 0 if no such number exists.
-A076964 a(1) = 3, then a(n) = smallest multiple of the previous term with as many divisors.
 A077013 Number of different argument values of vector sums generated by n vectors chosen from 2n (equally spaced) points around the unit circle. Arguments are considered different only up to rotation and reflection.
 A077055 Call two meanders from A005316 equivalent if they differ by a reflection in the Y axis (if n even) or by reflections in the X or Y axes (if n odd). Sequence gives number of inequivalent meanders with n crossings.
 A077056 Total number of "humps" in all A005316(2n) open meanders with 2n crossings.
@@ -1999,14 +1519,9 @@ A077079 Number of inequivalent bracelets from A006840 with the additional equiva
 A077191 Number of possible character tables for a group of order n.
 A077258 Least number which can be represented by the difference between two successive prime powers of prime numbers (A076707) in exactly n ways.
 A077275 Least number which can be represented by the difference between two successive powers of a prime but not a prime (A077273) in just n ways.
-A077483 Numerator of the probability P(n) of the occurrence of a 2D self-trapping walk of length n.
-A077484 Probability P(n) of the occurrence of a 2D self-trapping walk of length n: Exponent of 2 in the denominator.
 A077550 Number of nonisomorphic ways a river (or undirected line) can cross two perpendicular roads n times (orbits of A076875 under symmetry group of order 8).
 A077551 Meandric numbers for a river (or directed line) crossing two perpendicular roads at n points, beginning in the (-,-) quadrant, crossing x axis first and ending in any quadrant.
 A077556 Meandric numbers for an undirected line crossing two perpendicular roads at n points, beginning in the (-,-) quadrant, crossing x axis first and ending in any quadrant.
-A077818 a(n) is the numerator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
-A077819 a(n) is the exponent of 3 in the denominator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
-A077820 a(n) is the exponent of 2 in the denominator of the probability P(n) of the occurrence of a 3-dimensional self-trapping walk of length n.
 A078076 Continued fraction expansion of Product_{p prime} (1 - 1/(p^2-2)).
 A078077 Continued fraction expansion of Product_{p prime} (1 + 1/(p^2+p-1)) (too slow).
 A078086 Continued fraction expansion of Product_{p prime}(1 - 1/(p^2*(p^2-1))).
@@ -2022,70 +1537,29 @@ A078519 Consider primitive solutions (x,y,z) to x^4+y^4+z^4=w^4 with 0<x<=y<=z a
 A078520 Consider primitive solutions (x,y,z) to x^4+y^4+z^4=w^4 with 0<x<=y<=z arranged in order of increasing w; sequence gives z values.
 A078524 Numerator of volume of Birkhoff polytope of n X n doubly-stochastic square matrices.
 A078525 Denominator of volume of Birkhoff polytope of n X n doubly-stochastic square matrices.
-A078526 Probability P(n) of the occurrence of a 2D self-trapping walk of length n.
 A078598 Primes p for which one of the two factors in the factorization of the polynomial Sum_{i=0..p-1} p^i*x^(2i) has only positive coefficients.
-A078639 Number of nonisomorphic graphic matroids (by rank or number of vertices).
 A078668 Primes that are the difference between two powers: y^z - x^z = prime.
-A078780 Number of different digraphs on an n-cube.
 A078878 Irreducible polynomial coefficient of singular value associated with sqrt(2n).
-A079137 Number of (undirected) Hamiltonian paths on the 4 X n knight graph. [should have a recurrence]
-A079171 Number of isomorphism classes of closed binary operations (groupoids) on a set of order n, listed by class size.
 A079172 Number of non-associative closed binary operations on a set of order n.
 A079173 Number of isomorphism classes of non-associative closed binary operations on a set of order n.
-A079174 Number of isomorphism classes of non-associative closed binary operations on a set of order n, listed by class size.
 A079175 Number of isomorphism classes of associative closed binary operations (semigroups) on a set of order n, listed by class size.
-A079176 Number of non-anti-associative closed binary operations on a set of order n.
 A079177 Number of isomorphism classes of non-anti-associative closed binary operations on a set of order n.
 A079178 Number of isomorphism classes of non-anti-associative closed binary operations on a set of order n, listed by class size.
-A079179 Number of anti-associative closed binary operations on a set of order n.
-A079180 Number of isomorphism classes of anti-associative closed binary operations on a set of order n.
-A079181 Number of isomorphism classes of anti-associative closed binary operations on a set of order n, listed by class size.
-A079184 Number of isomorphism classes of non-commutative closed binary operations on a set of order n, listed by class size.
-A079185 Number of isomorphism classes of commutative closed binary operations (groupoids) on a set of order n, listed by class size.
-A079188 Number of isomorphism classes of non-anti-commutative closed binary operations on a set of order n, listed by class size.
-A079191 Number of isomorphism classes of anti-commutative closed binary operations on a set of order n, listed by class size.
 A079192 Number of non-associative non-commutative closed binary operations on a set of order n.
 A079193 Number of isomorphism classes of non-associative non-commutative closed binary operations on a set of order n.
-A079194 Number of isomorphism classes of non-associative non-commutative closed binary operations on a set of order n, listed by class size.
 A079195 Number of non-associative commutative closed binary operations on a set of order n.
 A079196 Number of isomorphism classes of non-associative commutative closed binary operations on a set of order n.
-A079197 Number of isomorphism classes of non-associative commutative closed binary operations on a set of order n, listed by class size.
 A079198 Number of associative non-commutative closed binary operations on a set of order n.
 A079199 Number of isomorphism classes of associative non-commutative closed binary operations on a set of order n.
 A079200 Number of isomorphism classes of associative non-commutative closed binary operations on a set of order n, listed by class size.
 A079201 Number of isomorphism classes of associative commutative closed binary operations on a set of order n, listed by class size.
-A079202 Number of isomorphism classes of non-associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n, listed by class size.
-A079203 Number of isomorphism classes of non-associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n, listed by class size
-A079204 Number of isomorphism classes of non-associative non-commutative anti-associative non-anti-commutative closed binary operations on a set of order n, listed by class size.
-A079205 Number of isomorphism classes of non-associative non-commutative anti-associative anti-commutative closed binary operations on a set of order n, listed by class size.
 A079207 Number of isomorphism classes of associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n, listed by class size.
-A079208 Number of isomorphism classes of associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n, listed by class size.
-A079209 Number of isomorphism classes of associative commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n, listed by class size.
-A079230 Number of non-associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n
-A079231 Number of isomorphism classes of non-associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n.
-A079232 Number of non-associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n.
-A079233 Number of isomorphism classes of non-associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n.
-A079234 Number of non-associative non-commutative anti-associative non-anti-commutative closed binary operations on a set of order n.
-A079235 Number of isomorphism classes of non-associative non-commutative anti-associative non-anti-commutative closed binary operations on a set of order n.
-A079236 Number of non-associative non-commutative anti-associative anti-commutative closed binary operations on a set of order n.
-A079237 Number of isomorphism classes of non-associative non-commutative anti-associative anti-commutative closed binary operations on a set of order n.
 A079240 Number of associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n.
 A079241 Number of isomorphism classes of associative non-commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n.
-A079242 Number of associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n.
-A079243 Number of isomorphism classes of associative non-commutative non-anti-associative anti-commutative closed binary operations on a set of order n.
-A079244 Number of associative commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n.
-A079245 Number of isomorphism classes of associative commutative non-anti-associative non-anti-commutative closed binary operations on a set of order n.
 A079263 Number of constrained mixed models with n factors.
 A079265 Number of antisymmetric transitive binary relations on n unlabeled points.
 A079293 Degree of the numerator of Fn(z), the Poincaré series (also Hilbert, Molien series) for C(Vn)^G, where G = SL(2,C) and Vd is the space for binary forms of degree d.
-A079306 Number of n-node labeled mating graphs whose complements are connected.
-A079307 Number of n-node labeled mating digraphs whose complements are connected.
-A079312 a(n) = 4 * A079137(n).
-A079331 Values of k at which successive minima of tan(k)/k occur.
-A079332 Values of n at which successive maxima of tan(n)/n occur.
-A079507 Triangle T(n,k) read by rows; related to number of preorders.
 A079511 a(n) = constant arising in game of n-times nim.
-A079557 Numerator for global rational approximations.
 A079611 Waring's problem: conjectured values for G(n), the smallest number m such that every sufficiently large number is the sum of at most m n-th powers of positive integers.
 A079614 Decimal expansion of Bertrand's constant.
 A079630 Numbers n such that |real(zeta(1/2 + n*I))| exceeds all previous values, where zeta is the Riemann zeta function.
@@ -2096,9 +1570,6 @@ A079724 Triangle of numerators of numbers related to an approximation problem co
 A080093 Let sum(k>=0, k^n/(2*k+1)!) = (x(n)*e + y(n)/e)/z(n), where x(n) and z(n) are >0, then a(n)=x(n).
 A080094 Let sum(k>=0, k^n/(2*k+1)!) = (x(n)*e + y(n)/e)/z(n), where x(n) and z(n) are >0, then a(n)=y(n).
 A080205 Maximal number of rational points that a (smooth, geometrically irreducible) curve of genus 3 over the finite field GF(n) can have, or 0 if n is not a prime power.
-A080274 Orbit size of each complete binary tree under Meeussen's bf<->df map on binary trees.
-A080302 a(n) = A080292(n)/3.
-A080312 Positions of A080313 in A014486.
 A080433 a(1) = 2; for n>1, a(n) = smallest multiple of n beginning with the least significant digit of a(n-1) > n and not divisible by 10 if n is not of the type 10k; otherwise a(n) ends in 0 and a(n+1) begins with the first nonzero digit from the right(LSD) of a(n).
 A080632 Consider 3 X 3 X 3 Rubik cube, but consider only positions of edges; sequence gives number of positions that are exactly n moves from the start up to equivalence under the full group of order 48 of the cube.
 A080638 Number of positions that the 3 X 3 X 3 Rubik cube puzzle can be in after exactly n moves, up to equivalence under the full group of order 48 of the cube and with a half-turn is considered to be 1 move.
@@ -2106,13 +1577,6 @@ A080690 Number of acyclic orientations of n X n grid graph.
 A080691 Number of spanning forests of the n X n grid graph.
 A080865 Order of symmetry groups of n points on 3-dimensional sphere with minimal distance between them maximized, also known as hostile neighbor or Tammes problem.
 A080866 Number of equal shortest edges in the solutions of the Tammes' problem.
-A080976 a(n) = A080301(A080973(n)).
-A080977 a(n) = A080272(2*n)/A080292(n)
-A081153 Number of odd cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
-A081154 Number of odd cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
-A081157 Number of even cycles in range [A014137(n-1)..A014138(n-1)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
-A081158 Number of even cycles in range [A014137(2n-1)..A014138(2n-1)] of permutation A057505/A057506, with no fixed points of A057164.
-A081159 Number of even cycles in range [A014137(2n)..A014138(2n)] of permutation A057505/A057506, with no fixed points of either A057163 or A057164.
 A081174 Numerators of constants arising in calculation of higher correlations of short divisor sums.
 A081176 Loony stack sizes in Top Entails.
 A081198 Smallest stack size with an unentailed Grundy value of 2^n in Top Entails.
@@ -2120,24 +1584,15 @@ A081262 Number of distinct (modulo rotation and reflection) n X n associative ma
 A081263 Number of distinct (modulo rotation and reflection) n X n associative panmagic squares.
 A081287 Excess area when consecutive squares of sizes 1 to n are packed into the smallest possible rectangle.
 A081314 Order of symmetry groups of n points on 3-dimensional sphere with the volume enclosed by their convex hull maximized.
-A081319 Smallest squarefree integer k such that Q(sqrt(-k)) has class number n, or 0 if no such k exists.
 A081364 Smallest d such that real quadratic field with discriminant d has class number n.
-A081365 Numbers whose name in American English is a word-palindrome, reading the same forward and backward.
 A081366 Number of distinct edge lengths in the convex hull of the maximal volume arrangements of n points on a sphere.
 A081420 Let f(1)=f(2)=1, f(k)=f(k-1)+f(k-2)+ (k (mod n)). Then f(k)=floor(r(n)*F(k))+g(k) where F(k) denotes the k-th Fibonacci number and g(k) a function becoming periodic. Sequence depends on r(n) which is the largest positive root of : a(3n-2)*X^2-a(3n-1)*X+a(3n)=0.
-A081833 a(n) is the smallest number that can be expressed as the product of three positive integers in n distinct ways, or 0 if no such number exists.
 A082501 Grundy numbers for start position in 1 X n closed Dots and Boxes.
 A082503 Grundy numbers for start position of 1 X n triangular Dots and Boxes.
 A082606 n-th powers arising in A083205.
-A082609 Begin with 1 and then smallest number not included earlier such that a(n)*a(n+1) -1 is a cube
-A082610 Cubes pertaining to A082609. a(n) = A082609(n)*A082609(n+1)- 1.
-A082632 Decimal expansion of lim_{y->infinity} y^2*(Re(zeta(1 + i/y)) - gamma).
 A082633 Decimal expansion of the 1st Stieltjes constant gamma_1 (negated).
 A082640 Triangle T(m,n) read by rows: unimodular triangulations of the grid P(m,n), m,n > 0, n <= m.
 A082668 (10^n)-th zero of the Riemann zeta function rounded to the nearest integer.
-A082677 Arises from a social choice theory problem. Sequence is a transformation of the number of non-transitive quasitransitive distinct profiles with 3 alternatives and strict individual preferences.
-A082678 Arises from a social choice theory problem. Sequence is a transformation of the number of non-transitive non-quasitransitive acyclical distinct profiles with 3 alternatives and strict individual preferences.
-A082682 Algebraic degree of R(e^(-n * Pi)), where R(q) is the Rogers-Ramanujan continued fraction.
 A082830 Decimal expansion of Kempner series Sum_{k>=1, k has no digit 1 in base 10} 1/k.
 A082831 Decimal expansion of Sum_{k >= 1, k has no digit 2 in base 10} 1/k.
 A082832 Decimal expansion of Sum_{k >= 1, k has no digit 3 in base 10} 1/k.
@@ -2154,26 +1609,21 @@ A082961 Number of inequivalent optimal Hermitian formally self-dual but not self
 A083205 a(1) = 1, then smallest number not included earlier such that a(n)*a(n+1) + 1 is an n-th power.
 A083276 Number of distinct chess positions after n plies including differences due to availability and possibility of castling and en passant captures.
 A083280 Number of 2-generator non-Abelian groups of order n.
-A083386 Number (undirected) Hamiltonian paths in the 5 X n knight graph.
 A083391 n-th Payam number E_{-}(n), defined as the smallest positive odd integer k such that for every positive integer n, the number k*2^n-1 is not divisible by any primes p such that the multiplicative order of 2 mod p is less than or equal to e.
 A083409 Number of prime k-tuplet constellations; i.e., patterns with minimal diameter A008407.
 A083544 a(n) = maximal value of the sum of Mobius function values over a block of n consecutive natural numbers.
 A083556 n-th Payam number E_{+}(n), defined as the smallest positive odd integer k such that for every positive integer n, the number k*2^n+1 is not divisible by any primes p such that the multiplicative order of 2 mod p is less than or equal to e.
 A083573 Maximal number of subgroups in a non-Abelian group with n elements, or zero if there are no non-Abelian groups of order n.
 A083780 Diagonal of A083779.
-A083843 Total number of distinct cycles in a particular cellular automata of size n.
 A083942 Positions of breadth-first-wise encodings (A002542) of the complete binary trees (A084107) in A014486.
 A084192 Array read by antidiagonals: T(n,k) = solution to postage stamp problem with n stamps and k denominations (n >= 1, k >= 1).
 A084193 Array read by antidiagonals: T(k,n) = solution to postage stamp problem with n stamps and k denominations (n >= 1, k >= 1).
 A084233 Decimal expansion of area under the curve Zeta(1/2 + t*I) from zero to its first nontrivial zero (A058303).
-A084425 Let b(0) = n, b(2*k+1) = c, where c > b(m) is the smallest number such that gcd(c,b(2*k))=1, b(2*k+2) = e where e < b(m) is the smallest number such that gcd(e,b(2*k+1))=1 for m = 0..2*k, until reaching e = 1. Then a(n) = the last c.
-A084565 Number of connected switching classes of signed graphs with n nodes.
 A084616 Maximum number of circles of diameter 1 that can be packed in a square of area n (i.e., with side length n^(1/2)).
 A084617 Maximum number of circles with diameter 1 that can be packed in a square of side length n.
 A084618 Maximum number of circles of area 1 that can be packed in a circle of area n.
 A084644 Best packings of m>1 equal circles into a larger circle setting a new density record.
 A084719 8190*zeta_K(-3), where K runs through the simplest cubic fields.
-A084723 Primes arising in A083566. a(n) = n-th partial product of A083566 + 2.
 A084734 -3591*zeta_K(-5), where K runs through the simplest cubic fields.
 A084798 Least integer such that x^(n+1)/(ceiling(x^n) + a(n)) monotonically decreases to 1, where x=2.30553839092543...
 A084824 Maximum number of spheres of diameter one that can be packed in a cube of volume n (i.e., with edge length n^(1/3)).
@@ -2187,9 +1637,7 @@ A084965 Number of labeled totally ordered semigroups with n elements.
 A084973 The maximum departure from the x axis, rounded to the nearest integer, in each cycle of the zeta function for increasingly larger negative values.
 A085092 Numerators of constant term in a formal analog of Bernoulli numbers.
 A085514 Integers n representable as the product of the sum of three nonzero integers with the sum of their reciprocals: n=(x+y+z)*(1/x+1/y+1/z).
-A085596 Cycle lengths in a certain class of one-dimensional cellular automata.
 A085617 Number of nonisomorphic 2-graphs with 2n nodes with first cohomology invariant nonzero, second cohomology invariant 0.
-A085618 Number of self-complementary 2-graphs with n nodes.
 A085619 Number of 2-graphs with n nodes and integral spectrum.
 A085620 Number of 2-graphs with n nodes and transitive automorphism group.
 A085632 Number of connected coin graphs, also known as "penny" graphs.
@@ -2198,7 +1646,6 @@ A085705 Integers expressible as (x^3 + y^3 + z^3)/(x*y*z) with nonzero integers 
 A085714 Degrees for which Gassmann triples do not exist.
 A085715 Squarefree conductors of quintic fields.
 A085716 Class numbers of fields in A085715.
-A085736 Numbers n such that all groups of order n are solvable.
 A085798 Dimensions n such that the (5,n)-cross lattice-tiles R^n. [theorem doesn't match table?]
 A085835 Decimal expansion of Grossman's constant.
 A085848 Decimal expansion of Foias' constant.
@@ -2206,7 +1653,6 @@ A085850 Decimal expansion of hard square entropy constant. [hard with all known 
 A085919 Number of ways a loop can cross three roads meeting in a Y n times.
 A086031 Number of nonisomorphic ways a loop can cross two parallel roads 2n times.
 A086053 Decimal expansion of Lengyel's constant L.
-A086141 Permutation of A025487 (least prime signatures) which, when values are factored, exhibit self-similarity (cf. A008687).
 A086153 Special prime numbers arranged in a triangle: n-th row contains m primes p (where m = pi(2n + A020483(n)) - pi(A020483(n))) with following properties.
 A086232 Decimal expansion of probability that a random walk on a 4-d lattice returns to the origin.
 A086233 Decimal expansion of probability that a random walk on a 5-d lattice returns to the origin.
@@ -2214,7 +1660,6 @@ A086234 Decimal expansion of probability that a random walk on a 6-d lattice ret
 A086235 Decimal expansion of probability that a random walk on a 7-d lattice returns to the origin.
 A086236 Decimal expansion of probability that a random walk on a 8-d lattice returns to the origin.
 A086238 Decimal expansion of Omega prime-generating constant.
-A086240 Decimal expansion of Sum_{k>=2} (p mod 4 - 2)/p^2 where p=prime(k).
 A086245 Decimal expansion of Renyi's second parking constant.
 A086268 Decimal expansion of mean s-cluster density for p=1/2.
 A086276 Decimal expansion of Shallit's constant.
@@ -2227,10 +1672,6 @@ A086423 Number of isolated-pentagon fullerenes with 2n vertices (or carbon atoms
 A086432 Maximum of |det(A)| where A is an n X n circulant (0,1) matrix over the integers
 A086441 Number of inequivalent ways a semi-infinite curve can cross a straight line n times.
 A086446 Integers representable as the product of the sum of three positive integers with the sum of their reciprocals: n=(x+y+z)*(1/x+1/y+1/z).
-A086588 Number of cycles in range [A014137(n-1)..A014138(n-1)] of permutations A072088/A072089.
-A086589 Number of fixed points in range [A014137(n-1)..A014138(n-1)] of permutations A072088/A072089.
-A086590 Maximum cycle size in range [A014137(n-1)..A014138(n-1)] of permutations A072088/A072089.
-A086591 Least common multiple of cycle sizes in range [A014137(n-1)..A014138(n-1)] of permutations A072088/A072089.
 A086676 Number of n-dimensional 2 X 2 X ... X 2 grid graphs needed to cover an n-dimensional 3 X 3 X ... X 3 torus
 A086748 Odd numbers m such that when C(2k, k) == 1 (mod m) then k is necessarily even.
 A086771 Prime links (not necessarily connected knots) with n crossings.
@@ -2260,13 +1701,5 @@ A087497 Decimal expansion of the Khinchin harmonic mean K_{-7}.
 A087498 Decimal expansion of the Khinchin harmonic mean K_{-8}.
 A087499 Decimal expansion of the Khinchin harmonic mean K_{-9}.
 A087500 Decimal expansion of the Khinchin harmonic mean K_{-10}.
-A087614 Number of unlabeled acyclic preferences/voting outcomes, indifference and undecidedness/incompleteness permitted (Social Choice Theory)
-A087616 Number of unlabeled cyclic preferences/voting outcomes, indifference and undecidedness/incompleteness permitted (Social Choice Theory).
-A087805 Partial sums of b(k) where {b(k)}_{k>=0} = lim_{n->oo} {A080578(k)-2k : k=2^n,2^n+1,2^n+2,...}.
-A087873 a(n)=a(a(n-1))+a(n-a(n-1)) p(a(n))=n, b(n)=p(p(n-1))+a(n-a(n-1)).
-A087888 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
-A087889 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
-A087890 Given a sequence u consisting just of 1's and 2's, let f(u)(n) be the length of n-th run. Then we may define a sequence u = {a(n)} by a(n)=f^(n-1)(u)(1) (starting with n=1).
-A087934 a(n) is the least k>=0 such that P(x)=(x-1)*(x-2)*..(x-n)-k has only 1 real root if n is odd, only 2 real roots if n is even.
 A087983 Number of different values taken by the permanent of n X n (0,1)-matrices. (Decent C++ available)
 A088017 Numbers not expressible as sum or difference of a nonzero cube and a nonzero square.

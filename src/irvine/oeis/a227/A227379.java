@@ -5,7 +5,7 @@ import irvine.oeis.transform.HankelTransformSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A227379 Hankel determinants of order n of A225439(n): a(n) = det[A225439(i+j-1)], i,j=0..n, n&gt;=0.
+ * A227379 Hankel determinants of order n of A225439(n): a(n) = det[A225439(i+j-1)], i,j=1..n, n&gt;=0.
  * @author Gregory Morse
  */
 public class A227379 extends HankelTransformSequence {

@@ -140,6 +140,15 @@ public class MultisetPartitions extends Sequence1 {
     return true;
   }
 
+  /**
+   * Count unrestricted multiset partitions for the given multiplicities.
+   * @param p multiplicities
+   * @return number of partitions
+   */
+  public static Z unrestricted(final int[] p) {
+    return new MultisetPartitions(Part.ANY, Weight.ORDINARY, false).count(p);
+  }
+
   Z count(final int[] p) {
     int size = 1;
     for (final int v : p) {

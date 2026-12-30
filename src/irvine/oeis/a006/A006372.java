@@ -1,9 +1,9 @@
 package irvine.oeis.a006;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
-import irvine.math.function.Functions;
 import irvine.math.partition.IntegerPartition;
 import irvine.math.partition.PartitionUtils;
 import irvine.math.q.Q;
@@ -13,127 +13,117 @@ import irvine.oeis.Sequence0;
 /**
  * A006372 Numbers of terms in expressions for coefficients of "Lovelock Lagrangians" (or "Gauss-Bonnet forms") in terms of Riemann-Christoffel curvature tensor and two of its contractions (viz., the Ricci curvature tensor and the Riemann curvature scalar) for n-dimensional differentiable manifolds having a general linear connection.
  * @author Sean A. Irvine
+ * @author Gregory Morse
  */
 public class A006372 extends Sequence0 {
 
-  private int mN = -1;
+  private final boolean mLoops;
+  private final boolean mParallel;
+  private int mN;
 
-  private static final class RowTerm {
-    private final int[] mInc;
-    private final Z mCoeff;
-
-    private RowTerm(final int[] inc, final Z coeff) {
-      mInc = inc;
-      mCoeff = coeff;
-    }
+  /**
+   * Construct a sequence of unlabeled digraphs with indegree and outdegree two.
+   * @param offset first order
+   * @param loops allow loops
+   * @param parallel allow parallel arcs
+   */
+  protected A006372(final int offset, final boolean loops, final boolean parallel) {
+    setOffset(offset);
+    mN = offset - 1;
+    mLoops = loops;
+    mParallel = parallel;
   }
 
-  private static void enumerateRow(final int j,
-                                   final int sum, final int[] inc,
-                                   final Z coeff, final int[] lambda,
-                                   final int[] dx, final int[] dy,
-                                   final int[] g,
-                                   final List<RowTerm> terms) {
-    final int r = lambda.length;
-    if (j == r) {
-      if (sum == 2) {
-        terms.add(new RowTerm(inc.clone(), coeff));
-      }
-      return;
-    }
-
-    for (int k = 0; k <= 2; ++k) {
-      final int ex = k * dx[j];
-      final int ey = k * dy[j];
-      if (sum + ex > 2 || ey > 2) {
-        break;
-      }
-
-      final Z c;
-      if (k == 0) {
-        c = Z.ONE;
-      } else if (k == 1) {
-        c = Z.valueOf(g[j]);
-      } else {
-        c = Z.valueOf(g[j]).multiply(Z.valueOf(g[j] + 1L)).divide(Z.TWO);
-      }
-
-      inc[j] = ey;
-      enumerateRow(j + 1, sum + ex, inc, coeff.multiply(c), lambda, dx, dy, g, terms);
-      inc[j] = 0;
-    }
+  /** Construct the sequence. */
+  public A006372() {
+    this(0, true, true);
   }
 
-  private static Z f(final int[] lambda) {
-    final int r = lambda.length;
-
-    // Powers of 3 encode the y-exponent vector.
-    final int[] pow3 = new int[r + 1];
-    pow3[0] = 1;
-    for (int j = 0; j < r; ++j) {
-      if (pow3[j] > Integer.MAX_VALUE / 3) {
-        throw new IllegalArgumentException("Partition too long for dense DP");
-      }
-      pow3[j + 1] = 3 * pow3[j];
+  // Burnside on the adjacency matrix. In a block of a rows and b columns
+  // a single orbit uses b/g entries per row and a/g per column, g = gcd(a,b).
+  // With both margins two only b = a, 2a or a/2 can occur.
+  private Z count(final int[] p, final int i, final char[] free, final Map<String, Z> cache) {
+    if (i == p.length) {
+      return Z.ONE;
     }
-    final int states = pow3[r];
-
-    // Precompute all possible row terms.
-    @SuppressWarnings("unchecked")
-    final List<RowTerm>[] rows = new List[r];
-    for (int i = 0; i < r; ++i) {
-      final int[] dx = new int[r];
-      final int[] dy = new int[r];
-      final int[] g = new int[r];
-      for (int j = 0; j < r; ++j) {
-        g[j] = Functions.GCD.i(lambda[i], lambda[j]);
-        dx[j] = lambda[j] / g[j];
-        dy[j] = lambda[i] / g[j];
+    // Equal cycles are interchangeable, but keep processed rows separate
+    // because a future row must still know which column contains its diagonal.
+    final char[] c = free.clone();
+    for (int j = 0; j < p.length; ) {
+      int end = j + 1;
+      while (end < p.length && end != i && p[end] == p[j]) {
+        ++end;
       }
-      rows[i] = new ArrayList<>();
-      enumerateRow(0, 0, new int[r], Z.ONE,
-        lambda, dx, dy, g, rows[i]);
+      Arrays.sort(c, j, end);
+      j = end;
     }
-
-    Z[] dp = new Z[states];
-    dp[0] = Z.ONE;
-
-    for (int i = 0; i < r; ++i) {
-      final Z[] next = new Z[states];
-      for (int s = 0; s < states; ++s) {
-        final Z value = dp[s];
-        if (value == null) {
-          continue;
-        }
-
-        for (final RowTerm term : rows[i]) {
-          int t = s;
-          boolean valid = true;
-          for (int j = 0; j < r; ++j) {
-            final int e = term.mInc[j];
-            if (e != 0) {
-              final int digit = (s / pow3[j]) % 3;
-              if (digit + e > 2) {
-                valid = false;
-                break;
+    // The total unused capacity (weighted by cycle length) determines i.
+    final String key = new String(c);
+    final Z known = cache.get(key);
+    if (known != null) {
+      return known;
+    }
+    final int a = p[i];
+    Z sum = Z.ZERO;
+    for (int j = 0; j < p.length; ) {
+      final int end = groupEnd(p, c, i, j);
+      if (c[j] > 0) {
+        final long mult = end - j;
+        if (p[j] == 2 * a) {
+          --c[j];
+          sum = sum.add(count(p, i + 1, c, cache).multiply(mult * a));
+          ++c[j];
+        } else {
+          final int g = choices(p, c, i, j);
+          if (g > 0) {
+            if (p[j] == a && c[j] == 2) {
+              c[j] -= 2;
+              sum = sum.add(count(p, i + 1, c, cache).multiply(mult * g * (g + (mParallel ? 1 : -1)) / 2));
+              c[j] += 2;
+            }
+            // Two different target cycles, possibly from the same group.
+            for (int k = j; k < p.length; ) {
+              final int next = groupEnd(p, c, i, k);
+              final long pairs = k == j ? mult * (mult - 1) / 2 : mult * (next - k);
+              final int h = choices(p, c, i, k);
+              if (pairs > 0 && h > 0) {
+                final int t = k == j ? k + 1 : k;
+                c[j] -= a / p[j];
+                c[t] -= a / p[t];
+                sum = sum.add(count(p, i + 1, c, cache).multiply(pairs * g * h));
+                c[t] += a / p[t];
+                c[j] += a / p[j];
               }
-              t += e * pow3[j];
+              k = next;
             }
           }
-          if (valid) {
-            final Z contribution = value.multiply(term.mCoeff);
-            next[t] = next[t] == null ? contribution : next[t].add(contribution);
-          }
         }
       }
-      dp = next;
+      j = end;
     }
+    cache.put(key, sum);
+    return sum;
+  }
 
-    int target = 0;
-    for (int j = 0; j < r; ++j) {
-      target += 2 * pow3[j];
+  private int choices(final int[] p, final char[] c, final int i, final int j) {
+    if (p[j] == p[i] && c[j] > 0) {
+      return p[i] - (i == j && !mLoops ? 1 : 0);
     }
-    return dp[target] == null ? Z.ZERO : dp[target];
+    return 2 * p[j] == p[i] && c[j] == 2 ? p[j] : 0;
+  }
+
+  private static int groupEnd(final int[] p, final char[] c, final int i, final int j) {
+    int k = j + 1;
+    while (j != i && k < p.length && k != i && p[k] == p[j] && c[k] == c[j]) {
+      ++k;
+    }
+    return k;
+  }
+
+  private Z f(final int[] p) {
+    final char[] c = new char[p.length];
+    Arrays.fill(c, (char) 2);
+    return count(p, 0, c, new HashMap<>());
   }
 
   @Override

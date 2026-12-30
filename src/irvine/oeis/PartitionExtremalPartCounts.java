@@ -17,6 +17,7 @@ public final class PartitionExtremalPartCounts {
   private final IntToLongFunction mBound;
   private final boolean mExact;
   private Z[] mCounts = {Z.ZERO};
+  private Block mPending;
 
   /**
    * Construct the counter.
@@ -64,62 +65,75 @@ public final class PartitionExtremalPartCounts {
     }
   }
 
-  private Z[] count(final int n) {
-    final Z[] result = new Z[n + 1];
-    final Z[] product = new Z[n + 1];
-    final Z[] required = new Z[n + 1];
-    Arrays.fill(result, Z.ZERO);
-    Arrays.fill(product, Z.ZERO);
-    product[0] = Z.ONE;
-    int lo = 1;
-    int hi = 0;
-    for (int min = 1; min <= n; ++min) {
-      final long max = mBound.applyAsLong(min);
-      if (max < min) {
-        continue;
-      }
-      if (min > n / 2) {
-        if (!mExact || max == min) {
-          result[min] = result[min].add(Z.ONE);
+  // Spread the next doubling over requests for the current block.
+  private final class Block {
+    private final int mN;
+    private final Z[] mResult;
+    private final Z[] mProduct;
+    private final Z[] mRequired;
+    private int mLo = 1;
+    private int mHi;
+    private int mMin;
+
+    private Block(final int n) {
+      mN = n;
+      mResult = new Z[n + 1];
+      mProduct = new Z[n + 1];
+      mRequired = new Z[n + 1];
+      Arrays.fill(mResult, Z.ZERO);
+      Arrays.fill(mProduct, Z.ZERO);
+      mProduct[0] = Z.ONE;
+    }
+
+    private void advance(final int end) {
+      while (mMin < end) {
+        final int min = ++mMin;
+        final long max = mBound.applyAsLong(min);
+        if (max < min) {
+          continue;
         }
-        continue;
-      }
-      if (mExact && max > n - min && max != min) {
-        continue;
-      }
-      final int limit = n - min;
-      final int upper = (int) Math.min(limit, mExact ? max - 1 : max);
-      while (lo <= hi && lo <= min) {
-        update(product, lo++, limit, false);
-      }
-      lo = min + 1;
-      hi = Math.max(hi, min);
-      while (hi < upper) {
-        update(product, ++hi, limit, true);
-      }
-      if (mMinCap == 0 && (!mExact || max == min)) {
-        // Multiply by x^min/(1 - x^min) without visiting each shift separately.
-        for (int j = min; j <= n; ++j) {
-          final int k = j - min;
-          required[j] = k < min ? product[k] : product[k].add(required[k]);
-          if (!required[j].isZero()) {
-            result[j] = result[j].add(required[j]);
+        if (min > mN / 2) {
+          if (!mExact || max == min) {
+            mResult[min] = mResult[min].add(Z.ONE);
           }
+          continue;
         }
-        continue;
-      }
-      for (int r = 1; r <= countLimit(n, min, mMinCap); ++r) {
-        final int shift = r * min;
-        if (!mExact || max == min) {
-          addShift(result, product, shift);
-        } else {
-          for (int s = 1; s <= countLimit(n - shift, (int) max, mCap); ++s) {
-            addShift(result, product, shift + s * (int) max);
+        if (mExact && max > mN - min && max != min) {
+          continue;
+        }
+        final int limit = mN - min;
+        final int upper = (int) Math.min(limit, mExact ? max - 1 : max);
+        while (mLo <= mHi && mLo <= min) {
+          update(mProduct, mLo++, limit, false);
+        }
+        mLo = min + 1;
+        mHi = Math.max(mHi, min);
+        while (mHi < upper) {
+          update(mProduct, ++mHi, limit, true);
+        }
+        if (mMinCap == 0 && (!mExact || max == min)) {
+          // Multiply by x^min/(1 - x^min) without visiting each shift separately.
+          for (int j = min; j <= mN; ++j) {
+            final int k = j - min;
+            mRequired[j] = k < min ? mProduct[k] : mProduct[k].add(mRequired[k]);
+            if (!mRequired[j].isZero()) {
+              mResult[j] = mResult[j].add(mRequired[j]);
+            }
+          }
+          continue;
+        }
+        for (int r = 1; r <= countLimit(mN, min, mMinCap); ++r) {
+          final int shift = r * min;
+          if (!mExact || max == min) {
+            addShift(mResult, mProduct, shift);
+          } else {
+            for (int s = 1; s <= countLimit(mN - shift, (int) max, mCap); ++s) {
+              addShift(mResult, mProduct, shift + s * (int) max);
+            }
           }
         }
       }
     }
-    return result;
   }
 
   /**
@@ -128,9 +142,24 @@ public final class PartitionExtremalPartCounts {
    * @return the count
    */
   public Z a(final long n) {
-    if (n >= mCounts.length) {
-      mCounts = count(Math.max(Math.toIntExact(n), Math.multiplyExact(2, mCounts.length - 1)));
+    final int index = Math.toIntExact(n);
+    if (index >= mCounts.length) {
+      if (mPending == null || index > mPending.mN) {
+        mPending = new Block(index);
+      }
+      mPending.advance(mPending.mN);
+      mCounts = mPending.mResult;
+      mPending = null;
     }
-    return mCounts[Math.toIntExact(n)];
+    final int limit = mCounts.length - 1;
+    // Start the next block only in the final quarter, to limit speculative work.
+    final int remaining = limit - index;
+    if (4L * remaining < limit) {
+      if (mPending == null) {
+        mPending = new Block(Math.multiplyExact(2, limit));
+      }
+      mPending.advance(mPending.mN - 8 * remaining);
+    }
+    return mCounts[index];
   }
 }

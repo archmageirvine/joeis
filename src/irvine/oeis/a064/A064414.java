@@ -1,6 +1,5 @@
 package irvine.oeis.a064;
 
-import irvine.math.function.Functions;
 import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
@@ -13,16 +12,16 @@ public class A064414 extends Sequence1 {
   private long mN = 0;
 
   private boolean test(final long aStart, final long bStart) {
-    Z a = Z.valueOf(aStart);
-    Z b = Z.valueOf(bStart);
+    long a = aStart;
+    long b = bStart;
     long k = 0;
     while (++k <= 2 * mN) {
-      final Z t = a.add(b);
-      a = b;
-      b = t;
-      if (t.mod(mN) == 0) {
+      final long t = (a + b) % mN;
+      if (t == 0) {
         return true;
       }
+      a = b;
+      b = t;
     }
     return false;
   }
@@ -32,11 +31,12 @@ public class A064414 extends Sequence1 {
     while (true) {
       ++mN;
       boolean ok = true;
-      for (long a = 1; a <= Functions.SQRT.l(mN); ++a) {
-        for (long b = 1; b <= Functions.SQRT.l(mN); ++b) {
+      outer:
+      for (long a = 1; a * a <= mN; ++a) {
+        for (long b = 1; b * b <= mN; ++b) {
           if (!test(a, b)) {
             ok = false;
-            break;
+            break outer;
           }
         }
       }

@@ -33,6 +33,7 @@
     <suppress checks="FileLength" files=".*Z.java"/>
     <suppress checks="FileLength" files=".*ZUtils.java"/>
     <suppress checks="JavadocMethod" files=".*Tests?.java"/>
+    <suppress checks="MethodLength" files=".*A000019.java"/>
     <suppress checks="MethodLength" files=".*A002976.java"/>
     <suppress checks="MethodLength" files=".*A010089.java"/>
     <suppress checks="MethodLength" files=".*A018190.java"/>

@@ -9,6 +9,7 @@ import irvine.oeis.Sequence0;
  */
 public class A402985 extends Sequence0 {
 
+  private final boolean mSymmetric;
   private int mN = -1;
   private long mCount;
 
@@ -26,6 +27,19 @@ public class A402985 extends Sequence0 {
   private int[][] mOldPBuf;
   private int[][] mOldQBuf;
   private int[][] mNextJZBuf;
+
+  /** Construct the sequence. */
+  public A402985() {
+    this(false);
+  }
+
+  /**
+   * Choose whether to count all skylines or only symmetric ones.
+   * @param symmetric true to restrict to palindromic skylines
+   */
+  protected A402985(final boolean symmetric) {
+    mSymmetric = symmetric;
+  }
 
   private static int floorStrictLt(final int p, final int d, final int q) {
     return (int) Math.floorDiv((long) p * d - 1, q);
@@ -164,6 +178,29 @@ public class A402985 extends Sequence0 {
             }
           }
         }
+      }
+    }
+
+    // Enforce palindrome symmetry bounds before tightening the current vertex.
+    if (mSymmetric) {
+      final int mirror = n - 1 - m;
+      if (m < mirror) {
+        final int lo = Math.max(lb[m], lb[mirror]);
+        final int hi = Math.min(ub[m], ub[mirror]);
+        if (lo > hi) {
+          return;
+        }
+        lb[m] = lo;
+        ub[m] = hi;
+        lb[mirror] = lo;
+        ub[mirror] = hi;
+      } else if (m > mirror) {
+        final int forced = mSeq[mirror];
+        if (forced < lb[m] || forced > ub[m]) {
+          return;
+        }
+        lb[m] = forced;
+        ub[m] = forced;
       }
     }
 

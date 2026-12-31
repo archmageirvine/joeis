@@ -4,7 +4,7 @@ import irvine.math.z.Binomial;
 import irvine.oeis.RationalLambdaSequence;
 
 /**
- * A395211
+ * A395211 Numerator of the probability that the unique (n-1)-sphere passing through n+1 points, selected independently and uniformly at random in an n-ball, is entirely contained within that n-ball, divided by Pi^2 if n is odd.
  * @author Gregory Morse
  */
 public class A395211 extends RationalLambdaSequence {

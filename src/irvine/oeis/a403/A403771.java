@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403771 Positive integers k such that there is at least one integer partition of k with exactly k distinct permutations.
+ * A403771 allocated for Gus Wiseman.
  * @author Gregory Morse
  */
 public class A403771 extends FilterNumberSequence {

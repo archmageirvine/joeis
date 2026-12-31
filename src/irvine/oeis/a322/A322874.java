@@ -4,7 +4,7 @@ import irvine.oeis.a007.A007431;
 import irvine.oeis.transform.OrdinalTransformSequence;
 
 /**
- * A322874 Ordinal transform of A007431, which is Möbius transform of Euler phi.
+ * A322874 Ordinal transform of A007431, which is M\u00f6bius transform of Euler phi.
  * @author Gregory Morse
  */
 public class A322874 extends OrdinalTransformSequence {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.transform.DivisorFoldSequence;
 
 /**
- * A332935
+ * A332935 Sum of ceiling(n^(3/2)) where d runs through the divisors of n.
  * @author Gregory Morse
  */
 public class A332935 extends DivisorFoldSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.CachedSequence;
 
 /**
- * A058889
+ * A058889 Arrange binary trees in natural sequential order (see examples); sequence gives numbers of nodes.
  * @author Gregory Morse
  */
 public class A058889 extends CachedSequence {

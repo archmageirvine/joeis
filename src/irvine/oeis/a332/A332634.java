@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A332634
+ * A332634 Decimal expansion of arclength between (0,0) and (Pi/6,1) on y = tan x.
  * @author Gregory Morse
  */
 public class A332634 extends DecimalExpansionSequence {

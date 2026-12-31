@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.InventorySequence;
 
 /**
- * A353092 Inventory sequence counting prime factors. (See comment.)
+ * A353092 Inventory sequence counting prime factors. (See comment.).
  * @author Gregory Morse
  */
 public class A353092 extends InventorySequence {

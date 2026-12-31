@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.memory.MemoryFunctionInt2Sequence;
 
 /**
- * A181937 André numbers. Square array A(n,k), n&gt;=2, k&gt;=0, read by antidiagonals upwards, A(n,k) = n-alternating permutations of length k.
+ * A181937 Andr\u00e9 numbers. Square array A(n,k), n&gt;=2, k&gt;=0, read by antidiagonals upwards, A(n,k) = n-alternating permutations of length k.
  * @author Gregory Morse
  */
 public class A181937 extends MemoryFunctionInt2Sequence<Z> {

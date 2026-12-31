@@ -3,7 +3,7 @@ package irvine.oeis.a038;
 import irvine.math.z.Z;
 
 /**
- * A038031
+ * A038031 Position reached by frog in A038029. A038026(A038029(n)).
  * @author Gregory Morse
  */
 public class A038031 extends A038026 {

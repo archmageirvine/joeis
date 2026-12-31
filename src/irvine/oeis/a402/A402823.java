@@ -4,7 +4,7 @@ import irvine.oeis.a122.A122245;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402823 Midpoint height of the Dyck path constructed in A122245.
+ * A402823 allocated for Antti Karttunen.
  * @author Gregory Morse
  */
 public class A402823 extends SimpleTransformSequence {

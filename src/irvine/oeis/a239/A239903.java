@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A239903
+ * A239903 List of Restricted-Growth Strings a_{k-1}a_{k-2}...a_{2}a_{1}, with k=2 and a_1 in {0,1} or k&gt;2, a_{k-1}=1 and a_{j+1}&gt;=1+a_j, for k-1&gt;j&gt;0.
  * @author Gregory Morse
  */
 public class A239903 extends Sequence0 {

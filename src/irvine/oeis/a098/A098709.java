@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.recur.LeastUnusedMultipleSequence;
 
 /**
- * A098709
+ * A098709 a(n) = smallest positive multiple of (number of terms of {a(1), a(2), ..., a(n-1)} that are coprime to n) that is not among previous terms of sequence.
  * @author Gregory Morse
  */
 public class A098709 extends LeastUnusedMultipleSequence {

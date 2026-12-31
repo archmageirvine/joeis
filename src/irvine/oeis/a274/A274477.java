@@ -7,7 +7,7 @@ import irvine.oeis.a134.A134049;
 import irvine.oeis.triangle.UnitTriangularMatrix;
 
 /**
- * A274477
+ * A274477 Column 0 of the matrix logarithm of triangular matrix A134049.
  * @author Gregory Morse
  */
 public class A274477 extends Sequence0 {

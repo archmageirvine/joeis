@@ -3,7 +3,7 @@ package irvine.oeis.a403;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A403846 a(n) = Tr((2^(1/5) - 1)^(-n))/5, where Tr is the field trace from Q(2^(1/5)) to Q.
+ * A403846 allocated for Otakhon U. Kenjaev.
  * @author Gregory Morse
  */
 public class A403846 extends LinearRecurrence {

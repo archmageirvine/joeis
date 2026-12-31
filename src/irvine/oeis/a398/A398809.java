@@ -19,7 +19,7 @@ import irvine.oeis.Sequence1;
  */
 public class A398809 extends Sequence1 {
 
-  private long mN = 0;
+  protected long mN = 0;
   private List<Long> mDivisors;
   private Map<Long, Integer> mIndex;
   private long[] mWeight;

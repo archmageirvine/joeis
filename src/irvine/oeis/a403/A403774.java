@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.HeinzPartitionSequence;
 
 /**
- * A403774 Heinz numbers of integer partitions with smaller sum than number of distinct permutations.
+ * A403774 allocated for Gus Wiseman.
  * @author Gregory Morse
  */
 public class A403774 extends HeinzPartitionSequence {

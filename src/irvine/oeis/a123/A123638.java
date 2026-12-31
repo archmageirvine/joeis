@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A123638
+ * A123638 Consider the 2^n compositions of n and count only those ending in an odd part with row sum A001045.
  * @author Gregory Morse
  */
 public class A123638 extends Sequence1 {

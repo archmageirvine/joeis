@@ -255,7 +255,7 @@ public class A403588 extends Sequence1 {
   /**
    * Greatest common divisor.
    */
-  private static int gcd(int a, int b) {
+  private static int gcd(final int a, final int b) {
     return Math.abs(Functions.GCD.i(a, b));
   }
 

@@ -17,7 +17,7 @@ public class A398810 extends Sequence1 {
 
   // After Soslan Daurov
 
-  private int mN = 0;
+  protected int mN = 0;
   private List<Integer> mDivisors;
   private int[] mWeight;
   private Map<Integer, Integer> mIndex;

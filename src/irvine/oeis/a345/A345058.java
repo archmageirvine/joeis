@@ -6,7 +6,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a011.A011772;
 
 /**
- * A345058
+ * A345058 Number of distinct k &gt; 0 for which A011772(k) = n.
  * @author Gregory Morse
  */
 public class A345058 extends Sequence1 {

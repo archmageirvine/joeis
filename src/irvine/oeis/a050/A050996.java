@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A050996 Decimal expansion of Rényi's parking constant.
+ * A050996 Decimal expansion of R\u00e9nyi's parking constant.
  * @author Gregory Morse
  */
 public class A050996 extends DecimalExpansionSequence {

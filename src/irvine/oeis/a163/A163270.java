@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a000.A000670;
 
 /**
- * A163270
+ * A163270 First column in matrix inverse of (A047999*A154990).
  * @author Gregory Morse
  */
 public class A163270 extends Sequence1 {

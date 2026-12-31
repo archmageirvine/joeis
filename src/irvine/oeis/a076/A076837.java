@@ -5,7 +5,7 @@ import irvine.oeis.LinearCodeCounts;
 import irvine.oeis.Sequence1;
 
 /**
- * A076837
+ * A076837 Triangle T(n,k) read by rows giving number of inequivalent projective indecomposable binary linear [n,k] codes (n &gt;= 1, 1 &lt;= k &lt;= n).
  * @author Gregory Morse
  */
 public class A076837 extends Sequence1 {

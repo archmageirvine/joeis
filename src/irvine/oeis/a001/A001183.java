@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A001183
+ * A001183 Number of nontrivial Baxter permutations of length 2n-1.
  * @author Gregory Morse
  */
 public class A001183 extends Sequence1 {

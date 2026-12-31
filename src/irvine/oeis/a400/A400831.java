@@ -8,7 +8,7 @@ import irvine.oeis.transform.DivisorFoldSequence;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A400831 a(n) = Product_{d|n} A276086(A300251(d)), where A300251 is Möbius transform of arithmetic derivative and A276086 is the primorial base exp-function.
+ * A400831 a(n) = Product_{d|n} A276086(A300251(d)), where A300251 is M\u00f6bius transform of arithmetic derivative and A276086 is the primorial base exp-function.
  * @author Gregory Morse
  */
 public class A400831 extends DivisorFoldSequence {

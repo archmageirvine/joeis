@@ -7,7 +7,7 @@ import irvine.oeis.transform.DirectTransformSequence;
 import irvine.oeis.transform.DirichletInverseFunction;
 
 /**
- * A364953 a(n) = A364952(A005940(1+n)), where A364952 is Dirichlet inverse of A364557, which is Möbius transform of A005941 [the inverse permutation of A005940].
+ * A364953 a(n) = A364952(A005940(1+n)), where A364952 is Dirichlet inverse of A364557, which is M\u00f6bius transform of A005941 [the inverse permutation of A005940].
  * @author Gregory Morse
  */
 public class A364953 extends DirectTransformSequence {

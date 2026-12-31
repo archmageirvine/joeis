@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.recur.LeastUnusedMultipleSequence;
 
 /**
- * A356886
+ * A356886 Write n as 2^m - k, where 2^m is the least power of 2 such that 2^m &gt;= n, and k is a number in the range 0 &lt;= k &lt; 2^(m-1) - 1. Then for n such that k=0, a(n)=n, and for n such that k &gt; 0, a(n) is the smallest odd prime multiple of a(k) that is not already a term.
  * @author Gregory Morse
  */
 public class A356886 extends LeastUnusedMultipleSequence {

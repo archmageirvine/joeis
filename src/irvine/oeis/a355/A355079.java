@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.DivisorRows;
 
 /**
- * A355079 Irregular triangle read by rows: the first row is 1, and the n-th row (n &gt; 1) lists the factors f of n where n/f is prime (the maximal factors of n.)
+ * A355079 Irregular triangle read by rows: the first row is 1, and the n-th row (n &gt; 1) lists the factors f of n where n/f is prime (the maximal factors of n.).
  * @author Gregory Morse
  */
 public class A355079 extends DivisorRows {

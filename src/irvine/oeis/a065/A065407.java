@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A065407
+ * A065407 Number of levels in lattice formed by normal play partisan games born on day n.
  * @author Gregory Morse
  */
 public class A065407 extends Sequence0 {

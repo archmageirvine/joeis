@@ -5,7 +5,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A196996 Decimal expansion of xo, where P=(xo,yo) is the point with xo &gt; 0 nearest O=(0,0) at which a line y=m*x meets the curve y=sin(3x) orthogonally.
+ * A196996 Decimal expansion of xo, where P=(xo,yo) is the point nearest O=(0,0) at which a line y=m*x meets the curve y=cos(3x) orthogonally.
  * @author Gregory Morse
  */
 public class A196996 extends DecimalExpansionSequence {

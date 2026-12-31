@@ -4,7 +4,7 @@ import irvine.oeis.a110.A110240;
 import irvine.oeis.transform.SimpleTransformSequence;
 
 /**
- * A402821 Excess of 0's over 1's among the rightmost n+1 cells on the n-th row of the Rule 30, when it is started from a single 1-cell at generation 0.
+ * A402821 allocated for Antti Karttunen.
  * @author Gregory Morse
  */
 public class A402821 extends SimpleTransformSequence {

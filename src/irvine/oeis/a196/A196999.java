@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A196999 Decimal expansion of slope of the line y=mx which meets the curve y=sin(5x/2) orthogonally (as in A196998).
+ * A196999 Decimal expansion of slope of the line y=mx which meets the curve y=cos(5x/2) orthogonally (as in A196998).
  * @author Gregory Morse
  */
 public class A196999 extends DecimalExpansionSequence {

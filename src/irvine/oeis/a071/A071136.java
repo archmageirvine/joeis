@@ -3,7 +3,7 @@ package irvine.oeis.a071;
 import irvine.oeis.a006.A006376;
 
 /**
- * A071136
+ * A071136 Number of reduced positive-definite ternary forms of determinant -n.
  * @author Gregory Morse
  */
 public class A071136 extends A006376 {

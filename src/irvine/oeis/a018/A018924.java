@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A018924
+ * A018924 Number of isotropic subspaces of an n-dimensional symplectic space over GF(4).
  * @author Gregory Morse
  */
 public class A018924 extends Sequence1 {

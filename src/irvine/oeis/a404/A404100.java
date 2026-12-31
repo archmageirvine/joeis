@@ -4,7 +4,7 @@ import irvine.math.cr.Zeta;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A404100 Decimal expansion of 2*zeta(3) - zeta(2).
+ * A404100 allocated for Amiram Eldar.
  * @author Gregory Morse
  */
 public class A404100 extends DecimalExpansionSequence {

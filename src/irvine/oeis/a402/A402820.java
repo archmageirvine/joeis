@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A402820 Excess of 0's over 1's counted from the least significant (rightmost) bit up to the middle of the binary expansion of n. If n has an odd number of significant bits, then the middle bit is taken into account also.
+ * A402820 allocated for Antti Karttunen.
  * @author Gregory Morse
  */
 public class A402820 extends Sequence0 {

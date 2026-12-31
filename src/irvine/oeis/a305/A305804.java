@@ -4,7 +4,7 @@ import irvine.oeis.a078.A078898;
 import irvine.oeis.transform.MobiusTransformSequence;
 
 /**
- * A305804
+ * A305804 M\u00f6bius-transform of A078898.
  * @author Gregory Morse
  */
 public class A305804 extends MobiusTransformSequence {

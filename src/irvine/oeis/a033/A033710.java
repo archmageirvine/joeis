@@ -1,7 +1,7 @@
 package irvine.oeis.a033;
 
 /**
- * A033710 Number of fancy repdigit polygonal numbers with n digits.
+ * A033710 Number of fancy repdigit polyhedral numbers with n digits.
  * @author Gregory Morse
  */
 public class A033710 extends A033705 {

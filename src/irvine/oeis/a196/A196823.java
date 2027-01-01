@@ -4,7 +4,7 @@ package irvine.oeis.a196;
 import irvine.math.cr.CR;
 
 /**
- * A196823 Decimal expansion of the number c for which the curve y=1/(1+x^2) is tangent to the curve y=-c+cos(x), and 0&lt;x&lt;2*Pi.
+ * A196823 Decimal expansion of the positive number c for which the curve y=1/(1+x^2) is tangent to the curve y=-c+cos(x), and 0&lt;x&lt;2*Pi.
  * @author Georg Fischer
  */
 public class A196823 extends A196822 {

@@ -3,7 +3,7 @@ package irvine.oeis.a269;
 import irvine.oeis.RecordSequence;
 
 /**
- * A269341
+ * A269341 Records in A269340.
  * @author Gregory Morse
  */
 public class A269341 extends RecordSequence {

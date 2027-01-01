@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a014.A014486;
 
 /**
- * A057117 Permutation of nonnegative integers obtained by mapping each forest of A000108[n] rooted binary plane trees from breadth-first to depth-first encoding.
+ * A057117 Signature-permutation of Catalan bijection that maps from breadth-first to depth-first encoding for the binary trees (as encoded by A014486).
  * @author Sean A. Irvine
  */
 public class A057117 extends A014486 {

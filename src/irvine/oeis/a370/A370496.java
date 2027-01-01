@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.recur.GreedyAdjacentSequence;
 
 /**
- * A370496 a(1) = 1, a(2) = 2; for n &gt; 2, a(n) is smallest unused number such that a(n) is coprime to a(n-1) and sopfr(a(n)) is coprime to sopfr(a(n-1)), where sopfr(k) is the sum of the primes dividing k, with repetition.
+ * A370496 a(1) = 1; for n &gt; 1, a(n) is smallest unused number such that a(n) is coprime to a(n-1) and sopfr(a(n)) is coprime to sopfr(a(n-1)), where sopfr(k) is the sum of the primes dividing k, with repetition.
  * @author Gregory Morse
  */
 public class A370496 extends GreedyAdjacentSequence {

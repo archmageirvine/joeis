@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403390 allocated for Dmytro Dmytryshyn.
+ * A403390 Array read by falling antidiagonals: T(n, k) = [z^n] (2*k + 1 - z - (2*k + 1)*sqrt(1 - (4*k + 2)*z + z^2))/(2*k*(k + 1)*z*sqrt(1 - (4*k + 2)*z + z^2)) for n &gt;= 0, k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403390 extends Sequence0 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402410 The Swap Right Sequence: start with the positive integers in order; at step n, swap the integers in positions n and n+k where k is the integer as position n+1; the resulting integer in position n is a(n).
+ * A402410 The swap right sequence: start with the positive integers in order; at step n, swap the integers in positions n and n+k where k is the integer in position n+1; the resulting integer in position n is a(n).
  * @author Sean A. Irvine
  */
 public class A402410 extends Sequence1 {

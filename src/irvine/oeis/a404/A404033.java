@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A404033 allocated for Dmytro Dmytryshyn.
+ * A404033 Square array read by falling antidiagonals: T(n,k) = [x^n] sqrt((1 - k*x)/(1 - (k+4)*x)) for n &gt;= 0 and k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A404033 extends Sequence0 {

@@ -4,7 +4,7 @@ package irvine.oeis.a133;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A133238 Dimensions of certain Lie algebra (see reference for precise definition).
+ * A133238 Dimensions of the n-th Cartan powers of the adjoint representation of the exceptional Lie algebra F_4.
  * @author Georg Fischer
  */
 public class A133238 extends HolonomicRecurrence {

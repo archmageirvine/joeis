@@ -6,7 +6,7 @@ import irvine.math.cr.functions.CrFunctions;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A238135 Decimal expansion of Euler's Multi-Zeta Sum S(2,3) = Sum_{n &gt;= 1} (Sum_{k=1..n}((-1)^(k + 1)/k)^2/(n + 1)^3).
+ * A238135 Decimal expansion of Euler's Multi-Zeta Sum S(2,3) = Sum_{n &gt;= 1} (Sum_{k=1..n} (-1)^(k + 1)/k)^2/(n + 1)^3.
  * @author Gregory Morse
  */
 public class A238135 extends DecimalExpansionSequence {

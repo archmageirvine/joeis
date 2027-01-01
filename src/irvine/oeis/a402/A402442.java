@@ -5,7 +5,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicByteArray;
 
 /**
- * A402442 allocated for Buyun Shentu.
+ * A402442 a(1) = 1. For k = 1, 2, 3, ..., append a copy of the first a(k) terms of the sequence with the last term of the copy increased by 1.
  * @author Sean A. Irvine
  */
 public class A402442 extends Sequence1 {

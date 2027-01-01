@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403809 allocated for Sajid Hussain.
+ * A403809 Number of monic quartic polynomials with integer coefficients and constant term n that have no real roots and are reducible over the integers.
  * @author Sean A. Irvine
  */
 public class A403809 extends Sequence1 {

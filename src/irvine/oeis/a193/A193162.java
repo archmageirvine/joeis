@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A193162 E.g.f. A(x) satisfies: A'(x) = 1 + A(x*exp(x)).
+ * A193162 G.f. A(x) satisfies: A'(x) = 1 + A(x*exp(x)).
  * @author Gregory Morse
  */
 public class A193162 extends Sequence1 {

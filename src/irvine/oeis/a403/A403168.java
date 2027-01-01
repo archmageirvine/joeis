@@ -16,7 +16,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.Point;
 
 /**
- * A403168 allocated for Jacob Davies.
+ * A403168 No-3-in-line problem up to real affine equivalence: number of Aff(R^2)-inequivalent ways of placing 2*n points on an n X n grid so that no three are in a line.
  * @author Sean A. Irvine
  */
 public class A403168 extends Sequence0 {

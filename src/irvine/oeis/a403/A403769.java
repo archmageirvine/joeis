@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A403769 allocated for Gus Wiseman.
+ * A403769 Number of integer partitions of n with exactly n distinct permutations.
  * @author Gregory Morse
  */
 public class A403769 extends LambdaSequence {

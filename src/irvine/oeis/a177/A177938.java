@@ -6,7 +6,7 @@ import irvine.oeis.transform.SimpleTransformSequence;
 import irvine.oeis.triangle.ReversedRowTriangle;
 
 /**
- * A177938 Triangle T(n,k) = (-1)^(k+n)*A054655(n,n-k), 0&lt;=k&lt;=n, read by rows.
+ * A177938 Triangle T(n,k) = (-1)^(k+n)*A054655(n,n-k), 0&lt;=k&lt;n, read by rows.
  * @author Gregory Morse
  */
 public class A177938 extends SimpleTransformSequence {

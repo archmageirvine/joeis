@@ -9,7 +9,7 @@ import irvine.oeis.Sequence1;
 import irvine.util.array.LongDynamicLongArray;
 
 /**
- * A403867 allocated for Ali Sada.
+ * A403867 Starting with 1, repeatedly insert, from left to right, the least unused positive integer between each pair of adjacent terms and after the last term, such that it is coprime to and differs by more than 1 from each neighbor. The sequence lists the numbers in their order of introduction.
  * @author Sean A. Irvine
  */
 public class A403867 extends Sequence1 {

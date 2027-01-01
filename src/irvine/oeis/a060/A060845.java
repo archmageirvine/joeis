@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a025.A025475;
 
 /**
- * A060845 Largest prime &lt; a nontrivial power of a prime.
+ * A060845 Largest prime &lt; the n-th nontrivial power of a prime.
  * @author Sean A. Irvine
  */
 public class A060845 extends A025475 {

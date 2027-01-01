@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403389 allocated for Ganesh Jasawat.
+ * A403389 Number of multiplier classes of undirected circulant graphs on 2*n vertices with an odd number of perfect matchings.
  * @author Sean A. Irvine
  */
 public class A403389 extends Sequence1 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403714 allocated for \u017diga Pirc.
+ * A403714 Smallest k such that (2*n-1)*k + 2 and (2*n-1)*k - 2 are cousin primes.
  * @author Sean A. Irvine
  */
 public class A403714 extends Sequence1 {

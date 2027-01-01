@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.CentroidPhilo;
 
 /**
- * A195451 Decimal expansion of shortest length, (B), of segment from side BC through centroid to side BA in right triangle ABC with sidelengths (a,b,c)=(2,3,sqrt(13)).
+ * A195451 Decimal expansion of shortest length, (C), of segment from side CA through centroid to side CB in right triangle ABC with sidelengths (a,b,c)=(2,3,sqrt(13)).
  * @author Gregory Morse
  */
 public class A195451 extends CentroidPhilo {

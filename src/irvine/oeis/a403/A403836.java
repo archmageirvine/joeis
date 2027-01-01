@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence3;
 
 /**
- * A403836 allocated for Aied Sulaiman.
+ * A403836 a(n) is the minimum number of marks at integer positions on a ruler of length n, including 0 and n, such that every integer distance from 1 to n is measurable both before and after erasing any one interior mark.
  * @author Sean A. Irvine
  */
 public class A403836 extends Sequence3 {

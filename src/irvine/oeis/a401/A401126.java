@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A401126 allocated for David Consiglio, Jr.
+ * A401126 a(n) is the integer written at position n by the following process: Start at position zero; with each iteration, first move left by the largest unused positive even integer that leads to an unoccupied nonnegative position, writing that even integer at the original position before moving; if no such move exists, remain in place. Then move right by the smallest unused positive odd integer that leads to an unoccupied position, writing that integer at the original position before moving.
  * @author Sean A. Irvine
  */
 public class A401126 extends Sequence0 {

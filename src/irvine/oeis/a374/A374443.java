@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A374443 Triangle read by rows: T(n, k) = rad(gcd(n, k)) if n, k &gt; 0, T(0, 0) = 1, where rad = A007947 and gcd = A109004.
+ * A374443 Triangle read by rows: T(n, k) = rad(gcd(n, k)) for n &gt; 0 and 0 &lt;= k &lt;= n, T(0, 0) = 1, where rad = A007947 and gcd = A109004.
  * @author Gregory Morse
  */
 public class A374443 extends LambdaTriangle {

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A182970 G.f.: A(x) = x*Product_{n&gt;=1} 1/(1 - A_n(x)^n) where A_n(x) denotes the n-th iteration of A(x): A_n(x) = A_{n-1}(A(x)) with A_0(x)=x.
+ * A182970 G.f.: A(x) = Product_{n&gt;=1} 1/(1 - A_n(x)^n) where A_n(x) denotes the n-th iteration of A(x): A_n(x) = A_{n-1}(A(x)) with A_0(x)=x.
  * @author Gregory Morse
  */
 public class A182970 extends Sequence1 {

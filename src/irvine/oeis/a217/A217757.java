@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A217757 Product_{i=0..n} (i! + 1).
+ * A217757 a(n) = Product_{i=0..n} (i! + 1).
  * a(n)=prod(i=0,n,i!+1)
  * @author Georg Fischer
  */

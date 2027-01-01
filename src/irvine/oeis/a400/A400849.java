@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a002.A002808;
 
 /**
- * A400849 allocated for Tim Chay.
+ * A400849 Composite numbers q such that V(q) == 1 (mod q), where V_n = A073817(n).
  * @author Sean A. Irvine
  */
 public class A400849 extends A002808 {

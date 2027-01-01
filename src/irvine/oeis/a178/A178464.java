@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A178464 Minimal number of lines that must be removed from an n X n square array of cells in order to break all rectangles.
+ * A178464 Minimal number of unit line segments that must be removed from an n X n square array of cells in order to break all rectangles.
  * @author Sean A. Irvine
  */
 public class A178464 extends Sequence1 {

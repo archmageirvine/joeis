@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400083 allocated for Ahmet Yasir Kurt.
+ * A400083 Maximum size of a subset of {1,...,n} containing no 3-term arithmetic progression and no 3-term geometric progression.
  * containing no 3-term arithmetic or geometric progression.
  * @author Sean A. Irvine
  */

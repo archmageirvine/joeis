@@ -4,7 +4,7 @@ import irvine.oeis.RecordPositionSequence;
 import irvine.oeis.a134.A134204;
 
 /**
- * A133245
+ * A133245 Where records occur in A134204.
  * @author Gregory Morse
  */
 public class A133245 extends RecordPositionSequence {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A404056 allocated for Wesley Ivan Hurt.
+ * A404056 Number of numbers k in [1..n] such that n/gcd(n,k) is nonprime.
  * @author Sean A. Irvine
  */
 public class A404056 extends Sequence1 {

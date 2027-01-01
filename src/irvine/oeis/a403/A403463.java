@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403463 allocated for M. Jeremie Lafitte (Levitas).
+ * A403463 Number of indecomposable summands of the empty-triangle permutation of consecutive Gosper-Lafitte columns.
  * @author Sean A. Irvine
  */
 public class A403463 extends Sequence0 {

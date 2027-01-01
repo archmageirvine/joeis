@@ -3,7 +3,7 @@ package irvine.oeis.a103;
 import irvine.oeis.InverseSequence;
 
 /**
- * A103866
+ * A103866 Inverse permutation to sequence A103864.
  * @author Gregory Morse
  */
 public class A103866 extends InverseSequence {

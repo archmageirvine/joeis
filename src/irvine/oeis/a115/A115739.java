@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A115739 n is prime and digits of n^3 include digits of n as substring.
+ * A115739 k is prime and digits of k^3 include digits of k as substring.
  * @author Georg Fischer
  */
 public class A115739 extends FilterNumberSequence {

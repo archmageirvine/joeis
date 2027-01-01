@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A087772 Numbers n such that s=n^2 gives prime quadruples (30s+11, 30s+13, 30s+17, 30s+19).
+ * A087772 Numbers k such that s=k^2 gives prime quadruples (30s+11, 30s+13, 30s+17, 30s+19).
  * @author Sean A. Irvine
  */
 public class A087772 extends Sequence1 {

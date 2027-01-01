@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403137 allocated for Nanjie Ma.
+ * A403137 Number of unlabeled n-element bounded (unique minimum and unique maximum) series-parallel (N-free) posets with Hasse in-degree and out-degree at most 2.
  * @author Sean A. Irvine
  */
 public class A403137 extends Sequence1 {

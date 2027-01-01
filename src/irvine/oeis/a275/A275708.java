@@ -4,7 +4,7 @@ import irvine.math.predicate.Predicates;
 import irvine.oeis.recur.GreedyAdjacentSequence;
 
 /**
- * A275708 a(1)=1, a(2)=2; thereafter a(n) is the smallest positive integer not yet used such that a(n)+a(n-1)-a(n-2) is a positive square.
+ * A275708 a(1)=1, a(2)=2; thereafter a(n) is the smallest positive integer not yet used such that a(n)+a(n-1)-a(n-2) is a square.
  * @author Gregory Morse
  */
 public class A275708 extends GreedyAdjacentSequence {

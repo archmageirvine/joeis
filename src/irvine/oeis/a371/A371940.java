@@ -7,7 +7,7 @@ import irvine.math.q.Q;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A371940 Decimal expansion of Sum_{k&gt;=0} (-1)^k (k+2)! / (2k)!.
+ * A371940 Decimal expansion of Sum_{k&gt;=0} (-1)^k (k+2)! / (2k)! (negated).
  * @author Georg Fischer
  */
 public class A371940 extends DecimalExpansionSequence {

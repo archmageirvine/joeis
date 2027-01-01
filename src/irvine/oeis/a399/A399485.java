@@ -5,7 +5,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A399485 Decimal expansion of Sum_{k&gt;=1} (-1)^(k+1) * AO(k) / (2*k-1), where AO(k) = A007509(k)/A352395(k) is the k-th alternating odd harmonic number (or skew-harmonic number of the second kind).
+ * A399485 Decimal expansion of Sum_{k&gt;=1} (-1)^(k+1) * AO(k-1) / (2*k-1), where AO(k) = A007509(k)/A352395(k) = Sum_{j=0..k} (-1)^j/(2*j+1), so that AO(k-1) is the k-th alternating odd harmonic number (or skew-harmonic number of the second kind).
  * @author Georg Fischer
  */
 public class A399485 extends DecimalExpansionSequence {

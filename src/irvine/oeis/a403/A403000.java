@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403000 allocated for Ethan Marks.
+ * A403000 Number of n-digit base-10 palindromes divisible by 11.
  * @author Sean A. Irvine
  */
 public class A403000 extends Sequence1 {

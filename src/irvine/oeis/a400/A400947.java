@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A400947 allocated for Zhining Yang.
+ * A400947 Numbers w such that the Diophantine equation x^2 + y^3 + z^4 = w^5 where pairwise distinct x, y, z, w has a unique positive integer solution.
  * @author Sean A. Irvine
  */
 public class A400947 extends FilterNumberSequence {

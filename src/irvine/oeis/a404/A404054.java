@@ -4,7 +4,7 @@ import irvine.oeis.Combiner;
 import irvine.oeis.a033.A033273;
 
 /**
- * A404054 allocated for Wesley Ivan Hurt.
+ * A404054 Number of numbers k &lt; n not dividing n such that n/gcd(n,k) is nonprime.
  * @author Sean A. Irvine
  */
 public class A404054 extends Combiner {

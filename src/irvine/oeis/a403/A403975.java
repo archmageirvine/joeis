@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403975 allocated for Kaito Takahashi.
+ * A403975 Numbers that divide at least one term of every integer sequence satisfying f(k+2) = 2*f(k+1) + f(k).
  * @author Sean A. Irvine
  */
 public class A403975 extends Sequence1 {

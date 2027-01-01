@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402351 allocated for Oleg Smolyakov.
+ * A402351 Number of non-equivalent self-avoiding closed routes of length 2*n for an antelope, where equivalence is up to translation, rotation, and reflection.
  * @author Sean A. Irvine
  */
 public class A402351 extends Sequence1 {

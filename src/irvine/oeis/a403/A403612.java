@@ -10,7 +10,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403612 allocated for Vicente Valle.
+ * A403612 Minimum number of mutually nonattacking queens on nonprime squares needed to attack all prime-numbered squares of an n X n board labeled 1 through n^2 in the Ulam spiral.
  * @author Sean A. Irvine
  */
 public class A403612 extends Sequence1 {

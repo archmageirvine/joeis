@@ -1,7 +1,7 @@
 package irvine.oeis.a033;
 
 /**
- * A033708 Number of simple repdigit polyhedral numbers with n digits.
+ * A033708 Number of simple repdigit polygonal numbers with n digits.
  * @author Gregory Morse
  */
 public class A033708 extends A033705 {

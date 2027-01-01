@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a402.A402873;
 
 /**
- * A403747 allocated for Andrew J. Morris.
+ * A403747 Denominators of 6*A402873(n)/((4*n - 1)*(4*n + 1)^2), rational lattice-point approximations to Pi.
  * @author Sean A. Irvine
  */
 public class A403747 extends A402873 {

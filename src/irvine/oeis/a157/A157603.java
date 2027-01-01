@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.Triangle;
 
 /**
- * A157603 Triangle read by rows: T(n,k) = 1 for k &lt; n/2, T(n,k)=A055248(n,k) otherwise.
+ * A157603 Triangle read by rows: T(n,k) = 1 for k &lt;= n/2, T(n,k)=A055248 otherwise.
  * @author Gregory Morse
  */
 public class A157603 extends Triangle {

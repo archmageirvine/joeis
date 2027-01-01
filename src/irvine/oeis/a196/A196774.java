@@ -4,7 +4,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A196774 Decimal expansion of the number c for which the curve y=c+1/x is tangent to the curve y=sin(x), and 0 &lt; x &lt; 2*Pi.
+ * A196774 Decimal expansion of the positive number c for which the curve y=c+1/x is tangent to the curve y=sin(x), and 0 &lt; x &lt; 2*Pi.
  * @author Gregory Morse
  */
 public class A196774 extends DecimalExpansionSequence {

@@ -4,7 +4,7 @@ package irvine.oeis.a190;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A190398 Number of ways to place 3 nonattacking grasshoppers on a toroidal chessboard of size n x n.
+ * A190398 Number of ways to place 3 nonattacking grasshoppers on a toroidal chessboard of size n X n.
  * @author Georg Fischer
  */
 public class A190398 extends GeneratingFunctionSequence {

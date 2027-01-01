@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403785 allocated for Stefano Spezia.
+ * A403785 Array read by ascending antidiagonals: A(n,k) = phi^k(prime(n)^k), where phi = A000010 is the Euler totient function, and phi^k denotes phi applied k times with k &gt;= 0.
  * @author Sean A. Irvine
  */
 public class A403785 extends Sequence1 {

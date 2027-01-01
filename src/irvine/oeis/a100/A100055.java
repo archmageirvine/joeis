@@ -3,7 +3,7 @@ package irvine.oeis.a100;
 import irvine.oeis.RecordPositionSequence;
 
 /**
- * A100055
+ * A100055 Where records occur in A100053.
  * @author Gregory Morse
  */
 public class A100055 extends RecordPositionSequence {

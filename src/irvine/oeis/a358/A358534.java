@@ -4,7 +4,7 @@ import irvine.math.function.Functions;
 import irvine.oeis.recur.GreedyAdjacentSequence;
 
 /**
- * A358534 Start with a(1)=1, a(2)=2. For n &gt; 2, put i=a(n-2), j=a(n-1). If gcd(i,j)=1, a(n) is the smallest unused positive k such that gcd(i,k)=1 and gcd(j,k)&gt;1. Otherwise take the smallest unused positive k such that gcd(i,k)&gt;1 and gcd(j,k)=1, or the smallest unused positive integer if no such k exists.
+ * A358534 Start with a(1)=1, a(2)=2. Thereafter, if gcd(a(n-2),a(n-1)) = 1 then a(n) is the smallest unused k such that gcd(a(n-2),k) &gt; 1 and gcd(a(n-1),k) = 1, otherwise a(n) is the smallest unused k such that gcd(a(n-2),k) = 1 and gcd(a(n-1),k) &gt; 1. If the latter is impossible, then a(n) = smallest missing number u. (See comments.).
  * @author Gregory Morse
  */
 public class A358534 extends GreedyAdjacentSequence {

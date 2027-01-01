@@ -16,7 +16,7 @@ import irvine.oeis.ParallelGenerateGraphsSequence;
 import irvine.oeis.graph.Homology;
 
 /**
- * A403498 allocated for Pawe\u0142 Kwaczy\u0144ski.
+ * A403498 Number of nonisomorphic graphs on n vertices whose independence polynomial vanishes at -1 while their independence complex has nonzero reduced rational homology, and for which no proper induced subgraph has both properties.
  * @author Sean A. Irvine
  */
 public class A403498 extends ParallelGenerateGraphsSequence {

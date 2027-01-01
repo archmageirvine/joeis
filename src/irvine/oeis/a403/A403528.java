@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403528 allocated for Alex Shvets.
+ * A403528 Number of states in the minimal binary automaton with output for the Catalan numbers modulo 2^n.
  * @author Sean A. Irvine
  */
 public class A403528 extends Sequence1 {

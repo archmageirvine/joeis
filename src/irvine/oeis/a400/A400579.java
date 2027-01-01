@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A400579 allocated for Scott M. Foltz.
+ * A400579 Number of spanning trees of the triangular lattice on an n X n torus (n^2 vertices).
  * @author Sean A. Irvine
  */
 public class A400579 extends Sequence1 {

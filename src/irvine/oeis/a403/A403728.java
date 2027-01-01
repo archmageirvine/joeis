@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403728 Symmetric array read by antidiagonals: A(n,m) is the distinguishing number of the action of the Cartesian product of two symmetric groups S_n \u00d7 S_m on [n] \u00d7 [m].
+ * A403728 Symmetric array read by antidiagonals: A(n,m) is the distinguishing number of the action of the Cartesian product of two symmetric groups S_n X S_m on [n] X [m].
  * @author Sean A. Irvine
  */
 public class A403728 extends Sequence1 {

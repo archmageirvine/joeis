@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A070087 P(n) &gt; P(n+1) where P(n) (A006530) is the largest prime factor of n.
+ * A070087 Numbers k such that P(k) &gt; P(k+1), where P(k) = A006530(k) is the largest prime factor of k.
  * @author Sean A. Irvine
  */
 public class A070087 extends Sequence1 {

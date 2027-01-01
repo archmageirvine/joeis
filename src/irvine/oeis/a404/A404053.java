@@ -5,7 +5,7 @@ import irvine.oeis.a023.A023890;
 import irvine.oeis.a402.A402700;
 
 /**
- * A404053 allocated for Wesley Ivan Hurt.
+ * A404053 Sum of the numbers k in [1..n] such that gcd(n,k) is nonprime.
  * @author Sean A. Irvine
  */
 public class A404053 extends Combiner {

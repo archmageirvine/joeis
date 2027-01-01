@@ -3,7 +3,7 @@ package irvine.oeis.a369;
 import irvine.oeis.RecordPositionSequence;
 
 /**
- * A369063
+ * A369063 Positions of records in A369054.
  * @author Gregory Morse
  */
 public class A369063 extends RecordPositionSequence {

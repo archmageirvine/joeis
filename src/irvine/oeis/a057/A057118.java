@@ -3,7 +3,7 @@ package irvine.oeis.a057;
 import irvine.oeis.InverseSequence;
 
 /**
- * A057118 Permutation of natural numbers induced by the automorphism df-&gt;bf (switch from the Depth First to the Breadth First coding for the binary trees) acting on the planar binary trees encoded by A014486.
+ * A057118 Signature-permutation of Catalan bijection that maps from depth-first to breadth-first encoding for the binary trees (as encoded by A014486).
  * @author Sean A. Irvine
  */
 public class A057118 extends InverseSequence {

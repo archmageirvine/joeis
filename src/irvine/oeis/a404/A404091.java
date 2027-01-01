@@ -5,7 +5,7 @@ import irvine.oeis.FilterPositionSequence;
 import irvine.oeis.a005.A005101;
 
 /**
- * A404091 allocated for Amiram Eldar.
+ * A404091 Positions of the odd terms in the sequence of abundant numbers.
  * @author Gregory Morse
  */
 public class A404091 extends FilterPositionSequence {

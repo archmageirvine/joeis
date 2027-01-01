@@ -3,7 +3,7 @@ package irvine.oeis.a301;
 import irvine.oeis.RestrictedFourSquareSequence;
 
 /**
- * A301304 Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x &gt;= y &gt;= 0 &lt;= z &lt;= w such that x^2 + 7*y^2 = 2^k*m^3 for some k = 0,1,2 and m = 1,2,3,....
+ * A301304 Number of ways to write n as x^2 + y^2 + z^2 + w^2 with x &gt;= y &gt;= 0 &lt;= z &lt;= w such that x^2 + 7*y^2 = 2^k*m for some k = 0,1,2 and m = 1,2,3,....
  * @author Gregory Morse
  */
 public class A301304 extends RestrictedFourSquareSequence {

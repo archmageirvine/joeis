@@ -5,7 +5,7 @@ import irvine.oeis.a000.A000010;
 import irvine.oeis.a005.A005171;
 
 /**
- * A402699 allocated for Wesley Ivan Hurt.
+ * A402699 Number of numbers k in [1..n] such that gcd(n,k) is nonprime.
  * @author Sean A. Irvine
  */
 public class A402699 extends DirichletConvolutionSequence {

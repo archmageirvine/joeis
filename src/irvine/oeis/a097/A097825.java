@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A097825 Triangle of permutations of [1..n] made by alternatively reversing terms counted from the left and right. (See comment.)
+ * A097825 Triangle of permutations of [1..n] made by alternatively reversing terms counted from the left and right. (See comment.).
  * @author Gregory Morse
  */
 public class A097825 extends LambdaTriangle {

@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A146985 Triangle T(n,m) = f(n-m)*f(m), where f(n) = A008578(n+1).
+ * A146985 Triangle T(n,m) = f(n-m)*f(n), where f(n) = A008578(n+1).
  * @author Gregory Morse
  */
 public class A146985 extends LambdaTriangle {

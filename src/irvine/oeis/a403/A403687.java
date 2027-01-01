@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence2;
 
 /**
- * A403687 allocated for Clark Kimberling.
+ * A403687 Least prime factor of (6^n - 1)/5.
  * @author Sean A. Irvine
  */
 public class A403687 extends Sequence2 {

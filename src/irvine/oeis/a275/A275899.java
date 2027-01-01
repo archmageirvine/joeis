@@ -8,7 +8,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a065.A065188;
 
 /**
- * A275899
+ * A275899 Following the successive antidiagonals in A065188, let the n-th queen appear in square (x(n),y(n)); sequence gives x(n).
  * @author Gregory Morse
  */
 public class A275899 extends Sequence1 {

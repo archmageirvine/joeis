@@ -3,7 +3,7 @@ package irvine.oeis.a017;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A017005 a(n) = 7n + 2.
+ * A017005 a(n) = 7*n + 2.
  * @author Sean A. Irvine
  */
 public class A017005 extends LinearRecurrence {

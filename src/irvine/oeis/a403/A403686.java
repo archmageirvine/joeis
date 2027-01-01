@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403686 allocated for Clark Kimberling.
+ * A403686 Numbers k such that (6^k - 1)/5 is squarefree.
  * @author Sean A. Irvine
  */
 public class A403686 extends FilterNumberSequence {

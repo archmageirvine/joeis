@@ -7,7 +7,7 @@ import irvine.oeis.Sequence1;
 import irvine.oeis.a001.A001651;
 
 /**
- * A402546 allocated for Zhicheng Wei.
+ * A402546 a(n) = number of divisors of A403123(n).
  * @author Sean A. Irvine
  */
 public class A402546 extends Sequence1 {

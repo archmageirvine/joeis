@@ -4,7 +4,7 @@ import irvine.oeis.FixedPointPositionSequence;
 import irvine.oeis.IntersectionSequence;
 
 /**
- * A402922 allocated for Zilong He.
+ * A402922 Numbers k such that A402920(k) = A402921(k) = k.
  * @author Sean A. Irvine
  */
 public class A402922 extends IntersectionSequence {

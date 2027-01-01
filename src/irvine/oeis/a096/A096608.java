@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A096608 Triangle read by rows: T(n,k)=number of Catalan knight paths in right half-plane from (0,0) to (n,k), for 0 &lt;= k &lt;= 2n, n &gt;= 0. (See A096587 for the definition of a Catalan knight.)
+ * A096608 Triangle read by rows: T(n,k)=number of Catalan knight paths in right half-plane from (0,0) to (n,k), for 0 &lt;= k &lt;= 2n, n &gt;= 0. (See A096587 for the definition of a Catalan knight.).
  * @author Gregory Morse
  */
 public class A096608 extends Sequence0 {

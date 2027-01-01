@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.LambdaTriangle;
 
 /**
- * A140946 Triangle T(n,k) = (-2)^n*(-1)^k if k&lt;n; T(n,n) = (-1)^n*A001045(n+1).
+ * A140946 Triangle T(n,k) = (-2)^n*(-1)^k if k&lt;n; T(n,n) = (-1)^(n+1)*A001045(n+1).
  * @author Gregory Morse
  */
 public class A140946 extends LambdaTriangle {

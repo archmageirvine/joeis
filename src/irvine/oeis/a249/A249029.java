@@ -3,7 +3,7 @@ package irvine.oeis.a249;
 import irvine.oeis.DifferenceSequence;
 
 /**
- * A249029
+ * A249029 First differences of A249129.
  * @author Gregory Morse
  */
 public class A249029 extends DifferenceSequence {

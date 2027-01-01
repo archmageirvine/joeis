@@ -3,7 +3,7 @@ package irvine.oeis.a033;
 import irvine.oeis.PartialSumSequence;
 
 /**
- * A033711 Number of fancy repdigit polyhedral numbers with &lt;=n digits.
+ * A033711 Number of fancy repdigit polygonal numbers with &lt;=n digits.
  * @author Gregory Morse
  */
 public class A033711 extends PartialSumSequence {

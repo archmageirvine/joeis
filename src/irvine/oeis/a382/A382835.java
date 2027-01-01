@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.triangle.BoundedLambdaArray;
 
 /**
- * A382835 Array read by ascending antidiagonals: A(n,k) = (6*n + 1)*(12*n + 1)*Product_{i=0..k-2} (9*2^i*n + 1) with k &gt;= 2.
+ * A382835 Array read by ascending antidiagonals: A(n,k) = (6*n + 1)*(12*n + 1)*Product_{i=1..k-2} (9*2^i*n + 1) with k &gt;= 2.
  * @author Gregory Morse
  */
 public class A382835 extends BoundedLambdaArray {

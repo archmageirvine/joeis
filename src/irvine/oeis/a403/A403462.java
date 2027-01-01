@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403462 allocated for Dmytro Dmytryshyn.
+ * A403462 Array read by falling antidiagonals: T(n, k) is the coefficient of z^n in the series expansion at z=0 of the g.f. G(z) satisfying G(z)^k * (1 - k^2 * z * G(z)) = 1 with G(0) = 1, for n &gt;= 0, k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403462 extends Sequence0 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.LambdaSequence;
 
 /**
- * A122643 {2n+1}_{2n+1}.
+ * A122643 a(n) = {2n+1}_{2n+1}.
  * @author Gregory Morse
  */
 public class A122643 extends LambdaSequence {

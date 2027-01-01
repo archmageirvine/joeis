@@ -5,7 +5,7 @@ import irvine.math.cr.UnaryCrFunction;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A196610 Decimal expansion of the number c for which the curve y = c*cos(x) is tangent to the curve y = 1/x, and 0 &lt; x &lt; 2*Pi.
+ * A196610 Decimal expansion of the positive number c for which the curve y = c*cos(x) is tangent to the curve y = 1/x, and 0 &lt; x &lt; 2*Pi.
  * @author Gregory Morse
  */
 public class A196610 extends DecimalExpansionSequence {

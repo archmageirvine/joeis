@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403588 allocated for Alp Albayrak.
+ * A403588 Number of isomorphism classes of magmas on {0, ..., n-1} whose operation has the form x*y = (a*x + b*y + c) mod n with a, b, c in {0, ..., n-1}.
  * @author Sean A. Irvine
  */
 public class A403588 extends Sequence1 {

@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.cons.RapidRationalSum;
 
 /**
- * A262153 Decimal expansion of Sum_{p prime} 1/(2^p-1), a prime equivalent of the Erdős-Borwein constant.
+ * A262153 Decimal expansion of Sum_{p prime} 1/(2^p-1), a prime equivalent of the Erd\u0151s-Borwein constant.
  * @author Gregory Morse
  */
 public class A262153 extends RapidRationalSum {

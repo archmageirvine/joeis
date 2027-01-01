@@ -3,7 +3,7 @@ package irvine.oeis.a375;
 import irvine.math.cr.CR;
 
 /**
- * A375057 a(n) = least k such that (n*pi)^(2k)/(2 k)! &lt; 1.
+ * A375057 a(n) = least k such that (n*Pi)^(2*k)/(2*k)! &lt; 1.
  * @author Gregory Morse
  */
 public class A375057 extends A375053 {

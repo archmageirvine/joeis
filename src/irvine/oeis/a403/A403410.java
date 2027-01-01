@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403410 allocated for Richard R. Forberg.
+ * A403410 Numbers of the form (p^2 + q^2 + r^2)^(1/3), where p, q and r are primes.
  * @author Sean A. Irvine
  */
 public class A403410 extends FilterNumberSequence {

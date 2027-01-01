@@ -4,7 +4,7 @@ import irvine.oeis.Combiner;
 import irvine.oeis.a024.A024816;
 
 /**
- * A402700 allocated for Wesley Ivan Hurt.
+ * A402700 Sum of the numbers k &lt; n not dividing n such that gcd(n,k) is nonprime.
  * @author Sean A. Irvine
  */
 public class A402700 extends Combiner {

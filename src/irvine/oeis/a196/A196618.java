@@ -4,7 +4,7 @@ package irvine.oeis.a196;
 import irvine.math.cr.CR;
 
 /**
- * A196618 Decimal expansion of cos(x), where x is the least positive solution of 1 = (x^2)*cos(x).
+ * A196618 Decimal expansion of cos(x), where x is the least positive solution of 1 = (x^2)*sin(x).
  * @author Georg Fischer
  */
 public class A196618 extends A196617 {

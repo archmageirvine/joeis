@@ -6,7 +6,7 @@ import irvine.oeis.LambdaSequence;
 import irvine.oeis.a158.A158975;
 
 /**
- * A159073 Sum of the k in the range 1&lt;k&lt;=n such that set of proper divisors of k is a subset of the set of proper divisors of n.
+ * A159073 Sum of the k in the range 1 &lt; k &lt;= n such that set of proper divisors of k is a subset of the set of proper divisors of n.
  * @author Georg Fischer
  */
 public class A159073 extends LambdaSequence {

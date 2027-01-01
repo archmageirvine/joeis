@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403713 allocated for \u017diga Pirc.
+ * A403713 Smallest multiple of 2*n-1 that is the midpoint of a pair of cousin primes.
  * @author Sean A. Irvine
  */
 public class A403713 extends Sequence1 {

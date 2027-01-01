@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a005.A005101;
 
 /**
- * A318168 Reverse Erdős-Nicolas numbers: abundant numbers m such that the sum of the last k proper divisors of m is equal to m for some k.
+ * A318168 Reverse Erd\u0151s-Nicolas numbers: abundant numbers m such that the sum of the last k proper divisors of m is equal to m for some k.
  * @author Gregory Morse
  */
 public class A318168 extends A005101 {

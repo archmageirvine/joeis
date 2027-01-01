@@ -5,7 +5,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A216186 Decimal expansion of the topological entropy of a two step random Fibonacci substitution.
+ * A216186 Decimal expansion of log(2)/(1 + sqrt(5)/2)^3.
  * @author Georg Fischer
  */
 public class A216186 extends DecimalExpansionSequence {

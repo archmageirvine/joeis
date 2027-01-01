@@ -8,7 +8,7 @@ import irvine.math.z.Z;
 import irvine.oeis.FilterNumberSequence;
 
 /**
- * A403743 allocated for Miles Englezou.
+ * A403743 Nonsquarefree numbers k admitting a partition into distinct squarefree divisors such that k &lt;= A061350(k).
  * @author Sean A. Irvine
  */
 public class A403743 extends FilterNumberSequence {

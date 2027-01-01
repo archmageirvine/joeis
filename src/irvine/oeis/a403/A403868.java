@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403868 allocated for Daniel Hoyt.
+ * A403868 Numbers m such that a circle of integer radius meets every side of a concentric regular polygon with m unit sides.
  * @author Sean A. Irvine
  */
 public class A403868 extends Sequence1 {

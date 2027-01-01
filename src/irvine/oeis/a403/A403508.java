@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403508 allocated for Jacek Szymkowiak.
+ * A403508 Smallest possible largest element of n prime quadruplets (b, b+2, b+6, b+8) whose first elements b, b+d, ..., b+(n-1)*d form an arithmetic progression with d &gt; 8.
  * @author Sean A. Irvine
  */
 public class A403508 extends Sequence0 {

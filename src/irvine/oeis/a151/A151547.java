@@ -4,7 +4,7 @@ import irvine.oeis.RecordPositionSequence;
 import irvine.oeis.a160.A160256;
 
 /**
- * A151547
+ * A151547 Indices of records in A160256.
  * @author Gregory Morse
  */
 public class A151547 extends RecordPositionSequence {

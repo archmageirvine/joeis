@@ -9,7 +9,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402205 allocated for Siegfried Pohl.
+ * A402205 a(n) = lim_{k-&gt;oo} A400943((2*n-1)*2^k).
  * @author Sean A. Irvine
  */
 public class A402205 extends Sequence1 {

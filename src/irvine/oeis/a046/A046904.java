@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A046904 Number of isomorphism classes of posets with n points with property that there is no nonsingleton proper subset T for which x not in T implies x&lt;T or x&gt;T or x incomparable with every element of T; a(2) = 0 by convention.
+ * A046904 Number of isomorphism classes of posets with n points with property that there is no nonsingleton proper subset T for which x not in T implies x&lt;T or x&gt;T or x incomparable with every element of T.
  * @author Gregory Morse
  */
 public class A046904 extends Sequence0 {

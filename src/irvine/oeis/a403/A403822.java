@@ -5,7 +5,7 @@ import irvine.oeis.FilterSequence;
 import irvine.oeis.a000.A000040;
 
 /**
- * A403822 allocated for M. F. Hasler.
+ * A403822 Primes p such that 6p+2 is abundant.
  * @author Sean A. Irvine
  */
 public class A403822 extends FilterSequence {

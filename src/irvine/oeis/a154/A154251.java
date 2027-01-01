@@ -4,7 +4,7 @@ package irvine.oeis.a154;
 import irvine.oeis.recur.GeneratingFunctionSequence;
 
 /**
- * A154251 Expansion of (1-x+7x^2)/((1-x)(1-2x)).
+ * A154251 Expansion of g.f. (1-x+7*x^2)/((1-x)*(1-2*x)).
  * @author Georg Fischer
  */
 public class A154251 extends GeneratingFunctionSequence {

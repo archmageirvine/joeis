@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403978 allocated for Robert Israel.
+ * A403978 a(n) is the least x, 0 &lt; x &lt; n, such that n' = x' + (n-x)', or -1 if there is no such x, where ' is arithmetic derivative.
  * @author Sean A. Irvine
  */
 public class A403978 extends Sequence1 {

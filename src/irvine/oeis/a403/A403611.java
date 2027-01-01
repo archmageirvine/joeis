@@ -5,7 +5,7 @@ import irvine.oeis.Sequence0;
 import irvine.util.array.LongDynamicBooleanArray;
 
 /**
- * A403611 allocated for Buyun Shentu.
+ * A403611 Binary sequence starting with a(0)..a(3) = 0, 1, 0, 1. For k = 3, 4, 5, ..., append a copy of the first k terms of the sequence, with the last bit of the copy complemented if a(k) = 1.
  * @author Sean A. Irvine
  */
 public class A403611 extends Sequence0 {

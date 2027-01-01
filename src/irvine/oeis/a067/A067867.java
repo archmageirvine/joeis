@@ -3,7 +3,7 @@ package irvine.oeis.a067;
 import irvine.oeis.recur.LinearRecurrence;
 
 /**
- * A067867 Numbers n such that n and 2^n end with the same 4 digits.
+ * A067867 Numbers k such that k and 2^k end with the same 4 digits.
  * @author Sean A. Irvine
  */
 public class A067867 extends LinearRecurrence {

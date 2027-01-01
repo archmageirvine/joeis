@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.MultiplicativeSequence;
 
 /**
- * A402179 allocated for Robert Patterson.
+ * A402179 Number of ordered pairs (x,y) modulo n satisfying x^2 == y^3 and (x+1)^2 == (y+1)^3 (mod n).
  * @author Sean A. Irvine
  */
 public class A402179 extends MultiplicativeSequence {

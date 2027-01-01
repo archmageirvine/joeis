@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A402212 allocated for Pietro Tiaraju Giavarina dos Santos.
+ * A402212 Number of triangulations of a convex 3n-gon whose proper vertex 3-coloring is equitable, i.e., each of the three colors is used on exactly n vertices.
  * @author Sean A. Irvine
  */
 public class A402212 extends Sequence1 {

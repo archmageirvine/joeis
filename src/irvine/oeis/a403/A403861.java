@@ -5,7 +5,7 @@ import irvine.math.series.Series;
 import irvine.oeis.gf.GfSequence;
 
 /**
- * A403861 allocated for Ali Jafari.
+ * A403861 Main diagonal of the array T, where T(n,0) = Fibonacci(n+1)^2 and T(n,k) = Sum_{m=0..n} T(m,k-1) for k &gt;= 1.
  * @author Sean A. Irvine
  */
 public class A403861 extends GfSequence {

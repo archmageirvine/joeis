@@ -4,7 +4,7 @@ import irvine.math.z.Integers;
 import irvine.math.z.Z;
 
 /**
- * A403729 allocated for Stefano Spezia.
+ * A403729 Antidiagonal sums of the array A403728.
  * @author Sean A. Irvine
  */
 public class A403729 extends A403728 {

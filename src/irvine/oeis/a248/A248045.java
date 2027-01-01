@@ -5,7 +5,7 @@ package irvine.oeis.a248;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A248045 (2*(n-1))! * (2*n-1)! / (n * (n-1)!^3).
+ * A248045 a(n) = (2*(n-1))! * (2*n-1)! / (n * (n-1)!^3).
  * @author Georg Fischer
  */
 public class A248045 extends HolonomicRecurrence {

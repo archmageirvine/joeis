@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403377 allocated for Felix Huber.
+ * A403377 a(n) is the minimum sum of the factorial arguments in a representation of A001013(n) as a product of factorials.
  * @author Sean A. Irvine
  */
 public class A403377 extends Sequence1 {

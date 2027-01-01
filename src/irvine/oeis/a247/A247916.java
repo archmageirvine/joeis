@@ -5,7 +5,7 @@ import irvine.oeis.DifferenceSequence;
 import irvine.oeis.FilterPositionSequence;
 
 /**
- * A247916 Numbers k such that A247914(k+1) = A247914(k) + 2.
+ * A247916 Numbers k such that A247914(k+1) = A247914(k) + 1.
  * @author Gregory Morse
  */
 public class A247916 extends FilterPositionSequence {

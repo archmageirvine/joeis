@@ -5,7 +5,7 @@ import irvine.math.cr.CR;
 import irvine.oeis.cons.DecimalExpansionSequence;
 
 /**
- * A252848 Decimal expansion of Sum_{n&gt;0} Sum_{k=0..n} exp(k)/n! = e*(e^e - 1)/(e - 1).
+ * A252848 Decimal expansion of Sum_{n&gt;=0} Sum_{k=0..n} exp(k)/n! = e*(e^e - 1)/(e - 1).
  * Formula: Decimal expansion of Sum_{n>0} Sum_{k=0..n} exp(k)/n! = e*(e^e - 1)/(e - 1)
  * @author Georg Fischer
  */

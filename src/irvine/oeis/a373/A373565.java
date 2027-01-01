@@ -4,7 +4,7 @@ package irvine.oeis.a373;
 import irvine.oeis.recur.PaddingSequence;
 
 /**
- * A373565 Expansion of x + 1/(1 - x).
+ * A373565 Expansion of g.f. x + 1/(1 - x).
  * @author Georg Fischer
  */
 public class A373565 extends PaddingSequence {

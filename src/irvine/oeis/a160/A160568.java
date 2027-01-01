@@ -6,7 +6,7 @@ package irvine.oeis.a160;
 import irvine.oeis.recur.HolonomicRecurrence;
 
 /**
- * A160568 Diagonal sums of number triangle [k&lt;=n]*C(n,2n-2k)3^(n-k)A000108(n-k).
+ * A160568 Diagonal sums of number triangle [k&lt;=n]*C(n,2*n-2*k)*3^(n-k)*A000108(n-k).
  * @author Georg Fischer
  */
 public class A160568 extends HolonomicRecurrence {

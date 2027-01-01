@@ -6,7 +6,7 @@ import irvine.oeis.AbstractSequence;
 import irvine.oeis.a002.A002182;
 
 /**
- * A053878 Difference between numerator and denominator of lowest terms fraction from division of a highly composite number (1) by its predecessor.
+ * A053878 Difference between numerator and denominator of lowest terms fraction from division of a highly composite number by its predecessor.
  * @author Sean A. Irvine
  */
 public class A053878 extends AbstractSequence {

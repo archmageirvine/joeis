@@ -6,7 +6,7 @@ import irvine.oeis.PartialSumSequence;
 import irvine.oeis.a007.A007426;
 
 /**
- * A061202 (tau&lt;=)_4(n).
+ * A061202 Partial sums of A007426: a(n) = (tau&lt;=)_4(n).
  * @author Georg Fischer
  */
 public class A061202 extends PartialSumSequence {

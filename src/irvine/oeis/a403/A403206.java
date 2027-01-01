@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403206 allocated for Igor Blokhin.
+ * A403206 Number of ordered graceful labelings of the path graph on n vertices.
  * @author Sean A. Irvine
  */
 public class A403206 extends Sequence1 {

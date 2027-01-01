@@ -11,7 +11,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403807 allocated for Scott M. Foltz.
+ * A403807 Number of distinct Laplacian eigenvalues of the 3-dimensional torus grid graph C_n X C_n X C_n.
  * @author Sean A. Irvine
  */
 public class A403807 extends Sequence1 {

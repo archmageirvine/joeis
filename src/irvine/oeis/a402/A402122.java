@@ -6,7 +6,7 @@ import irvine.math.z.Z;
 import irvine.oeis.a000.A000040;
 
 /**
- * A402122 allocated for Charles L. Hohn.
+ * A402122 Smallest x &gt;= 1 such that x &lt; li(prime(n+x))-li(prime(n)).
  * @author Sean A. Irvine
  */
 public class A402122 extends A000040 {

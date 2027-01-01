@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403725 allocated for Fr\u00e9d\u00e9ric D. W. Heidenthal-K\u00f6nig.
+ * A403725 Triangle read by rows: T(n,k) is the smallest number of unit line segments needed to break all rectangles in an n X k rectangular grid of unit cells.
  * @author Sean A. Irvine
  */
 public class A403725 extends Sequence1 {

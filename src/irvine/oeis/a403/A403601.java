@@ -5,7 +5,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A403601 allocated for Franco Ceballos Rastello.
+ * A403601 Number of forcibly connected graphical partitions of 2n.
  * @author Sean A. Irvine
  */
 public class A403601 extends Sequence0 {

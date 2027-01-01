@@ -177,7 +177,8 @@ final class PrimitiveHeronianTable {
   }
 
   List<Triangle> atArea(final int s, final int bound) {
-    if (6L * s < bound) {
+    // For large s the area bound sharply restricts the two smallest gaps.
+    if ((long) s * s <= 16L * bound) {
       return at(s);
     }
     ensure(s);
@@ -192,10 +193,31 @@ final class PrimitiveHeronianTable {
       final int common = (int) Functions.GCD.l(mKernel[s], mKernel[x]);
       final long d = (long) (mKernel[s] / common) * (mKernel[x] / common);
       final long limit = Math.min((s - x) / 2, pair / x);
-      for (long y = x; y <= limit; ++y) {
-        final long z = s - x - y;
-        if (y * z % d == 0) {
-          accept(triangles, s, x, y, z, d, bound);
+      // Since y*z = d*r^2, solve the quadratic for y when there
+      // are fewer candidate roots r than candidate gaps y.
+      final long maxProduct = limit * (s - x - limit);
+      if (maxProduct < d) {
+        continue;
+      }
+      if (limit - x > 16 && maxProduct / d < (limit - x) * (limit - x) / 4) {
+        final long sum = s - x;
+        final long maxSquare = maxProduct / d;
+        for (long r = 1; r * r <= maxSquare; ++r) {
+          final long disc = sum * sum - 4 * d * r * r;
+          if ((SQUARES_MOD_64 & (1L << (disc & 63))) != 0) {
+            final long diff = Functions.SQRT.l(disc);
+            final long y = (sum - diff) / 2;
+            if (diff * diff == disc && y >= x) {
+              accept(triangles, s, x, y, sum - y, d, bound);
+            }
+          }
+        }
+      } else {
+        for (long y = x; y <= limit; ++y) {
+          final long z = s - x - y;
+          if (y * z % d == 0) {
+            accept(triangles, s, x, y, z, d, bound);
+          }
         }
       }
     }

@@ -7,7 +7,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence0;
 
 /**
- * A254032 a(0)=0, a(1)=1; for n &gt; 2, a(n) is the smallest prime factor of a(n-1) + a(n-2) not already in the sequence or, if there is no such prime, a(n) = a(n-1) + a(n-2).
+ * A254032 a(0)=0, a(1)=1; for n &gt;= 2, a(n) is the smallest prime factor of a(n-1) + a(n-2) not already in the sequence or, if there is no such prime, a(n) = a(n-1) + a(n-2).
  * @author Gregory Morse
  */
 public class A254032 extends Sequence0 {

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A118586 Numbers whose binary expansion contains group of at least two 1's followed by a nonempty group of 0's.
+ * A118586 Numbers whose binary expansion consists of at least two 1's followed by one or more 0's.
  * @author Gregory Morse
  */
 public class A118586 extends Sequence1 {

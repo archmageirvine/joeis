@@ -1,10 +1,15 @@
 package irvine.oeis;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
+import irvine.factor.factor.Jaguar;
+import irvine.factor.util.FactorSequence;
 import irvine.math.partition.IntegerPartition;
+import irvine.math.z.Binomial;
 import irvine.math.z.Z;
 
 /**
@@ -27,11 +32,25 @@ public class MultisetPartitionStatistics extends AbstractSequence {
     /** Count them with weakly decreasing positive multiplicities in each block. */
     STRONG_TYPES,
     /** Two supports interleave. */
-    CROSSING
+    CROSSING,
+    /** Recursive partitions of the parts. */
+    TREE_PARTITIONS,
+    /** Recursive partitions ending in singletons. */
+    COMPLETE,
+    /** Recursive partitions with unordered subtrees. */
+    ORDERLESS,
+    /** Chains of proper coarsenings. */
+    BALANCED,
+    /** Longest chains of proper coarsenings. */
+    DEEPEST
   }
 
   private final Statistic mStatistic;
-  private final boolean mHeinz;
+  private enum Source {
+    HEINZ, SIGNATURE, PARTITIONS
+  }
+
+  private final Source mSource;
   private int mN;
 
   /**
@@ -44,7 +63,19 @@ public class MultisetPartitionStatistics extends AbstractSequence {
     super(offset);
     mN = offset - 1;
     mStatistic = statistic;
-    mHeinz = heinz;
+    mSource = heinz ? Source.HEINZ : Source.PARTITIONS;
+  }
+
+  /**
+   * Use the exponents in the prime factorization as multiplicities.
+   * @param offset first sequence index
+   * @param statistic partition statistic
+   */
+  protected MultisetPartitionStatistics(final int offset, final Statistic statistic) {
+    super(offset);
+    mN = offset - 1;
+    mStatistic = statistic;
+    mSource = Source.SIGNATURE;
   }
 
   private static boolean fits(final int[] a, final int[] b) {
@@ -192,9 +223,53 @@ public class MultisetPartitionStatistics extends AbstractSequence {
       return 0;
     }
 
+    private Z weight(final int length) {
+      switch (mStatistic) {
+        case BALANCED:
+        case DEEPEST:
+          // Each distinct block becomes one letter of the next multiset.
+          if (length == mBlocks.length) {
+            return mStatistic == Statistic.BALANCED || length <= 2 ? Z.ONE : Z.ZERO;
+          }
+          if (length < 2 || (mStatistic == Statistic.DEEPEST && length != mBlocks.length - 1)) {
+            return Z.ZERO;
+          }
+          final int[] freq = new int[length];
+          int j = -1;
+          for (int i = 0; i < length; ++i) {
+            if (i == 0 || mBlocks[i] != mBlocks[i - 1]) {
+              ++j;
+            }
+            ++freq[j];
+          }
+          return trees(Arrays.copyOf(freq, j + 1));
+        case TREE_PARTITIONS:
+        case COMPLETE:
+        case ORDERLESS:
+          if (length <= 1) {
+            return mStatistic == Statistic.COMPLETE && mBlocks.length > 1 ? Z.ZERO : Z.ONE;
+          }
+          Z product = Z.ONE;
+          for (int start = 0, end; start < length; start = end) {
+            end = start + 1;
+            while (end < length && mBlocks[end] == mBlocks[start]) {
+              ++end;
+            }
+            final Z choices = trees(mDigits[mBlocks[start]]);
+            final int copies = end - start;
+            // Equal parts receive either a multiset or a tuple of subtrees.
+            product = product.multiply(mStatistic == Statistic.ORDERLESS
+              ? Binomial.binomial(choices.add(copies - 1), copies) : choices.pow(copies));
+          }
+          return product;
+        default:
+          return accept(length) ? Z.ONE : Z.ZERO;
+      }
+    }
+
     private Z count(final int remaining, final int minimum, final int length) {
       if (remaining == 0) {
-        return accept(length) ? Z.ONE : Z.ZERO;
+        return weight(length);
       }
       Z total = Z.ZERO;
       // Traverse only submultisets of the remaining letters.
@@ -208,6 +283,20 @@ public class MultisetPartitionStatistics extends AbstractSequence {
     }
   }
 
+  private final Map<String, Z> mCache = new HashMap<>();
+
+  private Z trees(final int[] p) {
+    final int[] parts = Arrays.stream(p).filter(v -> v != 0).sorted().toArray();
+    final String key = Arrays.toString(parts);
+    final Z cached = mCache.get(key);
+    if (cached != null) {
+      return cached;
+    }
+    final Z result = count(parts);
+    mCache.put(key, result);
+    return result;
+  }
+
   private Z count(final int[] p) {
     if (mStatistic == Statistic.CROSSING && p.length < 4) {
       return Z.ZERO;
@@ -219,7 +308,11 @@ public class MultisetPartitionStatistics extends AbstractSequence {
   @Override
   public Z next() {
     mN = Math.incrementExact(mN);
-    if (mHeinz) {
+    if (mSource == Source.SIGNATURE) {
+      final FactorSequence fs = Jaguar.factor(mN);
+      return trees(Arrays.stream(fs.toZArray()).mapToInt(fs::getExponent).toArray());
+    }
+    if (mSource == Source.HEINZ) {
       return count(HeinzPartitionSequence.partition(mN));
     }
     Z total = Z.ZERO;

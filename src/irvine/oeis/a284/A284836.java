@@ -1,0 +1,16 @@
+package irvine.oeis.a284;
+
+import irvine.math.predicate.Predicates;
+import irvine.oeis.RestrictedPartTotals;
+
+/**
+ * A284836 Expansion of Sum_{i&gt;=1} x^(i^2)/(1 - x^(i^2)) * Product_{j=1..i} 1/(1 - x^(j^2)).
+ * @author Gregory Morse
+ */
+public class A284836 extends RestrictedPartTotals {
+
+  /** Construct the sequence. */
+  public A284836() {
+    super(1, Predicates.SQUARE::is, Mark.LARGEST);
+  }
+}

@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A125886 a(1) = 1, a(n) = smallest positive number b not among a(1)..a(n-1) such that the last digit of b = the first digit of a(n-1).
+ * A125886 a(1) = 1, a(n) = smallest integer b &gt;= 10 not among a(1)..a(n-1) such that the last digit of b = the first digit of a(n-1).
  * @author Gregory Morse
  */
 public class A125886 extends Sequence1 {

@@ -7,7 +7,7 @@ import irvine.math.q.Q;
 import irvine.math.z.Z;
 
 /**
- * Euler products of series with bounded coefficients at reciprocal primes.
+ * Sums and Euler products of series with bounded coefficients at reciprocal primes.
  * @author Gregory Morse
  */
 public final class SeriesEulerProduct {
@@ -22,6 +22,21 @@ public final class SeriesEulerProduct {
    * @return the product
    */
   public static CR product(final IntFunction<Q> coefficient) {
+    return evaluate(coefficient, true);
+  }
+
+  /**
+   * Sum F(1/p) over all primes, where
+   * <code>F(x) = sum_{k&gt;=2} a(k) x^k</code> and
+   * <code>|a(k)| &lt;= k-1</code>.
+   * @param coefficient coefficients of F from index 2
+   * @return the sum
+   */
+  public static CR sum(final IntFunction<Q> coefficient) {
+    return evaluate(coefficient, false);
+  }
+
+  private static CR evaluate(final IntFunction<Q> coefficient, final boolean product) {
     return new CR() {
       @Override
       protected Z approximate(final int precision) {
@@ -40,19 +55,24 @@ public final class SeriesEulerProduct {
         // Small primes: evaluate directly. The discarded tail is at most
         // (m+1)/2^m and all partial products are bounded by exp(zeta(2)).
         final Fast primes = new Fast();
-        Z prefix = unit;
+        Z prefix = product ? unit : Z.ZERO;
         for (long p = 2; p < 256; p = primes.nextPrime(p)) {
           Z t = Z.ZERO;
           for (int k = m; k >= 2; --k) {
             t = t.add(a[k]).divide(p);
           }
-          prefix = prefix.multiply(unit.add(t.divide(p))).shiftRight(bits);
+          prefix = product ? prefix.multiply(unit.add(t.divide(p))).shiftRight(bits) : prefix.add(t.divide(p));
         }
         // Compute d(k) = [x^k] x F'(x)/F(x). Since sum (k-1)/2^k = 1,
         // induction gives |d(k)| <= k*2^k. For p > 256 the sum of p^(-k)
         // is at most 256^(1-k)/(k-1), so the log tail decays as 2^(-7r).
         final Z[] d = new Z[r + 1];
         for (int k = 2; k <= r; ++k) {
+          if (!product) {
+            // No logarithm needed for a sum: use the coefficients of x F'(x).
+            d[k] = a[k].multiply(k);
+            continue;
+          }
           Z t = Z.ZERO;
           for (int j = 2; j <= k - 2; ++j) {
             t = t.add(a[j].multiply(d[k - j]));
@@ -75,7 +95,9 @@ public final class SeriesEulerProduct {
           rest[k] = v;
           sum = sum.add(d[k].multiply(v).divide(k).shiftRight(bits));
         }
-        final CR result = CR.valueOf(sum).shiftRight(bits).exp().multiply(prefix).shiftRight(bits);
+        final CR result = product
+          ? CR.valueOf(sum).shiftRight(bits).exp().multiply(prefix).shiftRight(bits)
+          : CR.valueOf(sum.add(prefix)).shiftRight(bits);
         return result.getApprox(precision - 8).add(128).shiftRight(8);
       }
     };

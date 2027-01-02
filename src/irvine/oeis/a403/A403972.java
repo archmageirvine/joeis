@@ -4,7 +4,7 @@ import irvine.math.z.Z;
 import irvine.oeis.Sequence1;
 
 /**
- * A403972: Number of directed Hamiltonian paths on an n X n grid,
+ * A403972 allocated for Davide Limonta.
  * @author Sean A. Irvine
  */
 public class A403972 extends Sequence1 {
